@@ -317,3 +317,4 @@ body.ra-skin .project-start__field label span { font-family: var(--ra-mono); col
 body.ra-skin input[type="text"], body.ra-skin input[type="email"], body.ra-skin input[type="tel"], body.ra-skin select, body.ra-skin textarea { border: 1.5px solid var(--ra-ink); }
 body.ra-skin input:focus-visible, body.ra-skin select:focus-visible, body.ra-skin textarea:focus-visible { outline: 3px solid var(--ra-gold); outline-offset: 2px; box-shadow: 0 0 0 5px var(--ra-ink); }
 body.ra-skin form a:not([class]) { color: var(--ra-water); text-underline-offset: 3px; }
+body.ra-skin .ct__caption .ra-cota, body.ra-skin .ct__caption span.ra-cota { color: var(--ra-gold); }
