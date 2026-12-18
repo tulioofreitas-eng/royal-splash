@@ -173,3 +173,15 @@ test("P0.1: new illustrative images are registered with generated provenance", a
   const sobre = await readFile("src/pages/sobre.astro", "utf8");
   assert.match(sobre, /Ilustração de/);
 });
+
+test("P0.1: lead ingestion tolerates a visitor clock a few minutes ahead, but not hours", () => {
+  const base = (capturedAt) => ({
+    submissionRef: `RS-lp-${"c".repeat(32)}`,
+    consentCapturedAt: new Date().toISOString(),
+    projectContext: "residencial", name: "Ana", phone: "(21) 98765-4321", consent: true, source: "site",
+    pageRef: "/lp/sauna",
+    attribution: { firstTouch: { capturedAt, landingPageRef: "/lp/sauna" } },
+  });
+  assert.ok(normalizeSiteLeadRequest(base(new Date(Date.now() + 60_000).toISOString())));
+  assert.throws(() => normalizeSiteLeadRequest(base(new Date(Date.now() + 3_600_000).toISOString())));
+});

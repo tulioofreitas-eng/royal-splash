@@ -32,6 +32,8 @@ export interface SiteLeadRequestPayload {
   attribution?: unknown;
 }
 
+const CLIENT_CLOCK_SKEW_TOLERANCE_MS = 5 * 60 * 1_000;
+
 export class InvalidSiteLeadSubmissionError extends Error {
   constructor() {
     super("Invalid site lead submission.");
@@ -121,7 +123,13 @@ export function normalizeSiteLeadRequest(
   let attribution: GrowthAttribution | undefined;
 
   try {
-    attribution = normalizeGrowthAttribution(body.attribution);
+    // P0.1: tolerate visitor clock skew. A first touch stamped a few minutes
+    // "in the future" (device clock ahead of the server) must not discard the
+    // whole lead. The 30-day retention edge moves by the same few minutes.
+    attribution = normalizeGrowthAttribution(
+      body.attribution,
+      new Date(Date.now() + CLIENT_CLOCK_SKEW_TOLERANCE_MS),
+    );
   } catch (error) {
     if (error instanceof InvalidGrowthAttributionError) {
       throw new InvalidSiteLeadSubmissionError();
