@@ -163,3 +163,7 @@
 .lpx-figcap .ra-cota { color: var(--ra-gold); margin-right: .5rem; }
 .lpx-hero__fig { margin: 0; }
 .lpx--obra .lpx-hero .lpx-figcap .ra-cota { color: var(--ra-gold); display: inline; }
+
+.lpx-note { margin-top: 1.6rem; max-width: 46rem; border-left: 4px solid var(--ra-pvc); background: var(--ra-paper); padding: 1rem 1.2rem; }
+.lpx-note p { margin: 0; line-height: 1.55; color: var(--ra-ink); }
+.lpx-cta__lede { margin: .9rem 0 0; max-width: 40rem; color: rgba(233, 228, 214, .88); line-height: 1.5; }
