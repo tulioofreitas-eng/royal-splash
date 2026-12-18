@@ -2,8 +2,9 @@
 /**
  * P0 — lead capture runtime for the general LP WhatsApp forms.
  * The parent <form> opts in with `data-lp-lead-capture` and renders a
- * `telefone` field. A capture-phase submit listener validates the phone and
- * dispatches /api/site-lead before the form's own handler opens WhatsApp.
+ * optional `telefone` field. A capture-phase submit listener validates the
+ * phone (only when filled) and dispatches /api/site-lead before the form's own
+ * handler opens WhatsApp. Without a phone nothing is recorded.
  * It never blocks the handoff. Bundled once per page by Astro.
  */
 ---
@@ -53,16 +54,24 @@
     if (!phone || !name) return;
 
     const error = form.querySelector<HTMLElement>('[data-error-for="telefone"]');
-    if (!isValidLpPhone(phone.value)) {
+    const hasPhone = phone.value.trim().length > 0;
+    // P0.1: the phone is optional on the WhatsApp-click forms. Blank → the
+    // handoff proceeds and nothing is recorded (Atlas needs a phone or e-mail).
+    // Filled but malformed → ask to fix it or leave it blank.
+    if (hasPhone && !isValidLpPhone(phone.value)) {
       event.preventDefault();
       event.stopImmediatePropagation();
       phone.setAttribute("aria-invalid", "true");
-      if (error) error.textContent = "Informe um telefone com DDD.";
+      if (error) error.textContent = "Confira o telefone com DDD ou deixe o campo em branco.";
       phone.focus();
       return;
     }
     phone.setAttribute("aria-invalid", "false");
     if (error) error.textContent = "";
+    if (!hasPhone) {
+      form.dataset.lpLeadState = "skipped-no-phone";
+      return;
+    }
 
     // Only record when the form's own handler is about to hand off.
     if (name.value.trim().length < 2 || !consent?.checked) return;

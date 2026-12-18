@@ -1,752 +1,776 @@
 [
- {
-  "file": "src/assets/corp-hotel.jpg",
-  "kb": 7471,
-  "marker": "IPTC trainedAlgorithmicMedia",
-  "cameraExif": false,
-  "usedIn": [
-   "src/components/site/SegmentContextPage.astro",
-   "src/pages/index.astro",
-   "src/pages/lp/corporativo.astro"
-  ],
-  "category": "atual mantida (ilustrativa)",
-  "note": "",
-  "authorizedProof": false
- },
- {
-  "file": "src/assets/corp-manutencao.jpg",
-  "kb": 7476,
-  "marker": "IPTC trainedAlgorithmicMedia",
-  "cameraExif": false,
-  "usedIn": [
-   "src/components/site/SegmentContextPage.astro",
-   "src/pages/lp/corporativo.astro"
-  ],
-  "category": "atual mantida (ilustrativa)",
-  "note": "",
-  "authorizedProof": false
- },
- {
-  "file": "src/assets/corp-olimpica.jpg",
-  "kb": 7528,
-  "marker": "IPTC trainedAlgorithmicMedia",
-  "cameraExif": false,
-  "usedIn": [
-   "src/components/site/SegmentContextPage.astro",
-   "src/pages/index.astro",
-   "src/pages/lp/corporativo.astro"
-  ],
-  "category": "atual mantida (ilustrativa)",
-  "note": "",
-  "authorizedProof": false
- },
- {
-  "file": "src/assets/corp-revestimento.jpg",
-  "kb": 8763,
-  "marker": "IPTC trainedAlgorithmicMedia",
-  "cameraExif": false,
-  "usedIn": [],
-  "category": "retirada",
-  "note": "mergulhador assentando revestimento sem luvas (implausível)",
-  "authorizedProof": false
- },
- {
-  "file": "src/assets/fibra-antes.jpg",
-  "kb": 2090,
-  "marker": "IPTC trainedAlgorithmicMedia",
-  "cameraExif": false,
-  "usedIn": [
-   "src/pages/lp/fibra-rj.astro",
-   "src/pages/lp/fibra.astro"
-  ],
-  "category": "atual mantida (ilustrativa)",
-  "note": "",
-  "authorizedProof": false
- },
- {
-  "file": "src/assets/fibra-aplicacao.jpg",
-  "kb": 1743,
-  "marker": "IPTC trainedAlgorithmicMedia",
-  "cameraExif": false,
-  "usedIn": [
-   "src/pages/index.astro",
-   "src/pages/lp/fibra-rj.astro",
-   "src/pages/lp/fibra.astro"
-  ],
-  "category": "atual mantida (ilustrativa)",
-  "note": "",
-  "authorizedProof": false
- },
- {
-  "file": "src/assets/fibra-depois.jpg",
-  "kb": 2194,
-  "marker": "IPTC trainedAlgorithmicMedia",
-  "cameraExif": false,
-  "usedIn": [
-   "src/pages/lp/fibra-rj.astro",
-   "src/pages/lp/fibra.astro"
-  ],
-  "category": "atual mantida (ilustrativa)",
-  "note": "",
-  "authorizedProof": false
- },
- {
-  "file": "src/assets/fibra-detalhe.jpg",
-  "kb": 2155,
-  "marker": "IPTC trainedAlgorithmicMedia",
-  "cameraExif": false,
-  "usedIn": [],
-  "category": "retirada",
-  "note": "duplicada da galeria de fibra",
-  "authorizedProof": false
- },
- {
-  "file": "src/assets/home-hero-r2-poster.jpg",
-  "kb": 105,
-  "marker": "sem marcador",
-  "cameraExif": false,
-  "usedIn": [
-   "src/pages/index.astro"
-  ],
-  "category": "atual mantida (ilustrativa)",
-  "note": "",
-  "authorizedProof": false
- },
- {
-  "file": "src/assets/home-hero-r2.mp4",
-  "kb": 3282,
-  "marker": "n/a",
-  "cameraExif": false,
-  "usedIn": [
-   "src/pages/index.astro"
-  ],
-  "category": "atual mantida (ilustrativa)",
-  "note": "",
-  "authorizedProof": false
- },
- {
-  "file": "src/assets/lazer-deck.jpg",
-  "kb": 2205,
-  "marker": "IPTC trainedAlgorithmicMedia",
-  "cameraExif": false,
-  "usedIn": [
-   "src/pages/lp/lazer.astro"
-  ],
-  "category": "atual mantida (ilustrativa)",
-  "note": "",
-  "authorizedProof": false
- },
- {
-  "file": "src/assets/lazer-geral.jpg",
-  "kb": 1970,
-  "marker": "IPTC trainedAlgorithmicMedia",
-  "cameraExif": false,
-  "usedIn": [
-   "src/components/site/SegmentContextPage.astro",
-   "src/pages/index.astro",
-   "src/pages/lp/lazer.astro"
-  ],
-  "category": "atual mantida (ilustrativa)",
-  "note": "",
-  "authorizedProof": false
- },
- {
-  "file": "src/assets/lazer-gourmet.jpg",
-  "kb": 2087,
-  "marker": "IPTC trainedAlgorithmicMedia",
-  "cameraExif": false,
-  "usedIn": [
-   "src/pages/lp/lazer.astro"
-  ],
-  "category": "atual mantida (ilustrativa)",
-  "note": "",
-  "authorizedProof": false
- },
- {
-  "file": "src/assets/lazer-noturno.jpg",
-  "kb": 1962,
-  "marker": "IPTC trainedAlgorithmicMedia",
-  "cameraExif": false,
-  "usedIn": [
-   "src/pages/lp/lazer.astro"
-  ],
-  "category": "atual mantida (ilustrativa)",
-  "note": "",
-  "authorizedProof": false
- },
- {
-  "file": "src/assets/metodo-process-entendimento.png",
-  "kb": 443,
-  "marker": "sem marcador",
-  "cameraExif": false,
-  "usedIn": [
-   "src/components/site/SegmentContextPage.astro",
-   "src/pages/metodo-royal.astro"
-  ],
-  "category": "atual mantida (ilustrativa)",
-  "note": "",
-  "authorizedProof": false
- },
- {
-  "file": "src/assets/metodo-process-entrega.png",
-  "kb": 362,
-  "marker": "sem marcador",
-  "cameraExif": false,
-  "usedIn": [
-   "src/pages/metodo-royal.astro"
-  ],
-  "category": "atual mantida (ilustrativa)",
-  "note": "",
-  "authorizedProof": false
- },
- {
-  "file": "src/assets/metodo-process-escopo.png",
-  "kb": 343,
-  "marker": "sem marcador",
-  "cameraExif": false,
-  "usedIn": [
-   "src/pages/metodo-royal.astro"
-  ],
-  "category": "atual mantida (ilustrativa)",
-  "note": "",
-  "authorizedProof": false
- },
- {
-  "file": "src/assets/metodo-process-obra-supervisionada.png",
-  "kb": 423,
-  "marker": "sem marcador",
-  "cameraExif": false,
-  "usedIn": [
-   "src/pages/metodo-royal.astro"
-  ],
-  "category": "atual mantida (ilustrativa)",
-  "note": "",
-  "authorizedProof": false
- },
- {
-  "file": "src/assets/obra-1.jpg",
-  "kb": 6769,
-  "marker": "IPTC trainedAlgorithmicMedia",
-  "cameraExif": false,
-  "usedIn": [],
-  "category": "retirada",
-  "note": "gerada, era usada como prova de obra em /lp/piscinas",
-  "authorizedProof": false
- },
- {
-  "file": "src/assets/obra-2.jpg",
-  "kb": 6570,
-  "marker": "IPTC trainedAlgorithmicMedia",
-  "cameraExif": false,
-  "usedIn": [],
-  "category": "retirada",
-  "note": "gerada; deixou de ser poster do vídeo (6,5 MB) — poster agora é frame do próprio vídeo",
-  "authorizedProof": false
- },
- {
-  "file": "src/assets/obra-3.jpg",
-  "kb": 8938,
-  "marker": "IPTC trainedAlgorithmicMedia",
-  "cameraExif": false,
-  "usedIn": [
-   "src/pages/index.astro",
-   "src/pages/lp/piscinas-rj.astro",
-   "src/pages/lp/piscinas.astro"
-  ],
-  "category": "atual mantida (ilustrativa)",
-  "note": "",
-  "authorizedProof": false
- },
- {
-  "file": "src/assets/obra-4.jpg",
-  "kb": 9267,
-  "marker": "IPTC trainedAlgorithmicMedia",
-  "cameraExif": false,
-  "usedIn": [],
-  "category": "retirada",
-  "note": "gerada, era usada como prova de obra em /lp/piscinas",
-  "authorizedProof": false
- },
- {
-  "file": "src/assets/obra-5.jpg",
-  "kb": 7309,
-  "marker": "IPTC trainedAlgorithmicMedia",
-  "cameraExif": false,
-  "usedIn": [],
-  "category": "fora de uso",
-  "note": "não referenciada já em produção",
-  "authorizedProof": false
- },
- {
-  "file": "src/assets/obra-6.jpg",
-  "kb": 8773,
-  "marker": "IPTC trainedAlgorithmicMedia",
-  "cameraExif": false,
-  "usedIn": [],
-  "category": "fora de uso",
-  "note": "não referenciada já em produção",
-  "authorizedProof": false
- },
- {
-  "file": "src/assets/obra-7.jpg",
-  "kb": 6977,
-  "marker": "IPTC trainedAlgorithmicMedia",
-  "cameraExif": false,
-  "usedIn": [
-   "src/pages/lp/piscinas-rj.astro",
-   "src/pages/lp/piscinas.astro"
-  ],
-  "category": "atual mantida (ilustrativa)",
-  "note": "",
-  "authorizedProof": false
- },
- {
-  "file": "src/assets/obra-8.jpg",
-  "kb": 6195,
-  "marker": "IPTC trainedAlgorithmicMedia",
-  "cameraExif": false,
-  "usedIn": [],
-  "category": "fora de uso",
-  "note": "não referenciada já em produção",
-  "authorizedProof": false
- },
- {
-  "file": "src/assets/processo-acabamento.jpg",
-  "kb": 1677,
-  "marker": "IPTC trainedAlgorithmicMedia",
-  "cameraExif": false,
-  "usedIn": [
-   "src/pages/sobre.astro"
-  ],
-  "category": "atual mantida (ilustrativa)",
-  "note": "",
-  "authorizedProof": false
- },
- {
-  "file": "src/assets/processo-concretagem.jpg",
-  "kb": 9425,
-  "marker": "IPTC trainedAlgorithmicMedia",
-  "cameraExif": false,
-  "usedIn": [],
-  "category": "fora de uso",
-  "note": "não referenciada já em produção",
-  "authorizedProof": false
- },
- {
-  "file": "src/assets/processo-escavacao.jpg",
-  "kb": 9183,
-  "marker": "IPTC trainedAlgorithmicMedia",
-  "cameraExif": false,
-  "usedIn": [],
-  "category": "fora de uso",
-  "note": "não referenciada já em produção",
-  "authorizedProof": false
- },
- {
-  "file": "src/assets/processo-estrutura.jpg",
-  "kb": 10109,
-  "marker": "IPTC trainedAlgorithmicMedia",
-  "cameraExif": false,
-  "usedIn": [
-   "src/pages/index.astro",
-   "src/pages/lp/piscinas-rj.astro",
-   "src/pages/lp/piscinas.astro"
-  ],
-  "category": "atual mantida (ilustrativa)",
-  "note": "",
-  "authorizedProof": false
- },
- {
-  "file": "src/assets/processo-gourmet.jpg",
-  "kb": 5199,
-  "marker": "IPTC trainedAlgorithmicMedia",
-  "cameraExif": false,
-  "usedIn": [],
-  "category": "fora de uso",
-  "note": "não referenciada já em produção",
-  "authorizedProof": false
- },
- {
-  "file": "src/assets/processo-impermeabilizacao.jpg",
-  "kb": 2847,
-  "marker": "IPTC trainedAlgorithmicMedia",
-  "cameraExif": false,
-  "usedIn": [
-   "src/components/site/SegmentContextPage.astro",
-   "src/pages/lp/corporativo.astro",
-   "src/pages/lp/piscinas-rj.astro",
-   "src/pages/lp/piscinas.astro"
-  ],
-  "category": "atual mantida (ilustrativa)",
-  "note": "",
-  "authorizedProof": false
- },
- {
-  "file": "src/assets/reforma-antes.jpg",
-  "kb": 2264,
-  "marker": "IPTC trainedAlgorithmicMedia",
-  "cameraExif": false,
-  "usedIn": [
-   "src/pages/lp/reforma-rj.astro",
-   "src/pages/lp/reforma.astro"
-  ],
-  "category": "atual mantida (ilustrativa)",
-  "note": "",
-  "authorizedProof": false
- },
- {
-  "file": "src/assets/reforma-aplicacao.jpg",
-  "kb": 1985,
-  "marker": "IPTC trainedAlgorithmicMedia",
-  "cameraExif": false,
-  "usedIn": [
-   "src/pages/lp/reforma-rj.astro",
-   "src/pages/lp/reforma.astro"
-  ],
-  "category": "atual mantida (ilustrativa)",
-  "note": "",
-  "authorizedProof": false
- },
- {
-  "file": "src/assets/reforma-depois.jpg",
-  "kb": 2108,
-  "marker": "IPTC trainedAlgorithmicMedia",
-  "cameraExif": false,
-  "usedIn": [
-   "src/pages/lp/reforma-rj.astro",
-   "src/pages/lp/reforma.astro"
-  ],
-  "category": "atual mantida (ilustrativa)",
-  "note": "",
-  "authorizedProof": false
- },
- {
-  "file": "src/assets/reforma-remocao.jpg",
-  "kb": 2134,
-  "marker": "IPTC trainedAlgorithmicMedia",
-  "cameraExif": false,
-  "usedIn": [
-   "src/pages/lp/reforma-rj.astro",
-   "src/pages/lp/reforma.astro"
-  ],
-  "category": "atual mantida (ilustrativa)",
-  "note": "",
-  "authorizedProof": false
- },
- {
-  "file": "src/assets/reparo-subaquatico-hero.png",
-  "kb": 2121,
-  "marker": "sem marcador",
-  "cameraExif": false,
-  "usedIn": [
-   "src/pages/lp/reparo-subaquatico.astro"
-  ],
-  "category": "atual mantida (ilustrativa)",
-  "note": "",
-  "authorizedProof": false
- },
- {
-  "file": "src/assets/residential-process-delivery.png",
-  "kb": 379,
-  "marker": "sem marcador",
-  "cameraExif": false,
-  "usedIn": [
-   "src/components/site/SegmentContextPage.astro"
-  ],
-  "category": "atual mantida (ilustrativa)",
-  "note": "",
-  "authorizedProof": false
- },
- {
-  "file": "src/assets/residential-process-scope.png",
-  "kb": 386,
-  "marker": "sem marcador",
-  "cameraExif": false,
-  "usedIn": [
-   "src/components/site/SegmentContextPage.astro"
-  ],
-  "category": "atual mantida (ilustrativa)",
-  "note": "",
-  "authorizedProof": false
- },
- {
-  "file": "src/assets/residential-process-understanding.png",
-  "kb": 518,
-  "marker": "sem marcador",
-  "cameraExif": false,
-  "usedIn": [],
-  "category": "retirada",
-  "note": "reunião encenada de quatro pessoas",
-  "authorizedProof": false
- },
- {
-  "file": "src/assets/residential-process-work.png",
-  "kb": 1419,
-  "marker": "sem marcador",
-  "cameraExif": false,
-  "usedIn": [
-   "src/components/site/SegmentContextPage.astro"
-  ],
-  "category": "atual mantida (ilustrativa)",
-  "note": "",
-  "authorizedProof": false
- },
- {
-  "file": "src/assets/sauna-aquecedor.jpg",
-  "kb": 1709,
-  "marker": "IPTC trainedAlgorithmicMedia",
-  "cameraExif": false,
-  "usedIn": [
-   "src/pages/lp/sauna.astro"
-  ],
-  "category": "atual mantida (ilustrativa)",
-  "note": "",
-  "authorizedProof": false
- },
- {
-  "file": "src/assets/sauna-espaco-integrado.jpg",
-  "kb": 2066,
-  "marker": "IPTC trainedAlgorithmicMedia",
-  "cameraExif": false,
-  "usedIn": [
-   "src/pages/lp/sauna.astro"
-  ],
-  "category": "atual mantida (ilustrativa)",
-  "note": "",
-  "authorizedProof": false
- },
- {
-  "file": "src/assets/sauna-interior.jpg",
-  "kb": 1840,
-  "marker": "IPTC trainedAlgorithmicMedia",
-  "cameraExif": false,
-  "usedIn": [
-   "src/pages/lp/sauna.astro"
-  ],
-  "category": "atual mantida (ilustrativa)",
-  "note": "",
-  "authorizedProof": false
- },
- {
-  "file": "src/assets/sauna-spa.jpg",
-  "kb": 2111,
-  "marker": "IPTC trainedAlgorithmicMedia",
-  "cameraExif": false,
-  "usedIn": [
-   "src/pages/lp/sauna.astro"
-  ],
-  "category": "atual mantida (ilustrativa)",
-  "note": "",
-  "authorizedProof": false
- },
- {
-  "file": "src/assets/servico-fibra.jpg",
-  "kb": 10553,
-  "marker": "IPTC trainedAlgorithmicMedia",
-  "cameraExif": false,
-  "usedIn": [],
-  "category": "fora de uso",
-  "note": "não referenciada já em produção",
-  "authorizedProof": false
- },
- {
-  "file": "src/assets/servico-lazer.jpg",
-  "kb": 8019,
-  "marker": "IPTC trainedAlgorithmicMedia",
-  "cameraExif": false,
-  "usedIn": [
-   "src/pages/lp/lazer.astro"
-  ],
-  "category": "atual mantida (ilustrativa)",
-  "note": "",
-  "authorizedProof": false
- },
- {
-  "file": "src/assets/servico-piscina.jpg",
-  "kb": 7437,
-  "marker": "IPTC trainedAlgorithmicMedia",
-  "cameraExif": false,
-  "usedIn": [],
-  "category": "fora de uso",
-  "note": "não referenciada já em produção",
-  "authorizedProof": false
- },
- {
-  "file": "src/assets/servico-reforma.jpg",
-  "kb": 7649,
-  "marker": "IPTC trainedAlgorithmicMedia",
-  "cameraExif": false,
-  "usedIn": [
-   "src/pages/lp/reforma-rj.astro",
-   "src/pages/lp/reforma.astro"
-  ],
-  "category": "atual mantida (ilustrativa)",
-  "note": "",
-  "authorizedProof": false
- },
- {
-  "file": "src/assets/servico-sauna.jpg",
-  "kb": 7043,
-  "marker": "IPTC trainedAlgorithmicMedia",
-  "cameraExif": false,
-  "usedIn": [
-   "src/pages/lp/sauna.astro"
-  ],
-  "category": "atual mantida (ilustrativa)",
-  "note": "",
-  "authorizedProof": false
- },
- {
-  "file": "src/assets/servico-vazamento.jpg",
-  "kb": 8487,
-  "marker": "IPTC trainedAlgorithmicMedia",
-  "cameraExif": false,
-  "usedIn": [],
-  "category": "fora de uso",
-  "note": "não referenciada já em produção",
-  "authorizedProof": false
- },
- {
-  "file": "src/assets/sobre-equipe.jpg",
-  "kb": 7892,
-  "marker": "IPTC trainedAlgorithmicMedia",
-  "cameraExif": false,
-  "usedIn": [],
-  "category": "retirada",
-  "note": "cena gerada de equipe apresentada como fotografia de projetos",
-  "authorizedProof": false
- },
- {
-  "file": "src/assets/vazamento-hero-panoramico.png",
-  "kb": 6933,
-  "marker": "IPTC trainedAlgorithmicMedia",
-  "cameraExif": false,
-  "usedIn": [
-   "src/pages/lp/vazamento-rj.astro",
-   "src/pages/lp/vazamento.astro"
-  ],
-  "category": "atual mantida (ilustrativa)",
-  "note": "",
-  "authorizedProof": false
- },
- {
-  "file": "src/assets/vazamento-inspecao-localizada.png",
-  "kb": 1905,
-  "marker": "IPTC trainedAlgorithmicMedia",
-  "cameraExif": false,
-  "usedIn": [
-   "src/pages/lp/vazamento-rj.astro",
-   "src/pages/lp/vazamento.astro"
-  ],
-  "category": "atual mantida (ilustrativa)",
-  "note": "",
-  "authorizedProof": false
- },
- {
-  "file": "src/assets/vazamento-investigacao-original.png",
-  "kb": 482,
-  "marker": "sem marcador",
-  "cameraExif": false,
-  "usedIn": [
-   "src/pages/lp/vazamento-rj.astro",
-   "src/pages/lp/vazamento.astro"
-  ],
-  "category": "atual mantida (ilustrativa)",
-  "note": "",
-  "authorizedProof": false
- },
- {
-  "file": "src/assets/vazamento-reparo-localizado.png",
-  "kb": 1970,
-  "marker": "IPTC trainedAlgorithmicMedia",
-  "cameraExif": false,
-  "usedIn": [
-   "src/pages/lp/vazamento-rj.astro",
-   "src/pages/lp/vazamento.astro"
-  ],
-  "category": "atual mantida (ilustrativa)",
-  "note": "",
-  "authorizedProof": false
- },
- {
-  "file": "src/assets/vazamento-reparo-original.png",
-  "kb": 246,
-  "marker": "sem marcador",
-  "cameraExif": false,
-  "usedIn": [
-   "src/pages/lp/vazamento-rj.astro",
-   "src/pages/lp/vazamento.astro"
-  ],
-  "category": "atual mantida (ilustrativa)",
-  "note": "",
-  "authorizedProof": false
- },
- {
-  "file": "src/assets/vazamento-reparo.jpg",
-  "kb": 2181,
-  "marker": "IPTC trainedAlgorithmicMedia",
-  "cameraExif": false,
-  "usedIn": [],
-  "category": "fora de uso",
-  "note": "não referenciada já em produção",
-  "authorizedProof": false
- },
- {
-  "file": "src/assets/vazamento-teste-pressao.png",
-  "kb": 1661,
-  "marker": "IPTC trainedAlgorithmicMedia",
-  "cameraExif": false,
-  "usedIn": [
-   "src/pages/lp/vazamento-rj.astro",
-   "src/pages/lp/vazamento.astro"
-  ],
-  "category": "atual mantida (ilustrativa)",
-  "note": "",
-  "authorizedProof": false
- },
- {
-  "file": "public/apple-touch-icon.png",
-  "kb": 23,
-  "marker": "sem marcador",
-  "cameraExif": false,
-  "usedIn": [
-   "src/pages/obrigado.astro"
-  ],
-  "category": "atual mantida (marca)",
-  "note": "",
-  "authorizedProof": false
- },
- {
-  "file": "public/logo.png",
-  "kb": 124,
-  "marker": "sem marcador",
-  "cameraExif": false,
-  "usedIn": [
-   "src/components/Header.astro",
-   "src/components/LPHeader.astro"
-  ],
-  "category": "atual mantida (marca)",
-  "note": "",
-  "authorizedProof": false
- },
- {
-  "file": "public/web-app-manifest-192x192.png",
-  "kb": 26,
-  "marker": "sem marcador",
-  "cameraExif": false,
-  "usedIn": [],
-  "category": "fora de uso",
-  "note": "não referenciada já em produção",
-  "authorizedProof": false
- },
- {
-  "file": "public/web-app-manifest-512x512.png",
-  "kb": 138,
-  "marker": "sem marcador",
-  "cameraExif": false,
-  "usedIn": [],
-  "category": "fora de uso",
-  "note": "não referenciada já em produção",
-  "authorizedProof": false
- }
+  {
+    "file": "src/assets/corp-hotel.jpg",
+    "kb": 7471,
+    "marker": "IPTC trainedAlgorithmicMedia",
+    "cameraExif": false,
+    "usedIn": [
+      "src/components/site/SegmentContextPage.astro",
+      "src/pages/index.astro",
+      "src/pages/lp/corporativo.astro"
+    ],
+    "category": "atual mantida (ilustrativa)",
+    "note": "",
+    "authorizedProof": false
+  },
+  {
+    "file": "src/assets/corp-manutencao.jpg",
+    "kb": 7476,
+    "marker": "IPTC trainedAlgorithmicMedia",
+    "cameraExif": false,
+    "usedIn": [
+      "src/components/site/SegmentContextPage.astro",
+      "src/pages/lp/corporativo.astro"
+    ],
+    "category": "atual mantida (ilustrativa)",
+    "note": "",
+    "authorizedProof": false
+  },
+  {
+    "file": "src/assets/corp-olimpica.jpg",
+    "kb": 7528,
+    "marker": "IPTC trainedAlgorithmicMedia",
+    "cameraExif": false,
+    "usedIn": [
+      "src/components/site/SegmentContextPage.astro",
+      "src/pages/index.astro",
+      "src/pages/lp/corporativo.astro"
+    ],
+    "category": "atual mantida (ilustrativa)",
+    "note": "",
+    "authorizedProof": false
+  },
+  {
+    "file": "src/assets/corp-revestimento.jpg",
+    "kb": 8763,
+    "marker": "IPTC trainedAlgorithmicMedia",
+    "cameraExif": false,
+    "usedIn": [],
+    "category": "retirada",
+    "note": "mergulhador assentando revestimento sem luvas (implausível)",
+    "authorizedProof": false
+  },
+  {
+    "file": "src/assets/fibra-antes.jpg",
+    "kb": 2090,
+    "marker": "IPTC trainedAlgorithmicMedia",
+    "cameraExif": false,
+    "usedIn": [
+      "src/pages/lp/fibra-rj.astro",
+      "src/pages/lp/fibra.astro"
+    ],
+    "category": "atual mantida (ilustrativa)",
+    "note": "",
+    "authorizedProof": false
+  },
+  {
+    "file": "src/assets/fibra-aplicacao.jpg",
+    "kb": 1743,
+    "marker": "IPTC trainedAlgorithmicMedia",
+    "cameraExif": false,
+    "usedIn": [
+      "src/pages/index.astro",
+      "src/pages/lp/fibra-rj.astro",
+      "src/pages/lp/fibra.astro"
+    ],
+    "category": "atual mantida (ilustrativa)",
+    "note": "",
+    "authorizedProof": false
+  },
+  {
+    "file": "src/assets/fibra-depois.jpg",
+    "kb": 2194,
+    "marker": "IPTC trainedAlgorithmicMedia",
+    "cameraExif": false,
+    "usedIn": [
+      "src/pages/lp/fibra-rj.astro",
+      "src/pages/lp/fibra.astro"
+    ],
+    "category": "atual mantida (ilustrativa)",
+    "note": "",
+    "authorizedProof": false
+  },
+  {
+    "file": "src/assets/fibra-detalhe.jpg",
+    "kb": 2155,
+    "marker": "IPTC trainedAlgorithmicMedia",
+    "cameraExif": false,
+    "usedIn": [],
+    "category": "retirada",
+    "note": "duplicada da galeria de fibra",
+    "authorizedProof": false
+  },
+  {
+    "file": "src/assets/home-hero-r2-poster.jpg",
+    "kb": 105,
+    "marker": "sem marcador",
+    "cameraExif": false,
+    "usedIn": [
+      "src/pages/index.astro"
+    ],
+    "category": "atual mantida (ilustrativa)",
+    "note": "",
+    "authorizedProof": false
+  },
+  {
+    "file": "src/assets/home-hero-r2.mp4",
+    "kb": 3282,
+    "marker": "n/a",
+    "cameraExif": false,
+    "usedIn": [
+      "src/pages/index.astro"
+    ],
+    "category": "atual mantida (ilustrativa)",
+    "note": "",
+    "authorizedProof": false
+  },
+  {
+    "file": "src/assets/lazer-deck.jpg",
+    "kb": 2205,
+    "marker": "IPTC trainedAlgorithmicMedia",
+    "cameraExif": false,
+    "usedIn": [
+      "src/pages/lp/lazer.astro"
+    ],
+    "category": "atual mantida (ilustrativa)",
+    "note": "",
+    "authorizedProof": false
+  },
+  {
+    "file": "src/assets/lazer-geral.jpg",
+    "kb": 1970,
+    "marker": "IPTC trainedAlgorithmicMedia",
+    "cameraExif": false,
+    "usedIn": [
+      "src/components/site/SegmentContextPage.astro",
+      "src/pages/index.astro",
+      "src/pages/lp/lazer.astro"
+    ],
+    "category": "atual mantida (ilustrativa)",
+    "note": "",
+    "authorizedProof": false
+  },
+  {
+    "file": "src/assets/lazer-gourmet.jpg",
+    "kb": 2087,
+    "marker": "IPTC trainedAlgorithmicMedia",
+    "cameraExif": false,
+    "usedIn": [
+      "src/pages/lp/lazer.astro"
+    ],
+    "category": "atual mantida (ilustrativa)",
+    "note": "",
+    "authorizedProof": false
+  },
+  {
+    "file": "src/assets/lazer-noturno.jpg",
+    "kb": 1962,
+    "marker": "IPTC trainedAlgorithmicMedia",
+    "cameraExif": false,
+    "usedIn": [
+      "src/pages/lp/lazer.astro"
+    ],
+    "category": "atual mantida (ilustrativa)",
+    "note": "",
+    "authorizedProof": false
+  },
+  {
+    "file": "src/assets/metodo-process-entendimento.png",
+    "kb": 443,
+    "marker": "sem marcador",
+    "cameraExif": false,
+    "usedIn": [
+      "src/components/site/SegmentContextPage.astro",
+      "src/pages/metodo-royal.astro"
+    ],
+    "category": "atual mantida (ilustrativa)",
+    "note": "",
+    "authorizedProof": false
+  },
+  {
+    "file": "src/assets/metodo-process-entrega.png",
+    "kb": 362,
+    "marker": "sem marcador",
+    "cameraExif": false,
+    "usedIn": [
+      "src/pages/metodo-royal.astro"
+    ],
+    "category": "atual mantida (ilustrativa)",
+    "note": "",
+    "authorizedProof": false
+  },
+  {
+    "file": "src/assets/metodo-process-escopo.png",
+    "kb": 343,
+    "marker": "sem marcador",
+    "cameraExif": false,
+    "usedIn": [
+      "src/pages/metodo-royal.astro"
+    ],
+    "category": "atual mantida (ilustrativa)",
+    "note": "",
+    "authorizedProof": false
+  },
+  {
+    "file": "src/assets/metodo-process-obra-supervisionada.png",
+    "kb": 423,
+    "marker": "sem marcador",
+    "cameraExif": false,
+    "usedIn": [
+      "src/pages/metodo-royal.astro"
+    ],
+    "category": "atual mantida (ilustrativa)",
+    "note": "",
+    "authorizedProof": false
+  },
+  {
+    "file": "src/assets/obra-1.jpg",
+    "kb": 6769,
+    "marker": "IPTC trainedAlgorithmicMedia",
+    "cameraExif": false,
+    "usedIn": [],
+    "category": "retirada",
+    "note": "gerada, era usada como prova de obra em /lp/piscinas",
+    "authorizedProof": false
+  },
+  {
+    "file": "src/assets/obra-2.jpg",
+    "kb": 6570,
+    "marker": "IPTC trainedAlgorithmicMedia",
+    "cameraExif": false,
+    "usedIn": [],
+    "category": "retirada",
+    "note": "gerada; deixou de ser poster do vídeo (6,5 MB) — poster agora é frame do próprio vídeo",
+    "authorizedProof": false
+  },
+  {
+    "file": "src/assets/obra-3.jpg",
+    "kb": 8938,
+    "marker": "IPTC trainedAlgorithmicMedia",
+    "cameraExif": false,
+    "usedIn": [
+      "src/pages/index.astro",
+      "src/pages/lp/piscinas-rj.astro",
+      "src/pages/lp/piscinas.astro"
+    ],
+    "category": "atual mantida (ilustrativa)",
+    "note": "",
+    "authorizedProof": false
+  },
+  {
+    "file": "src/assets/obra-4.jpg",
+    "kb": 9267,
+    "marker": "IPTC trainedAlgorithmicMedia",
+    "cameraExif": false,
+    "usedIn": [],
+    "category": "retirada",
+    "note": "gerada, era usada como prova de obra em /lp/piscinas",
+    "authorizedProof": false
+  },
+  {
+    "file": "src/assets/obra-5.jpg",
+    "kb": 7309,
+    "marker": "IPTC trainedAlgorithmicMedia",
+    "cameraExif": false,
+    "usedIn": [],
+    "category": "fora de uso",
+    "note": "não referenciada já em produção",
+    "authorizedProof": false
+  },
+  {
+    "file": "src/assets/obra-6.jpg",
+    "kb": 8773,
+    "marker": "IPTC trainedAlgorithmicMedia",
+    "cameraExif": false,
+    "usedIn": [],
+    "category": "fora de uso",
+    "note": "não referenciada já em produção",
+    "authorizedProof": false
+  },
+  {
+    "file": "src/assets/obra-7.jpg",
+    "kb": 6977,
+    "marker": "IPTC trainedAlgorithmicMedia",
+    "cameraExif": false,
+    "usedIn": [
+      "src/pages/lp/piscinas-rj.astro",
+      "src/pages/lp/piscinas.astro"
+    ],
+    "category": "atual mantida (ilustrativa)",
+    "note": "",
+    "authorizedProof": false
+  },
+  {
+    "file": "src/assets/obra-8.jpg",
+    "kb": 6195,
+    "marker": "IPTC trainedAlgorithmicMedia",
+    "cameraExif": false,
+    "usedIn": [],
+    "category": "fora de uso",
+    "note": "não referenciada já em produção",
+    "authorizedProof": false
+  },
+  {
+    "file": "src/assets/processo-acabamento.jpg",
+    "kb": 1677,
+    "marker": "IPTC trainedAlgorithmicMedia",
+    "cameraExif": false,
+    "usedIn": [],
+    "category": "fora de uso",
+    "note": "substituída por imagem ilustrativa nova (P0.1)",
+    "authorizedProof": false
+  },
+  {
+    "file": "src/assets/processo-concretagem.jpg",
+    "kb": 9425,
+    "marker": "IPTC trainedAlgorithmicMedia",
+    "cameraExif": false,
+    "usedIn": [],
+    "category": "fora de uso",
+    "note": "não referenciada já em produção",
+    "authorizedProof": false
+  },
+  {
+    "file": "src/assets/processo-escavacao.jpg",
+    "kb": 9183,
+    "marker": "IPTC trainedAlgorithmicMedia",
+    "cameraExif": false,
+    "usedIn": [],
+    "category": "fora de uso",
+    "note": "não referenciada já em produção",
+    "authorizedProof": false
+  },
+  {
+    "file": "src/assets/processo-estrutura.jpg",
+    "kb": 10109,
+    "marker": "IPTC trainedAlgorithmicMedia",
+    "cameraExif": false,
+    "usedIn": [
+      "src/pages/index.astro",
+      "src/pages/lp/piscinas-rj.astro",
+      "src/pages/lp/piscinas.astro"
+    ],
+    "category": "atual mantida (ilustrativa)",
+    "note": "",
+    "authorizedProof": false
+  },
+  {
+    "file": "src/assets/processo-gourmet.jpg",
+    "kb": 5199,
+    "marker": "IPTC trainedAlgorithmicMedia",
+    "cameraExif": false,
+    "usedIn": [],
+    "category": "fora de uso",
+    "note": "não referenciada já em produção",
+    "authorizedProof": false
+  },
+  {
+    "file": "src/assets/processo-impermeabilizacao.jpg",
+    "kb": 2847,
+    "marker": "IPTC trainedAlgorithmicMedia",
+    "cameraExif": false,
+    "usedIn": [
+      "src/components/site/SegmentContextPage.astro",
+      "src/pages/lp/piscinas-rj.astro",
+      "src/pages/lp/piscinas.astro"
+    ],
+    "category": "atual mantida (ilustrativa)",
+    "note": "",
+    "authorizedProof": false
+  },
+  {
+    "file": "src/assets/reforma-antes.jpg",
+    "kb": 2264,
+    "marker": "IPTC trainedAlgorithmicMedia",
+    "cameraExif": false,
+    "usedIn": [
+      "src/pages/lp/reforma-rj.astro",
+      "src/pages/lp/reforma.astro"
+    ],
+    "category": "atual mantida (ilustrativa)",
+    "note": "",
+    "authorizedProof": false
+  },
+  {
+    "file": "src/assets/reforma-aplicacao.jpg",
+    "kb": 1985,
+    "marker": "IPTC trainedAlgorithmicMedia",
+    "cameraExif": false,
+    "usedIn": [
+      "src/pages/lp/reforma-rj.astro",
+      "src/pages/lp/reforma.astro"
+    ],
+    "category": "atual mantida (ilustrativa)",
+    "note": "",
+    "authorizedProof": false
+  },
+  {
+    "file": "src/assets/reforma-depois.jpg",
+    "kb": 2108,
+    "marker": "IPTC trainedAlgorithmicMedia",
+    "cameraExif": false,
+    "usedIn": [
+      "src/pages/lp/reforma-rj.astro",
+      "src/pages/lp/reforma.astro"
+    ],
+    "category": "atual mantida (ilustrativa)",
+    "note": "",
+    "authorizedProof": false
+  },
+  {
+    "file": "src/assets/reforma-remocao.jpg",
+    "kb": 2134,
+    "marker": "IPTC trainedAlgorithmicMedia",
+    "cameraExif": false,
+    "usedIn": [
+      "src/pages/lp/reforma-rj.astro",
+      "src/pages/lp/reforma.astro"
+    ],
+    "category": "atual mantida (ilustrativa)",
+    "note": "",
+    "authorizedProof": false
+  },
+  {
+    "file": "src/assets/reparo-subaquatico-hero.png",
+    "kb": 2121,
+    "marker": "sem marcador",
+    "cameraExif": false,
+    "usedIn": [
+      "src/pages/lp/reparo-subaquatico.astro"
+    ],
+    "category": "atual mantida (ilustrativa)",
+    "note": "",
+    "authorizedProof": false
+  },
+  {
+    "file": "src/assets/residential-process-delivery.png",
+    "kb": 379,
+    "marker": "sem marcador",
+    "cameraExif": false,
+    "usedIn": [
+      "src/components/site/SegmentContextPage.astro"
+    ],
+    "category": "atual mantida (ilustrativa)",
+    "note": "",
+    "authorizedProof": false
+  },
+  {
+    "file": "src/assets/residential-process-scope.png",
+    "kb": 386,
+    "marker": "sem marcador",
+    "cameraExif": false,
+    "usedIn": [
+      "src/components/site/SegmentContextPage.astro"
+    ],
+    "category": "atual mantida (ilustrativa)",
+    "note": "",
+    "authorizedProof": false
+  },
+  {
+    "file": "src/assets/residential-process-understanding.png",
+    "kb": 518,
+    "marker": "sem marcador",
+    "cameraExif": false,
+    "usedIn": [],
+    "category": "retirada",
+    "note": "reunião encenada de quatro pessoas",
+    "authorizedProof": false
+  },
+  {
+    "file": "src/assets/residential-process-work.png",
+    "kb": 1419,
+    "marker": "sem marcador",
+    "cameraExif": false,
+    "usedIn": [
+      "src/components/site/SegmentContextPage.astro"
+    ],
+    "category": "atual mantida (ilustrativa)",
+    "note": "",
+    "authorizedProof": false
+  },
+  {
+    "file": "src/assets/sauna-aquecedor.jpg",
+    "kb": 1709,
+    "marker": "IPTC trainedAlgorithmicMedia",
+    "cameraExif": false,
+    "usedIn": [
+      "src/pages/lp/sauna.astro"
+    ],
+    "category": "atual mantida (ilustrativa)",
+    "note": "",
+    "authorizedProof": false
+  },
+  {
+    "file": "src/assets/sauna-espaco-integrado.jpg",
+    "kb": 2066,
+    "marker": "IPTC trainedAlgorithmicMedia",
+    "cameraExif": false,
+    "usedIn": [
+      "src/pages/lp/sauna.astro"
+    ],
+    "category": "atual mantida (ilustrativa)",
+    "note": "",
+    "authorizedProof": false
+  },
+  {
+    "file": "src/assets/sauna-interior.jpg",
+    "kb": 1840,
+    "marker": "IPTC trainedAlgorithmicMedia",
+    "cameraExif": false,
+    "usedIn": [
+      "src/pages/lp/sauna.astro"
+    ],
+    "category": "atual mantida (ilustrativa)",
+    "note": "",
+    "authorizedProof": false
+  },
+  {
+    "file": "src/assets/sauna-spa.jpg",
+    "kb": 2111,
+    "marker": "IPTC trainedAlgorithmicMedia",
+    "cameraExif": false,
+    "usedIn": [
+      "src/pages/lp/sauna.astro"
+    ],
+    "category": "atual mantida (ilustrativa)",
+    "note": "",
+    "authorizedProof": false
+  },
+  {
+    "file": "src/assets/servico-fibra.jpg",
+    "kb": 10553,
+    "marker": "IPTC trainedAlgorithmicMedia",
+    "cameraExif": false,
+    "usedIn": [],
+    "category": "fora de uso",
+    "note": "não referenciada já em produção",
+    "authorizedProof": false
+  },
+  {
+    "file": "src/assets/servico-lazer.jpg",
+    "kb": 8019,
+    "marker": "IPTC trainedAlgorithmicMedia",
+    "cameraExif": false,
+    "usedIn": [
+      "src/pages/lp/lazer.astro"
+    ],
+    "category": "atual mantida (ilustrativa)",
+    "note": "",
+    "authorizedProof": false
+  },
+  {
+    "file": "src/assets/servico-piscina.jpg",
+    "kb": 7437,
+    "marker": "IPTC trainedAlgorithmicMedia",
+    "cameraExif": false,
+    "usedIn": [],
+    "category": "fora de uso",
+    "note": "não referenciada já em produção",
+    "authorizedProof": false
+  },
+  {
+    "file": "src/assets/servico-reforma.jpg",
+    "kb": 7649,
+    "marker": "IPTC trainedAlgorithmicMedia",
+    "cameraExif": false,
+    "usedIn": [
+      "src/pages/lp/reforma-rj.astro",
+      "src/pages/lp/reforma.astro"
+    ],
+    "category": "atual mantida (ilustrativa)",
+    "note": "",
+    "authorizedProof": false
+  },
+  {
+    "file": "src/assets/servico-sauna.jpg",
+    "kb": 7043,
+    "marker": "IPTC trainedAlgorithmicMedia",
+    "cameraExif": false,
+    "usedIn": [
+      "src/pages/lp/sauna.astro"
+    ],
+    "category": "atual mantida (ilustrativa)",
+    "note": "",
+    "authorizedProof": false
+  },
+  {
+    "file": "src/assets/servico-vazamento.jpg",
+    "kb": 8487,
+    "marker": "IPTC trainedAlgorithmicMedia",
+    "cameraExif": false,
+    "usedIn": [],
+    "category": "fora de uso",
+    "note": "não referenciada já em produção",
+    "authorizedProof": false
+  },
+  {
+    "file": "src/assets/sobre-equipe.jpg",
+    "kb": 7892,
+    "marker": "IPTC trainedAlgorithmicMedia",
+    "cameraExif": false,
+    "usedIn": [],
+    "category": "retirada",
+    "note": "cena gerada de equipe apresentada como fotografia de projetos",
+    "authorizedProof": false
+  },
+  {
+    "file": "src/assets/vazamento-hero-panoramico.png",
+    "kb": 6933,
+    "marker": "IPTC trainedAlgorithmicMedia",
+    "cameraExif": false,
+    "usedIn": [
+      "src/pages/lp/vazamento-rj.astro",
+      "src/pages/lp/vazamento.astro"
+    ],
+    "category": "atual mantida (ilustrativa)",
+    "note": "",
+    "authorizedProof": false
+  },
+  {
+    "file": "src/assets/vazamento-inspecao-localizada.png",
+    "kb": 1905,
+    "marker": "IPTC trainedAlgorithmicMedia",
+    "cameraExif": false,
+    "usedIn": [
+      "src/pages/lp/vazamento-rj.astro",
+      "src/pages/lp/vazamento.astro"
+    ],
+    "category": "atual mantida (ilustrativa)",
+    "note": "",
+    "authorizedProof": false
+  },
+  {
+    "file": "src/assets/vazamento-investigacao-original.png",
+    "kb": 482,
+    "marker": "sem marcador",
+    "cameraExif": false,
+    "usedIn": [
+      "src/pages/lp/vazamento-rj.astro",
+      "src/pages/lp/vazamento.astro"
+    ],
+    "category": "atual mantida (ilustrativa)",
+    "note": "",
+    "authorizedProof": false
+  },
+  {
+    "file": "src/assets/vazamento-reparo-localizado.png",
+    "kb": 1970,
+    "marker": "IPTC trainedAlgorithmicMedia",
+    "cameraExif": false,
+    "usedIn": [
+      "src/pages/lp/vazamento-rj.astro",
+      "src/pages/lp/vazamento.astro"
+    ],
+    "category": "atual mantida (ilustrativa)",
+    "note": "",
+    "authorizedProof": false
+  },
+  {
+    "file": "src/assets/vazamento-reparo-original.png",
+    "kb": 246,
+    "marker": "sem marcador",
+    "cameraExif": false,
+    "usedIn": [
+      "src/pages/lp/vazamento-rj.astro",
+      "src/pages/lp/vazamento.astro"
+    ],
+    "category": "atual mantida (ilustrativa)",
+    "note": "",
+    "authorizedProof": false
+  },
+  {
+    "file": "src/assets/vazamento-reparo.jpg",
+    "kb": 2181,
+    "marker": "IPTC trainedAlgorithmicMedia",
+    "cameraExif": false,
+    "usedIn": [
+      "src/pages/lp/vazamento-rj.astro",
+      "src/pages/lp/vazamento.astro"
+    ],
+    "category": "fora de uso",
+    "note": "não referenciada já em produção",
+    "authorizedProof": false
+  },
+  {
+    "file": "src/assets/vazamento-teste-pressao.png",
+    "kb": 1661,
+    "marker": "IPTC trainedAlgorithmicMedia",
+    "cameraExif": false,
+    "usedIn": [
+      "src/pages/lp/vazamento-rj.astro",
+      "src/pages/lp/vazamento.astro"
+    ],
+    "category": "atual mantida (ilustrativa)",
+    "note": "",
+    "authorizedProof": false
+  },
+  {
+    "file": "public/apple-touch-icon.png",
+    "kb": 23,
+    "marker": "sem marcador",
+    "cameraExif": false,
+    "usedIn": [
+      "src/pages/obrigado.astro"
+    ],
+    "category": "atual mantida (marca)",
+    "note": "",
+    "authorizedProof": false
+  },
+  {
+    "file": "public/logo.png",
+    "kb": 124,
+    "marker": "sem marcador",
+    "cameraExif": false,
+    "usedIn": [
+      "src/components/Header.astro",
+      "src/components/LPHeader.astro"
+    ],
+    "category": "atual mantida (marca)",
+    "note": "",
+    "authorizedProof": false
+  },
+  {
+    "file": "public/web-app-manifest-192x192.png",
+    "kb": 26,
+    "marker": "sem marcador",
+    "cameraExif": false,
+    "usedIn": [],
+    "category": "fora de uso",
+    "note": "não referenciada já em produção",
+    "authorizedProof": false
+  },
+  {
+    "file": "public/web-app-manifest-512x512.png",
+    "kb": 138,
+    "marker": "sem marcador",
+    "cameraExif": false,
+    "usedIn": [],
+    "category": "fora de uso",
+    "note": "não referenciada já em produção",
+    "authorizedProof": false
+  },
+  {
+    "file": "src/assets/corp-piscina-condominio-ilustrativa.jpg",
+    "kb": 221,
+    "marker": "IPTC trainedAlgorithmicMedia",
+    "cameraExif": false,
+    "usedIn": [
+      "src/pages/lp/corporativo.astro"
+    ],
+    "category": "gerada ilustrativa (nova)",
+    "note": "Piscina de condomínio esvaziada, com manutenção de rejunte e fita de isolamento. Gerada, ilustrativa; substitui processo-impermeabilizacao em /lp/corporativo.",
+    "authorizedProof": false
+  },
+  {
+    "file": "src/assets/sobre-borda-piscina-ilustrativa.jpg",
+    "kb": 188,
+    "marker": "IPTC trainedAlgorithmicMedia",
+    "cameraExif": false,
+    "usedIn": [
+      "src/pages/sobre.astro"
+    ],
+    "category": "gerada ilustrativa (nova)",
+    "note": "Borda de piscina residencial com ferramentas de acabamento. Gerada, ilustrativa; substitui processo-acabamento em /sobre.",
+    "authorizedProof": false
+  }
 ]

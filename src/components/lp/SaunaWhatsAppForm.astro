@@ -12,9 +12,9 @@ import BotaoWhatsapp from "../BotaoWhatsapp.astro";
   </div>
 
   <div class="sauna-whatsapp-form__field" data-lp-phone-field>
-    <label for="sauna-telefone">Telefone com DDD <small>Obrigatório</small></label>
-    <p id="sauna-telefone-help">Usado para a Royal Splash retornar seu contato, inclusive se o WhatsApp não abrir.</p>
-    <input id="sauna-telefone" name="telefone" type="tel" inputmode="tel" autocomplete="tel-national" maxlength="20" placeholder="(21) 90000-0000" aria-describedby="sauna-telefone-help sauna-telefone-error" required />
+    <label for="sauna-telefone">Telefone com DDD <small>Opcional</small></label>
+    <p id="sauna-telefone-help">Se preencher, a Royal Splash pode retornar o contato caso o WhatsApp não abra.</p>
+    <input id="sauna-telefone" name="telefone" type="tel" inputmode="tel" autocomplete="tel-national" maxlength="20" placeholder="(21) 90000-0000" aria-describedby="sauna-telefone-help sauna-telefone-error" />
     <p id="sauna-telefone-error" class="sauna-whatsapp-form__error" data-error-for="telefone" aria-live="polite"></p>
   </div>
   <div class="sauna-whatsapp-form__field">
@@ -34,11 +34,11 @@ import BotaoWhatsapp from "../BotaoWhatsapp.astro";
   </div>
   <div class="sauna-whatsapp-form__consent">
     <input type="checkbox" id="sauna-consentimento" name="consentimento" required />
-    <label for="sauna-consentimento">Autorizo a Royal Splash a registrar estas informações para retornar meu contato e iniciar a conversa pelo WhatsApp. Li a <a href="/politica-de-privacidade" target="_blank" rel="noopener noreferrer">Política de Privacidade</a>.</label>
+    <label for="sauna-consentimento">Autorizo a Royal Splash a usar estes dados para me atender e a registrar meu telefone, se informado. Veja a <a href="/politica-de-privacidade" target="_blank" rel="noopener noreferrer">Política de Privacidade</a>.</label>
     <p class="sauna-whatsapp-form__error" data-error-for="consentimento" aria-live="polite"></p>
   </div>
   <button type="submit" class="site-primitive-action site-primitive-action--primary">Abrir conversa no WhatsApp</button>
-  <p class="sauna-whatsapp-form__privacy">Ao continuar, nome, telefone e as informações acima são registrados pela Royal Splash para atender esta solicitação, conforme a Política de Privacidade. A conversa segue pelo WhatsApp.</p>
+  <p class="sauna-whatsapp-form__privacy">Telefone é opcional: se informado, fica registrado para retornarmos o contato. A conversa segue pelo WhatsApp.</p>
 </form>
 <LpLeadCaptureRuntime />
 

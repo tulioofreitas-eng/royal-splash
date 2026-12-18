@@ -53,11 +53,12 @@ test("same person re-submitting reuses the identity key (idempotent replay in At
   assert.equal(lpLeadIdentityKey(" Ana ", "(21) 98259-0643"), lpLeadIdentityKey("ana", "21982590643"));
 });
 
-test("8 general LP forms opt into lead capture with a required phone and updated consent", async () => {
+test("8 general LP forms opt into lead capture; phone is optional (P0.1) and consent is short", async () => {
   for (const comp of ["Corporativo", "Fibra", "Lazer", "Piscinas", "Reforma", "ReparoSubaquatico", "Sauna", "Vazamento"]) {
     const src = await readFile(`src/components/lp/${comp}WhatsAppForm.astro`, "utf8");
     assert.match(src, /data-lp-lead-capture/, comp);
-    assert.match(src, /name="telefone"[^>]*required/, comp);
+    assert.doesNotMatch(src, /name="telefone"[^>]*\brequired\b/, comp);
+    assert.match(src, /Telefone com DDD <small>Opcional<\/small>/, comp);
     assert.match(src, /<LpLeadCaptureRuntime \/>/, comp);
     assert.doesNotMatch(src, /não os armazena em servidor ou CRM|sem cadastro intermediário/, comp);
   }
@@ -108,4 +109,67 @@ test("retired AI-look images are no longer imported by public pages", async () =
     const src = await readFile(f, "utf8");
     for (const r of retired) assert.doesNotMatch(src, new RegExp(`import [^;]*assets/${r.replace(".", "\\.")}`), `${f} imports ${r}`);
   }
+});
+
+// ---------------------------------------------------------------------------
+// P0.1 — phone mandatory only in the structured diagnostic intake, payment
+// conditions only in the proposal, finishing defined in contract, short consent.
+// ---------------------------------------------------------------------------
+
+test("P0.1: phone is mandatory only in the 4 structured RJ diagnostic forms", async () => {
+  for (const comp of ["Piscinas", "Fibra", "Vazamento", "Reforma"]) {
+    const src = await readFile(`src/components/lp/${comp}RJStructuredIntakeForm.astro`, "utf8");
+    assert.match(src, /name="telefone"[^>]*\brequired\b/, comp);
+  }
+  const runtime = await readFile("src/components/lp/LpLeadCaptureRuntime.astro", "utf8");
+  assert.match(runtime, /skipped-no-phone/);
+  // a filled-but-malformed phone still blocks; blank never does
+  assert.match(runtime, /hasPhone && !isValidLpPhone/);
+});
+
+test("P0.1: no instalment/financing promise is published (only conditions in the proposal)", async () => {
+  for (const page of ["piscinas-rj", "reforma-rj", "fibra-rj", "vazamento-rj", "fibra", "piscinas", "reforma", "vazamento"]) {
+    const src = await readFile(`src/pages/lp/${page}.astro`, "utf8");
+    assert.doesNotMatch(src, /até\s+(12|60)\s*x|em\s+(12|60)x|60\s+meses|Financiamento em até|Pagamento no cartão/i, page);
+  }
+  for (const page of ["piscinas-rj", "reforma-rj", "fibra-rj", "vazamento-rj"]) {
+    const src = await readFile(`src/pages/lp/${page}.astro`, "utf8");
+    assert.match(src, /Condições de pagamento/, page);
+    assert.match(src, /proposta/, page);
+  }
+});
+
+test("P0.1: finishing is defined in contract, not promised as premium/imported", async () => {
+  const rj = await readFile("src/pages/lp/piscinas-rj.astro", "utf8");
+  assert.match(rj, /definidos? em contrato/);
+  assert.doesNotMatch(rj, /revestimentos importados|Acabamentos premium|máxima qualidade/);
+  const fibra = await readFile("src/pages/lp/fibra-rj.astro", "utf8");
+  assert.match(fibra, /quando aplicável/);
+  assert.match(fibra, /avaliação técnica/);
+});
+
+test("P0.1: consent label is a single short sentence on every general LP form", async () => {
+  for (const comp of ["Corporativo", "Fibra", "Lazer", "Piscinas", "Reforma", "ReparoSubaquatico", "Sauna", "Vazamento"]) {
+    const src = await readFile(`src/components/lp/${comp}WhatsAppForm.astro`, "utf8");
+    const m = src.match(/<label for="[^"]*(?:consent|consentimento)[^"]*">([\s\S]*?)<\/label>/);
+    assert.ok(m, `${comp} consent label`);
+    const plain = m[1].replace(/<[^>]+>/g, "").replace(/\s+/g, " ").trim();
+    assert.ok(plain.length < 170, `${comp} consent too long (${plain.length})`);
+    assert.match(plain, /Pol[ií]tica de Privacidade/, comp);
+  }
+});
+
+test("P0.1: LP footer publishes no invented legal data and keeps the illustrative-image note", async () => {
+  const footer = await readFile("src/components/LPFooter.astro", "utf8");
+  assert.doesNotMatch(footer, /\d{2}\.\d{3}\.\d{3}\/\d{4}-\d{2}/);
+  assert.match(footer, /ilustrativas e não retratam obras executadas/);
+});
+
+test("P0.1: new illustrative images are registered with generated provenance", async () => {
+  const reg = await readFile("docs/image-provenance-p0.md", "utf8");
+  for (const f of ["corp-piscina-condominio-ilustrativa.jpg", "sobre-borda-piscina-ilustrativa.jpg"]) {
+    assert.ok(reg.includes(f), `${f} missing from provenance register`);
+  }
+  const sobre = await readFile("src/pages/sobre.astro", "utf8");
+  assert.match(sobre, /Ilustração de/);
 });

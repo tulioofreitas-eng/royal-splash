@@ -12,9 +12,9 @@ import LpLeadCaptureRuntime from "./LpLeadCaptureRuntime.astro";
   </div>
 
   <div class="fibra-whatsapp-form__field" data-lp-phone-field>
-    <label for="fibra-telefone">Telefone com DDD <small>Obrigatório</small></label>
-    <p id="fibra-telefone-help">Usado para a Royal Splash retornar seu contato, inclusive se o WhatsApp não abrir.</p>
-    <input id="fibra-telefone" name="telefone" type="tel" inputmode="tel" autocomplete="tel-national" maxlength="20" placeholder="(21) 90000-0000" aria-describedby="fibra-telefone-help fibra-telefone-error" required />
+    <label for="fibra-telefone">Telefone com DDD <small>Opcional</small></label>
+    <p id="fibra-telefone-help">Se preencher, a Royal Splash pode retornar o contato caso o WhatsApp não abra.</p>
+    <input id="fibra-telefone" name="telefone" type="tel" inputmode="tel" autocomplete="tel-national" maxlength="20" placeholder="(21) 90000-0000" aria-describedby="fibra-telefone-help fibra-telefone-error" />
     <p id="fibra-telefone-error" class="fibra-whatsapp-form__error" data-error-for="telefone" aria-live="polite"></p>
   </div>
 
@@ -38,12 +38,12 @@ import LpLeadCaptureRuntime from "./LpLeadCaptureRuntime.astro";
 
   <div class="fibra-whatsapp-form__consent">
     <input id="fibra-project-consent" name="consentimento" type="checkbox" aria-describedby="fibra-project-consent-error" required />
-    <label for="fibra-project-consent">Autorizo a Royal Splash a registrar estas informações para retornar meu contato e iniciar a conversa pelo WhatsApp. Li a <a href="/politica-de-privacidade" target="_blank" rel="noopener noreferrer">Política de Privacidade</a>.</label>
+    <label for="fibra-project-consent">Autorizo a Royal Splash a usar estes dados para me atender e a registrar meu telefone, se informado. Veja a <a href="/politica-de-privacidade" target="_blank" rel="noopener noreferrer">Política de Privacidade</a>.</label>
     <p id="fibra-project-consent-error" class="fibra-whatsapp-form__error" data-error-for="consentimento"></p>
   </div>
 
   <button class="site-primitive-action site-primitive-action--primary" type="submit">Abrir conversa no WhatsApp</button>
-  <p class="fibra-whatsapp-form__privacy">Ao continuar, nome, telefone e as informações acima são registrados pela Royal Splash para atender esta solicitação, conforme a Política de Privacidade. A conversa segue pelo WhatsApp.</p>
+  <p class="fibra-whatsapp-form__privacy">Telefone é opcional: se informado, fica registrado para retornarmos o contato. A conversa segue pelo WhatsApp.</p>
 </form>
 <LpLeadCaptureRuntime />
 
