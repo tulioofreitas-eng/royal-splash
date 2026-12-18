@@ -1,7 +1,10 @@
 ---
 import SiteHeader from "../components/site/SiteHeader.astro";
 import SiteLayout from "../layouts/SiteLayout.astro";
-import media from "../assets/sobre-equipe.jpg";
+import { Image } from "astro:assets";
+// sobre-equipe.jpg retired (P0 visual curation): generated scene with a fabricated
+// brand wall and staged "team"; it implied real people and offices.
+import media from "../assets/processo-acabamento.jpg";
 import "../styles/complete-experience.css";
 
 const practice = [
@@ -28,9 +31,9 @@ const practice = [
       <p>Cada contexto recebe uma leitura técnica específica, sem perder a relação entre água, arquitetura e execução.</p>
     </div>
     <div class="experience-media">
-      <img src={media.src} alt="Equipe Royal Splash em contexto de trabalho" />
+      <Image src={media} widths={[480, 768, 1152]} sizes="(min-width: 48rem) 55vw, 100vw" alt="Ilustração de assentamento de revestimento em piscina" data-image-provenance="generated-illustrative" />
       <span class="experience-media__veil"></span>
-      <p class="experience-media__label">Royal Splash • Equipe</p>
+      <p class="experience-media__label">Imagem ilustrativa</p>
     </div>
   </section>
 
@@ -56,9 +59,8 @@ const practice = [
       <p class="experience-kicker">Identidade</p>
       <h2 id="identity-heading">A prática aparece no trabalho.</h2>
       <div class="about-identity__support">
-        <p>Fotografia de projetos, capacidades técnicas concretas, documentação de escopo e contato direto mostram como a Royal atua hoje.</p>
+        <p>Capacidades técnicas concretas, documentação de escopo e contato direto mostram como a Royal atua hoje.</p>
         <div class="experience-links">
-          <a class="site-primitive-action site-primitive-action--tertiary" href="/projetos">Ver Acervo</a>
           <a class="site-primitive-action site-primitive-action--tertiary" href="/metodo-royal">Ver Método Royal</a>
         </div>
       </div>

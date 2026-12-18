@@ -135,6 +135,11 @@ export function normalizeSiteLeadRequest(
     "/lp/piscinas-rj": "construcao",
     "/lp/fibra-rj": "revitalizacao_fibra",
     "/lp/vazamento-rj": "vazamento",
+    // P0: general LPs now record leads too; reuse the same canonical codes.
+    "/lp/piscinas": "construcao",
+    "/lp/reforma": "reforma_alvenaria",
+    "/lp/fibra": "revitalizacao_fibra",
+    "/lp/vazamento": "vazamento",
   };
 
   const serviceRef = serviceRefByPage[body.pageRef as string];

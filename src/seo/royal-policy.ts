@@ -7,7 +7,8 @@ export const ROYAL_ROUTE_ROBOTS = {
   "/metodo-royal": "index, follow",
   "/servicos": "index, follow",
   "/corporativo": "index, follow",
-  "/projetos": "index, follow",
+  // /projetos stays held (no route, no links) until real, authorized project
+  // photography exists. Listing it here advertised a 404 to crawlers.
   // Contact copy still describes the intake as a WhatsApp preparation form.
   "/contato": "noindex, nofollow",
   // Identity-bearing intake utility; its introduction also needs factual repair.
@@ -17,12 +18,16 @@ export const ROYAL_ROUTE_ROBOTS = {
   "/obrigado": "noindex",
   "/lp/corporativo": "noindex, follow",
   "/lp/fibra": "noindex, follow",
+  "/lp/fibra-rj": "noindex, follow",
   "/lp/lazer": "noindex, follow",
   "/lp/piscinas": "noindex, follow",
+  "/lp/piscinas-rj": "noindex, follow",
   "/lp/reforma": "noindex, follow",
+  "/lp/reforma-rj": "noindex, follow",
   "/lp/reparo-subaquatico": "noindex, follow",
   "/lp/sauna": "noindex, follow",
   "/lp/vazamento": "noindex, follow",
+  "/lp/vazamento-rj": "noindex, follow",
 } as const;
 
 export function royalPublicPath(pathname: string): keyof typeof ROYAL_ROUTE_ROBOTS | undefined {

@@ -14,7 +14,6 @@ import fibraDepois from '../../assets/fibra-depois.jpg';
 import GaleriaZoom from '../../components/GaleriaZoom.astro';
 import fibraAntes from '../../assets/fibra-antes.jpg';
 import fibraAplicacao from '../../assets/fibra-aplicacao.jpg';
-import fibraDetalhe from '../../assets/fibra-detalhe.jpg';
 
 ---
 
@@ -57,10 +56,9 @@ import fibraDetalhe from '../../assets/fibra-detalhe.jpg';
       </div>
       <div class="fibra-rj-gallery">
         <GaleriaZoom imagens={[
-          { src: fibraAntes, alt: 'Piscina de fibra antes da restauração' },
-          { src: fibraAplicacao, alt: 'Processo de aplicação de acabamento' },
-          { src: fibraDetalhe, alt: 'Detalhe do acabamento restaurado' },
-          { src: fibraDepois, alt: 'Piscina de fibra revitalizada' },
+          { src: fibraAntes, alt: 'Ilustração de piscina de fibra com desgaste' },
+          { src: fibraAplicacao, alt: 'Ilustração de aplicação de acabamento' },
+          { src: fibraDepois, alt: 'Ilustração de piscina de fibra com acabamento recuperado' },
         ]} />
       </div>
     </div>
@@ -197,7 +195,7 @@ import fibraDetalhe from '../../assets/fibra-detalhe.jpg';
   .fibra-rj-hero__image { z-index: -2; object-fit: cover; object-position: center 58%; }
   .fibra-rj-hero__veil { z-index: -1; background: color-mix(in srgb, var(--site-color-surface-dark) 72%, transparent); }
   .fibra-rj-hero__content { align-self: center; width: min(calc(100% - (2 * var(--site-layout-gutter))), var(--site-layout-content-max)); margin-inline: auto; padding-block-start: 0; padding-block-end: var(--site-space-8); }
-  .fibra-rj-hero h1 { margin: 0; max-width: 24ch; font-size: 3.5rem; line-height: 1.15; }
+  .fibra-rj-hero h1 { margin: 0; max-width: 24ch; font-size: clamp(2.1rem, 7.5vw + 0.4rem, 3.5rem); line-height: 1.12; overflow-wrap: break-word; hyphens: auto; }
   .fibra-rj-hero__line { display: block; }
   .fibra-rj-hero__geo { white-space: nowrap; }
   .fibra-rj-hero p { max-width: 42rem; margin: var(--site-space-5) 0 0; color: var(--site-color-text-on-dark); }

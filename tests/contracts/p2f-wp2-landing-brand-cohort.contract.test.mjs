@@ -153,14 +153,15 @@ test("corporativo preserves metadata, conversion, integrations, and responsive e
     /import corpOlimpica from '\.\.\/\.\.\/assets\/corp-olimpica\.jpg'/,
     /import corpHotel from '\.\.\/\.\.\/assets\/corp-hotel\.jpg'/,
     /import corpManutencao from '\.\.\/\.\.\/assets\/corp-manutencao\.jpg'/,
-    /import corpRevestimento from '\.\.\/\.\.\/assets\/corp-revestimento\.jpg'/,
+    // P0 visual curation: corp-revestimento retired (implausible diver).
+    /import corpRevestimento from '\.\.\/\.\.\/assets\/processo-impermeabilizacao\.jpg'/,
     /src=\{corpHotel\} alt="Áreas de lazer corporativas" widths=\{\[390, 640, 768, 1024, 1280, 1536, 1792, 2400\]\} sizes="100vw" priority/,
   ]) assert.match(source, pattern);
   for (const pattern of [
     /<GaleriaZoom imagens=\{\[/,
     /\{ src: corpOlimpica, alt: 'Piscinas Olímpicas e Complexos Aquáticos' \}/,
     /\{ src: corpHotel, alt: 'Áreas de Lazer para Hotéis e Resorts' \}/,
-    /\{ src: corpRevestimento, alt: 'Substituição Submersa de Revestimentos' \}/,
+    /\{ src: corpRevestimento, alt: 'Ilustração de impermeabilização e revestimento' \}/,
     /\{ src: corpManutencao, alt: 'Manutenção Expressa' \}/,
   ]) assert.match(source, pattern);
   assert.doesNotMatch(source, /<main\b/);

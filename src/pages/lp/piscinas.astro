@@ -9,11 +9,12 @@ import BotaoWhatsapp from '../../components/BotaoWhatsapp.astro';
 import PiscinasWhatsAppForm from '../../components/lp/PiscinasWhatsAppForm.astro';
 import Icon from '../../components/Icon.astro';
 import { Image } from 'astro:assets';
-import obra2 from '../../assets/obra-2.jpg';
+// P0 curation: obra-1/2/4 retired (fantasy-gloss renders). Construction stages are illustrative.
+import obra2 from '../../assets/obra-7.jpg';
 import GaleriaZoom from '../../components/GaleriaZoom.astro';
-import obra1 from '../../assets/obra-1.jpg';
+import obra1 from '../../assets/processo-estrutura.jpg';
 import obra3 from '../../assets/obra-3.jpg';
-import obra4 from '../../assets/obra-4.jpg';
+import obra4 from '../../assets/processo-impermeabilizacao.jpg';
 
 ---
 
@@ -25,7 +26,7 @@ import obra4 from '../../assets/obra-4.jpg';
 
   <!-- Hero -->
   <section class="piscinas-hero site-primitive-surface--dark">
-    <Image src={obra2} alt="Piscina iluminada em frente a uma residência contemporânea à noite" widths={[390, 640, 768, 1024, 1280, 1536, 1792, 2400]} sizes="100vw" priority class="piscinas-hero__image" />
+    <Image src={obra2} alt="Ilustração de piscina com borda infinita em residência" widths={[390, 640, 768, 1024, 1280, 1536, 1792, 2400]} sizes="100vw" priority class="piscinas-hero__image" />
     <div class="piscinas-hero__veil"></div>
     <div class="piscinas-hero__content">
       <h1 class="site-primitive-page-title">Piscina de alto padrão com projeto</h1>
@@ -52,10 +53,10 @@ import obra4 from '../../assets/obra-4.jpg';
       </div>
       <div class="piscinas-gallery">
         <GaleriaZoom imagens={[
-          { src: obra1, alt: 'Piscina de alto padrão' },
-          { src: obra2, alt: 'Piscina com iluminação LED' },
-          { src: obra3, alt: 'Detalhe do revestimento' },
-          { src: obra4, alt: 'Área de lazer com piscina' },
+          { src: obra1, alt: 'Ilustração de estrutura armada de piscina em execução' },
+          { src: obra2, alt: 'Ilustração de piscina com borda infinita' },
+          { src: obra3, alt: 'Ilustração de piscina integrada a deck e área de lazer' },
+          { src: obra4, alt: 'Ilustração de impermeabilização de piscina em execução' },
         ]} />
       </div>
     </div>

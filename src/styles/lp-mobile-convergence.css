@@ -122,3 +122,11 @@
     justify-content: space-between;
   }
 }
+
+/* P0: keep the last CTA and footer clear of the fixed WhatsApp button on phones. */
+@media (max-width: 47.99rem) {
+  body[data-template-family="landing"] > footer:last-of-type,
+  body[data-template-family="landing"] [data-lp-footer-visual] {
+    padding-block-end: 6rem;
+  }
+}

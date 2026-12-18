@@ -286,9 +286,30 @@ function normalizedUrlSource(value: string | null): GrowthSource | undefined {
     : undefined;
 }
 
+/**
+ * P0 — Google Ads tracking template sends utm_campaign={campaignname}, e.g.
+ * "RS | Search | Construção de Piscinas RJ | 2026-09". The stored contract
+ * (and Atlas) only accepts [A-Za-z0-9_.:-], so such values used to be
+ * dropped entirely. Canonicalize at the URL boundary instead: strip accents,
+ * collapse every other run of characters into "_", trim, cap length.
+ * "RS | Search | Construção de Piscinas RJ | 2026-09"
+ *   -> "RS_Search_Construcao_de_Piscinas_RJ_2026-09"
+ */
+export function canonicalizeCampaignParam(value: string | null | undefined): string | undefined {
+  if (typeof value !== "string") return undefined;
+  const ascii = value.normalize("NFKD").replace(/[\u0300-\u036f]/g, "");
+  const canonical = ascii
+    .replace(/[^A-Za-z0-9_.:-]+/g, "_")
+    .replace(/_+/g, "_")
+    .replace(/^[_.:-]+|[_.:-]+$/g, "")
+    .slice(0, CAMPAIGN_REF_MAX)
+    .replace(/[_.:-]+$/g, "");
+  return canonical || undefined;
+}
+
 function normalizedUrlCampaign(value: string | null): string | undefined {
   try {
-    return normalizeCampaignRef(value ?? undefined);
+    return normalizeCampaignRef(canonicalizeCampaignParam(value));
   } catch {
     return undefined;
   }

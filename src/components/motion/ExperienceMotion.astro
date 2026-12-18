@@ -43,12 +43,15 @@
         const heroKicker = hero?.querySelector<HTMLElement>(".kicker");
         const heroTimeline = gsap.timeline({ defaults: { ease: "power3.out" } });
 
-        if (heroMedia) heroTimeline.fromTo(heroMedia, { autoAlpha: 0, scale: desktop ? 1.075 : 1.035 }, { autoAlpha: 1, scale: 1, duration: desktop ? 1.45 : 0.8 });
-        if (heroVeil) heroTimeline.fromTo(heroVeil, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.9 }, 0.08);
-        if (heroKicker) heroTimeline.fromTo(heroKicker, { autoAlpha: 0, y: 14 }, { autoAlpha: 1, y: 0, duration: 0.55 }, 0.28);
-        if (heroTitle) heroTimeline.fromTo(heroTitle, { opacity: 0, yPercent: mobile ? 14 : 20 }, { opacity: 1, yPercent: 0, duration: mobile ? 0.72 : 0.95 }, 0.36);
-        if (heroCopy) heroTimeline.fromTo(heroCopy, { autoAlpha: 0, y: 18 }, { autoAlpha: 1, y: 0, duration: 0.65 }, 0.56);
-        if (heroActions) heroTimeline.fromTo(heroActions, { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.6 }, 0.68);
+        // P0 performance: the above-the-fold hero is never hidden. Opacity 0 on the
+        // hero media/title delayed first paint and LCP by ~1.45 s (mobile score 53).
+        // Entrance is now transform-only, so content is painted immediately.
+        void heroVeil;
+        if (heroMedia && desktop) heroTimeline.fromTo(heroMedia, { scale: 1.04 }, { scale: 1, duration: 1.2 });
+        if (heroKicker) heroTimeline.fromTo(heroKicker, { y: 10 }, { y: 0, duration: 0.5 }, 0.1);
+        if (heroTitle) heroTimeline.fromTo(heroTitle, { yPercent: mobile ? 6 : 10 }, { yPercent: 0, duration: mobile ? 0.6 : 0.8 }, 0.12);
+        if (heroCopy) heroTimeline.fromTo(heroCopy, { y: 12 }, { y: 0, duration: 0.55 }, 0.2);
+        if (heroActions) heroTimeline.fromTo(heroActions, { y: 10 }, { y: 0, duration: 0.5 }, 0.26);
 
         if (desktop && hero && heroMedia) {
           gsap.to(heroMedia, {

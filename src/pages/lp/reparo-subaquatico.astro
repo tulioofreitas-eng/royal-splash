@@ -9,7 +9,6 @@ import BotaoWhatsapp from '../../components/BotaoWhatsapp.astro';
 import ReparoSubaquaticoWhatsAppForm from '../../components/lp/ReparoSubaquaticoWhatsAppForm.astro';
 import Icon from '../../components/Icon.astro';
 import { Image } from 'astro:assets';
-import corpRevestimento from '../../assets/corp-revestimento.jpg';
 import reparoSubaquaticoHero from '../../assets/reparo-subaquatico-hero.png';
 ---
 
@@ -46,7 +45,8 @@ import reparoSubaquaticoHero from '../../assets/reparo-subaquatico-hero.png';
         </ul>
       </div>
       <div class="reparo-subaquatico-narrative__media">
-        <Image src={corpRevestimento} alt="Detalhe da substituição submersa de revestimento em execução" widths={[400, 640, 800, 1200]} class="reparo-subaquatico-narrative__image" />
+        <Image src={reparoSubaquaticoHero} alt="Ilustração de mergulhador em reparo de revestimento" widths={[400, 640, 800, 1200]} sizes="(min-width: 48rem) 55vw, 100vw" class="reparo-subaquatico-narrative__image" />
+        <p class="galeria-zoom__nota mt-3 text-xs opacity-70" data-image-provenance-note>Imagem ilustrativa.</p>
       </div>
     </div>
   </section>

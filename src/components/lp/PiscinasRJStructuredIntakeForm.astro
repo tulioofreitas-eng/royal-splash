@@ -257,7 +257,9 @@
           phone: fields.telefone.value.trim(),
           consent: true,
           source: "site",
-          pageRef: "/lp/piscinas-rj"
+          pageRef: "/lp/piscinas-rj",
+          // P0: the selected timeline was silently dropped before reaching Atlas.
+          timeline: fields.prazo.value || undefined,
         };
 
         if (firstTouch || submissionTouch) {

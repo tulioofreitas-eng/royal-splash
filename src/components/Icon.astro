@@ -1,10 +1,13 @@
 ---
 interface Props {
-  name: 'check' | 'clock' | 'users' | 'shield' | 'droplet' | 'cpu' | 'wrench' | 'box' | 'sun' | 'refresh';
+  name: 'check' | 'clock' | 'users' | 'shield' | 'droplet' | 'cpu' | 'wrench' | 'box' | 'sun' | 'refresh' | 'target';
   class?: string;
 }
 const { name, class: className = 'w-7 h-7' } = Astro.props;
 ---
+{name === 'target' && (
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class={className} aria-hidden="true"><circle cx="12" cy="12" r="9" /><circle cx="12" cy="12" r="5" /><circle cx="12" cy="12" r="1" /></svg>
+)}
 {name === 'check' && (
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class={className}><path d="M20 6 9 17l-5-5" /></svg>
 )}

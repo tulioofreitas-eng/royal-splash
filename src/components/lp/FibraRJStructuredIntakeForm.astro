@@ -284,7 +284,9 @@
           phone: fields.telefone.value.trim(),
           consent: true,
           source: "site",
-          pageRef: "/lp/fibra-rj"
+          pageRef: "/lp/fibra-rj",
+          // P0: the selected timeline was silently dropped before reaching Atlas.
+          timeline: fields.prazo.value || undefined,
         };
 
         if (prazoParts.length > 0) {

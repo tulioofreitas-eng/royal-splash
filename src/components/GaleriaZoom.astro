@@ -2,8 +2,12 @@
 interface Props {
   imagens: { src: any; alt: string }[];
   colunas?: string;
+  nota?: string;
 }
-const { imagens, colunas = 'grid-cols-2' } = Astro.props;
+// P0 visual curation: every gallery image currently in the repo is generated
+// (IPTC trainedAlgorithmicMedia). The note is on by default; pass a different
+// note only for camera originals with documented authorization.
+const { imagens, colunas = 'grid-cols-2', nota = 'Imagens ilustrativas. Não retratam obras executadas pela Royal Splash.' } = Astro.props;
 import { Image, getImage } from 'astro:assets';
 
 const lightboxSources = await Promise.all(
@@ -29,6 +33,7 @@ const lightboxSources = await Promise.all(
     </button>
   ))}
 </div>
+{nota && <p class="galeria-zoom__nota mt-3 text-xs opacity-70" data-image-provenance-note>{nota}</p>}
 
 <div id="lightbox" class="fixed inset-0 bg-black/90 z-[9999] hidden items-center justify-center p-4 md:p-8" onclick="if(event.target === this) closeLightbox()">
   <button type="button" class="absolute top-4 right-4 text-white p-2 rounded-full hover:bg-white/10 transition-colors" onclick="closeLightbox()" aria-label="Fechar galeria">

@@ -1,4 +1,7 @@
-<form class="reforma-whatsapp-form" data-reforma-whatsapp-form novalidate>
+---
+import LpLeadCaptureRuntime from "./LpLeadCaptureRuntime.astro";
+---
+<form class="reforma-whatsapp-form" data-reforma-whatsapp-form data-lp-lead-capture data-lp-project-context="residencial" novalidate>
   <div class="reforma-whatsapp-form__summary" data-error-summary role="alert" tabindex="-1" hidden></div>
 
   <div class="reforma-whatsapp-form__field">
@@ -6,6 +9,13 @@
     <p id="reforma-project-name-help">Como você prefere ser chamado?</p>
     <input id="reforma-project-name" name="nome" type="text" minlength="2" maxlength="100" autocomplete="name" aria-describedby="reforma-project-name-help reforma-project-name-error" required />
     <p id="reforma-project-name-error" class="reforma-whatsapp-form__error" data-error-for="nome"></p>
+  </div>
+
+  <div class="reforma-whatsapp-form__field" data-lp-phone-field>
+    <label for="reforma-telefone">Telefone com DDD <small>Obrigatório</small></label>
+    <p id="reforma-telefone-help">Usado para a Royal Splash retornar seu contato, inclusive se o WhatsApp não abrir.</p>
+    <input id="reforma-telefone" name="telefone" type="tel" inputmode="tel" autocomplete="tel-national" maxlength="20" placeholder="(21) 90000-0000" aria-describedby="reforma-telefone-help reforma-telefone-error" required />
+    <p id="reforma-telefone-error" class="reforma-whatsapp-form__error" data-error-for="telefone" aria-live="polite"></p>
   </div>
 
   <div class="reforma-whatsapp-form__field">
@@ -28,15 +38,14 @@
 
   <div class="reforma-whatsapp-form__consent">
     <input id="reforma-project-consent" name="consentimento" type="checkbox" aria-describedby="reforma-project-consent-error" required />
-    <label for="reforma-project-consent">
-      Autorizo preparar estas informações neste navegador e abri-las no WhatsApp para iniciar uma conversa com a Royal Splash. Li a <a href="/politica-de-privacidade" target="_blank" rel="noopener noreferrer">Política de Privacidade</a>.
-    </label>
+    <label for="reforma-project-consent">Autorizo a Royal Splash a registrar estas informações para retornar meu contato e iniciar a conversa pelo WhatsApp. Li a <a href="/politica-de-privacidade" target="_blank" rel="noopener noreferrer">Política de Privacidade</a>.</label>
     <p id="reforma-project-consent-error" class="reforma-whatsapp-form__error" data-error-for="consentimento"></p>
   </div>
 
   <button class="site-primitive-action site-primitive-action--primary" type="submit">Abrir conversa no WhatsApp</button>
-  <p class="reforma-whatsapp-form__privacy">Os dados permanecem neste navegador até o handoff para o WhatsApp. Este formulário não os armazena em servidor ou CRM da Royal Splash.</p>
+  <p class="reforma-whatsapp-form__privacy">Ao continuar, nome, telefone e as informações acima são registrados pela Royal Splash para atender esta solicitação, conforme a Política de Privacidade. A conversa segue pelo WhatsApp.</p>
 </form>
+<LpLeadCaptureRuntime />
 
 <div class="reforma-whatsapp-form__fallback" data-reforma-whatsapp-fallback role="status" tabindex="-1" hidden>
   <h3 class="site-primitive-subtitle">Sua mensagem está pronta.</h3>
@@ -144,7 +153,7 @@
   .reforma-whatsapp-form__field label span { color: var(--site-color-required-boundary); }
   .reforma-whatsapp-form__field label small { color: var(--site-color-text-secondary); font-weight: var(--site-font-weight-ui); }
   .reforma-whatsapp-form__field > p:not(.reforma-whatsapp-form__error) { margin: var(--site-space-2) 0 var(--site-space-3); color: var(--site-color-text-secondary); }
-  .reforma-whatsapp-form input[type="text"], .reforma-whatsapp-form select, .reforma-whatsapp-form textarea, .reforma-whatsapp-form__fallback textarea { width: 100%; min-height: 3.25rem; border: 1px solid var(--site-color-divider); border-radius: 0; padding: .8rem 1rem; background: var(--site-color-surface); color: var(--site-color-text-primary); font: inherit; }
+  .reforma-whatsapp-form input[type="text"], .reforma-whatsapp-form input[type="tel"], .reforma-whatsapp-form select, .reforma-whatsapp-form textarea, .reforma-whatsapp-form__fallback textarea { width: 100%; min-height: 3.25rem; border: 1px solid var(--site-color-divider); border-radius: 0; padding: .8rem 1rem; background: var(--site-color-surface); color: var(--site-color-text-primary); font: inherit; }
   .reforma-whatsapp-form textarea { min-height: 7rem; resize: vertical; }
   .reforma-whatsapp-form output { display: block; margin-block-start: var(--site-space-2); color: var(--site-color-text-secondary); font-size: .8rem; text-align: right; }
   .reforma-whatsapp-form__consent { display: grid; grid-template-columns: 1.5rem minmax(0, 1fr); gap: var(--site-space-3); margin-block: var(--site-space-7) var(--site-space-6); }

@@ -1,4 +1,5 @@
 ---
+import { Image } from "astro:assets";
 import SiteHeader from "../components/site/SiteHeader.astro";
 import SiteLayout from "../layouts/SiteLayout.astro";
 import understanding from "../assets/metodo-process-entendimento.png";
@@ -85,7 +86,7 @@ const steps = [
             <h3>{heading}</h3>
             <ul>{items.map((item) => <li>{item}</li>)}</ul>
           </div>
-          <img src={image.src} width={image.width} height={image.height} alt={alt} loading={number === "01" ? "eager" : "lazy"} decoding="async" />
+          <Image src={image} widths={[480, 740]} sizes="(min-width: 48rem) 50vw, 100vw" alt={alt} loading={number === "01" ? "eager" : "lazy"} decoding="async" data-image-provenance="generated-illustrative" />
         </li>
       ))}
     </ol>

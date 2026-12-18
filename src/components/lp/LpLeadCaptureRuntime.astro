@@ -1,0 +1,114 @@
+---
+/**
+ * P0 — lead capture runtime for the general LP WhatsApp forms.
+ * The parent <form> opts in with `data-lp-lead-capture` and renders a
+ * `telefone` field. A capture-phase submit listener validates the phone and
+ * dispatches /api/site-lead before the form's own handler opens WhatsApp.
+ * It never blocks the handoff. Bundled once per page by Astro.
+ */
+---
+<script>
+  import {
+    buildLpLeadPayload,
+    isValidLpPhone,
+    lpLeadIdentityKey,
+    type LpProjectContext,
+  } from "../../growth/lp-lead-capture.ts";
+  import { observeSubmissionTouch } from "../../growth/attribution.ts";
+  import { getMeasurementRequestHeaders } from "../../privacy/measurement-request.ts";
+
+  type GrowthWindow = Window & {
+    __royalLpLeadCaptureBound?: boolean;
+    __royalGrowthAttribution?: {
+      persistAfterConsent?: () => unknown;
+      readPersisted?: () => unknown;
+    };
+  };
+
+  const w = window as GrowthWindow;
+
+  function newSubmissionRef(): string {
+    return `RS-lp-${crypto.randomUUID()}`;
+  }
+
+  function attributionFor(): Record<string, unknown> | undefined {
+    const runtime = w.__royalGrowthAttribution;
+    runtime?.persistAfterConsent?.();
+    const firstTouch = runtime?.readPersisted?.();
+    const submissionTouch = observeSubmissionTouch(new URL(window.location.href));
+    if (!firstTouch && !submissionTouch) return undefined;
+    return {
+      ...(firstTouch ? { firstTouch } : {}),
+      ...(submissionTouch ? { submissionTouch } : {}),
+    };
+  }
+
+  function onSubmit(event: Event) {
+    const form = event.target;
+    if (!(form instanceof HTMLFormElement) || !form.hasAttribute("data-lp-lead-capture")) return;
+
+    const phone = form.elements.namedItem("telefone") as HTMLInputElement | null;
+    const name = form.elements.namedItem("nome") as HTMLInputElement | null;
+    const consent = form.elements.namedItem("consentimento") as HTMLInputElement | null;
+    if (!phone || !name) return;
+
+    const error = form.querySelector<HTMLElement>('[data-error-for="telefone"]');
+    if (!isValidLpPhone(phone.value)) {
+      event.preventDefault();
+      event.stopImmediatePropagation();
+      phone.setAttribute("aria-invalid", "true");
+      if (error) error.textContent = "Informe um telefone com DDD.";
+      phone.focus();
+      return;
+    }
+    phone.setAttribute("aria-invalid", "false");
+    if (error) error.textContent = "";
+
+    // Only record when the form's own handler is about to hand off.
+    if (name.value.trim().length < 2 || !consent?.checked) return;
+
+    const key = lpLeadIdentityKey(name.value, phone.value);
+    if (form.dataset.lpLeadKey !== key || !form.dataset.lpLeadRef) {
+      form.dataset.lpLeadKey = key;
+      form.dataset.lpLeadRef = newSubmissionRef();
+    }
+
+    const need = form.querySelector<HTMLTextAreaElement>("textarea");
+    const timeline = form.elements.namedItem("prazo") as HTMLSelectElement | null;
+    const payload = buildLpLeadPayload({
+      submissionRef: form.dataset.lpLeadRef,
+      capturedAt: new Date().toISOString(),
+      name: name.value,
+      phone: phone.value,
+      pageRef: window.location.pathname.replace(/\/$/, "") || "/",
+      projectContext: (form.dataset.lpProjectContext as LpProjectContext) || "residencial",
+      timeline: timeline?.value,
+      need: need?.value,
+      attribution: attributionFor(),
+    });
+
+    form.dataset.lpLeadState = "sending";
+    fetch("/api/site-lead", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", ...getMeasurementRequestHeaders(window) },
+      body: JSON.stringify(payload),
+      keepalive: true,
+    })
+      .then((response) => {
+        form.dataset.lpLeadState = response.ok ? "recorded" : `failed-${response.status}`;
+        window.dispatchEvent(new CustomEvent("site:lp-lead-recorded", {
+          detail: { ok: response.ok, status: response.status, pageRef: payload.pageRef },
+        }));
+      })
+      .catch(() => {
+        // Best effort: the WhatsApp handoff must never depend on this request.
+        form.dataset.lpLeadState = "failed-network";
+      });
+  }
+
+  if (!w.__royalLpLeadCaptureBound) {
+    w.__royalLpLeadCaptureBound = true;
+    // Capture phase on document runs before the form's own submit listener.
+    document.addEventListener("submit", onSubmit, true);
+  }
+</script>

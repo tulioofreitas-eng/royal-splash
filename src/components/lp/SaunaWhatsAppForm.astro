@@ -1,13 +1,21 @@
 ---
+import LpLeadCaptureRuntime from "./LpLeadCaptureRuntime.astro";
 import BotaoWhatsapp from "../BotaoWhatsapp.astro";
 ---
-<form class="sauna-whatsapp-form" data-sauna-whatsapp-form novalidate>
+<form class="sauna-whatsapp-form" data-sauna-whatsapp-form data-lp-lead-capture data-lp-project-context="residencial" novalidate>
   <div class="sauna-whatsapp-form__summary" role="alert" aria-live="assertive" hidden data-error-summary></div>
   <div class="sauna-whatsapp-form__field">
     <label for="sauna-nome">Nome <small>Obrigatório</small></label>
     <p id="sauna-nome-help">Como você prefere ser chamado?</p>
     <input type="text" id="sauna-nome" name="nome" required autocomplete="name" aria-describedby="sauna-nome-help" />
     <p class="sauna-whatsapp-form__error" data-error-for="nome" aria-live="polite"></p>
+  </div>
+
+  <div class="sauna-whatsapp-form__field" data-lp-phone-field>
+    <label for="sauna-telefone">Telefone com DDD <small>Obrigatório</small></label>
+    <p id="sauna-telefone-help">Usado para a Royal Splash retornar seu contato, inclusive se o WhatsApp não abrir.</p>
+    <input id="sauna-telefone" name="telefone" type="tel" inputmode="tel" autocomplete="tel-national" maxlength="20" placeholder="(21) 90000-0000" aria-describedby="sauna-telefone-help sauna-telefone-error" required />
+    <p id="sauna-telefone-error" class="sauna-whatsapp-form__error" data-error-for="telefone" aria-live="polite"></p>
   </div>
   <div class="sauna-whatsapp-form__field">
     <label for="sauna-detalhes">Contexto do projeto <small>Opcional</small></label>
@@ -19,19 +27,20 @@ import BotaoWhatsapp from "../BotaoWhatsapp.astro";
     <label for="sauna-prazo">Prazo <small>Opcional</small></label>
     <select id="sauna-prazo" name="prazo">
       <option value="">Selecione...</option>
-      <option value="imediato">O quanto antes (Imediato)</option>
+      <option value="urgente">O quanto antes (Imediato)</option>
       <option value="proximos_meses">Próximos 3 meses</option>
-      <option value="planejamento">Estou apenas planejando</option>
+      <option value="aberto">Estou apenas planejando</option>
     </select>
   </div>
   <div class="sauna-whatsapp-form__consent">
     <input type="checkbox" id="sauna-consentimento" name="consentimento" required />
-    <label for="sauna-consentimento">Autorizo preparar estas informações para iniciar minha conversa pelo WhatsApp. Li a <a href="/politica-de-privacidade" target="_blank" rel="noopener noreferrer">Política de Privacidade</a>.</label>
+    <label for="sauna-consentimento">Autorizo a Royal Splash a registrar estas informações para retornar meu contato e iniciar a conversa pelo WhatsApp. Li a <a href="/politica-de-privacidade" target="_blank" rel="noopener noreferrer">Política de Privacidade</a>.</label>
     <p class="sauna-whatsapp-form__error" data-error-for="consentimento" aria-live="polite"></p>
   </div>
   <button type="submit" class="site-primitive-action site-primitive-action--primary">Abrir conversa no WhatsApp</button>
-  <p class="sauna-whatsapp-form__privacy">Os dados permanecem neste navegador até o handoff para o WhatsApp. Este formulário não os armazena em servidor ou CRM da Royal Splash.</p>
+  <p class="sauna-whatsapp-form__privacy">Ao continuar, nome, telefone e as informações acima são registrados pela Royal Splash para atender esta solicitação, conforme a Política de Privacidade. A conversa segue pelo WhatsApp.</p>
 </form>
+<LpLeadCaptureRuntime />
 
 <div class="sauna-whatsapp-form__fallback" hidden data-whatsapp-fallback tabindex="-1">
   <h3>Quase lá!</h3>
@@ -140,7 +149,7 @@ import BotaoWhatsapp from "../BotaoWhatsapp.astro";
   .sauna-whatsapp-form__field label span { color: var(--site-color-required-boundary); }
   .sauna-whatsapp-form__field label small { color: var(--site-color-text-secondary); font-weight: var(--site-font-weight-ui); }
   .sauna-whatsapp-form__field > p:not(.sauna-whatsapp-form__error) { margin: var(--site-space-2) 0 var(--site-space-3); color: var(--site-color-text-secondary); }
-  .sauna-whatsapp-form input[type="text"], .sauna-whatsapp-form select, .sauna-whatsapp-form textarea, .sauna-whatsapp-form__fallback textarea { width: 100%; min-height: 3.25rem; border: 1px solid var(--site-color-divider); border-radius: 0; padding: .8rem 1rem; background: var(--site-color-surface); color: var(--site-color-text-primary); font: inherit; }
+  .sauna-whatsapp-form input[type="text"], .sauna-whatsapp-form input[type="tel"], .sauna-whatsapp-form select, .sauna-whatsapp-form textarea, .sauna-whatsapp-form__fallback textarea { width: 100%; min-height: 3.25rem; border: 1px solid var(--site-color-divider); border-radius: 0; padding: .8rem 1rem; background: var(--site-color-surface); color: var(--site-color-text-primary); font: inherit; }
   .sauna-whatsapp-form textarea { min-height: 7rem; resize: vertical; }
   .sauna-whatsapp-form output { display: block; margin-block-start: var(--site-space-2); color: var(--site-color-text-secondary); font-size: .8rem; text-align: right; }
   .sauna-whatsapp-form__consent { display: grid; grid-template-columns: 1.5rem minmax(0, 1fr); gap: var(--site-space-3); margin-block: var(--site-space-7) var(--site-space-6); }

@@ -9,11 +9,12 @@ import BotaoWhatsapp from '../../components/BotaoWhatsapp.astro';
 import PiscinasRJStructuredIntakeForm from '../../components/lp/PiscinasRJStructuredIntakeForm.astro';
 import Icon from '../../components/Icon.astro';
 import { Image } from 'astro:assets';
-import servicoPiscinas from '../../assets/obra-2.jpg';
+// P0 curation: obra-1/2/4 retired (fantasy-gloss renders). Construction stages are illustrative.
+import servicoPiscinas from '../../assets/obra-7.jpg';
 import GaleriaZoom from '../../components/GaleriaZoom.astro';
-import obra1 from '../../assets/obra-1.jpg';
+import obra1 from '../../assets/processo-estrutura.jpg';
 import obra3 from '../../assets/obra-3.jpg';
-import obra4 from '../../assets/obra-4.jpg';
+import obra4 from '../../assets/processo-impermeabilizacao.jpg';
 
 ---
 
@@ -24,7 +25,7 @@ import obra4 from '../../assets/obra-4.jpg';
   <LPHeader slot="header" visualMode="brand" />
 
   <section class="piscinas-rj-hero site-primitive-surface--dark">
-    <Image src={servicoPiscinas} alt="Construção de piscina de alto padrão no Rio de Janeiro" widths={[390, 640, 768, 1024, 1280, 1536, 1792, 2400]} sizes="100vw" priority class="piscinas-rj-hero__image" />
+    <Image src={servicoPiscinas} alt="Ilustração de piscina com borda infinita em residência" widths={[390, 640, 768, 1024, 1280, 1536, 1792, 2400]} sizes="100vw" priority class="piscinas-rj-hero__image" />
     <div class="piscinas-rj-hero__veil"></div>
     <div class="piscinas-rj-hero__content">
       <h1 class="site-primitive-page-title">
@@ -55,10 +56,10 @@ import obra4 from '../../assets/obra-4.jpg';
       </div>
       <div class="piscinas-rj-gallery">
         <GaleriaZoom imagens={[
-          { src: obra1, alt: 'Piscina de alto padrão construída' },
-          { src: servicoPiscinas, alt: 'Piscina com iluminação LED' },
-          { src: obra3, alt: 'Detalhe do acabamento' },
-          { src: obra4, alt: 'Área de lazer com piscina' },
+          { src: obra1, alt: 'Ilustração de estrutura armada de piscina em execução' },
+          { src: servicoPiscinas, alt: 'Ilustração de piscina com borda infinita' },
+          { src: obra3, alt: 'Ilustração de piscina integrada a deck e área de lazer' },
+          { src: obra4, alt: 'Ilustração de impermeabilização de piscina em execução' },
         ]} />
       </div>
     </div>
