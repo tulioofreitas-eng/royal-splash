@@ -5,153 +5,85 @@ import { Image } from "astro:assets";
 // sobre-equipe.jpg retired (P0 visual curation): generated scene with a fabricated
 // brand wall and staged "team"; it implied real people and offices.
 import media from "../assets/sobre-borda-piscina-ilustrativa.jpg";
-import "../styles/complete-experience.css";
 
 const practice = [
-  ["01", "Projeto", "Entendimento técnico de como a água se integra à arquitetura, com materiais e sistemas adequados ao contexto."],
-  ["02", "Execução", "Construção acompanhada em suas fases, com atenção ao detalhe e presença técnica no canteiro."],
-  ["03", "Relacionamento", "Conversa clara com cliente e arquiteto sobre escopo, cronograma, responsabilidades e próximos passos."],
-];
+  ["Projeto", "Entendimento técnico de como a água se integra à arquitetura, com materiais e sistemas adequados ao contexto.", "#3E93A5"],
+  ["Execução", "Construção acompanhada em suas fases, com atenção ao detalhe e presença técnica no canteiro.", "#8A5A33"],
+  ["Relacionamento", "Conversa clara com cliente e arquiteto sobre escopo, cronograma, responsabilidades e próximos passos.", "#8F8B82"],
+] as const;
 ---
 
-<SiteLayout title="A Royal — Royal Splash" robots="noindex, nofollow" bodyClass="site-primitive-page experience-page" visualMode="brand">
+<SiteLayout title="A Royal — Royal Splash" robots="noindex, nofollow" bodyClass="site-primitive-page ra-page" visualMode="brand">
   <SiteHeader slot="header" visualMode="brand" />
 
-  <section class="experience-entry" aria-labelledby="about-heading" data-about-block="entry">
-    <p class="experience-kicker">A Royal</p>
-    <h1 id="about-heading">Engenharia de água para espaços que permanecem.</h1>
-    <p class="experience-lead">Piscinas, lazer, sauna, proteção estrutural e acabamentos coordenados como parte da arquitetura residencial, corporativa e institucional.</p>
-  </section>
-
-  <section class="experience-section about-context" aria-labelledby="contexts-heading" data-about-block="photo-context">
-    <div>
-      <p class="experience-kicker">Contextos de trabalho</p>
-      <h2 id="contexts-heading">Residencial e coletivo pedem leituras diferentes.</h2>
-      <p>No residencial, piscina, sauna e lazer se integram ao projeto de habitar. Em espaços corporativos e institucionais, escala, circulação e intensidade de uso orientam a solução.</p>
-      <p>Cada contexto recebe uma leitura técnica específica, sem perder a relação entre água, arquitetura e execução.</p>
-    </div>
-    <div class="experience-media">
-      <Image src={media} widths={[480, 768, 1152]} sizes="(min-width: 48rem) 55vw, 100vw" alt="Ilustração de borda de piscina em acabamento, com ferramentas apoiadas ao lado" data-image-provenance="generated-illustrative" />
-      <span class="experience-media__veil"></span>
-      <p class="experience-media__label">Imagem ilustrativa</p>
+  <section class="ra-phero" aria-labelledby="about-heading" data-about-block="entry">
+    <div class="ra-phero__in">
+      <p class="ra-cota">A Royal <i>·</i> NA ±0,00</p>
+      <h1 id="about-heading" class="ra-h1">Engenharia de água para espaços que permanecem.</h1>
+      <p class="ra-lede">Piscinas, lazer, sauna, proteção estrutural e acabamentos coordenados como parte da arquitetura residencial, corporativa e institucional.</p>
     </div>
   </section>
 
-  <section class="experience-section" aria-labelledby="practice-heading" data-about-block="practice">
-    <div class="experience-section__intro about-editorial-pair">
-      <p class="experience-kicker">Prática e identidade</p>
-      <h2 id="practice-heading">Engenharia, execução e integração.</h2>
-      <p>A Royal Splash trabalha na intersecção entre projeto, execução e relacionamento.</p>
-    </div>
-    <div class="experience-grid about-practice-grid">
-      {practice.map(([number, heading, body]) => (
-        <article class="experience-card">
-          <span>{number}</span>
-          <h3>{heading}</h3>
-          <p>{body}</p>
-        </article>
-      ))}
+  <section class="ra-sec ra-sec--concrete about-context" aria-labelledby="contexts-heading" data-about-block="photo-context">
+    <div class="ra-sec__in">
+      <div class="ra-rail"><span class="ra-rail__tick"></span><span class="ra-cota">−0,60 · contextos</span></div>
+      <div class="ra-about__grid">
+        <div>
+          <h2 id="contexts-heading" class="ra-h2">Residencial e coletivo pedem leituras diferentes.</h2>
+          <p style="margin-top:1.2rem;max-width:36rem">No residencial, piscina, sauna e lazer se integram ao projeto de habitar. Em espaços corporativos e institucionais, escala, circulação e intensidade de uso orientam a solução.</p>
+          <p style="max-width:36rem">Cada contexto recebe uma leitura técnica específica, sem perder a relação entre água, arquitetura e execução.</p>
+        </div>
+        <figure class="ra-frame">
+          <div class="ra-frame__img" style="aspect-ratio:4/3">
+            <Image src={media} widths={[480, 768, 1152]} sizes="(min-width: 62rem) 40vw, 100vw" alt="Ilustração de borda de piscina em acabamento, com ferramentas apoiadas ao lado" data-image-provenance="generated-illustrative" />
+            <span class="ra-frame__tag">Imagem ilustrativa</span>
+          </div>
+        </figure>
+      </div>
     </div>
   </section>
 
-  <section class="experience-section about-identity" aria-labelledby="identity-heading" data-about-block="identity">
-    <div class="about-identity__content about-editorial-pair">
-      <p class="experience-kicker">Identidade</p>
-      <h2 id="identity-heading">A prática aparece no trabalho.</h2>
-      <div class="about-identity__support">
-        <p>Capacidades técnicas concretas, documentação de escopo e contato direto mostram como a Royal atua hoje.</p>
-        <div class="experience-links">
-          <a class="site-primitive-action site-primitive-action--tertiary" href="/metodo-royal">Ver Método Royal</a>
+  <section class="ra-sec ra-sec--paper" aria-labelledby="practice-heading" data-about-block="practice">
+    <div class="ra-sec__in">
+      <div class="ra-rail"><span class="ra-rail__tick"></span><span class="ra-cota">−1,20 · prática</span></div>
+      <div>
+        <h2 id="practice-heading" class="ra-h2">Engenharia, execução e integração.</h2>
+        <p class="ra-lede" style="margin-top:1rem">A Royal Splash trabalha na intersecção entre projeto, execução e relacionamento.</p>
+        <div class="ra-moments">
+          {practice.map(([h, b, c]) => <article style={`--c:${c}`}><h3 class="ra-h3">{h}</h3><p>{b}</p></article>)}
         </div>
       </div>
     </div>
   </section>
 
-  <section class="experience-conversion" data-about-block="conversion">
-    <p class="experience-kicker">Contato direto</p>
-    <h2>Pronto para conversar?</h2>
-    <p>Escolha o canal que funciona para você.</p>
-    <a class="site-primitive-action site-primitive-action--primary" href="https://wa.me/5521982590643" target="_blank" rel="noopener noreferrer">Conversar no WhatsApp</a>
+  <section class="ra-sec ra-sec--deep" aria-labelledby="identity-heading" data-about-block="identity">
+    <div class="ra-sec__in">
+      <div class="ra-rail"><span class="ra-rail__tick"></span><span class="ra-cota">−1,80 · identidade</span></div>
+      <div>
+        <h2 id="identity-heading" class="ra-h2">A prática aparece no trabalho.</h2>
+        <p style="margin-top:1rem;max-width:36rem">Capacidades técnicas concretas, documentação de escopo e contato direto mostram como a Royal atua hoje.</p>
+        <div class="ra-actions"><a class="ra-btn ra-btn--line" href="/metodo-royal">Ver Método Royal</a></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="ra-sec ra-sec--ink ra-final" data-about-block="conversion" aria-labelledby="about-final">
+    <div class="ra-sec__in">
+      <div class="ra-rail"><span class="ra-rail__tick"></span><span class="ra-cota">−2,40 · contato</span></div>
+      <div>
+        <h2 id="about-final" class="ra-h2">Pronto para conversar?</h2>
+        <p style="margin-top:1rem">Escolha o canal que funciona para você.</p>
+        <div class="ra-actions"><a class="ra-btn ra-btn--gold" href="https://wa.me/5521982590643" target="_blank" rel="noopener noreferrer">Conversar no WhatsApp</a></div>
+      </div>
+    </div>
   </section>
 </SiteLayout>
 
 <style>
-  .about-context {
-    display: grid;
-    gap: 2rem;
-  }
-
-  .about-context h2 {
-    max-width: 14ch;
-    margin: 0.3rem 0 1.5rem;
-    font: 500 clamp(2.5rem, 5vw, 4rem) / 0.98 var(--site-font-display);
-  }
-
-  .about-context > div:first-child > p:not(.experience-kicker) {
-    max-width: 38rem;
-    color: var(--site-color-text-secondary);
-  }
-
-  .about-identity__support > p {
-    max-width: 38rem;
-    margin: 0;
-    color: var(--site-color-text-secondary);
-  }
-
-  .about-editorial-pair {
-    display: grid;
-  }
-
-  @media (min-width: 48rem) {
-    .about-practice-grid > :last-child {
-      grid-column: 1 / -1;
-    }
-
-    .about-context {
-      grid-template-columns: 0.85fr 1.15fr;
-      align-items: center;
-    }
-
-    .about-editorial-pair {
-      grid-template-columns: minmax(0, 1fr) minmax(18rem, 0.72fr);
-      column-gap: clamp(2rem, 6vw, 7rem);
-      row-gap: 0.75rem;
-      align-items: end;
-    }
-
-    .about-editorial-pair > .experience-kicker {
-      grid-column: 1 / -1;
-      margin-bottom: 0;
-    }
-
-    .about-editorial-pair > h2 {
-      grid-column: 1;
-    }
-
-    .about-identity__content > h2 {
-      margin-bottom: 0.35rem;
-    }
-
-    .about-editorial-pair > p,
-    .about-editorial-pair > .about-identity__support {
-      grid-column: 2;
-      padding-bottom: 0.35rem;
-    }
-
-    .about-identity__content > .about-identity__support {
-      padding-bottom: 0;
-    }
-
-  }
-
-  @media (min-width: 64rem) {
-    .about-practice-grid {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-    }
-
-    .about-practice-grid > :last-child {
-      grid-column: auto;
-    }
-
-  }
+  .ra-moments { display: grid; gap: 1px; margin-top: 2rem; background: var(--ra-ink, #12171C); border: 1px solid var(--ra-ink, #12171C); }
+  .ra-moments article { background: var(--ra-paper, #FAF9F6); padding: 1.6rem 1.4rem 1.8rem; border-top: 8px solid var(--c); }
+  .ra-moments p { margin: .6rem 0 0; color: var(--ra-sub, #4F4B44); }
+  @media (min-width: 48rem) { .ra-moments { grid-template-columns: repeat(3, 1fr); } }
+  .ra-about__grid { display: grid; gap: 2rem; }
+  @media (min-width: 62rem) { .ra-about__grid { grid-template-columns: 1.1fr .9fr; gap: 3rem; align-items: center; } }
 </style>

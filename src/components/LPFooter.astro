@@ -5,35 +5,27 @@ interface Props {
 
 const { visualMode = "functional" } = Astro.props;
 ---
-<footer class="py-8 px-6 text-center border-t border-white/10 mt-16" data-lp-footer-visual={visualMode}>
-  <p class="text-sm text-slate-500 mt-3">© 2026 Royal Splash. Todos os direitos reservados.</p>
-  <p class="text-xs text-slate-500 mt-1" data-image-provenance-note>As imagens desta página são ilustrativas e não retratam obras executadas pela Royal Splash.</p>
-  <p class="text-sm text-slate-500 mt-1 flex flex-wrap items-center justify-center gap-x-3 gap-y-1">
-  <a href="https://wa.me/5521982590643" class="hover:text-piscina transition-colors">WhatsApp</a>
-  <span class="text-slate-700">·</span>
-  <a href="mailto:contato@royalsplash.com.br" class="hover:text-piscina transition-colors">contato@royalsplash.com.br</a>
-  <span class="text-slate-700">·</span>
-  <a href="/politica-de-privacidade" class="hover:text-piscina transition-colors">Política de Privacidade</a>
-</p>
+<footer class="lpf" data-lp-footer-visual={visualMode}>
+  <div class="lpf__in">
+    <p class="lpf__brand">Royal Splash <span>© 2026. Todos os direitos reservados.</span></p>
+    <p class="lpf__note" data-image-provenance-note>As imagens desta página são ilustrativas e não retratam obras executadas pela Royal Splash.</p>
+    <p class="lpf__links">
+      <a href="https://wa.me/5521982590643">WhatsApp</a>
+      <a href="mailto:contato@royalsplash.com.br">contato@royalsplash.com.br</a>
+      <a href="/politica-de-privacidade">Política de Privacidade</a>
+    </p>
+  </div>
 </footer>
 
 <style>
-  [data-lp-footer-visual="brand"] {
-    margin-block-start: 0;
-    border-color: var(--site-color-divider);
-    background: var(--site-color-surface-dark);
-    color: var(--site-color-text-on-dark);
-    font-family: var(--site-font-ui);
-  }
-
-  [data-lp-footer-visual="brand"] :global(p),
-  [data-lp-footer-visual="brand"] :global(a),
-  [data-lp-footer-visual="brand"] :global(span) {
-    color: inherit;
-  }
-
-  [data-lp-footer-visual="brand"] :global(a:focus-visible) {
-    outline: 3px solid var(--site-color-accent-on-dark);
-    outline-offset: 3px;
-  }
+  .lpf { background: var(--ra-abyss, #0A1E25); color: #E9E4D6; font-family: var(--ra-sans, sans-serif); border-top: 3px solid var(--ra-pvc, #8A5A33); padding-bottom: 6rem; }
+  .lpf__in { width: min(100% - 2 * var(--ra-gut, 1rem), var(--ra-max, 78rem)); margin-inline: auto; padding-block: 2.2rem; display: grid; gap: .8rem; }
+  .lpf p { margin: 0; font-size: .85rem; line-height: 1.5; }
+  .lpf__brand { font-weight: 700; font-size: 1rem; color: #fff; }
+  .lpf__brand span { font-weight: 400; font-size: .8rem; color: rgba(233,228,214,.75); margin-left: .5rem; }
+  .lpf__note { color: rgba(233,228,214,.8); max-width: 46rem; }
+  .lpf__links { display: flex; flex-wrap: wrap; gap: .4rem 1.4rem; }
+  .lpf a { color: #fff; text-underline-offset: .3em; }
+  .lpf a:hover { color: var(--ra-gold, #D9B746); }
+  .lpf a:focus-visible { outline: 3px solid var(--ra-gold, #D9B746); outline-offset: 3px; }
 </style>

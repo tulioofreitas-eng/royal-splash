@@ -8,6 +8,8 @@ import { getCurrentSeoRobots } from "../seo/runtime.ts";
 import { getRoyalCanonicalUrl, getRoyalRouteRobots } from "../seo/royal-policy.ts";
 import "../styles/site-system.css";
 import "../styles/lp-mobile-convergence.css";
+import "../styles/royal-agua.css";
+import "../styles/royal-agua-lp.css";
 
 type LandingVisualMode = "functional" | "brand";
 
@@ -46,7 +48,7 @@ const canonicalUrl = getRoyalCanonicalUrl(Astro.url.pathname);
     <slot name="head" />
   </head>
   <body
-    class={bodyClass}
+    class:list={["ra-skin", "ra-lp", bodyClass]}
     data-template-family="landing"
     data-site-visual={visualMode}
   >

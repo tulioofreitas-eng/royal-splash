@@ -10,6 +10,7 @@ import PersistentWhatsApp from "../components/site/PersistentWhatsApp.astro";
 import { getCurrentSeoRobots } from "../seo/runtime.ts";
 import { getRoyalCanonicalUrl, getRoyalRouteRobots } from "../seo/royal-policy.ts";
 import "../styles/site-system.css";
+import "../styles/royal-agua.css";
 
 type SiteVisualMode = "functional" | "brand";
 
@@ -47,7 +48,7 @@ const canonicalUrl = getRoyalCanonicalUrl(Astro.url.pathname);
     <slot name="head" />
   </head>
   <body
-    class={bodyClass}
+    class:list={["ra-skin", bodyClass]}
     data-template-family="site"
     data-site-visual={visualMode}
   >

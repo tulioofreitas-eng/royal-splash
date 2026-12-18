@@ -1,0 +1,165 @@
+/*
+ * ROYAL SPLASH — LANDING PAGES (redesign "À prova d'água")
+ * Cinco composições, não um molde: obra · diagnóstico · renovação · bem-estar · corporativo.
+ * Cada família muda hero, ordem de leitura, ritmo e tratamento de superfície.
+ */
+.lpx { --lp-pad: clamp(3rem, 7vw, 5.5rem); }
+.lpx section { position: relative; }
+.lpx-wrap { width: min(100% - 2 * var(--ra-gut), var(--ra-max)); margin-inline: auto; }
+.lpx h1, .lpx h2, .lpx h3 { font-family: var(--ra-sans); }
+
+/* ===== hero base ===== */
+.lpx-hero { padding-block: clamp(2.2rem, 5vw, 4rem); }
+.lpx-hero__grid { display: grid; gap: 2rem 3rem; align-items: center; }
+.lpx-hero .ra-cota { display: block; margin-bottom: 1rem; }
+.lpx-h1 { margin: 0; font: 700 clamp(2.3rem, 5.6vw, 4.6rem)/.98 var(--ra-sans); letter-spacing: -.04em; }
+.lpx-h1 span { display: block; }
+.lpx-h1 .lpx-geo { color: var(--ra-water); }
+.lpx-hero p.lpx-sub { margin: 1.3rem 0 0; font-size: clamp(1.05rem, 1.5vw, 1.2rem); max-width: 34rem; }
+@media (min-width: 62rem) { .lpx-hero__grid { grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); } }
+
+/* ===== seções genéricas ===== */
+.lpx-sec { padding-block: var(--lp-pad); }
+.lpx-sec--paper { background: var(--ra-paper); }
+.lpx-sec--concrete { background: var(--ra-concrete); }
+.lpx-sec--water { background: var(--ra-water-lt); }
+.lpx-sec--deep { background: var(--ra-deep); color: #EFEBE0; }
+.lpx-sec--ink { background: var(--ra-ink); color: #EFEBE0; }
+.lpx-h2 { margin: 0; font: 700 clamp(1.8rem, 3.4vw, 2.8rem)/1.04 var(--ra-sans); letter-spacing: -.035em; max-width: 20ch; }
+.lpx-two { display: grid; gap: 2rem 3.5rem; align-items: start; }
+@media (min-width: 62rem) { .lpx-two { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } .lpx-two--wide-r { grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); } }
+.lpx-prose p { margin: 1rem 0 0; max-width: 36rem; }
+.lpx-ticks { list-style: none; margin: 1.6rem 0 0; padding: 1rem 0 0; border-top: 2px solid currentColor; display: grid; gap: .6rem; }
+.lpx-ticks li { position: relative; padding-left: 1.7rem; font-weight: 600; }
+.lpx-ticks li::before { content: ""; position: absolute; left: 0; top: .5em; width: .9rem; height: .9rem; background: var(--ra-gold); border: 1.5px solid var(--ra-ink); }
+.lpx-sec--deep .lpx-ticks li::before, .lpx-sec--ink .lpx-ticks li::before { border-color: var(--ra-gold); }
+.lpx-icon { display: none; }
+
+/* galeria legada reaproveitada como caderno de fotos */
+.lpx .galeria-zoom-item { border-radius: 0 !important; border: 0 !important; aspect-ratio: 4 / 5 !important; position: relative; filter: grayscale(.45) sepia(.12) contrast(1.05); }
+.lpx .galeria-zoom-item:focus-visible { outline: 3px solid var(--ra-gold); outline-offset: 3px; }
+.lpx .galeria-zoom-item::after { content: ""; position: absolute; right: .5rem; bottom: .5rem; width: 1rem; height: 1rem; border-right: 2px solid var(--ra-gold); border-bottom: 2px solid var(--ra-gold); }
+.lpx .galeria-zoom__nota { color: inherit; opacity: .8; font-size: .8rem; }
+
+/* ===== itens (serviços / confiança) ===== */
+.lpx-items { display: grid; gap: 0; margin: 2rem 0 0; padding: 0; list-style: none; }
+.lpx-item h3 { margin: 0; font: 700 1.3rem/1.15 var(--ra-sans); letter-spacing: -.02em; }
+.lpx-item p { margin: .5rem 0 0; color: var(--ra-sub); max-width: 38rem; }
+.lpx-sec--deep .lpx-item p, .lpx-sec--ink .lpx-item p { color: rgba(239,235,224,.86); }
+/* spec (obra, corporativo) */
+.lpx-items--spec { border-top: 2px solid var(--ra-ink); }
+.lpx-items--spec .lpx-item { display: grid; gap: .3rem 2rem; padding: 1.3rem 0 1.3rem 1.3rem; border-bottom: 1px solid var(--ra-line); position: relative; }
+.lpx-items--spec .lpx-item::before { content: ""; position: absolute; left: 0; top: 1.4rem; bottom: 1.4rem; width: 6px; background: var(--ra-pvc); }
+.lpx-items--spec .lpx-item p { margin: 0; }
+@media (min-width: 48rem) { .lpx-items--spec .lpx-item { grid-template-columns: minmax(0, .75fr) minmax(0, 1.4fr); align-items: baseline; } }
+/* protocolo (diagnóstico) */
+.lpx-items--protocol { position: relative; counter-reset: p; }
+.lpx-items--protocol .lpx-item { position: relative; padding: 0 0 2rem 3rem; counter-increment: p; }
+.lpx-items--protocol .lpx-item::before { content: counter(p); position: absolute; left: 0; top: 0; width: 1.9rem; height: 1.9rem; display: grid; place-items: center; background: var(--ra-gold); color: var(--ra-ink); font: 700 .9rem/1 var(--ra-sans); border-radius: 50%; }
+.lpx-items--protocol .lpx-item::after { content: ""; position: absolute; left: .93rem; top: 2.1rem; bottom: .2rem; width: 2px; background: repeating-linear-gradient(to bottom, var(--ra-pvc) 0 8px, transparent 8px 13px); }
+.lpx-items--protocol .lpx-item:last-child::after { display: none; }
+@media (min-width: 62rem) {
+  .lpx-items--protocol { grid-template-columns: repeat(var(--n, 3), 1fr); gap: 2rem; }
+  .lpx-items--protocol .lpx-item { padding: 3rem 0 0; }
+  .lpx-items--protocol .lpx-item::after { left: 2.1rem; right: -2rem; top: .93rem; bottom: auto; width: auto; height: 2px; background: repeating-linear-gradient(to right, var(--ra-pvc) 0 8px, transparent 8px 13px); }
+}
+/* cartões (renovação) */
+.lpx-items--cards { gap: 1px; background: var(--ra-ink); border: 1.5px solid var(--ra-ink); }
+.lpx-items--cards .lpx-item { background: var(--ra-paper); padding: 1.5rem 1.3rem 1.7rem; border-top: 8px solid var(--c, var(--ra-water)); }
+.lpx-items--cards .lpx-item:nth-child(2) { --c: #C79B66; }
+.lpx-items--cards .lpx-item:nth-child(3) { --c: var(--ra-pvc); }
+@media (min-width: 48rem) { .lpx-items--cards { grid-template-columns: repeat(var(--n, 3), 1fr); } }
+/* linhas grandes (bem-estar) */
+.lpx-items--rows .lpx-item { padding: 1.8rem 0; border-bottom: 1px solid rgba(255,255,255,.25); }
+.lpx-items--rows .lpx-item h3 { font: 500 clamp(1.8rem, 3.5vw, 2.8rem)/1.05 var(--ra-serif); letter-spacing: -.01em; }
+/* tabela (corporativo) */
+.lpx-items--table { border: 1.5px solid var(--ra-ink); background: #fff; }
+.lpx-items--table .lpx-item { display: grid; padding: 1.2rem 1.3rem; border-bottom: 1px solid var(--ra-line); gap: .2rem 2rem; }
+.lpx-items--table .lpx-item:last-child { border-bottom: 0; }
+.lpx-items--table .lpx-item p { margin: 0; }
+@media (min-width: 48rem) { .lpx-items--table .lpx-item { grid-template-columns: minmax(0, .9fr) minmax(0, 1.5fr); } }
+
+/* confiança: duas colunas com filete PVC */
+.lpx-trust { display: grid; gap: 1.6rem 3rem; margin-top: 1.8rem; }
+.lpx-trust .lpx-item { border-top: 4px solid var(--ra-pvc); padding-top: 1rem; }
+@media (min-width: 48rem) { .lpx-trust { grid-template-columns: repeat(var(--n, 2), 1fr); } }
+
+/* FAQ */
+.lpx-faq { margin-top: 1.6rem; border-top: 2px solid var(--ra-ink); }
+.lpx-faq details { border-bottom: 1px solid var(--ra-line); }
+.lpx-faq summary { display: flex; justify-content: space-between; gap: 1rem; align-items: center; padding: 1.15rem 0; cursor: pointer; list-style: none; font: 700 1.08rem/1.3 var(--ra-sans); letter-spacing: -.01em; }
+.lpx-faq summary::-webkit-details-marker { display: none; }
+.lpx-faq summary span { flex: none; width: 1.8rem; height: 1.8rem; display: grid; place-items: center; border: 1.5px solid var(--ra-ink); font-weight: 500; transition: transform .15s, background .15s; }
+.lpx-faq details[open] summary span { transform: rotate(45deg); background: var(--ra-gold); }
+.lpx-faq summary:focus-visible { outline: 3px solid var(--ra-gold); outline-offset: 2px; box-shadow: 0 0 0 5px var(--ra-ink); }
+.lpx-faq p { margin: 0; padding: 0 3rem 1.3rem 0; color: var(--ra-sub); max-width: 42rem; }
+
+/* CTA */
+.lpx-cta .lpx-h2 { max-width: 22ch; color: #fff; }
+.lpx-cta .ra-actions { margin-top: 1.6rem; }
+
+/* pagamento */
+.lpx-pay { border: 2px dashed var(--ra-pvc); padding: 1.6rem 1.5rem; background: var(--ra-paper); margin-top: 1.4rem; max-width: 46rem; }
+.lpx-pay p { margin: 0 0 .7rem; }
+.lpx-pay small { color: var(--ra-sub); font-size: .85rem; }
+
+/* formulário */
+.lpx-form { background: var(--ra-concrete); padding-block: var(--lp-pad) calc(var(--lp-pad) + 4rem); }
+.lpx-form__head { max-width: 40rem; margin-bottom: 2rem; }
+.lpx-form__head p { margin: 1rem 0 0; color: var(--ra-sub); }
+.lpx-form__card { background: #fff; border: 2px solid var(--ra-ink); box-shadow: 8px 8px 0 var(--ra-ink); padding: clamp(1.2rem, 3vw, 2.4rem); max-width: 54rem; }
+.lpx-form .site-primitive-section { width: 100%; max-width: none; padding: 0; }
+
+/* ===== 1. OBRA ===== */
+.lpx--obra .lpx-hero { background: var(--ra-paper); padding-bottom: 0; }
+.lpx--obra .lpx-hero .ra-cota { color: var(--ra-pvc-dk); }
+.lpx--obra .lpx-hero__fig { background: var(--ra-deep); padding: 1rem; border-top: 3px solid var(--ra-gold); }
+.lpx--obra .lpx-hero__fig figcaption { margin-top: .6rem; color: rgba(233,228,214,.82); font-size: .8rem; }
+.lpx--obra .lpx-hero__wave { height: 14px; background: var(--ra-deep); margin-top: clamp(2.2rem, 5vw, 4rem); border-top: 3px solid var(--ra-gold); }
+
+/* ===== 2. DIAGNÓSTICO ===== */
+.lpx--diag .lpx-hero { background: var(--ra-deep); color: #EFEBE0; border-bottom: 3px solid var(--ra-gold); }
+.lpx--diag .lpx-hero .ra-cota { color: var(--ra-gold); }
+.lpx--diag .lpx-h1 .lpx-geo { color: #7FC3CF; }
+.lpx--diag .lpx-hero .ra-btn--gold { box-shadow: 4px 4px 0 rgba(217,183,70,.35); }
+
+/* ===== 3. RENOVAÇÃO ===== */
+.lpx--reno .lpx-hero { background: var(--ra-concrete); border-bottom: 3px solid var(--ra-gold); }
+.lpx--reno .lpx-hero .ra-cota { color: var(--ra-pvc-dk); }
+.lpx--reno .lpx-hero__stack { display: grid; gap: 1rem; }
+.lpx--reno .ra-frame__img { aspect-ratio: 16 / 9; }
+
+/* ===== 4. BEM-ESTAR (sauna / lazer) ===== */
+.lpx--bem { --ra-paper: #F5EFE6; --ra-concrete: #EADFCF; }
+.lpx--bem .lpx-hero { background: #261A12; color: #F3EADD; padding: 0; }
+.lpx--bem .lpx-hero__grid { gap: 0; align-items: stretch; }
+.lpx--bem .lpx-hero__text { padding: clamp(2.4rem, 6vw, 5rem) var(--ra-gut); }
+.lpx--bem .lpx-hero .ra-cota { color: #E0B26E; }
+.lpx--bem .lpx-h1 { font-family: var(--ra-serif); font-weight: 500; letter-spacing: -.02em; font-size: clamp(2.6rem, 6vw, 5.2rem); line-height: .95; }
+.lpx--bem .lpx-hero__photo { position: relative; min-height: 22rem; }
+.lpx--bem .lpx-hero__photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: sepia(.18) contrast(1.04) saturate(.9); }
+.lpx--bem .lpx-hero__photo .ra-frame__tag { top: auto; bottom: .8rem; right: .8rem; }
+@media (min-width: 62rem) {
+  .lpx--bem .lpx-hero__grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); }
+  .lpx--bem .lpx-hero__text { padding-left: max(var(--ra-gut), calc((100vw - var(--ra-max)) / 2)); align-self: center; }
+}
+.lpx--bem .lpx-ticks li::before { background: #C98E49; }
+.lpx--bem .lpx-sec--deep { background: #261A12; }
+.lpx--bem .lpx-items--rows .lpx-item p { color: rgba(243,234,221,.86); }
+
+/* ===== 5. CORPORATIVO ===== */
+.lpx--corp .lpx-hero { background: var(--ra-ink); color: #EFEBE0; border-bottom: 3px solid var(--ra-gold); }
+.lpx--corp .lpx-hero .ra-cota { color: var(--ra-gold); }
+.lpx-ficha { margin: 0; border: 1.5px solid rgba(239,235,224,.5); }
+.lpx-ficha caption { text-align: left; padding: .8rem 1rem; font: 600 .72rem/1 var(--ra-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--ra-gold); caption-side: top; }
+.lpx-ficha table { width: 100%; border-collapse: collapse; }
+.lpx-ficha th, .lpx-ficha td { text-align: left; padding: .85rem 1rem; border-top: 1px solid rgba(239,235,224,.3); font-size: .98rem; }
+.lpx-ficha th { font-weight: 700; width: 45%; }
+.lpx-ficha td { color: rgba(239,235,224,.85); font-family: var(--ra-mono); font-size: .8rem; letter-spacing: .04em; text-transform: uppercase; }
+
+@media (prefers-reduced-motion: reduce) { .lpx * { transition: none !important; } }
+
+.lpx-figcap { margin: .7rem 0 0; color: rgba(233,228,214,.85); font-size: .8rem; }
+.lpx-figcap .ra-cota { color: var(--ra-gold); margin-right: .5rem; }
+.lpx-hero__fig { margin: 0; }
+.lpx--obra .lpx-hero .lpx-figcap .ra-cota { color: var(--ra-gold); display: inline; }

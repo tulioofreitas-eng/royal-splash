@@ -6,120 +6,135 @@ import understanding from "../assets/metodo-process-entendimento.png";
 import scope from "../assets/metodo-process-escopo.png";
 import work from "../assets/metodo-process-obra-supervisionada.png";
 import delivery from "../assets/metodo-process-entrega.png";
-import "../styles/complete-experience.css";
 
 const steps = [
   {
     number: "01",
     phase: "Entendimento",
     heading: "Primeira conversa",
+    cota: "−0,60",
     items: [
       "O que o projeto envolve e qual é a condição atual.",
       "Contexto residencial, corporativo ou institucional.",
       "Escala, prazo e restrições já conhecidas.",
       "Questões específicas que precisam de atenção.",
     ],
+    out: "Sai daqui: um resumo do contexto, para os dois lados conferirem.",
     image: understanding,
-    alt: "Conversa de entendimento do projeto junto às plantas, com escuta e registro das necessidades",
+    alt: "Ilustração de conversa de entendimento do projeto junto às plantas",
   },
   {
     number: "02",
     phase: "Escopo",
     heading: "Clareza técnica",
+    cota: "−1,20",
     items: [
       "Definição técnica da solução, dos materiais e sistemas.",
       "Fases e cronograma compatíveis com o contexto.",
       "Responsabilidades e próximos passos claros.",
       "Pontos que ainda precisam ser resolvidos antes da obra.",
     ],
+    out: "Sai daqui: a proposta com escopo, materiais e condições de pagamento.",
     image: scope,
-    alt: "Definição técnica do escopo com planta, materiais, régua de medição e calculadora",
+    alt: "Ilustração de definição técnica do escopo com planta, materiais e régua",
   },
   {
     number: "03",
     phase: "Obra",
     heading: "Execução acompanhada",
+    cota: "−1,80",
     items: [
       "Acompanhamento das fases previstas.",
       "Comunicação sobre avanço e questões da execução.",
       "Atenção a materiais, procedimentos e integração.",
       "Alterações de escopo tratadas com clareza.",
     ],
+    out: "Sai daqui: a obra andando, com o que mudou dito em voz alta.",
     image: work,
-    alt: "Construção de piscina acompanhada por supervisor técnico de capacete e tablet",
+    alt: "Ilustração de construção de piscina acompanhada por supervisor técnico",
   },
   {
     number: "04",
     phase: "Entrega",
     heading: "Conclusão e apoio",
+    cota: "−2,40",
     items: [
       "Inspeção final e verificação de funcionamento.",
       "Orientações de uso e cuidados específicos.",
       "Entrega conforme o escopo acordado.",
       "Canal aberto para dúvidas após a conclusão.",
     ],
+    out: "Sai daqui: a piscina funcionando e você sabendo operá-la.",
     image: delivery,
-    alt: "Inspeção final de piscina concluída com checklist de entrega e orientação",
+    alt: "Ilustração de inspeção final de piscina concluída com checklist de entrega",
   },
 ];
 ---
 
-<SiteLayout title="Método Royal — Royal Splash" robots="noindex, nofollow" bodyClass="site-primitive-page experience-page" visualMode="brand">
+<SiteLayout title="Método Royal — Royal Splash" robots="noindex, nofollow" bodyClass="site-primitive-page ra-page" visualMode="brand">
   <SiteHeader slot="header" visualMode="brand" />
 
-  <section class="experience-entry" aria-labelledby="method-heading">
-    <p class="experience-kicker">Método Royal</p>
-    <h1 id="method-heading">Como a conversa se organiza em execução.</h1>
-    <p class="experience-lead">Quatro fases legíveis, do primeiro contato até a entrega.</p>
-  </section>
-
-  <section class="experience-section" aria-labelledby="process-heading">
-    <div class="experience-section__intro method-process-intro">
-      <h2 id="process-heading">Entendimento → Escopo → Obra → Entrega</h2>
+  <section class="ra-phero" aria-labelledby="method-heading">
+    <div class="ra-phero__in">
+      <p class="ra-cota">Método Royal <i>·</i> NA ±0,00</p>
+      <h1 id="method-heading" class="ra-h1">Como a conversa vira obra.</h1>
+      <p class="ra-lede">Quatro fases legíveis, do primeiro contato até a entrega. Cada uma termina em algo que você consegue conferir.</p>
     </div>
-
-    <ol class="method-depth">
-      {steps.map(({ number, phase, heading, items, image, alt }) => (
-        <li data-method-step={number}>
-          <div class="method-depth__copy">
-            <span>{number} / {phase}</span>
-            <h3>{heading}</h3>
-            <ul>{items.map((item) => <li>{item}</li>)}</ul>
-          </div>
-          <Image src={image} widths={[480, 740]} sizes="(min-width: 48rem) 50vw, 100vw" alt={alt} loading={number === "01" ? "eager" : "lazy"} decoding="async" data-image-provenance="generated-illustrative" />
-        </li>
-      ))}
-    </ol>
   </section>
 
-  <section class="experience-conversion" aria-labelledby="method-conversion">
-    <p class="experience-kicker">Primeira conversa</p>
-    <h2 id="method-conversion">Traga o contexto. A conversa organiza o próximo passo.</h2>
-    <div class="experience-links">
-      <a class="site-primitive-action site-primitive-action--primary" href="https://wa.me/5521982590643" target="_blank" rel="noopener noreferrer">Conversar no WhatsApp</a>
-      <a class="site-primitive-action site-primitive-action--tertiary" href="/inicie-seu-projeto">Iniciar projeto</a>
+  <section class="ra-sec ra-sec--paper" aria-labelledby="process-heading">
+    <div class="ra-sec__in">
+      <div class="ra-rail"><span class="ra-rail__tick"></span><span class="ra-cota">Descida em 4 fases</span></div>
+      <div>
+        <h2 id="process-heading" class="ra-h2">Entendimento, escopo, obra, entrega.</h2>
+        <ol class="ra-method">
+          {steps.map(({ number, phase, heading, items, out, image, alt, cota }) => (
+            <li data-method-step={number}>
+              <div class="ra-method__copy">
+                <span class="ra-cota">{cota} · {phase}</span>
+                <h3>{heading}</h3>
+                <ul>{items.map((item) => <li>{item}</li>)}</ul>
+                <p class="ra-method__out">{out}</p>
+              </div>
+              <figure class="ra-frame">
+                <div class="ra-frame__img">
+                  <Image src={image} widths={[480, 740]} sizes="(min-width: 48rem) 36vw, 100vw" alt={alt} loading={number === "01" ? "eager" : "lazy"} decoding="async" data-image-provenance="generated-illustrative" />
+                  <span class="ra-frame__tag">Ilustração</span>
+                </div>
+              </figure>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="ra-sec ra-sec--ink ra-final" aria-labelledby="method-conversion">
+    <div class="ra-sec__in">
+      <div class="ra-rail"><span class="ra-rail__tick"></span><span class="ra-cota">−3,00 · primeira conversa</span></div>
+      <div>
+        <h2 id="method-conversion" class="ra-h2">Traga o contexto. A conversa organiza o próximo passo.</h2>
+        <div class="ra-actions">
+          <a class="ra-btn ra-btn--gold" href="https://wa.me/5521982590643" target="_blank" rel="noopener noreferrer">Conversar no WhatsApp</a>
+          <a class="ra-btn ra-btn--line" href="/inicie-seu-projeto">Iniciar projeto</a>
+        </div>
+      </div>
     </div>
   </section>
 </SiteLayout>
 
 <style>
-  .method-process-intro { display: block; }
-  .method-process-intro h2 { max-width: none; text-wrap: balance; }
-  .method-depth { margin: 0; padding: 0; list-style: none; }
-  .method-depth > li { display: grid; gap: 1.5rem; padding: clamp(2rem, 5vw, 4rem) 0; border-top: 1px solid var(--site-color-divider); }
-  .method-depth__copy > span { color: #6f5500; font: 600 0.75rem var(--site-font-ui); letter-spacing: 0.08em; }
-  .method-depth h3 { margin: 0.6rem 0 1.2rem; font: 500 clamp(2rem, 4vw, 3.5rem) / 1 var(--site-font-display); }
-  .method-depth ul { padding-left: 1.2rem; color: var(--site-color-text-secondary); }
-  .method-depth ul li { margin: 0.6rem 0; }
-  .method-depth img { display: block; width: 100%; height: auto; object-fit: contain; }
-
-  @media (min-width: 48rem) {
-    .method-depth > li { grid-template-columns: 1fr 1fr; align-items: center; }
-    .method-depth > li:nth-child(even) img { grid-column: 1; grid-row: 1; }
-    .method-depth > li:nth-child(even) .method-depth__copy { grid-column: 2; }
-  }
-
-  @media (min-width: 64rem) {
-    .method-process-intro h2 { font-size: clamp(3rem, 4.25vw, 3.8rem); white-space: nowrap; }
+  .ra-method { list-style: none; margin: 2.4rem 0 0; padding: 0; display: grid; gap: 0; border-top: 2px solid var(--ra-ink, #12171C); }
+  .ra-method > li { display: grid; gap: 1.4rem 3rem; padding: 2rem 0 2.4rem; border-bottom: 1px solid var(--ra-line, #B8B4AA); }
+  .ra-method__copy .ra-cota { color: var(--ra-pvc-dk, #6B4424); }
+  .ra-method__copy h3 { margin: .5rem 0 1rem; font: 700 clamp(1.7rem, 3vw, 2.4rem)/1.05 var(--ra-sans); letter-spacing: -.03em; }
+  .ra-method__copy ul { margin: 0; padding: 0; list-style: none; display: grid; gap: .55rem; }
+  .ra-method__copy ul li { position: relative; padding-left: 1.4rem; }
+  .ra-method__copy ul li::before { content: ""; position: absolute; left: 0; top: .72em; width: .7rem; height: 2px; background: var(--ra-pvc, #8A5A33); }
+  .ra-method__out { margin: 1.3rem 0 0; padding: .8rem 1rem; border-left: 4px solid var(--ra-gold, #D9B746); background: var(--ra-concrete, #E7E4DD); font-weight: 600; }
+  .ra-method .ra-frame__img { aspect-ratio: 4 / 3; }
+  @media (min-width: 62rem) {
+    .ra-method > li { grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); align-items: center; }
+    .ra-method > li:nth-child(even) .ra-frame { order: -1; }
   }
 </style>

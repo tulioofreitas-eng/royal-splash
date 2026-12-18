@@ -7,125 +7,81 @@ import LPHeader from '../../components/LPHeader.astro';
 import LPFooter from '../../components/LPFooter.astro';
 import BotaoWhatsapp from '../../components/BotaoWhatsapp.astro';
 import CorporativoWhatsAppForm from '../../components/lp/CorporativoWhatsAppForm.astro';
-import Icon from '../../components/Icon.astro';
 import { Image } from 'astro:assets';
+import GaleriaZoom from '../../components/GaleriaZoom.astro';
 import corpOlimpica from '../../assets/corp-olimpica.jpg';
 import corpHotel from '../../assets/corp-hotel.jpg';
 import corpManutencao from '../../assets/corp-manutencao.jpg';
-// P0 curation: corp-revestimento.jpg retired (implausible bare-hand diver).
 import corpRevestimento from '../../assets/corp-piscina-condominio-ilustrativa.jpg';
-import GaleriaZoom from '../../components/GaleriaZoom.astro';
+// P0 curation: corp-revestimento.jpg retired (implausible bare-hand diver).
 ---
 
 <LandingLayout title="Soluções Corporativas em Piscinas — Royal Splash" description="Piscinas olímpicas, áreas de lazer para hotéis e manutenção expressa. Soluções para hotéis, resorts, clubes e academias." robots="noindex, nofollow" visualMode="brand" bodyClass="site-brand-lp-corporativo site-primitive-page">
   <GTMHead slot="head" />
   <link slot="head" rel="icon" type="image/x-icon" href="/favicon.ico" />
   <GTMBody slot="body-start" />
-  <LPHeader slot="header" visualMode="brand" />
+  <LPHeader slot="header" visualMode="brand" ctaHref="#orcamento" />
 
-  <section class="corporativo-hero site-primitive-surface--dark">
-    <Image src={corpHotel} alt="Áreas de lazer corporativas" widths={[390, 640, 768, 1024, 1280, 1536, 1792, 2400]} sizes="100vw" priority class="corporativo-hero__image" />
-    <div class="corporativo-hero__veil"></div>
-    <div class="corporativo-hero__content">
-      <h1 class="site-primitive-page-title">Soluções Corporativas</h1>
-      <p class="site-primitive-body">Piscinas, spas e áreas de lazer de alto padrão para hotéis, resorts, clubes e academias.</p>
-      <div class="site-primitive-actions">
-        <a href="#orcamento" class="site-primitive-action site-primitive-action--primary">Falar com um especialista</a>
+
+  <div class="lpx lpx--corp">
+
+  <section class="lpx-hero lpx-hero--corp">
+    <div class="lpx-wrap lpx-hero__grid">
+      <div class="lpx-hero__text">
+        <span class="ra-cota">Corporativo e institucional</span>
+        <h1 class="lpx-h1"><span>Soluções Corporativas</span></h1>
+        <p class="lpx-sub">Piscinas, spas e áreas de lazer de alto padrão para hotéis, resorts, clubes e academias.</p>
+        <div class="ra-actions"><a href="#orcamento" class="ra-btn ra-btn--gold">Falar com um especialista</a></div>
       </div>
+      <figure class="lpx-ficha">
+        <table>
+          <caption>Contextos de uso atendidos</caption>
+          <tbody>
+            <tr><th scope="row">Hotéis e resorts</th><td>Áreas de lazer</td></tr>
+            <tr><th scope="row">Clubes e academias</th><td>Recreativas e esportivas</td></tr>
+            <tr><th scope="row">Escolas de natação</th><td>Olímpicas e semiolímpicas</td></tr>
+            <tr><th scope="row">Condomínios</th><td>Manutenção e intervenção</td></tr>
+          </tbody>
+        </table>
+      </figure>
     </div>
   </section>
 
-  <!-- Editorial Block + Services + Gallery -->
-  <section class="corporativo-narrative site-primitive-surface--light site-primitive-datum-bottom">
-    <div class="site-primitive-section site-primitive-section--entry corporativo-narrative__layout">
-      <div class="corporativo-narrative__copy">
-        <h2 class="site-primitive-display">Estrutura e tecnologia para demandas empresariais</h2>
-        <div class="site-primitive-reading">
-          <p class="site-primitive-body site-primitive-supporting">A Royal Splash atende hotéis, clubes, resorts, escolas de natação e condomínios que exigem execução impecável, cumprimento rigoroso de cronograma e respeito às normas técnicas de segurança e acessibilidade.</p>
-        </div>
-        
-        <ul class="corporativo-narrative__scope">
-          <li><Icon name="check" class="corporativo-narrative__icon" /> Projetos com padrão internacional</li>
-          <li><Icon name="check" class="corporativo-narrative__icon" /> Adequação a normas de acessibilidade</li>
-        </ul>
-      </div>
-      
-      <div class="corporativo-gallery">
-        <GaleriaZoom imagens={[
+  <section class="lpx-sec lpx-sec--paper">
+    <div class="lpx-wrap lpx-two lpx-two--wide-r"><div class="lpx-prose"><h2 class="lpx-h2">Estrutura e tecnologia para demandas empresariais</h2><p>A Royal Splash atende hotéis, clubes, resorts, escolas de natação e condomínios que exigem execução impecável, cumprimento rigoroso de cronograma e respeito às normas técnicas de segurança e acessibilidade.</p><ul class="lpx-ticks"><li>Projetos com padrão internacional</li><li>Adequação a normas de acessibilidade</li></ul></div><div class="lpx-gal"><GaleriaZoom imagens={[
           { src: corpOlimpica, alt: 'Piscinas Olímpicas e Complexos Aquáticos' },
           { src: corpHotel, alt: 'Áreas de Lazer para Hotéis e Resorts' },
           { src: corpRevestimento, alt: 'Ilustração de manutenção de rejunte em piscina de condomínio' },
           { src: corpManutencao, alt: 'Manutenção Expressa' },
-        ]} />
-      </div>
+        ]} /></div></div>
+  </section>
+
+  <section class="lpx-sec lpx-sec--concrete">
+    <div class="lpx-wrap">
+      <h2 class="lpx-h2">Nossos Serviços</h2>
+      <ul class="lpx-items lpx-items--table" style="--n:4">
+        <li class="lpx-item"><h3>Piscinas Olímpicas e Complexos Aquáticos</h3><p>Projetamos e executamos piscinas semiolímpicas, olímpicas e recreativas para clubes, escolas, academias e centros esportivos.</p></li>
+        <li class="lpx-item"><h3>Áreas de Lazer para Hotéis e Resorts</h3><p>Transformamos ambientes externos em diferenciais de experiência: piscinas, spas e saunas com paisagismo integrado.</p></li>
+        <li class="lpx-item"><h3>Substituição Submersa de Revestimentos</h3><p>Troca de azulejos e revestimentos com a piscina cheia, evitando esvaziamento e minimizando a interrupção da operação.</p></li>
+        <li class="lpx-item"><h3>Manutenção Expressa</h3><p>Recuperação emergencial da água com técnicas avançadas para estabelecimentos que não podem parar a operação.</p></li>
+        </ul>
     </div>
   </section>
 
-  <!-- Nossos Serviços -->
-  <section class="corporativo-services site-primitive-surface--muted site-primitive-datum-both">
-    <div class="site-primitive-section">
-      <h2 class="site-primitive-section-title">Nossos Serviços</h2>
-      <div class="corporativo-services__list">
-        <article class="corporativo-service">
-          <Icon name="droplet" class="corporativo-service__icon" />
-          <div>
-            <h3 class="site-primitive-subtitle">Piscinas Olímpicas e Complexos Aquáticos</h3>
-            <p class="site-primitive-body site-primitive-supporting">Projetamos e executamos piscinas semiolímpicas, olímpicas e recreativas para clubes, escolas, academias e centros esportivos.</p>
-          </div>
-        </article>
-        <article class="corporativo-service">
-          <Icon name="sun" class="corporativo-service__icon" />
-          <div>
-            <h3 class="site-primitive-subtitle">Áreas de Lazer para Hotéis e Resorts</h3>
-            <p class="site-primitive-body site-primitive-supporting">Transformamos ambientes externos em diferenciais de experiência: piscinas, spas e saunas com paisagismo integrado.</p>
-          </div>
-        </article>
-        <article class="corporativo-service">
-          <Icon name="wrench" class="corporativo-service__icon" />
-          <div>
-            <h3 class="site-primitive-subtitle">Substituição Submersa de Revestimentos</h3>
-            <p class="site-primitive-body site-primitive-supporting">Troca de azulejos e revestimentos com a piscina cheia, evitando esvaziamento e minimizando a interrupção da operação.</p>
-          </div>
-        </article>
-        <article class="corporativo-service">
-          <Icon name="clock" class="corporativo-service__icon" />
-          <div>
-            <h3 class="site-primitive-subtitle">Manutenção Expressa</h3>
-            <p class="site-primitive-body site-primitive-supporting">Recuperação emergencial da água com técnicas avançadas para estabelecimentos que não podem parar a operação.</p>
-          </div>
-        </article>
-      </div>
+  <section class="lpx-sec lpx-sec--paper">
+    <div class="lpx-wrap">
+      <h2 class="lpx-h2">Por que empresas confiam na Royal Splash?</h2>
+      <ul class="lpx-items lpx-trust" style="--n:2">
+      <li class="lpx-item"><h3>Conversa direta com a equipe</h3><p>Consultoria exclusiva do projeto à entrega.</p></li>
+      <li class="lpx-item"><h3>Padrão Internacional</h3><p>Acabamento e tecnologia à altura da sua marca.</p></li>
+      </ul>
     </div>
   </section>
 
-  <!-- Por que a Royal Splash? -->
-  <section class="corporativo-trust site-primitive-surface--light site-primitive-datum-bottom">
-    <div class="site-primitive-section">
-      <h2 class="site-primitive-section-title">Por que empresas confiam na Royal Splash?</h2>
-      <div class="corporativo-trust__list">
-        <article class="corporativo-trust__entry">
-          <Icon name="users" class="corporativo-trust__icon" />
-          <div>
-            <h3 class="site-primitive-subtitle font-semibold mb-1">Atendimento Dedicado</h3>
-            <p class="site-primitive-body site-primitive-supporting">Consultoria exclusiva do projeto à entrega.</p>
-          </div>
-        </article>
-        <article class="corporativo-trust__entry">
-          <Icon name="cpu" class="corporativo-trust__icon" />
-          <div>
-            <h3 class="site-primitive-subtitle font-semibold mb-1">Padrão Internacional</h3>
-            <p class="site-primitive-body site-primitive-supporting">Acabamento e tecnologia à altura da sua marca.</p>
-          </div>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <!-- FAQ -->
-  <section class="corporativo-faq site-primitive-surface--muted site-primitive-datum-bottom">
-    <div class="site-primitive-section corporativo-faq__layout">
-      <h2 class="site-primitive-display">Perguntas frequentes</h2>
-      <div class="corporativo-faq__list">
+  <section class="lpx-sec lpx-sec--concrete">
+    <div class="lpx-wrap lpx-two">
+      <h2 class="lpx-h2">Perguntas frequentes</h2>
+      <div class="lpx-faq">
         {[
           { pergunta: 'A Royal Splash atende projetos corporativos de que tipo?', resposta: 'A Royal Splash atende hotéis, clubes, resorts, escolas de natação e condomínios.' },
           { pergunta: 'Vocês executam piscinas olímpicas e semiolímpicas?', resposta: 'Sim. Projetamos e executamos piscinas semiolímpicas, olímpicas e recreativas para academias e centros esportivos.' },
@@ -133,109 +89,33 @@ import GaleriaZoom from '../../components/GaleriaZoom.astro';
           { pergunta: 'O atendimento é exclusivo para o projeto?', resposta: 'Sim. Oferecemos consultoria exclusiva do projeto à entrega, com atendimento dedicado.' },
           { pergunta: 'É possível trocar azulejos ou revestimentos sem esvaziar a piscina?', resposta: 'Sim. Nossa equipe realiza a substituição submersa de revestimentos com a piscina cheia, evitando o esvaziamento desnecessário e preservando a operação do ambiente.' },
         ].map((item) => (
-          <details class="corporativo-faq__item">
-            <summary class="site-primitive-subtitle">
-              {item.pergunta}
-              <span aria-hidden="true">+</span>
-            </summary>
-            <p class="site-primitive-body site-primitive-supporting">{item.resposta}</p>
+          <details>
+            <summary>{item.pergunta}<span aria-hidden="true">+</span></summary>
+            <p>{item.resposta}</p>
           </details>
         ))}
       </div>
     </div>
   </section>
 
-  <!-- Dark CTA -->
-  <section class="corporativo-cta site-primitive-surface--dark">
-    <div class="site-primitive-section">
-      <h2 class="site-primitive-display">Vamos elevar o padrão do seu negócio?</h2>
-      <p class="site-primitive-body site-primitive-supporting">Invista em estrutura e tecnologia corporativa com a Royal Splash.</p>
-      <div class="site-primitive-actions">
-        <a href="#orcamento" class="site-primitive-action site-primitive-action--primary">Falar com nossa equipe</a>
+  <section class="lpx-sec lpx-sec--ink lpx-cta">
+    <div class="lpx-wrap">
+      <h2 class="lpx-h2">Vamos elevar o padrão do seu negócio?</h2>
+      <div class="ra-actions"><a href="#orcamento" class="ra-btn ra-btn--gold">Falar com nossa equipe</a></div>
+    </div>
+  </section>
+
+  <section id="orcamento" class="lpx-form">
+    <div class="lpx-wrap">
+      <div class="lpx-form__head"><h2 class="lpx-h2">Solicite seu Orçamento</h2><p>Compartilhe o contexto que já souber e abra uma conversa estruturada com a equipe Royal Splash pelo WhatsApp.</p></div>
+      <div class="lpx-form__card">
+        <CorporativoWhatsAppForm />
       </div>
     </div>
   </section>
 
-  <!-- Formulário -->
-  <section id="orcamento" class="site-primitive-section corporativo-form">
-    <div class="site-primitive-reading corporativo-form__heading">
-      <h2 class="site-primitive-section-title">Solicite seu Orçamento</h2>
-      <p class="site-primitive-body site-primitive-supporting">Compartilhe o contexto que já souber e abra uma conversa estruturada com a equipe Royal Splash pelo WhatsApp.</p>
-    </div>
-    <CorporativoWhatsAppForm />
-  </section>
+  </div>
 
   <LPFooter slot="footer" visualMode="brand" />
   <BotaoWhatsapp slot="body-end" />
 </LandingLayout>
-
-<style>
-  .corporativo-narrative__layout { display: grid; grid-template-columns: minmax(18rem, 0.85fr) minmax(0, 1.15fr); gap: var(--site-space-8); align-items: center; }
-  .corporativo-narrative h2, .corporativo-narrative p { margin-block-start: 0; }
-  .corporativo-narrative .site-primitive-reading { margin-block-start: var(--site-space-6); }
-  .corporativo-narrative__scope { display: grid; gap: var(--site-space-3); margin: var(--site-space-7) 0 0; padding: var(--site-space-6) 0 0; border-block-start: 1px solid var(--site-color-divider); list-style: none; }
-  .corporativo-narrative__scope li { display: flex; gap: var(--site-space-3); align-items: center; }
-  :global(.corporativo-narrative__icon) { width: 1.25rem; height: 1.25rem; flex: none; color: var(--site-color-text-primary); }
-  .corporativo-gallery { min-width: 0; }
-
-  .corporativo-hero { position: relative; display: grid; min-height: max(40rem, 85svh); isolation: isolate; overflow: hidden; }
-  .corporativo-hero__image, .corporativo-hero__veil { position: absolute; inset: 0; width: 100%; height: 100%; }
-  .corporativo-hero__image { z-index: -2; object-fit: cover; object-position: center 58%; }
-  .corporativo-hero__veil { z-index: -1; background: color-mix(in srgb, var(--site-color-surface-dark) 74%, transparent); }
-  .corporativo-hero__content { align-self: end; width: min(calc(100% - (2 * var(--site-layout-gutter))), var(--site-layout-content-max)); margin-inline: auto; padding-block: var(--site-space-8); }
-  .corporativo-hero h1 { max-width: 15ch; margin: 0; }
-  .corporativo-hero p { max-width: 38rem; margin: var(--site-space-5) 0 0; color: var(--site-color-text-on-dark); }
-  
-  .corporativo-services h2, .corporativo-services h3, .corporativo-trust h2, .corporativo-trust h3, .corporativo-faq h2, .corporativo-form h2 { margin-block-start: 0; }
-  .corporativo-services h2, .corporativo-trust h2 { margin-block-end: var(--site-space-6); }
-  .corporativo-services .site-primitive-supporting { color: var(--site-color-text-primary); }
-  .corporativo-services__list { max-width: var(--site-layout-reading-max); border-block: 1px solid var(--site-color-divider); }
-  .corporativo-service { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--site-space-4); padding-block: var(--site-space-6); }
-  .corporativo-service + .corporativo-service { border-block-start: 1px solid var(--site-color-divider); }
-  :global(.corporativo-service__icon), :global(.corporativo-trust__icon) { width: 1.5rem; height: 1.5rem; flex: none; color: var(--site-color-text-primary); }
-  .corporativo-service p, .corporativo-trust p, .corporativo-form p { margin-block-end: 0; }
-  .corporativo-form { padding-block-end: calc(var(--site-space-8) + 4.5rem); }
-  .corporativo-form__heading { margin: 0 auto var(--site-space-7); text-align: center; }
-  
-  .corporativo-trust__list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 60rem; }
-  .corporativo-trust__entry { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--site-space-4); padding-block: var(--site-space-5); border-block-start: 1px solid var(--site-color-divider); }
-  .corporativo-trust__entry + .corporativo-trust__entry { margin-inline-start: var(--site-space-7); }
-  
-  .corporativo-faq__layout { display: grid; grid-template-columns: minmax(14rem, 0.7fr) minmax(0, 1.3fr); align-items: center; gap: var(--site-space-8); }
-  .corporativo-faq h2 { max-width: 12ch; margin-block-end: 0; }
-  .corporativo-faq__list { border-block-start: 1px solid var(--site-color-divider); }
-  .corporativo-faq__item { border-block-end: 1px solid var(--site-color-divider); }
-  .corporativo-faq__item summary { display: flex; justify-content: space-between; gap: var(--site-space-4); padding-block: var(--site-space-5); cursor: pointer; list-style: none; }
-  .corporativo-faq__item summary::-webkit-details-marker { display: none; }
-  .corporativo-faq__item summary span { color: var(--site-color-text-primary); transition: transform 160ms ease; }
-  .corporativo-faq__item[open] summary span { transform: rotate(45deg); }
-  .corporativo-faq__item p { margin: 0; padding: 0 0 var(--site-space-5); }
-  
-  .corporativo-cta .site-primitive-section { display: flex; flex-direction: column; align-items: flex-start; text-align: left; }
-  .corporativo-cta h2 { max-width: 28ch; margin: 0; }
-  .corporativo-cta p { margin-block-start: var(--site-space-5); margin-block-end: 0; }
-  .corporativo-cta .site-primitive-actions { margin-block-start: var(--site-space-7); align-self: flex-start; }
-  
-  
-  
-  @media (max-width: 52rem) {
-    .corporativo-narrative__layout { grid-template-columns: 1fr; gap: var(--site-space-7); }
-    .corporativo-gallery { width: 100%; margin-inline: auto; }
-    .corporativo-trust__list, .corporativo-faq__layout { grid-template-columns: 1fr; }
-    .corporativo-faq__layout { align-items: stretch; gap: var(--site-space-5); }
-    .corporativo-faq h2 { max-width: none; }
-    .corporativo-trust__entry + .corporativo-trust__entry { margin-inline-start: 0; }
-    .corporativo-cta .site-primitive-section { align-items: center; text-align: center; }
-    .corporativo-cta .site-primitive-actions { align-self: center; }
-  }
-  @media (max-width: 30rem) {
-    .corporativo-hero { min-height: calc(100svh + 2rem); }
-    .corporativo-hero__content { align-self: center; padding-block: var(--site-space-7); }
-    .corporativo-form { padding-block-end: calc(var(--site-space-7) + 5rem); }
-  }
-
-  .corporativo-form__heading {
-    margin: 0 auto var(--site-space-7) !important;
-    text-align: center !important;
-  }
-</style>

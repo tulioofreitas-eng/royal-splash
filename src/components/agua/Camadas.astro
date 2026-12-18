@@ -1,0 +1,23 @@
+---
+/* Pilha de camadas de intervenção: estado atual → preparo → novo acabamento. Gráfico, sem foto. */
+interface Props { rows: Array<[string, string]>; }
+const { rows } = Astro.props;
+const fills = ["#8F8B82", "#C79B66", "#3E93A5"];
+---
+<figure class="cam" aria-label="Camadas da intervenção">
+  {rows.map(([t, d], i) => (
+    <div class="cam__row" style={`--c:${fills[i] ?? "#3E93A5"}`}>
+      <span class="cam__bar" aria-hidden="true"></span>
+      <div><b>{t}</b><span>{d}</span></div>
+    </div>
+  ))}
+</figure>
+<style>
+  .cam { margin: 0; display: grid; gap: 0; border: 1.5px solid var(--ra-ink, #12171C); background: var(--ra-paper, #FAF9F6); }
+  .cam__row { display: grid; grid-template-columns: 1.2rem 1fr; border-bottom: 1.5px solid var(--ra-ink, #12171C); }
+  .cam__row:last-child { border-bottom: 0; }
+  .cam__bar { background: var(--c); background-image: repeating-linear-gradient(135deg, rgba(0,0,0,.18) 0 2px, transparent 2px 7px); }
+  .cam__row > div { padding: 1.1rem 1.2rem; display: grid; gap: .15rem; }
+  .cam__row b { font: 700 1.1rem/1.2 var(--ra-sans, sans-serif); letter-spacing: -.01em; }
+  .cam__row span { color: var(--ra-sub, #4F4B44); font-size: .92rem; }
+</style>

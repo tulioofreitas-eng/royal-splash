@@ -1,8 +1,10 @@
 ---
 import '../styles/global.css';
-import Header from '../components/Header.astro';
-import Footer from '../components/Footer.astro';
-import BotaoWhatsapp from '../components/BotaoWhatsapp.astro';
+import '../styles/site-system.css';
+import '../styles/royal-agua.css';
+import SiteHeader from '../components/site/SiteHeader.astro';
+import SiteFooter from '../components/site/SiteFooter.astro';
+import PersistentWhatsApp from '../components/site/PersistentWhatsApp.astro';
 import { getCurrentSeoRobots } from '../seo/runtime.ts';
 import { getRoyalCanonicalUrl } from '../seo/royal-policy.ts';
 
@@ -22,28 +24,31 @@ const robots = getCurrentSeoRobots("noindex");
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
 <link rel="manifest" href="/site.webmanifest" />
   </head>
-  <body class="bg-marca text-white pt-20">
-    <Header />
+  <body class="ra-skin site-primitive-page" data-template-family="site" data-site-visual="brand">
+    <SiteHeader visualMode="brand" />
     <main id="main-content" tabindex="-1">
-
-    <section class="min-h-[70vh] flex items-center justify-center px-6 text-center">
-      <div class="max-w-xl">
-        <span class="text-6xl mb-6 block">✓</span>
-        <h1 class="text-3xl md:text-5xl font-semibold mb-4">Recebemos sua solicitação!</h1>
-        <p class="text-lg text-slate-400 mb-8">
-          Obrigado pelo contato. Nossa equipe vai analisar os detalhes do seu projeto e retornar em breve pelo telefone ou e-mail informado.
-        </p>
-        <a href="https://wa.me/5521982590643" target="_blank" class="inline-block bg-piscina hover:opacity-90 text-white font-medium px-8 py-4 rounded-full transition-opacity mb-4">
-          Falar agora pelo WhatsApp
-        </a>
-        <br />
-        <a href="/" class="text-piscina hover:opacity-80 font-medium">← Voltar para o site</a>
-      </div>
-    </section>
-
+      <section class="ra-phero ra-thanks" aria-labelledby="thanks-heading">
+        <div class="ra-phero__in">
+          <p class="ra-cota">Solicitação recebida <i>·</i> NA ±0,00</p>
+          <h1 id="thanks-heading" class="ra-h1">Recebemos sua solicitação.</h1>
+          <p class="ra-lede">Nossa equipe vai analisar os detalhes do seu projeto e retornar em breve pelo telefone ou e-mail informado.</p>
+        </div>
+      </section>
+      <section class="ra-sec ra-sec--abyss ra-final" aria-labelledby="thanks-next">
+        <div class="ra-sec__in">
+          <div class="ra-rail"><span class="ra-rail__tick"></span><span class="ra-cota">−0,60 · enquanto isso</span></div>
+          <div>
+            <h2 id="thanks-next" class="ra-h2">Se preferir, fale agora.</h2>
+            <div class="ra-actions">
+              <a class="ra-btn ra-btn--gold" href="https://wa.me/5521982590643" target="_blank" rel="noopener noreferrer">Falar agora pelo WhatsApp</a>
+              <a class="ra-btn ra-btn--line" href="/">Voltar para o site</a>
+            </div>
+          </div>
+        </div>
+      </section>
     </main>
-    <Footer />
-    <BotaoWhatsapp />
+    <SiteFooter />
+    <aside aria-label="Contato rápido por WhatsApp"><PersistentWhatsApp /></aside>
 
     <script>
       const params = new URLSearchParams(window.location.search);

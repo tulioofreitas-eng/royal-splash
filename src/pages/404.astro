@@ -12,35 +12,35 @@ import SiteLayout from "../layouts/SiteLayout.astro";
   <SiteHeader slot="header" visualMode="brand" />
 
   <section
-    class="not-found site-primitive-section site-primitive-section--entry"
+    class="not-found ra-notfound"
     aria-labelledby="not-found-heading"
     data-not-found-surface
   >
-    <p class="not-found__eyebrow site-primitive-eyebrow site-primitive-supporting">
-      Erro 404
+    <p class="not-found__eyebrow ra-cota">
+      Erro 404 · cota inexistente
     </p>
 
     <h1
       id="not-found-heading"
-      class="site-primitive-page-title site-primitive-reading"
+      class="ra-h1"
     >
       Página não encontrada
     </h1>
 
-    <p class="site-primitive-body site-primitive-supporting site-primitive-reading">
+    <p class="ra-lede">
       A página solicitada não está disponível.
     </p>
 
-    <div class="site-primitive-actions">
+    <div class="ra-actions">
       <a
-        class="site-primitive-action site-primitive-action--primary"
+        class="ra-btn ra-btn--gold"
         href="/"
       >
         Voltar ao início
       </a>
 
       <a
-        class="site-primitive-action site-primitive-action--tertiary"
+        class="ra-btn ra-btn--line"
         href="/servicos"
       >
         Conhecer serviços
@@ -54,11 +54,7 @@ import SiteLayout from "../layouts/SiteLayout.astro";
     margin-block: 0 var(--site-space-4);
   }
 
-  .not-found .site-primitive-page-title {
-    margin-block: 0 var(--site-space-5);
-  }
-
-  .not-found > p:last-of-type {
-    margin-block: 0;
-  }
+  .ra-notfound { width: min(100% - 2 * var(--ra-gut, 1rem), 60rem); margin: 0 auto; padding-block: clamp(4rem, 12vw, 9rem); }
+  .ra-notfound .ra-h1 { margin-block: 0 1.2rem; }
+  .not-found__eyebrow { color: var(--ra-pvc-dk, #6B4424); }
 </style>

@@ -2,64 +2,168 @@
 import { Image } from "astro:assets";
 import SiteHeader from "./SiteHeader.astro";
 import SiteLayout from "../../layouts/SiteLayout.astro";
-import residentialMedia from "../../assets/lazer-geral.jpg";
-// residential-process-understanding.png retired (P0 curation): staged four-person meeting.
-import residentialUnderstanding from "../../assets/metodo-process-entendimento.png";
-import residentialScope from "../../assets/residential-process-scope.png";
+// Imagens geradas (IPTC trainedAlgorithmicMedia): ilustração de etapa, nunca prova de obra executada.
 import residentialWork from "../../assets/residential-process-work.png";
-import residentialDelivery from "../../assets/residential-process-delivery.png";
-import corporateMedia from "../../assets/corp-hotel.jpg";
+import residentialRemoval from "../../assets/reforma-remocao.jpg";
+import waterproof from "../../assets/processo-impermeabilizacao.jpg";
 import corporateScale from "../../assets/corp-olimpica.jpg";
 import corporateIntervention from "../../assets/corp-manutencao.jpg";
-// corp-revestimento.jpg retired (P0 curation): implausible diver handling tile bare-handed.
-import corporateFinish from "../../assets/processo-impermeabilizacao.jpg";
-import "../../styles/complete-experience.css";
+
 type SegmentContext = "residencial" | "corporativo_institucional";
 interface Props { context: SegmentContext; title?: string; intro?: string }
 const { context } = Astro.props;
 const residential = context === "residencial";
 const label = residential ? "Residencial" : "Corporativo / Institucional";
-const specialties = residential ? [
-  ["01", "Piscinas", "Desenho e construção de piscinas residenciais com atenção à qualidade construtiva, aos materiais e à integração arquitetônica."],
-  ["02", "Sauna", "Sistemas de sauna integrados aos ambientes residenciais, com segurança térmica e acabamento."],
-  ["03", "Lazer", "Deck, áreas gourmet, iluminação noturna e conforto exterior coordenados com o conjunto."],
-  ["04", "Reforma", "Intervenção em piscinas existentes, atualização de sistemas e integração com um novo escopo."],
-  ["05", "Proteção estrutural", "Diagnóstico de vazamentos, reparo e proteção contra umidade em estruturas existentes."],
-  ["06", "Fibra e revestimentos", "Aplicação especializada em superfícies, proteção e acabamento."],
-] : [
-  ["01", "Piscinas de uso coletivo", "Projeto, construção e integração com atenção a circulação, segurança, acessibilidade e intensidade de uso."],
-  ["02", "Sistemas integrados", "Coordenação de piscina, sauna, iluminação e demais sistemas presentes no escopo."],
-  ["03", "Diagnóstico e intervenção", "Leitura técnica de estruturas e sistemas existentes para definir uma intervenção compatível com a operação do espaço."],
-  ["04", "Fibra e revestimentos", "Acabamentos especializados para superfícies submetidas a uso intenso, produtos químicos e ciclos térmicos."],
-];
+
 const moments = [
-  ["Projeto novo", "Piscina, sauna e lazer entram desde a concepção do espaço externo, em coordenação com arquitetura, paisagem e fluxo da casa."],
-  ["Projeto existente", "A estrutura, o espaço disponível e as áreas construídas orientam a adaptação de uma nova piscina ou sistema de lazer."],
-  ["Manutenção e intervenção", "Vazamentos, reparos estruturais e atualizações de fibra ou sistemas começam por diagnóstico e definição precisa do escopo."],
-];
+  ["Projeto novo", "Piscina, sauna e lazer entram desde a concepção do espaço externo, em coordenação com arquitetura, paisagem e fluxo da casa.", "#3E93A5"],
+  ["Projeto existente", "A estrutura, o espaço disponível e as áreas construídas orientam a adaptação de uma nova piscina ou sistema de lazer.", "#8F8B82"],
+  ["Manutenção e intervenção", "Vazamentos, reparos estruturais e atualizações de fibra ou sistemas começam por diagnóstico e definição precisa do escopo.", "#8A5A33"],
+] as const;
+
+const specialties = residential ? [
+  ["Piscinas", "Desenho e construção de piscinas residenciais com atenção à qualidade construtiva, aos materiais e à integração arquitetônica."],
+  ["Sauna", "Sistemas de sauna integrados aos ambientes residenciais, com segurança térmica e acabamento."],
+  ["Lazer", "Deck, áreas gourmet, iluminação noturna e conforto exterior coordenados com o conjunto."],
+  ["Reforma", "Intervenção em piscinas existentes, atualização de sistemas e integração com um novo escopo."],
+  ["Proteção estrutural", "Diagnóstico de vazamentos, reparo e proteção contra umidade em estruturas existentes."],
+  ["Fibra e revestimentos", "Aplicação especializada em superfícies, proteção e acabamento."],
+] : [
+  ["Piscinas de uso coletivo", "Projeto, construção e integração com atenção a circulação, segurança, acessibilidade e intensidade de uso."],
+  ["Sistemas integrados", "Coordenação de piscina, sauna, iluminação e demais sistemas presentes no escopo."],
+  ["Diagnóstico e intervenção", "Leitura técnica de estruturas e sistemas existentes para definir uma intervenção compatível com a operação do espaço."],
+  ["Fibra e revestimentos", "Acabamentos especializados para superfícies submetidas a uso intenso, produtos químicos e ciclos térmicos."],
+] as const;
+
 const execution = [
-  ["01", "Entendimento", "Conversa sobre condição atual, visão para o novo, escala, prazo e restrições do espaço.", residentialUnderstanding, "Conversa de entendimento sobre o contexto residencial"],
-  ["02", "Escopo e proposta", "Organização técnica do que foi compreendido, com responsabilidades e próximos passos claros.", residentialScope, "Desenhos, materiais e referências para definição da proposta"],
-  ["03", "Obra", "Execução acompanhada, comunicação ao longo das fases e atenção à integração construtiva.", residentialWork, "Ilustração de estrutura armada de piscina em execução"],
-  ["04", "Entrega", "Conclusão, orientação de uso e continuidade do contato conforme o escopo realizado.", residentialDelivery, "Ilustração de ambiente residencial com piscina pronta para uso"],
-];
+  ["Entendimento", "Conversa sobre condição atual, visão para o novo, escala, prazo e restrições do espaço."],
+  ["Escopo e proposta", "Organização técnica do que foi compreendido, com responsabilidades e próximos passos claros."],
+  ["Obra", "Execução acompanhada, comunicação ao longo das fases e atenção à integração construtiva."],
+  ["Entrega", "Conclusão, orientação de uso e continuidade do contato conforme o escopo realizado."],
+] as const;
+
 const collective = [
   ["Volume e simultaneidade", "A intensidade de uso orienta circulação, filtração e qualidade da água. O dimensionamento considera a demanda coletiva do espaço."],
   ["Contexto técnico", "Segurança, acessibilidade e condições existentes precisam entrar no escopo desde o início."],
   ["Durabilidade sob uso", "Estruturas, materiais e acabamentos são definidos considerando intensidade de uso e ciclos de intervenção."],
   ["Integração ao espaço", "A solução aquática precisa conviver com acessos, fluxos, horários e outras operações do ambiente."],
-];
+] as const;
+
+const frames = residential
+  ? [[residentialWork, "Estrutura armada", "Ilustração de estrutura armada de piscina em execução"], [waterproof, "Impermeabilização", "Ilustração de impermeabilização de piscina em execução"], [residentialRemoval, "Remoção em reforma", "Ilustração de remoção de revestimento em reforma de piscina"]]
+  : [[corporateScale, "Escala", "Ilustração de piscina de uso coletivo em escala ampliada"], [waterproof, "Impermeabilização", "Ilustração de impermeabilização de piscina em execução"], [corporateIntervention, "Manutenção", "Ilustração de limpeza e manutenção de piscina"]];
 ---
-<SiteLayout title={`${label} — Royal Splash`} robots="noindex, nofollow" bodyClass="site-primitive-page experience-page segment-depth" visualMode="brand">
+<SiteLayout title={`${label} — Royal Splash`} robots="noindex, nofollow" bodyClass={`site-primitive-page ra-page segment-depth ra-segment--${residential ? "res" : "corp"}`} visualMode="brand">
   <SiteHeader slot="header" visualMode="brand" />
-  <section class="experience-entry" aria-labelledby="segment-heading" data-segment-context={context}><p class="experience-kicker">{label}</p><h1 id="segment-heading">{residential ? "Água integrada ao projeto de habitar." : "Engenharia aquática para uso coletivo."}</h1><p class="experience-lead">{residential ? "Piscinas, sauna, lazer, reforma, proteção estrutural e acabamentos especializados — coordenados como parte da arquitetura residencial." : "Escala, circulação, intensidade de uso e contexto técnico orientam cada projeto corporativo ou institucional."}</p></section>
-  <section class="experience-section segment-feature" aria-labelledby="segment-context-heading"><div class:list={["experience-section__intro", residential ? "segment-intro--residential" : "segment-intro--corporate"]}><p class="experience-kicker">Contexto</p><h2 id="segment-context-heading">{residential ? "Como a água entra no projeto residencial" : "O que muda em espaços coletivos"}</h2><p>{residential ? "A atuação pode começar no desenho de um novo espaço, na adaptação do que já existe ou em uma intervenção técnica." : "A engenharia é orientada pela relação entre uso coletivo, escala, sistemas e condições de operação."}</p></div><div class="experience-media"><Image src={residential ? residentialMedia : corporateMedia} widths={[480, 768, 1152, 1600]} sizes="100vw" alt={residential ? "Ilustração de área de lazer com piscina integrada à residência" : "Ilustração de piscina em espaço de uso coletivo"} loading="eager" fetchpriority="high" data-image-provenance="generated-illustrative" /><span class="experience-media__veil"></span><p class="experience-media__label">Imagem ilustrativa</p></div><div class:list={["segment-factors", !residential && "segment-factors--corporate"]}>{(residential ? moments : collective).map(([heading, body]) => <article><h3>{heading}</h3><p>{body}</p></article>)}</div></section>
-  <section class="experience-section" aria-labelledby="segment-specialties"><div class:list={["experience-section__intro", residential ? "segment-intro--residential-stack" : "segment-intro--corporate-stack"]}><p class="experience-kicker">Especialidades</p><h2 id="segment-specialties">{residential ? "Seis especialidades compõem a prática residencial" : "Engenharia para contextos de uso coletivo"}</h2></div><div class="experience-grid">{specialties.map(([n,h,b]) => <article class="experience-card"><span>{n}</span><h3>{h}</h3><p>{b}</p></article>)}</div></section>
-  {residential ? <section class="experience-section" aria-labelledby="residential-method"><div class="experience-section__intro segment-intro--residential-stack"><p class="experience-kicker">Execução</p><h2 id="residential-method">Do entendimento à entrega</h2></div><ol class="segment-process">{execution.map(([n,h,b,image,alt]) => <li><div><span>{n as string}</span><h3>{h as string}</h3><p>{b as string}</p></div><Image src={image as typeof residentialMedia} widths={[480, 768, 1100]} sizes="(min-width: 48rem) 50vw, 100vw" alt={alt as string} loading="lazy" data-process-conceptual-media data-image-provenance="generated-illustrative" /></li>)}</ol></section> : <section class="experience-section" aria-labelledby="corporate-evidence"><div class="experience-section__intro segment-intro--corporate"><p class="experience-kicker">Execução</p><h2 id="corporate-evidence">Escala, intervenção e acabamento</h2><p>Imagens ilustrativas de escala, impermeabilização e manutenção em contextos de uso coletivo.</p></div><div class="segment-evidence">{[[corporateScale,"Ilustração de piscina de uso coletivo em escala ampliada"],[corporateFinish,"Ilustração de impermeabilização de piscina em execução"],[corporateIntervention,"Ilustração de limpeza e manutenção de piscina"]].map(([image,alt]) => <Image src={image as typeof corporateMedia} widths={[480, 768, 1000]} sizes="(min-width: 48rem) 33vw, 100vw" alt={alt as string} loading="lazy" data-image-provenance="generated-illustrative" />)}</div></section>}
-  {/* Acervo section removed (P0): it presented generated images as executed-work photography and linked to the held /projetos route. Reinstate only with authorized camera originals. */}
-  <section class="experience-conversion" aria-labelledby="segment-conversion"><p class="experience-kicker">Próximo passo</p><h2 id="segment-conversion">{residential ? "Compartilhe o contexto do seu projeto." : "Comece pela escala e pelo contexto de uso."}</h2><p>Converse agora ou prepare as informações antes de abrir o WhatsApp.</p><div class="experience-links"><a class="site-primitive-action site-primitive-action--primary" href="https://wa.me/5521982590643" target="_blank" rel="noopener noreferrer" aria-label={`WhatsApp para projeto ${label} (abre em nova janela)`} data-analytics-cta data-analytics-component={`${context}_whatsapp`} data-analytics-subject="project_start" data-analytics-channel="whatsapp">Conversar no WhatsApp</a><a class="site-primitive-action site-primitive-action--tertiary" href="/inicie-seu-projeto">Prepare a conversa</a></div></section>
+
+  <section class="ra-phero" aria-labelledby="segment-heading" data-segment-context={context}>
+    <div class="ra-phero__in">
+      <p class="ra-cota">{label} <i>·</i> NA ±0,00</p>
+      <h1 id="segment-heading" class="ra-h1">{residential ? "Água integrada ao projeto de habitar." : "Engenharia aquática para uso coletivo."}</h1>
+      <p class="ra-lede">{residential ? "Piscinas, sauna, lazer, reforma, proteção estrutural e acabamentos especializados, coordenados como parte da arquitetura residencial." : "Escala, circulação, intensidade de uso e contexto técnico orientam cada projeto corporativo ou institucional."}</p>
+    </div>
+  </section>
+
+  {residential ? (
+    <section class="ra-sec ra-sec--water" aria-labelledby="segment-context-heading">
+      <div class="ra-sec__in">
+        <div class="ra-rail"><span class="ra-rail__tick"></span><span class="ra-cota">−0,60 · momentos</span></div>
+        <div>
+          <h2 id="segment-context-heading" class="ra-h2">Como a água entra no projeto residencial.</h2>
+          <p class="ra-lede" style="margin-top:1rem">A atuação pode começar no desenho de um novo espaço, na adaptação do que já existe ou em uma intervenção técnica.</p>
+          <div class="ra-moments">
+            {moments.map(([h, b, c]) => <article style={`--c:${c}`}><h3 class="ra-h3">{h}</h3><p>{b}</p></article>)}
+          </div>
+        </div>
+      </div>
+    </section>
+  ) : (
+    <section class="ra-sec ra-sec--concrete" aria-labelledby="segment-context-heading">
+      <div class="ra-sec__in">
+        <div class="ra-rail"><span class="ra-rail__tick"></span><span class="ra-cota">−0,60 · condicionantes</span></div>
+        <div>
+          <h2 id="segment-context-heading" class="ra-h2">O que muda em espaços coletivos.</h2>
+          <p class="ra-lede" style="margin-top:1rem">A engenharia é orientada pela relação entre uso coletivo, escala, sistemas e condições de operação.</p>
+          <dl class="ra-spec">
+            {collective.map(([h, b]) => <div><dt>{h}</dt><dd>{b}</dd></div>)}
+          </dl>
+        </div>
+      </div>
+    </section>
+  )}
+
+  <section class="ra-sec ra-sec--paper" aria-labelledby="segment-specialties">
+    <div class="ra-sec__in">
+      <div class="ra-rail"><span class="ra-rail__tick"></span><span class="ra-cota">−1,20 · especialidades</span></div>
+      <div>
+        <h2 id="segment-specialties" class="ra-h2">{residential ? "Seis especialidades na prática residencial." : "Engenharia para contextos de uso coletivo."}</h2>
+        <ul class={`ra-specialties ${residential ? "ra-specialties--res" : "ra-specialties--corp"}`}>
+          {specialties.map(([h, b]) => <li><h3>{h}</h3><p>{b}</p></li>)}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="ra-sec ra-sec--deep" aria-labelledby={residential ? "residential-method" : "corporate-evidence"}>
+    <div class="ra-sec__in">
+      <div class="ra-rail"><span class="ra-rail__tick"></span><span class="ra-cota">−1,80 · {residential ? "execução" : "etapas"}</span></div>
+      <div>
+        <h2 id={residential ? "residential-method" : "corporate-evidence"} class="ra-h2">{residential ? "Do entendimento à entrega." : "Escala, intervenção e acabamento."}</h2>
+        {residential && (
+          <ol class="ra-steps">
+            {execution.map(([t, d], i) => <li><span class="ra-cota">Fase {i + 1}</span><h3>{t}</h3><p>{d}</p></li>)}
+          </ol>
+        )}
+        <div class="ra-diary ra-diary--three" style="margin-top:2.4rem">
+          {frames.map(([img, t, alt]) => (
+            <figure class="ra-frame">
+              <div class="ra-frame__img">
+                <Image src={img as typeof waterproof} widths={[360, 560, 760]} sizes="(min-width: 48rem) 30vw, 78vw" alt={alt as string} loading="lazy" data-image-provenance="generated-illustrative" />
+                <span class="ra-frame__tag">Ilustração</span>
+              </div>
+              <figcaption><span class="ra-cota">Etapa</span><b>{t}</b></figcaption>
+            </figure>
+          ))}
+        </div>
+        <p class="ra-diary__note">Imagens ilustrativas. Não retratam obras executadas pela Royal Splash.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="ra-sec ra-sec--ink ra-final" aria-labelledby="segment-conversion">
+    <div class="ra-sec__in">
+      <div class="ra-rail"><span class="ra-rail__tick"></span><span class="ra-cota">−2,40 · próximo passo</span></div>
+      <div>
+        <h2 id="segment-conversion" class="ra-h2">{residential ? "Compartilhe o contexto do seu projeto." : "Comece pela escala e pelo contexto de uso."}</h2>
+        <p style="margin-top:1rem">Converse agora ou prepare as informações antes de abrir o WhatsApp.</p>
+        <div class="ra-actions">
+          <a class="ra-btn ra-btn--gold" href="https://wa.me/5521982590643" target="_blank" rel="noopener noreferrer" aria-label={`WhatsApp para projeto ${label} (abre em nova janela)`} data-analytics-cta data-analytics-component={`${context}_whatsapp`} data-analytics-subject="project_start" data-analytics-channel="whatsapp">Conversar no WhatsApp</a>
+          <a class="ra-btn ra-btn--line" href="/inicie-seu-projeto">Prepare a conversa</a>
+        </div>
+      </div>
+    </div>
+  </section>
 </SiteLayout>
+
 <style>
-  .segment-factors{display:grid;gap:1px;margin-top:2rem;background:var(--site-color-divider)}.segment-factors article{padding:1.5rem;background:var(--site-color-surface)}.segment-factors h3{margin:0 0 .65rem;font:600 .8rem var(--site-font-ui);letter-spacing:.08em;text-transform:uppercase}.segment-factors p{margin:0;color:var(--site-color-text-secondary)}.segment-process{list-style:none;margin:0;padding:0}.segment-process li{display:grid;gap:1.5rem;padding:2rem 0;border-top:1px solid var(--site-color-divider)}.segment-process span{color:#6f5500;font:600 .75rem var(--site-font-ui)}.segment-process h3{margin:.5rem 0;font:500 clamp(2rem,4vw,3rem)/1 var(--site-font-display)}.segment-process p{max-width:35rem;color:var(--site-color-text-secondary)}.segment-process img{display:block;width:100%;height:auto;aspect-ratio:12/5;object-fit:cover}.segment-evidence img{display:block;width:100%;height:22rem;object-fit:cover}.segment-evidence{display:grid;gap:1rem}.segment-archive{padding-top:0}.segment-archive__heading,.segment-archive__action{display:contents}@media(min-width:48rem){.segment-factors{grid-template-columns:repeat(3,1fr)}.segment-factors--corporate{grid-template-columns:repeat(2,minmax(0,1fr))}.segment-intro--residential,.segment-intro--corporate{grid-template-columns:minmax(0,1fr) minmax(18rem,.72fr);column-gap:clamp(2rem,6vw,7rem);row-gap:.75rem;align-items:end}.segment-intro--residential>.experience-kicker,.segment-intro--corporate>.experience-kicker{grid-column:1/-1;margin-bottom:0}.segment-intro--residential>h2,.segment-intro--corporate>h2{grid-column:1}.segment-intro--residential>p,.segment-intro--corporate>p{grid-column:2;padding-bottom:.35rem}.segment-intro--residential-stack,.segment-intro--corporate-stack,.segment-archive--corporate{grid-template-columns:minmax(0,44rem);row-gap:1rem}.segment-intro--residential-stack>*,.segment-intro--corporate-stack>*,.segment-archive--corporate>*{grid-column:1}.segment-intro--residential-stack>.experience-kicker,.segment-intro--corporate-stack>.experience-kicker,.segment-archive--corporate>.experience-kicker{margin-bottom:0}.segment-intro--residential-stack>h2{max-width:13ch;line-height:1.12;letter-spacing:-.015em}.segment-archive--corporate>a{justify-self:start;margin-top:.5rem}.segment-process li{grid-template-columns:1fr 1fr;align-items:center}.segment-process li:nth-child(even) img{grid-column:1;grid-row:1}.segment-process li:nth-child(even)>div{grid-column:2}.segment-evidence{grid-template-columns:repeat(3,1fr)}.segment-evidence img{height:28rem}.segment-archive__layout{grid-template-columns:minmax(0,1fr) minmax(18rem,.72fr);gap:clamp(2rem,6vw,7rem);align-items:end}.segment-archive__heading,.segment-archive__action{display:block}.segment-archive__heading .experience-kicker{margin-bottom:1rem}.segment-archive__action{padding-bottom:.35rem}.segment-archive__action p{max-width:30rem}.segment-archive__action .site-primitive-action{margin-top:1.5rem}}
-@media(min-width:48rem){.segment-archive--residential .segment-archive__heading h2{margin-bottom:.35rem}.segment-archive--residential .segment-archive__action{padding-bottom:0}}
+  .ra-moments { display: grid; gap: 1px; margin-top: 2rem; background: var(--ra-ink, #12171C); border: 1px solid var(--ra-ink, #12171C); }
+  .ra-moments article { background: var(--ra-paper, #FAF9F6); padding: 1.6rem 1.4rem 1.8rem; border-top: 8px solid var(--c); }
+  .ra-moments p { margin: .6rem 0 0; color: var(--ra-sub, #4F4B44); }
+  @media (min-width: 48rem) { .ra-moments { grid-template-columns: repeat(3, 1fr); } }
+  .ra-spec { margin: 2rem 0 0; border-top: 2px solid var(--ra-ink, #12171C); }
+  .ra-spec > div { display: grid; gap: .3rem 2rem; padding: 1.2rem 0; border-bottom: 1px solid var(--ra-line, #B8B4AA); }
+  .ra-spec dt { font: 700 1.15rem/1.2 var(--ra-sans); }
+  .ra-spec dd { margin: 0; color: var(--ra-sub, #4F4B44); max-width: 38rem; }
+  @media (min-width: 48rem) { .ra-spec > div { grid-template-columns: minmax(0, .7fr) minmax(0, 1.4fr); } }
+  .ra-specialties { list-style: none; margin: 2rem 0 0; padding: 0; display: grid; gap: 0; border-top: 2px solid var(--ra-ink, #12171C); }
+  .ra-specialties li { padding: 1.2rem 0; border-bottom: 1px solid var(--ra-line, #B8B4AA); display: grid; gap: .3rem 2rem; }
+  .ra-specialties h3 { margin: 0; font: 700 1.3rem/1.15 var(--ra-sans); letter-spacing: -.02em; }
+  .ra-specialties p { margin: 0; color: var(--ra-sub, #4F4B44); max-width: 36rem; }
+  @media (min-width: 48rem) {
+    .ra-specialties li { grid-template-columns: minmax(0, .7fr) minmax(0, 1.4fr); align-items: baseline; }
+    .ra-specialties--res { grid-template-columns: 1fr 1fr; column-gap: 3rem; }
+    .ra-specialties--res li { grid-template-columns: 1fr; }
+  }
+  .ra-diary--three { margin-top: 2.4rem; }
+  @media (min-width: 48rem) { .ra-diary.ra-diary--three { grid-template-columns: repeat(3, 1fr); } }
 </style>

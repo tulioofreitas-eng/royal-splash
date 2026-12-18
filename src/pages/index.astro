@@ -1,13 +1,225 @@
 ---
-import ExperienceMotion from "../components/motion/ExperienceMotion.astro";import SiteHeader from "../components/site/SiteHeader.astro";import SiteLayout from "../layouts/SiteLayout.astro";import { Image, getImage } from "astro:assets";import heroVideo from "../assets/home-hero-r2.mp4";
-// P0 performance: poster is a frame of the hero video itself (was obra-2.jpg, 6.5 MB raw);
-// mobile receives only the optimized poster, desktop also gets the video.
-import heroPosterSource from "../assets/home-hero-r2-poster.jpg";import residential from "../assets/lazer-geral.jpg";import corporate from "../assets/corp-hotel.jpg";
-// P0 visual curation: every image here is generated (IPTC trainedAlgorithmicMedia) and is
-// shown as illustration of scope, never as proof of executed work.
-import scope1 from "../assets/processo-estrutura.jpg";import scope2 from "../assets/fibra-aplicacao.jpg";import scope3 from "../assets/obra-3.jpg";import scope4 from "../assets/corp-olimpica.jpg";
-const heroPoster=await getImage({src:heroPosterSource,width:1280,format:"webp",quality:72});
-const scopes=[[scope1,"Estrutura armada","Ilustração de estrutura armada de piscina em execução"],[scope2,"Revestimento e fibra","Ilustração de aplicação de revestimento em piscina"],[scope3,"Lazer integrado","Ilustração de piscina integrada a deck e área de lazer"],[scope4,"Uso coletivo","Ilustração de piscina semiolímpica coberta"]] as const;import "../styles/experience-motion.css";const caps=["Piscinas","Sauna","Lazer","Reforma","Vazamento","Fibra"];const steps=["Entendimento","Escopo e proposta","Execução","Entrega e apoio"];
+import { Image } from "astro:assets";
+import SiteHeader from "../components/site/SiteHeader.astro";
+import SiteLayout from "../layouts/SiteLayout.astro";
+import CorteTecnico from "../components/agua/CorteTecnico.astro";
+// Imagens de etapa: todas geradas (IPTC trainedAlgorithmicMedia). Aparecem como ilustração de
+// etapa típica de obra, nunca como registro de obra executada pela Royal Splash.
+import escavacao from "../assets/processo-escavacao.jpg";
+import estrutura from "../assets/processo-estrutura.jpg";
+import concretagem from "../assets/processo-concretagem.jpg";
+import imper from "../assets/processo-impermeabilizacao.jpg";
+
+const prova = [
+  ["Acabamento premium", "Revestimento e acabamento <b>definidos em contrato</b>, conforme o projeto."],
+  ["Condições facilitadas", "Condições de pagamento <b>apresentadas na proposta</b>, e não prometidas em anúncio."],
+  ["Obra bem acompanhada", "Fases previstas <b>acompanhadas</b>, com comunicação sobre o avanço e alterações de escopo tratadas com clareza."],
+  ["Vazamento resolvido", "<b>Diagnóstico antes do reparo</b>: leitura técnica da estrutura e dos sistemas para definir o escopo."],
+  ["Entrega impecável", "Inspeção final e <b>verificação de funcionamento</b>, com orientação de uso."],
+] as const;
+
+const camadas = [
+  ["Concreto armado", "A casca que segura a água. Ferragem e concretagem são fases da obra, com escopo definido antes de começar."],
+  ["Impermeabilização", "Fica entre a estrutura e o revestimento. Depois de pronta ninguém a vê, e é a primeira a ser investigada quando há infiltração."],
+  ["Revestimento", "A parte visível. Material e acabamento ficam definidos em contrato, conforme o projeto."],
+  ["Tubulação em PVC marrom", "Sucção, recalque e retorno. O traçado liga skimmer, dreno de fundo e retornos à casa de máquinas."],
+  ["Casa de máquinas", "Motobomba, filtro, registros e quadro elétrico. É onde a piscina funciona e onde se verifica o funcionamento na entrega."],
+] as const;
+
+const frentes = [
+  ["Piscinas", "Desenho e construção com atenção à qualidade construtiva, aos materiais e à integração com a arquitetura.", "/servicos", "pool"],
+  ["Sauna", "Sistemas integrados ao ambiente, com segurança térmica e acabamento.", "/servicos", "sauna"],
+  ["Lazer", "Deck, área gourmet, iluminação e conforto exterior coordenados com o conjunto.", "/servicos", "lazer"],
+  ["Reforma", "Intervenção em piscinas existentes, atualização de sistemas e novo escopo.", "/servicos", "reforma"],
+  ["Vazamento", "Diagnóstico, reparo e proteção contra umidade em estruturas existentes.", "/servicos", "vazamento"],
+  ["Fibra e revestimentos", "Aplicação especializada em superfícies, proteção e acabamento.", "/corporativo", "fibra"],
+] as const;
+
+const icones: Record<string, string> = {
+  pool: '<path d="M6 12H42M8 12V26L16 36H40V12" /><path class="wt" d="M12 21q3-3 6 0t6 0t6 0t6 0" />',
+  sauna: '<path d="M8 40V16H40V40Z" /><path d="M8 32H34" /><circle class="pvc" cx="35" cy="36" r="2.5" /><path class="wt" d="M20 11q-3-3 0-6M28 11q-3-3 0-6" />',
+  lazer: '<path d="M6 38H42M10 38V32H32L37 26" /><path d="M24 8V28M11 19Q24 4 37 19Z" /><path class="wt" d="M6 43q3-3 6 0t6 0t6 0t6 0t6 0" />',
+  reforma: '<path d="M6 12H42V38H6Z M6 21H42 M6 30H42 M19 12V21 M31 21V30 M19 30V38" /><path class="pvc" d="M10 8L18 16" />',
+  vazamento: '<path class="wt" d="M24 5C24 5 15 16 15 23a9 9 0 0 0 18 0C33 16 24 5 24 5Z" /><path class="pvc" d="M4 42H44M4 38H44" />',
+  fibra: '<path d="M6 16H42L38 34Q36 40 30 40H18Q12 40 10 34Z" /><path class="wt" d="M13 25q3-3 6 0t6 0t6 0t5 0" />',
+};
+
+const etapas = [
+  [escavacao, "Escavação", "Marcação, escavação e preparo do terreno.", "Ilustração de escavação de terreno para piscina"],
+  [estrutura, "Ferragem", "Armação da estrutura antes da concretagem.", "Ilustração de armação de ferragem de piscina"],
+  [concretagem, "Concretagem", "A casca estrutural da piscina.", "Ilustração de piscina concretada, antes do acabamento"],
+  [imper, "Impermeabilização", "Camada de proteção antes do revestimento.", "Ilustração de impermeabilização de piscina"],
+] as const;
+
+const passos = [
+  ["Entendimento", "Primeira conversa: condição atual, contexto, escala, prazo e restrições já conhecidas."],
+  ["Escopo e proposta", "Solução, materiais e sistemas definidos. Fases, responsabilidades e próximos passos escritos."],
+  ["Obra", "Execução acompanhada, com comunicação sobre o avanço e atenção à integração construtiva."],
+  ["Entrega e apoio", "Verificação de funcionamento, orientação de uso e canal aberto para dúvidas depois da conclusão."],
+] as const;
 ---
-<SiteLayout title="Royal Splash" description="Engenharia e integração para projetos aquáticos residenciais, corporativos e institucionais." robots="noindex, nofollow" bodyClass="site-primitive-page home-r3" visualMode="brand"><SiteHeader slot="header" visualMode="brand" /><div data-experience-motion><section class="cinematic-hero" aria-labelledby="home-heading" data-motion-hero data-home-stage="entry"><video autoplay muted playsinline loop preload="none" poster={heroPoster.src} aria-hidden="true" data-motion-media="hero"><source src={heroVideo} type="video/mp4" media="(min-width: 48rem)" /></video><div class="cinematic-hero__veil" data-motion-hero-veil></div><div class="cinematic-hero__content"><p class="kicker" data-motion-reveal>Arquitetura • água • engenharia</p><h1 id="home-heading" data-motion-reveal data-motion-hero-title>Água como parte da arquitetura.</h1><p data-motion-reveal data-motion-hero-copy>Projetamos e executamos soluções aquáticas com leitura técnica, integração ao espaço e atenção à experiência final.</p><div class="actions" data-motion-reveal data-motion-hero-actions><a class="site-primitive-action site-primitive-action--primary experience-action" href="/inicie-seu-projeto">Inicie seu projeto</a><a class="site-primitive-action site-primitive-action--tertiary experience-action" href="/servicos">Conhecer serviços</a></div></div></section><section class="context-transition" aria-labelledby="contexts-heading" data-motion-section><div class="context-transition__intro" data-motion-reveal><p class="kicker">01 / Duas escalas. Uma engenharia.</p><h2 id="contexts-heading">Residencial ou corporativo, a água começa no projeto.</h2></div><a href="/servicos" data-motion-reveal><Image src={residential} widths={[480,768,1100]} sizes="(min-width: 48rem) 50vw, 100vw" alt="Ilustração de piscina residencial integrada à área de lazer" loading="lazy" data-motion-image data-image-provenance="generated-illustrative"/><div class="context-transition__caption"><span>Residencial</span><strong>Integração ao espaço de viver.</strong></div></a><a href="/corporativo" data-motion-reveal><Image src={corporate} widths={[480,768,1100]} sizes="(min-width: 48rem) 50vw, 100vw" alt="Ilustração de piscina em ambiente hoteleiro" loading="lazy" data-motion-image data-image-provenance="generated-illustrative"/><div class="context-transition__caption"><span>Corporativo / Institucional</span><strong>Escala, uso e operação.</strong></div></a></section><section class="capabilities" aria-labelledby="cap-heading" data-motion-section><div data-motion-reveal><p class="kicker">02 / Capacidades</p><h2 id="cap-heading">Do projeto à intervenção técnica.</h2><p>Seis especialidades compõem a prática Royal.</p></div><ol>{caps.map((cap,i)=><li data-motion-reveal><span>{String(i+1).padStart(2,"0")}</span>{cap}</li>)}</ol></section><section class="proof-stage" aria-labelledby="proof-heading" data-motion-section><div data-motion-reveal><p class="kicker">03 / Escopos</p><h2 id="proof-heading">Da estrutura ao acabamento.</h2><p>Etapas e contextos em que a Royal atua. Imagens ilustrativas: não retratam obras executadas pela Royal Splash.</p></div><div class="proof-strip">{scopes.map(([image,label,alt])=><figure><Image src={image} widths={[360,640,900]} sizes="(min-width: 48rem) 25vw, 50vw" alt={alt} loading="lazy" data-motion-image data-image-provenance="generated-illustrative"/><figcaption>{label}</figcaption></figure>)}</div></section><section class="method-stage" aria-labelledby="home-method" data-motion-section><div data-motion-reveal><p class="kicker">04 / Método Royal</p><h2 id="home-method">Clareza em cada passagem.</h2><p>Clareza técnica no percurso desde a primeira conversa até a entrega.</p></div><ol>{steps.map((step,i)=><li data-motion-reveal><span>{String(i+1).padStart(2,"0")}</span>{step}</li>)}</ol><a class="site-primitive-action site-primitive-action--tertiary" href="/metodo-royal" data-motion-reveal>Conhecer o método</a></section><section class="home-final" aria-labelledby="home-final" data-motion-final><p class="kicker" data-motion-reveal>Contato direto</p><h2 id="home-final" data-motion-reveal>Seu projeto começa com uma boa conversa.</h2><p data-motion-reveal>Fale diretamente com a Royal pelo canal que funciona para você.</p><a class="site-primitive-action site-primitive-action--primary" href="/inicie-seu-projeto" data-motion-reveal data-analytics-cta data-analytics-component="home_final_project_form" data-analytics-subject="project_start" data-analytics-channel="site_form">Fale com a Royal</a></section></div><ExperienceMotion slot="body-end" /></SiteLayout>
-<style>.kicker{margin:0 0 1rem;color:#d9b746;font:600 .75rem/1.3 var(--site-font-ui);letter-spacing:.12em;text-transform:uppercase}.actions{display:flex;flex-wrap:wrap;gap:1rem;margin-top:1.5rem}.cinematic-hero{position:relative;min-height:55svh;display:grid;align-items:end;overflow:hidden;background:#12171c;color:#fff}.cinematic-hero>video,.cinematic-hero__veil{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 35%}.cinematic-hero>video{filter:brightness(1.15) contrast(1.05) saturate(1.05)}.cinematic-hero__veil{background:linear-gradient(90deg,rgba(10,14,18,.80),rgba(10,14,18,.5) 44%,rgba(10,14,18,.05)),linear-gradient(0deg,rgba(10,14,18,.45),transparent 50%)}.cinematic-hero__content{position:relative;z-index:1;width:min(100% - 2 * var(--site-layout-gutter),var(--site-layout-content-max));margin:auto;padding-block:clamp(4rem,10vh,8rem) clamp(3rem,6vh,5rem)}.cinematic-hero h1{max-width:11ch;margin:0;font:500 clamp(4rem,8vw,7rem)/.88 var(--site-font-display)}.cinematic-hero__content>p:not(.kicker){max-width:40rem;font-size:1.1rem}.cinematic-hero .site-primitive-action--tertiary{color:#fff}.context-transition,.capabilities,.proof-stage,.method-stage,.home-final{padding:clamp(4rem,9vw,8rem) max(var(--site-layout-gutter),calc((100vw - var(--site-layout-content-max))/2))}.context-transition{display:grid;gap:1.5rem;background:#12171c;color:#fff}.context-transition__intro{grid-column:1/-1}.context-transition h2,.capabilities h2,.proof-stage h2,.method-stage h2,.home-final h2{max-width:15ch;margin:0;font:500 clamp(2.7rem,6vw,5rem)/.95 var(--site-font-display)}.context-transition>a{position:relative;min-height:24rem;overflow:hidden;color:#fff}.context-transition img{position:absolute;width:100%;height:100%;object-fit:cover;filter:brightness(.62);transition:transform .5s}.context-transition a:hover img{transform:scale(1.03)}.context-transition__caption{position:absolute;right:2rem;bottom:2rem;left:2rem;display:flex;flex-direction:column;align-items:flex-start;gap:.8rem}.context-transition a span{color:#d9b746;font:600 .75rem var(--site-font-ui);text-transform:uppercase}.context-transition a strong{font:500 1.8rem var(--site-font-display)}.capabilities .kicker,.method-stage .kicker{color:#6f5500}.capabilities{display:grid;gap:3rem;background:#faf9f6}.capabilities ol,.method-stage ol{list-style:none;margin:0;padding:0}.capabilities li,.method-stage li{display:flex;gap:1.5rem;padding:1.4rem 0;border-top:1px solid #d8d5cc;font:500 clamp(1.35rem,2.5vw,2rem) var(--site-font-display)}.capabilities li span,.method-stage li span{color:#6f5500;font:600 .7rem var(--site-font-ui)}.proof-stage{display:grid;gap:3rem;background:#12171c;color:#fff}.proof-stage p{max-width:36rem;color:rgba(255,255,255,.74)}.proof-stage .site-primitive-action--tertiary{color:#fff}.proof-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem}.proof-strip figure{margin:0}.proof-strip img{display:block;width:100%;height:28rem;object-fit:cover}.proof-strip figcaption{margin-top:.75rem;color:rgba(255,255,255,.74);font:600 .75rem var(--site-font-ui);letter-spacing:.08em;text-transform:uppercase}.method-stage{display:grid;gap:3rem}.home-final{background:#12171c;color:#fff;border-top:3px solid #d9b746}.home-final p{max-width:38rem}.home-final a{margin-top:1rem}@media(min-width:48rem){.context-transition{grid-template-columns:repeat(2,1fr)}.capabilities,.proof-stage,.method-stage{grid-template-columns:.8fr 1.2fr}.method-stage>a{grid-column:2}}@media(max-width:47.99rem){.cinematic-hero{min-height:50svh}.cinematic-hero__veil{background:linear-gradient(0deg,rgba(10,14,18,.85) 8%,rgba(10,14,18,.35) 75%)}.cinematic-hero h1{font-size:clamp(3.5rem,17vw,5.3rem)}.context-transition>a{min-height:20rem}.proof-strip{grid-template-columns:repeat(2,1fr)}.proof-strip img{height:15rem}}@media(prefers-reduced-motion:reduce){.context-transition img{transition:none}.context-transition a:hover img{transform:none}}</style>
+
+<SiteLayout
+  title="Royal Splash — À prova d'água"
+  description="Piscina, vazamento, reforma, sauna e lazer com escopo escrito antes da obra e verificação de funcionamento na entrega."
+  robots="noindex, nofollow"
+  bodyClass="site-primitive-page ra-home"
+  visualMode="brand"
+>
+  <SiteHeader slot="header" visualMode="brand" />
+
+  <section class="ra-hero" aria-labelledby="home-heading" data-home-stage="entry">
+    <div class="ra-hero__in">
+      <div class="ra-hero__h">
+        <p class="ra-cota">Piscina <i>/</i> vazamento <i>/</i> reforma <i>/</i> sauna <i>/</i> lazer</p>
+        <h1 id="home-heading" class="ra-h1" style="margin-top:1.1rem">À prova <em>d'água.</em></h1>
+      </div>
+      <div class="ra-hero__side">
+        <p class="ra-lede"><strong>Escopo escrito antes da obra.</strong> Material e acabamento definidos em contrato. Verificação de funcionamento na entrega. É isso que fica por trás da superfície.</p>
+        <div class="ra-actions" style="margin-top:.4rem">
+          <a class="ra-btn ra-btn--gold" href="/inicie-seu-projeto" data-analytics-cta data-analytics-component="home_hero_project_form" data-analytics-subject="project_start" data-analytics-channel="site_form">Inicie seu projeto</a>
+          <a class="ra-btn ra-btn--line ra-btn--plain" href="#corte">Ver o corte ↓</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="ra-under" id="corte">
+      <div class="ra-under__na" aria-hidden="true"><span>NA ±0,00 · linha d'água</span></div>
+      <div class="ra-under__in">
+        <div class="ra-under__bar">
+          <span class="ra-cota">Corte esquemático</span>
+          <span class="ra-cota">Piscina + casa de máquinas</span>
+        </div>
+        <div class="ra-ct-desk"><CorteTecnico id="home-ct" view="full" legend={false} /></div>
+        <div class="ra-ct-mob">
+          <CorteTecnico id="home-ctp" view="pool" legend={false} caption={false} />
+          <div style="height:1rem"></div>
+          <CorteTecnico id="home-ctc" view="casa" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="ra-sec ra-sec--paper" aria-labelledby="prova-heading">
+    <div class="ra-sec__in">
+      <div class="ra-rail"><span class="ra-rail__tick"></span><span class="ra-cota">−0,60 · prova</span></div>
+      <div>
+        <h2 id="prova-heading" class="ra-h2">Prova antes do adjetivo.</h2>
+        <p class="ra-lede" style="margin-top:1rem">Em obra de piscina, adjetivo não segura água. Estas são as palavras que a Royal evita e o que entra no lugar delas.</p>
+        <div class="ra-proof" role="list">
+          {prova.map(([adj, p]) => (
+            <div class="ra-proof__row" role="listitem">
+              <div class="ra-proof__adj"><small>Palavra evitada</small><span>{adj}</span></div>
+              <p class="ra-proof__prova"><small>O que entra no lugar</small><Fragment set:html={p} /></p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="ra-sec ra-sec--concrete" aria-labelledby="camadas-heading">
+    <div class="ra-sec__in">
+      <div class="ra-rail"><span class="ra-rail__tick"></span><span class="ra-cota">−1,20 · camadas</span></div>
+      <div>
+        <h2 id="camadas-heading" class="ra-h2">O que fica atrás do azulejo.</h2>
+        <ol class="ra-layers">
+          {camadas.map(([t, d]) => (
+            <li><h3 class="ra-h3">{t}</h3><p>{d}</p></li>
+          ))}
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="ra-sec ra-sec--water" aria-labelledby="frentes-heading">
+    <div class="ra-sec__in">
+      <div class="ra-rail"><span class="ra-rail__tick"></span><span class="ra-cota">−1,80 · frentes</span></div>
+      <div>
+        <h2 id="frentes-heading" class="ra-h2">Seis frentes, uma lógica de obra.</h2>
+        <div class="ra-plan">
+          {frentes.map(([t, d, href, ico]) => (
+            <a href={href}>
+              <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true" set:html={icones[ico]} />
+              <h3>{t}</h3>
+              <p>{d}</p>
+            </a>
+          ))}
+        </div>
+        <div class="ra-actions">
+          <a class="ra-btn" href="/servicos">Residencial</a>
+          <a class="ra-btn ra-btn--line" href="/corporativo">Corporativo / Institucional</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="ra-sec ra-sec--deep" aria-labelledby="diario-heading">
+    <div class="ra-sec__in">
+      <div class="ra-rail"><span class="ra-rail__tick"></span><span class="ra-cota">−2,40 · etapas</span></div>
+      <div>
+        <h2 id="diario-heading" class="ra-h2">Como uma piscina vira obra.</h2>
+        <div class="ra-diary">
+          {etapas.map(([img, t, d, alt]) => (
+            <figure class="ra-frame">
+              <div class="ra-frame__img">
+                <Image src={img} widths={[360, 560, 760]} sizes="(min-width: 48rem) 24vw, 78vw" alt={alt} loading="lazy" data-image-provenance="generated-illustrative" />
+                <span class="ra-frame__tag">Ilustração</span>
+              </div>
+              <figcaption><span class="ra-cota">Etapa</span><b>{t}</b>{d}</figcaption>
+            </figure>
+          ))}
+        </div>
+        <p class="ra-diary__note">Imagens ilustrativas de etapas típicas. Não retratam obras executadas pela Royal Splash.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="ra-sec ra-sec--abyss" aria-labelledby="metodo-heading">
+    <div class="ra-sec__in">
+      <div class="ra-rail"><span class="ra-rail__tick"></span><span class="ra-cota">−3,00 · método</span></div>
+      <div>
+        <h2 id="metodo-heading" class="ra-h2">Do primeiro contato à entrega.</h2>
+        <ol class="ra-steps">
+          {passos.map(([t, d], i) => (
+            <li><span class="ra-cota">Fase {i + 1}</span><h3>{t}</h3><p>{d}</p></li>
+          ))}
+        </ol>
+        <div class="ra-actions"><a class="ra-btn ra-btn--line" href="/metodo-royal">Conhecer o método</a></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="ra-sec ra-sec--ink ra-final" aria-labelledby="home-final">
+    <div class="ra-sec__in">
+      <div class="ra-rail"><span class="ra-rail__tick"></span><span class="ra-cota">−3,60 · fundo</span></div>
+      <div class="ra-final__grid">
+        <div>
+          <h2 id="home-final" class="ra-h2">Seu projeto começa com uma boa conversa.</h2>
+          <p style="margin-top:1rem">Traga o contexto. A conversa organiza o próximo passo.</p>
+          <div class="ra-actions">
+            <a class="ra-btn ra-btn--gold" href="/inicie-seu-projeto" data-analytics-cta data-analytics-component="home_final_project_form" data-analytics-subject="project_start" data-analytics-channel="site_form">Fale com a Royal</a>
+          </div>
+        </div>
+        <div class="ra-final__chan">
+          <a href="https://wa.me/5521982590643" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp (abre em nova janela)">WhatsApp <small>conversa direta ↗</small></a>
+          <a href="tel:+5521982590643">Telefone <small>(21) 98259-0643</small></a>
+          <a href="mailto:contato@royalsplash.com.br">E-mail <small>contato@royalsplash.com.br</small></a>
+        </div>
+      </div>
+    </div>
+  </section>
+</SiteLayout>
+
+<style>
+  .ra-layers { list-style: none; margin: 2rem 0 0; padding: 0; display: grid; gap: 0; border-top: 2px solid var(--ra-ink, #12171C); }
+  .ra-layers li { display: grid; gap: .3rem 2rem; padding: 1.3rem 0 1.3rem 1.4rem; border-bottom: 1px solid var(--ra-line, #B8B4AA); position: relative; }
+  .ra-layers li::before { content: ""; position: absolute; left: 0; top: 1.5rem; bottom: 1.5rem; width: 6px; background: var(--ra-line, #B8B4AA); }
+  .ra-layers li:nth-child(1)::before { background: #8F8B82; }
+  .ra-layers li:nth-child(2)::before { background: #C79B66; }
+  .ra-layers li:nth-child(3)::before { background: #3E93A5; }
+  .ra-layers li:nth-child(4)::before { background: var(--ra-pvc, #8A5A33); }
+  .ra-layers li:nth-child(5)::before { background: var(--ra-ink, #12171C); }
+  .ra-layers p { margin: 0; color: var(--ra-sub, #4F4B44); max-width: 36rem; }
+  @media (min-width: 48rem) { .ra-layers li { grid-template-columns: minmax(0, .8fr) minmax(0, 1.4fr); align-items: baseline; } }
+</style>

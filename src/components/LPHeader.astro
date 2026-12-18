@@ -1,21 +1,26 @@
 ---
 interface Props {
   visualMode?: "functional" | "brand";
+  ctaHref?: string;
+  ctaLabel?: string;
 }
 
-const { visualMode = "functional" } = Astro.props;
+const { visualMode = "functional", ctaHref, ctaLabel = "Solicitar avaliação" } = Astro.props;
 ---
-<header class="py-6 px-6 text-center" data-lp-header-visual={visualMode}>
-  <a href="/" aria-label={visualMode === "brand" ? "Royal Splash — Início" : undefined} class="inline-flex items-center gap-2 text-white hover:opacity-80 transition-opacity">
-    {visualMode === "brand" ? (
-      <img src="/brand/identity/signatures/royal-splash-signature-h1-gold.svg" alt="" aria-hidden="true" class="lp-brand-signature" />
-    ) : (
-      <>
-        <img src="/logo.png" alt="" class="h-8 w-8" />
-        <span class="text-lg font-semibold tracking-wide">ROYAL SPLASH</span>
-      </>
-    )}
-  </a>
+<header class="lph" data-lp-header-visual={visualMode}>
+  <div class="lph__in">
+    <a href="/" aria-label={visualMode === "brand" ? "Royal Splash — Início" : undefined} class="lph__id">
+      {visualMode === "brand" ? (
+        <img src="/brand/identity/signatures/royal-splash-signature-h1-gold.svg" alt="" aria-hidden="true" class="lp-brand-signature" width="208" height="42" />
+      ) : (
+        <>
+          <img src="/logo.png" alt="" class="h-8 w-8" />
+          <span class="text-lg font-semibold tracking-wide">ROYAL SPLASH</span>
+        </>
+      )}
+    </a>
+    {ctaHref && <a class="lph__cta" href={ctaHref}>{ctaLabel}</a>}
+  </div>
 </header>
 
 <script>
@@ -28,19 +33,11 @@ const { visualMode = "functional" } = Astro.props;
 </script>
 
 <style>
-  [data-lp-header-visual="brand"] {
-    background: var(--site-color-surface-dark);
-    border-block-end: 1px solid var(--site-color-divider);
-  }
-
-  [data-lp-header-visual="brand"] a:focus-visible {
-    outline: 3px solid var(--site-color-accent-on-dark);
-    outline-offset: 4px;
-  }
-
-  .lp-brand-signature {
-    display: block;
-    width: min(13rem, 70vw);
-    height: auto;
-  }
+  .lph { position: sticky; top: 0; z-index: 50; background: var(--ra-ink, #12171C); border-block-end: 3px solid var(--ra-gold, #D9B746); }
+  .lph__in { width: min(100% - 2 * var(--ra-gut, 1rem), var(--ra-max, 78rem)); margin-inline: auto; min-height: 3.9rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+  .lph__id { display: inline-flex; color: #fff; }
+  .lph__id:focus-visible, .lph__cta:focus-visible { outline: 3px solid var(--ra-gold, #D9B746); outline-offset: 4px; }
+  .lp-brand-signature { display: block; width: auto; height: 2.1rem; max-width: 60vw; }
+  .lph__cta { background: var(--ra-gold, #D9B746); color: var(--ra-ink, #12171C); padding: .62rem 1rem; font: 700 .84rem/1 var(--ra-sans, sans-serif); text-decoration: none; white-space: nowrap; }
+  .lph__cta:hover { background: #E8C65A; }
 </style>

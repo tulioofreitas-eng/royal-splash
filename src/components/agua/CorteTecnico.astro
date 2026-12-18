@@ -1,0 +1,188 @@
+---
+/*
+ * Corte esquemático de piscina + casa de máquinas.
+ * Desenho vetorial próprio (não é imagem gerada nem foto de obra).
+ * O topo do desenho coincide com o nível d'água (NA): é a "linha d'água" do site.
+ * Legenda: letras no desenho + lista HTML (mobile) / rótulos com linha de chamada (desktop).
+ */
+interface Props {
+  id?: string;
+  view?: "full" | "pool" | "casa";
+  legend?: boolean;
+  caption?: boolean;
+}
+const { id = "ct", view = "full", legend: showLegend = true, caption: showCaption = true } = Astro.props;
+const viewBox = { full: "0 0 1200 530", pool: "0 0 700 490", casa: "640 0 560 530" }[view];
+
+// Pontos da ferragem (círculos de vergalhão em corte), gerados ao longo da casca de concreto.
+const rebar: Array<[number, number]> = [];
+for (let y = 16; y <= 190; y += 22) rebar.push([74, y]);
+for (let x = 104; x <= 292; x += 22) rebar.push([x, 204]);
+for (let x = 306; x <= 466; x += 22) rebar.push([x, 190 + (140 / 170) * (x - 300) + 14]);
+for (let x = 486; x <= 606; x += 22) rebar.push([x, 344]);
+for (let y = 16; y <= 330; y += 22) rebar.push([626, y]);
+
+// Chamadas: [letra, x do marcador, y do marcador, rótulo, x do texto, y do texto, âncora, x final da linha, y final da linha]
+const calls: Array<{ k: string; x: number; y: number; t: string; tx: number; ty: number; a: "start" | "middle" | "end"; lx: number; ly: number }> = [
+  { k: "A", x: 420, y: 26, t: "Nível d'água (NA)", tx: 442, ty: 31, a: "start", lx: 436, ly: 26 },
+  { k: "B", x: 45, y: 24, t: "Skimmer", tx: 118, ty: 30, a: "start", lx: 108, ly: 24 },
+  { k: "C", x: 612, y: 70, t: "Retorno", tx: 548, ty: 76, a: "end", lx: 560, ly: 70 },
+  { k: "D", x: 88, y: 120, t: "Revestimento", tx: 126, ty: 126, a: "start", lx: 116, ly: 120 },
+  { k: "E", x: 200, y: 190, t: "Impermeabilização", tx: 214, ty: 160, a: "start", lx: 200, ly: 166 },
+  { k: "F", x: 140, y: 204, t: "Concreto armado", tx: 154, ty: 264, a: "start", lx: 140, ly: 246 },
+  { k: "G", x: 540, y: 330, t: "Dreno de fundo", tx: 540, ty: 292, a: "middle", lx: 540, ly: 304 },
+  { k: "H", x: 330, y: 432, t: "Tubulação PVC marrom", tx: 330, ty: 478, a: "middle", lx: 330, ly: 452 },
+  { k: "I", x: 806, y: 64, t: "Casa de máquinas", tx: 830, ty: 70, a: "start", lx: 816, ly: 64 },
+  { k: "J", x: 884, y: 432, t: "Motobomba", tx: 884, ty: 472, a: "middle", lx: 884, ly: 456 },
+  { k: "K", x: 1045, y: 384, t: "Filtro", tx: 1070, ty: 282, a: "middle", lx: 1045, ly: 296 },
+  { k: "L", x: 1136, y: 115, t: "Quadro elétrico", tx: 1112, ty: 120, a: "end", lx: 1122, ly: 115 },
+];
+const legend = calls.map((c) => [c.k, c.t] as const);
+---
+
+<figure class:list={["ct", `ct--${view}`]} data-corte-tecnico>
+  <div class="ct__scroll">
+    <svg class="ct__svg" viewBox={viewBox} role="img" aria-labelledby={`${id}-t ${id}-d`} xmlns="http://www.w3.org/2000/svg">
+      <title id={`${id}-t`}>Corte esquemático de piscina com casa de máquinas</title>
+      <desc id={`${id}-d`}>Desenho vetorial ilustrativo. À esquerda, a piscina em corte, com skimmer, retorno, dreno de fundo, revestimento, impermeabilização e concreto armado. À direita, a casa de máquinas com motobomba, filtro e quadro elétrico, ligadas à piscina por tubulação de PVC marrom. O topo do desenho é o nível d'água.</desc>
+      <defs>
+        <pattern id={`${id}-hatch`} width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+          <line x1="0" y1="0" x2="0" y2="9" stroke="#E9E4D6" stroke-opacity=".38" stroke-width="1" />
+        </pattern>
+        <pattern id={`${id}-soil`} width="26" height="22" patternUnits="userSpaceOnUse">
+          <circle cx="4" cy="5" r="1" fill="#E9E4D6" fill-opacity=".22" />
+          <circle cx="17" cy="12" r="1.2" fill="#E9E4D6" fill-opacity=".16" />
+          <circle cx="9" cy="19" r=".8" fill="#E9E4D6" fill-opacity=".2" />
+        </pattern>
+        <linearGradient id={`${id}-water`} x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#2E8A9C" stop-opacity=".55" />
+          <stop offset="1" stop-color="#14505E" stop-opacity=".25" />
+        </linearGradient>
+      </defs>
+
+      <rect x="-10" width="1220" height="530" fill="#0E2A33" />
+      <rect x="-10" width="1220" height="530" fill={`url(#${id}-soil)`} />
+
+      <!-- casca de concreto da piscina -->
+      <path d="M60,0 V218 H300 L470,358 H640 V0 Z" fill="#0E2A33" />
+      <path d="M60,0 V218 H300 L470,358 H640 V0 Z" fill={`url(#${id}-hatch)`} stroke="#E9E4D6" stroke-width="1.25" vector-effect="non-scaling-stroke" />
+      <!-- volume de água -->
+      <path d="M88,0 V190 H300 L470,330 H612 V0 Z" fill={`url(#${id}-water)`} />
+      <!-- ondulação junto ao NA -->
+      <path d="M88,9 q18,-7 36,0 t36,0 t36,0 t36,0 t36,0 t36,0 t36,0 t36,0 t36,0 t36,0 t36,0 t36,0 t36,0 t36,0" fill="none" stroke="#9FD3DD" stroke-opacity=".55" stroke-width="1" vector-effect="non-scaling-stroke" />
+      <!-- impermeabilização + revestimento -->
+      <path d="M88,0 V190 H300 L470,330 H612 V0" fill="none" stroke="#C79B66" stroke-width="5" stroke-linejoin="round" />
+      <path d="M88,0 V190 H300 L470,330 H612 V0" fill="none" stroke="#8FD0DC" stroke-width="1.4" stroke-dasharray="7 4" stroke-linejoin="round" vector-effect="non-scaling-stroke" />
+      <!-- ferragem em corte -->
+      <g fill="none" stroke="#E9E4D6" stroke-width="1.3" vector-effect="non-scaling-stroke">
+        {rebar.map(([x, y]) => <circle cx={x} cy={y} r="3.2" />)}
+      </g>
+
+      <!-- skimmer -->
+      <path d="M30,0 V44 H60" fill="#0E2A33" stroke="#E9E4D6" stroke-width="1.25" vector-effect="non-scaling-stroke" />
+      <rect x="58" y="6" width="32" height="24" fill="#215F6D" fill-opacity=".8" />
+      <path d="M58,6 H90 M58,30 H90" stroke="#C79B66" stroke-width="3" />
+
+      <!-- dreno de fundo (grelha) -->
+      <rect x="520" y="326" width="40" height="5" fill="#E9E4D6" />
+      <path d="M528,326 V331 M540,326 V331 M552,326 V331" stroke="#0E2A33" stroke-width="1.5" />
+
+      <!-- NA: linha d'água -->
+      <line x1="-10" y1="1" x2="1210" y2="1" stroke="#D9B746" stroke-width="2.5" />
+      <path d="M414,-1 h12 l-6,10 z" fill="#D9B746" transform="translate(0,0)" />
+
+      <!-- casa de máquinas -->
+      <rect x="776" y="26" width="408" height="468" fill="#0E2A33" />
+      <rect x="776" y="26" width="408" height="468" fill={`url(#${id}-hatch)`} stroke="#E9E4D6" stroke-width="1.25" vector-effect="non-scaling-stroke" />
+      <rect x="790" y="40" width="380" height="440" fill="#0A1E25" stroke="#E9E4D6" stroke-width="1" vector-effect="non-scaling-stroke" />
+      <line x1="790" y1="480" x2="1170" y2="480" stroke="#E9E4D6" stroke-width="2" />
+
+      <!-- quadro elétrico + cabo -->
+      <rect x="1120" y="70" width="32" height="90" fill="#16323B" stroke="#E9E4D6" stroke-width="1.25" vector-effect="non-scaling-stroke" />
+      <path d="M1130,92 l6,-12 l0,14 l6,-12 M1130,120 h16 M1130,134 h16" fill="none" stroke="#D9B746" stroke-width="1.4" vector-effect="non-scaling-stroke" />
+      <path d="M1136,160 V470 H960 L954,448" fill="none" stroke="#D9B746" stroke-opacity=".7" stroke-width="1.2" stroke-dasharray="5 4" vector-effect="non-scaling-stroke" />
+
+      <!-- equipamentos -->
+      <rect x="884" y="412" width="70" height="40" fill="#16323B" stroke="#E9E4D6" stroke-width="1.25" vector-effect="non-scaling-stroke" />
+      <path d="M894,412 v40 M904,412 v40 M914,412 v40 M924,412 v40 M934,412 v40" stroke="#E9E4D6" stroke-opacity=".45" stroke-width="1" vector-effect="non-scaling-stroke" />
+      <circle cx="860" cy="432" r="26" fill="#16323B" stroke="#E9E4D6" stroke-width="1.25" vector-effect="non-scaling-stroke" />
+      <circle cx="860" cy="432" r="9" fill="none" stroke="#E9E4D6" stroke-width="1" vector-effect="non-scaling-stroke" />
+      <path d="M846,458 H968" stroke="#E9E4D6" stroke-width="1.5" />
+      <!-- filtro -->
+      <path d="M1000,326 V456 H1090 V326" fill="#16323B" stroke="#E9E4D6" stroke-width="1.25" vector-effect="non-scaling-stroke" />
+      <ellipse cx="1045" cy="326" rx="45" ry="11" fill="#1D4552" stroke="#E9E4D6" stroke-width="1.25" vector-effect="non-scaling-stroke" />
+      <ellipse cx="1045" cy="456" rx="45" ry="9" fill="#16323B" stroke="#E9E4D6" stroke-width="1.25" vector-effect="non-scaling-stroke" />
+      <path d="M1000,372 H1090 M1000,392 H1090 M1000,412 H1090" stroke="#E9E4D6" stroke-opacity=".25" stroke-dasharray="3 5" vector-effect="non-scaling-stroke" />
+
+      <!-- tubulação PVC marrom: sucção (skimmer + dreno) -->
+      <g fill="none" stroke-linecap="butt" stroke-linejoin="round">
+        <path d="M45,44 V432 H834 M540,331 V432" stroke="#6B4424" stroke-width="9" />
+        <path d="M45,44 V432 H834 M540,331 V432" stroke="#9A6A3E" stroke-width="6" />
+        <!-- recalque: bomba → filtro -->
+        <path d="M860,406 V300 H1045 V316" stroke="#6B4424" stroke-width="9" />
+        <path d="M860,406 V300 H1045 V316" stroke="#9A6A3E" stroke-width="6" />
+        <!-- retorno: filtro → piscina (com "ponte" sobre o recalque) -->
+        <path d="M1000,398 H866 a6,6 0 0 0 -12,0 H668 V40 H626 M668,100 H626" stroke="#6B4424" stroke-width="9" />
+        <path d="M1000,398 H866 a6,6 0 0 0 -12,0 H668 V40 H626 M668,100 H626" stroke="#9A6A3E" stroke-width="6" />
+      </g>
+      <!-- bocais de retorno na parede -->
+      <rect x="606" y="34" width="12" height="12" fill="#E9E4D6" />
+      <rect x="606" y="94" width="12" height="12" fill="#E9E4D6" />
+      <!-- registros -->
+      <g fill="#0A1E25" stroke="#E9E4D6" stroke-width="1.5" vector-effect="non-scaling-stroke">
+        <circle cx="800" cy="432" r="8" /><circle cx="860" cy="352" r="8" /><circle cx="940" cy="398" r="0" />
+      </g>
+      <path d="M800,424 v-14 M796,410 h8 M860,344 v-14 M856,330 h8" stroke="#E9E4D6" stroke-width="1.5" vector-effect="non-scaling-stroke" />
+
+      <!-- chamadas -->
+      <g class="ct__calls" fill="none" stroke="#E9E4D6" stroke-width="1" vector-effect="non-scaling-stroke">
+        {calls.map((c) => <path d={`M${c.x},${c.y} L${c.lx},${c.ly}`} stroke-opacity=".7" />)}
+      </g>
+      <g class="ct__marks">
+        {calls.map((c) => (
+          <g>
+            <circle cx={c.x} cy={c.y} r="13" fill="#D9B746" />
+            <text x={c.x} y={c.y} text-anchor="middle" dominant-baseline="central" class="ct__letter">{c.k}</text>
+          </g>
+        ))}
+      </g>
+      <g class="ct__labels">
+        {calls.map((c) => <text x={c.tx} y={c.ty} text-anchor={c.a} class="ct__label">{c.t}</text>)}
+      </g>
+    </svg>
+  </div>
+  {showLegend && (
+    <ol class="ct__legend" aria-label="Legenda do desenho">
+      {legend.map(([k, t]) => <li><b>{k}</b><span>{t}</span></li>)}
+    </ol>
+  )}
+  {showCaption && (
+    <figcaption class="ct__caption">
+      <span class="ra-cota">Esquema ilustrativo</span>
+      Desenho de referência, sem escala. Não é projeto executivo nem retrata obra executada pela Royal Splash.
+    </figcaption>
+  )}
+</figure>
+
+<style>
+  .ct { margin: 0; }
+  .ct__svg { display: block; width: 100%; height: auto; }
+  .ct--pool .ct__svg, .ct--casa .ct__svg { overflow: hidden; }
+  .ct--pool .ct__marks circle, .ct--casa .ct__marks circle { r: 19px; }
+  .ct--pool .ct__letter, .ct--casa .ct__letter { font-size: 22px; }
+  .ct--pool .ct__label, .ct--casa .ct__label { display: none; }
+  .ct__letter { font: 700 15px/1 var(--site-font-ui, sans-serif); fill: #12171C; }
+  .ct__label { font: 500 14px/1 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #E9E4D6; letter-spacing: .02em; }
+  .ct__legend { display: none; list-style: none; margin: 1rem 0 0; padding: 0; grid-template-columns: 1fr 1fr; gap: .4rem 1rem; }
+  .ct__legend li { display: flex; align-items: center; gap: .6rem; font: 500 .82rem/1.3 var(--site-font-ui, sans-serif); color: #E9E4D6; }
+  .ct__legend b { flex: none; display: grid; place-items: center; width: 1.45rem; height: 1.45rem; border-radius: 50%; background: #D9B746; color: #12171C; font-size: .72rem; }
+  .ct__caption { display: flex; flex-wrap: wrap; align-items: baseline; gap: .4rem 1rem; margin-top: .9rem; font: 400 .8rem/1.45 var(--site-font-ui, sans-serif); color: rgba(233, 228, 214, .8); }
+  .ra-cota { color: #D9B746; font: 600 .72rem/1 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; letter-spacing: .1em; text-transform: uppercase; }
+  @media (max-width: 47.99rem) {
+    .ct__legend { display: grid; }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .ct__svg .ct__marks circle { transform-box: fill-box; transform-origin: center; animation: ct-pop .5s ease-out both; }
+    @keyframes ct-pop { from { transform: scale(.4); opacity: 0; } to { transform: none; opacity: 1; } }
+  }
+</style>

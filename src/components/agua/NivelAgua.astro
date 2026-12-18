@@ -1,0 +1,61 @@
+---
+/*
+ * Esquema "para onde a água vai": piscina em corte com nível anterior (tracejado) e nível atual,
+ * e três regiões onde uma investigação procura a origem: estrutura, tubulação e revestimento.
+ * Desenho vetorial ilustrativo, sem escala.
+ */
+interface Props { id?: string }
+const { id = "na" } = Astro.props;
+---
+<figure class="na">
+  <svg viewBox="0 0 560 400" role="img" aria-labelledby={`${id}-t`} xmlns="http://www.w3.org/2000/svg">
+    <title id={`${id}-t`}>Esquema de piscina com o nível da água abaixo do nível anterior e três regiões a investigar: estrutura, tubulação e revestimento</title>
+    <defs>
+      <pattern id={`${id}-h`} width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="9" stroke="#E9E4D6" stroke-opacity=".38" /></pattern>
+    </defs>
+    <rect width="560" height="400" fill="#0E2A33" />
+    <!-- casca -->
+    <path d="M40,40 V300 H520 V40 Z" fill={`url(#${id}-h)`} stroke="#E9E4D6" stroke-width="1.25" vector-effect="non-scaling-stroke" />
+    <!-- interior -->
+    <path d="M68,40 V272 H492 V40 Z" fill="#0A1E25" />
+    <!-- água atual -->
+    <path d="M68,128 V272 H492 V128 Z" fill="#2E8A9C" fill-opacity=".45" />
+    <path d="M68,128 q14,-6 28,0 t28,0 t28,0 t28,0 t28,0 t28,0 t28,0 t28,0 t28,0 t28,0 t28,0 t28,0 t28,0 t28,0 t28,0" fill="none" stroke="#9FD3DD" stroke-width="1.2" vector-effect="non-scaling-stroke" />
+    <!-- nível anterior -->
+    <line x1="30" y1="62" x2="530" y2="62" stroke="#D9B746" stroke-width="2" stroke-dasharray="10 7" />
+    <!-- seta de queda -->
+    <path d="M280,70 V120" stroke="#D9B746" stroke-width="1.6" vector-effect="non-scaling-stroke" />
+    <path d="M273,112 L280,124 L287,112" fill="none" stroke="#D9B746" stroke-width="1.6" vector-effect="non-scaling-stroke" />
+    <!-- tubulação PVC -->
+    <g fill="none"><path d="M40,330 H520" stroke="#6B4424" stroke-width="9" /><path d="M40,330 H520" stroke="#9A6A3E" stroke-width="6" /></g>
+    <path d="M200,324 V318 M200,336 V342 M360,324 V318 M360,336 V342" stroke="#E9E4D6" stroke-width="3" />
+    <!-- regiões a investigar -->
+    <g fill="none" stroke="#D9B746" stroke-width="1.6" stroke-dasharray="5 4" vector-effect="non-scaling-stroke">
+      <rect x="28" y="150" width="62" height="130" rx="2" />
+      <rect x="150" y="318" width="270" height="24" rx="2" />
+      <path d="M68,272 H492" stroke-dasharray="2 5" />
+    </g>
+    <g font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="13" fill="#E9E4D6">
+      <text x="46" y="26" fill="#D9B746" font-size="12" letter-spacing="1">NÍVEL ANTERIOR</text>
+      <text x="292" y="104" fill="#E9E4D6">NÍVEL ATUAL</text>
+      <text x="100" y="212" fill="#9FD3DD" font-size="12" opacity="0">.</text>
+    </g>
+    <g font-family="var(--ra-sans, sans-serif)" font-weight="700" font-size="15" text-anchor="middle">
+      <circle cx="59" cy="165" r="13" fill="#D9B746" /><text x="59" y="165" fill="#12171C" dominant-baseline="central">1</text>
+      <circle cx="285" cy="380" r="13" fill="#D9B746" /><text x="285" y="380" fill="#12171C" dominant-baseline="central">2</text>
+      <circle cx="280" cy="250" r="13" fill="#D9B746" /><text x="280" y="250" fill="#12171C" dominant-baseline="central">3</text>
+    </g>
+    <g font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="13" fill="#E9E4D6">
+      <text x="106" y="170" class="na__t">Estrutura</text>
+      <text x="306" y="385" class="na__t">Tubulação</text>
+      <text x="304" y="255" class="na__t">Revestimento</text>
+    </g>
+  </svg>
+  <figcaption><span>Esquema ilustrativo</span> A investigação procura a origem da perda na estrutura, na tubulação ou no revestimento. Sem escala.</figcaption>
+</figure>
+<style>
+  .na { margin: 0; }
+  .na svg { display: block; width: 100%; height: auto; }
+  .na figcaption { margin-top: .7rem; font: 400 .8rem/1.45 var(--ra-sans, sans-serif); color: rgba(233,228,214,.82); }
+  .na figcaption span { margin-right: .6rem; color: #D9B746; font: 600 .72rem/1 ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: .1em; text-transform: uppercase; }
+</style>

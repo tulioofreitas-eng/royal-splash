@@ -108,12 +108,9 @@ test("Piscinas preserves metadata, conversion, integrations, and hero delivery",
     /href="#orcamento"[^>]*>Falar com um especialista<\/a>/,
     // P0 visual curation: obra-2 retired; hero is an illustrative render.
     /import obra2 from '\.\.\/\.\.\/assets\/obra-7\.jpg'/,
-    /src=\{obra2\} alt="Ilustração de piscina com borda infinita em residência" widths=\{\[390, 640, 768, 1024, 1280, 1536, 1792, 2400\]\} sizes="100vw" priority/,
+    /<CorteTecnico id="piscinas-ct" view="pool"/,
   ]) assert.match(source, pattern);
   assert.equal((source.match(/href="#orcamento"/g) ?? []).length, 2);
-  assert.match(source, /\.piscinas-cta \.site-primitive-section \{ display: block; \}/);
-  assert.match(source, /\.piscinas-cta \.site-primitive-actions \{ margin-block-start: var\(--site-space-6\); \}/);
-  assert.match(source, /\.piscinas-faq__layout \{[^}]*align-items: center;/);
 });
 
 test("WP4 changes no shared production capability", async () => {
