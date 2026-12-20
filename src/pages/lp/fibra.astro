@@ -1,4 +1,5 @@
 ---
+import IllustrativeImageBadge from '../../components/IllustrativeImageBadge.astro';
 import '../../styles/global.css';
 import LandingLayout from '../../layouts/LandingLayout.astro';
 import GTMHead from '../../components/GTMHead.astro';
@@ -23,7 +24,8 @@ import fibraAplicacao from '../../assets/fibra-aplicacao.jpg';
   <LPHeader slot="header" visualMode="brand" />
 
   <section class="fibra-hero site-primitive-surface--dark">
-    <Image src={fibraDepois} alt="Piscina de fibra revitalizada em área residencial" widths={[390, 640, 768, 1024, 1280, 1536, 1792, 2400]} sizes="100vw" priority class="fibra-hero__image" />
+    <Image src={fibraDepois} alt="Ilustração de piscina de fibra em área residencial" data-image-provenance="generated-illustrative" widths={[390, 640, 768, 1024, 1280, 1536, 1792, 2400]} sizes="100vw" priority class="fibra-hero__image" />
+    <IllustrativeImageBadge />
     <div class="fibra-hero__veil"></div>
     <div class="fibra-hero__content">
       <h1 class="site-primitive-page-title">Restauração de piscinas de fibra</h1>
@@ -85,7 +87,7 @@ import fibraAplicacao from '../../assets/fibra-aplicacao.jpg';
         </article>
       </div>
       <aside class="fibra-method-note" aria-label="Soluções em PU e Gel Coat">
-        <p class="site-primitive-body"><strong>Gel Coat e PU, quando aplicável.</strong> Esses sistemas não servem para toda piscina. Só são indicados se a avaliação técnica confirmar que são compatíveis com o material e o estado da sua piscina.</p>
+        <p class="site-primitive-body"><strong>Gel Coat e PU, quando aplicável: alternativas avaliadas tecnicamente.</strong> Não há um sistema padrão. A avaliação técnica indica qual das alternativas é compatível com o material e o estado da sua piscina, ou se nenhuma delas se aplica. A escolha fica registrada na proposta.</p>
       </aside>
     </div>
   </section>

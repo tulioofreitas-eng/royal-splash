@@ -1,4 +1,5 @@
 ---
+import IllustrativeImageBadge from '../../components/IllustrativeImageBadge.astro';
 import '../../styles/global.css';
 import LandingLayout from '../../layouts/LandingLayout.astro';
 import GTMHead from '../../components/GTMHead.astro';
@@ -25,7 +26,8 @@ import reformaDepois from '../../assets/reforma-depois.jpg';
   <LPHeader slot="header" visualMode="brand" />
 
   <section class="reforma-hero site-primitive-surface--dark">
-    <Image src={servicoReforma} alt="Reforma de piscina de alto padrão" widths={[390, 640, 768, 1024, 1280, 1536, 1792, 2400]} sizes="100vw" priority class="reforma-hero__image" />
+    <Image src={servicoReforma} alt="Ilustração de piscina residencial reformada" data-image-provenance="generated-illustrative" widths={[390, 640, 768, 1024, 1280, 1536, 1792, 2400]} sizes="100vw" priority class="reforma-hero__image" />
+    <IllustrativeImageBadge />
     <div class="reforma-hero__veil"></div>
     <div class="reforma-hero__content">
       <h1 class="site-primitive-page-title">Reforma de piscinas em cada detalhe</h1>
@@ -43,7 +45,7 @@ import reformaDepois from '../../assets/reforma-depois.jpg';
       <div class="reforma-narrative__copy">
         <h2 class="site-primitive-display">Renovação em cada detalhe</h2>
         <div class="site-primitive-reading">
-          <p class="site-primitive-body site-primitive-supporting">Transformamos sua piscina atual em um espaço moderno e sofisticado. Novos revestimentos, atualização de iluminação e automação para trazer conforto e um visual premium ao que já existe.</p>
+          <p class="site-primitive-body site-primitive-supporting">Transformamos sua piscina atual em um espaço moderno e sofisticado. Novos revestimentos, atualização de iluminação e automação para trazer conforto e renovar o que já existe, com revestimento e acabamento definidos em contrato.</p>
         </div>
         <ul class="reforma-narrative__scope">
           <li><Icon name="check" class="reforma-narrative__icon" /> Modernização de revestimentos e acabamentos</li>
@@ -52,10 +54,10 @@ import reformaDepois from '../../assets/reforma-depois.jpg';
       </div>
       <div class="reforma-gallery">
         <GaleriaZoom imagens={[
-          { src: reformaAntes, alt: 'Ilustração de piscina antiga antes da intervenção' },
+          { src: reformaAntes, alt: 'Ilustração de piscina com revestimento desgastado' },
           { src: reformaRemocao, alt: 'Ilustração de remoção de revestimento' },
           { src: reformaAplicacao, alt: 'Ilustração de preparação para novo acabamento' },
-          { src: reformaDepois, alt: 'Ilustração de piscina reformada' },
+          { src: reformaDepois, alt: 'Ilustração de piscina com revestimento renovado' },
         ]} />
       </div>
     </div>

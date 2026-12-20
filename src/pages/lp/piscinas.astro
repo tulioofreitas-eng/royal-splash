@@ -1,4 +1,5 @@
 ---
+import IllustrativeImageBadge from '../../components/IllustrativeImageBadge.astro';
 import '../../styles/global.css';
 import LandingLayout from '../../layouts/LandingLayout.astro';
 import GTMHead from '../../components/GTMHead.astro';
@@ -26,7 +27,8 @@ import obra4 from '../../assets/processo-impermeabilizacao.jpg';
 
   <!-- Hero -->
   <section class="piscinas-hero site-primitive-surface--dark">
-    <Image src={obra2} alt="Ilustração de piscina com borda infinita em residência" widths={[390, 640, 768, 1024, 1280, 1536, 1792, 2400]} sizes="100vw" priority class="piscinas-hero__image" />
+    <Image src={obra2} alt="Ilustração de piscina com borda infinita em residência" data-image-provenance="generated-illustrative" widths={[390, 640, 768, 1024, 1280, 1536, 1792, 2400]} sizes="100vw" priority class="piscinas-hero__image" />
+    <IllustrativeImageBadge />
     <div class="piscinas-hero__veil"></div>
     <div class="piscinas-hero__content">
       <h1 class="site-primitive-page-title">Piscina de alto padrão com projeto</h1>

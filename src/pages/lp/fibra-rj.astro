@@ -1,4 +1,5 @@
 ---
+import IllustrativeImageBadge from '../../components/IllustrativeImageBadge.astro';
 import '../../styles/global.css';
 import LandingLayout from '../../layouts/LandingLayout.astro';
 import GTMHead from '../../components/GTMHead.astro';
@@ -25,7 +26,8 @@ import fibraAplicacao from '../../assets/fibra-aplicacao.jpg';
   <LPHeader slot="header" visualMode="brand" />
 
   <section class="fibra-rj-hero site-primitive-surface--dark">
-    <Image src={fibraDepois} alt="Piscina de fibra revitalizada em área residencial no Rio de Janeiro" widths={[390, 640, 768, 1024, 1280, 1536, 1792, 2400]} sizes="100vw" priority class="fibra-rj-hero__image" />
+    <Image src={fibraDepois} alt="Ilustração de piscina de fibra em área residencial" data-image-provenance="generated-illustrative" widths={[390, 640, 768, 1024, 1280, 1536, 1792, 2400]} sizes="100vw" priority class="fibra-rj-hero__image" />
+    <IllustrativeImageBadge />
     <div class="fibra-rj-hero__veil"></div>
     <div class="fibra-rj-hero__content">
       <h1 class="site-primitive-page-title">
@@ -95,10 +97,10 @@ import fibraAplicacao from '../../assets/fibra-aplicacao.jpg';
 
   <section id="pu-gelcoat" class="fibra-rj-method site-primitive-surface--light site-primitive-datum-bottom">
     <div class="site-primitive-section">
-      <h2 class="site-primitive-section-title">Gel Coat e PU, quando aplicável</h2>
+      <h2 class="site-primitive-section-title">Gel Coat ou PU, quando aplicável: alternativas avaliadas tecnicamente</h2>
       <div class="fibra-rj-method__content">
-        <p class="site-primitive-body">Gel Coat e PU (poliuretano) são sistemas de acabamento usados em restauração de piscinas de fibra, mas não se aplicam a toda piscina. Cada caso é avaliado individualmente, considerando o material, o estado existente e o tipo de desgaste.</p>
-        <p class="site-primitive-body">O sistema só é indicado se a avaliação técnica confirmar que é compatível com a sua piscina. Quando indicado, a escolha e o escopo ficam registrados na proposta.</p>
+        <p class="site-primitive-body">Gel Coat e PU (poliuretano) são alternativas de acabamento para a restauração de piscinas de fibra. Não há um sistema padrão: cada caso é avaliado individualmente, considerando o material, o estado existente e o tipo de desgaste.</p>
+        <p class="site-primitive-body">A avaliação técnica indica qual das alternativas é compatível com a sua piscina e pode concluir que nenhuma delas se aplica. A alternativa escolhida e o escopo ficam registrados na proposta.</p>
       </div>
     </div>
   </section>
@@ -133,7 +135,7 @@ import fibraAplicacao from '../../assets/fibra-aplicacao.jpg';
           { pergunta: 'Quais sinais indicam que uma piscina de fibra precisa de restauração?', resposta: 'Desbotamento, perda de brilho, trincas, fissuras e desgaste geral são sinais de que a piscina deve ser avaliada.' },
           { pergunta: 'Vocês restauram piscinas com trincas e fissuras?', resposta: 'Sim. A Royal Splash realiza reparo e recuperação de piscinas com trincas. A condição existente precisa ser avaliada para definir o escopo adequado.' },
           { pergunta: 'É possível recuperar uma piscina de fibra desbotada?', resposta: 'Sim. O desbotamento é um dos principais sinais que motivam a restauração. A avaliação define a melhor abordagem para a recuperação.' },
-          { pergunta: 'Gel Coat ou PU: quando são indicados?', resposta: 'Gel Coat ou PU só são indicados quando a avaliação técnica confirma que são aplicáveis ao material e ao estado da piscina. Se forem indicados, a escolha fica registrada na proposta.' },
+          { pergunta: 'Gel Coat ou PU: qual é indicado?', resposta: 'São alternativas, não um padrão. A avaliação técnica verifica qual delas, quando aplicável, é compatível com o material e o estado da piscina, e pode concluir que nenhuma se aplica. A escolha fica registrada na proposta.' },
           { pergunta: 'Atende todo o estado do Rio de Janeiro?', resposta: 'Sim. A Royal Splash atende restauração de piscinas de fibra em todo o estado do Rio de Janeiro, da capital ao interior.' },
           { pergunta: 'Como solicitar uma avaliação?', resposta: 'Preencha o formulário desta página com seu nome e contexto para abrir uma conversa estruturada com a equipe Royal Splash pelo WhatsApp.' },
         ].map((item) => (

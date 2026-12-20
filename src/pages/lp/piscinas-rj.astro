@@ -1,4 +1,5 @@
 ---
+import IllustrativeImageBadge from '../../components/IllustrativeImageBadge.astro';
 import '../../styles/global.css';
 import LandingLayout from '../../layouts/LandingLayout.astro';
 import GTMHead from '../../components/GTMHead.astro';
@@ -25,7 +26,8 @@ import obra4 from '../../assets/processo-impermeabilizacao.jpg';
   <LPHeader slot="header" visualMode="brand" />
 
   <section class="piscinas-rj-hero site-primitive-surface--dark">
-    <Image src={servicoPiscinas} alt="Ilustração de piscina com borda infinita em residência" widths={[390, 640, 768, 1024, 1280, 1536, 1792, 2400]} sizes="100vw" priority class="piscinas-rj-hero__image" />
+    <Image src={servicoPiscinas} alt="Ilustração de piscina com borda infinita em residência" data-image-provenance="generated-illustrative" widths={[390, 640, 768, 1024, 1280, 1536, 1792, 2400]} sizes="100vw" priority class="piscinas-rj-hero__image" />
+    <IllustrativeImageBadge />
     <div class="piscinas-rj-hero__veil"></div>
     <div class="piscinas-rj-hero__content">
       <h1 class="site-primitive-page-title">
@@ -47,7 +49,7 @@ import obra4 from '../../assets/processo-impermeabilizacao.jpg';
       <div class="piscinas-rj-narrative__copy">
         <h2 class="site-primitive-display">Cada piscina é um projeto único</h2>
         <div class="site-primitive-reading">
-          <p class="site-primitive-body site-primitive-supporting">Sabemos que cada residência é diferente. Por isso, todos os nossos projetos de piscina são desenvolvidos sob medida, considerando o espaço disponível, o estilo da propriedade e os objetivos de uso. Alvenaria armada, materiais premium, e acabamentos de excelência para criar um espaço que realmente eleva o padrão da sua casa em todo o estado do Rio de Janeiro.</p>
+          <p class="site-primitive-body site-primitive-supporting">Sabemos que cada residência é diferente. Por isso, todos os nossos projetos de piscina são desenvolvidos sob medida, considerando o espaço disponível, o estilo da propriedade e os objetivos de uso. Alvenaria armada, com materiais, revestimento e acabamento definidos em contrato, conforme o projeto, em todo o estado do Rio de Janeiro.</p>
         </div>
         <ul class="piscinas-rj-narrative__scope">
           <li><Icon name="check" class="piscinas-rj-narrative__icon" /> Projetos com borda infinita e prainha</li>
