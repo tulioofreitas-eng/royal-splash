@@ -80,7 +80,7 @@ const pad = (n: number) => String(n).padStart(2, "0");
             <li class="nasce-step" id={`nasce-${e.id}`} data-nasce-step={i} data-active={i === 0 ? "" : undefined}>
               <figure class="nasce-figure">
                 <div class="nasce-media">
-                  <Image src={e.imagem} widths={[640, 800, 1024, 1440]} quality={68} sizes={sizes} alt={e.alt} loading="lazy" decoding="async" class="nasce-image" />
+                  <Image src={e.imagem} widths={[640, 800, 1024, 1440]} quality={68} sizes={sizes} alt={e.alt} loading="lazy" decoding="async" fetchpriority="low" class="nasce-image" />
                   {i === last && <span class="nasce-wave" aria-hidden="true" data-nasce-wave></span>}
                 </div>
                 <figcaption class="nasce-caption">
