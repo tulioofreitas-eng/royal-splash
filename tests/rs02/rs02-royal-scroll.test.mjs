@@ -77,8 +77,9 @@ test("images are the pinned 1599×879 masters, all from the same frame", async (
   assert.match(src, /widths=\{\[640, 800, 1024, 1440\]\}/);
   assert.match(src, /loading="lazy"/);
   // Desktop CLS: the section's images must not compete with the display font of the hero.
+  // Preload only from 48rem: on mobile it delayed LCP (1.2 → 2.0 s) and mobile had no CLS.
   assert.match(src, /fetchpriority="low"/);
-  assert.match(read("src/pages/index.astro"), /<link slot="head" rel="preload" href="\/brand\/fonts\/cormorant-garamond\/CormorantGaramond-Medium\.woff2" as="font" type="font\/woff2" crossorigin \/>/);
+  assert.match(read("src/pages/index.astro"), /<link slot="head" rel="preload" href="\/brand\/fonts\/cormorant-garamond\/CormorantGaramond-Medium\.woff2" as="font" type="font\/woff2" crossorigin media="\(min-width: 48rem\)" \/>/);
 });
 
 test("without JS or with reduced motion the section is a static list", () => {
