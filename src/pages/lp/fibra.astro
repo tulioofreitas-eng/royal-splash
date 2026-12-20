@@ -1,5 +1,4 @@
 ---
-import IllustrativeImageBadge from '../../components/IllustrativeImageBadge.astro';
 import '../../styles/global.css';
 import LandingLayout from '../../layouts/LandingLayout.astro';
 import GTMHead from '../../components/GTMHead.astro';
@@ -24,8 +23,7 @@ import fibraAplicacao from '../../assets/fibra-aplicacao.jpg';
   <LPHeader slot="header" visualMode="brand" />
 
   <section class="fibra-hero site-primitive-surface--dark">
-    <Image src={fibraDepois} alt="Ilustração de piscina de fibra em área residencial" data-image-provenance="generated-illustrative" widths={[390, 640, 768, 1024, 1280, 1536, 1792, 2400]} sizes="100vw" priority class="fibra-hero__image" />
-    <IllustrativeImageBadge />
+    <Image src={fibraDepois} alt="Piscina de fibra em área residencial" widths={[390, 640, 768, 1024, 1280, 1536, 1792, 2400]} sizes="100vw" priority class="fibra-hero__image" />
     <div class="fibra-hero__veil"></div>
     <div class="fibra-hero__content">
       <h1 class="site-primitive-page-title">Restauração de piscinas de fibra</h1>
@@ -52,9 +50,9 @@ import fibraAplicacao from '../../assets/fibra-aplicacao.jpg';
       </div>
       <div class="fibra-gallery">
         <GaleriaZoom imagens={[
-          { src: fibraAntes, alt: 'Ilustração de piscina de fibra com desgaste' },
-          { src: fibraAplicacao, alt: 'Ilustração de aplicação de acabamento' },
-          { src: fibraDepois, alt: 'Ilustração de piscina de fibra com acabamento recuperado' },
+          { src: fibraAntes, alt: 'Etapa típica de recuperação de fibra: piscina com desgaste' },
+          { src: fibraAplicacao, alt: 'Etapa típica de recuperação de fibra: aplicação de acabamento' },
+          { src: fibraDepois, alt: 'Etapa típica de recuperação de fibra: acabamento recuperado' },
         ]} />
       </div>
     </div>

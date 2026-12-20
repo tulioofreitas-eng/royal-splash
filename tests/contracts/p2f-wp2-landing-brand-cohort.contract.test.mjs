@@ -154,14 +154,14 @@ test("corporativo preserves metadata, conversion, integrations, and responsive e
     /import corpHotel from '\.\.\/\.\.\/assets\/corp-hotel\.jpg'/,
     /import corpManutencao from '\.\.\/\.\.\/assets\/corp-manutencao\.jpg'/,
     // P0 visual curation: corp-revestimento retired (implausible diver).
-    /import corpRevestimento from '\.\.\/\.\.\/assets\/corp-piscina-condominio-ilustrativa\.jpg'/,
-    /src=\{corpHotel\} alt="Ilustração de área de lazer corporativa" data-image-provenance="generated-illustrative" widths=\{\[390, 640, 768, 1024, 1280, 1536, 1792, 2400\]\} sizes="100vw" priority/,
+    /import corpRevestimento from '\.\.\/\.\.\/assets\/corp-piscina-condominio\.jpg'/,
+    /src=\{corpHotel\} alt="Área de lazer corporativa" widths=\{\[390, 640, 768, 1024, 1280, 1536, 1792, 2400\]\} sizes="100vw" priority/,
   ]) assert.match(source, pattern);
   for (const pattern of [
     /<GaleriaZoom imagens=\{\[/,
     /\{ src: corpOlimpica, alt: 'Piscinas Olímpicas e Complexos Aquáticos' \}/,
     /\{ src: corpHotel, alt: 'Áreas de Lazer para Hotéis e Resorts' \}/,
-    /\{ src: corpRevestimento, alt: 'Ilustração de manutenção de rejunte em piscina de condomínio' \}/,
+    /\{ src: corpRevestimento, alt: 'Manutenção de rejunte em piscina de condomínio' \}/,
     /\{ src: corpManutencao, alt: 'Manutenção Expressa' \}/,
   ]) assert.match(source, pattern);
   assert.doesNotMatch(source, /<main\b/);

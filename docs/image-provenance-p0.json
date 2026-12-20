@@ -750,7 +750,9 @@
     "authorizedProof": false
   },
   {
-    "file": "src/assets/corp-piscina-condominio-ilustrativa.jpg",
+    "file": "src/assets/corp-piscina-condominio.jpg",
+    "previousFile": "src/assets/corp-piscina-condominio-ilustrativa.jpg",
+    "renamedIn": "RS-01.2 (2026-12-20): conteúdo idêntico (sha256), nome neutro",
     "kb": 221,
     "marker": "IPTC trainedAlgorithmicMedia",
     "cameraExif": false,
@@ -762,7 +764,9 @@
     "authorizedProof": false
   },
   {
-    "file": "src/assets/sobre-borda-piscina-ilustrativa.jpg",
+    "file": "src/assets/sobre-borda-piscina.jpg",
+    "previousFile": "src/assets/sobre-borda-piscina-ilustrativa.jpg",
+    "renamedIn": "RS-01.2 (2026-12-20): conteúdo idêntico (sha256), nome neutro",
     "kb": 188,
     "marker": "IPTC trainedAlgorithmicMedia",
     "cameraExif": false,

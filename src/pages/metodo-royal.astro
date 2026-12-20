@@ -20,7 +20,7 @@ const steps = [
       "Questões específicas que precisam de atenção.",
     ],
     image: understanding,
-    alt: "Ilustração: conversa de entendimento do projeto junto às plantas, com escuta e registro das necessidades",
+    alt: "Conversa de entendimento do projeto junto às plantas, com escuta e registro das necessidades",
   },
   {
     number: "02",
@@ -33,7 +33,7 @@ const steps = [
       "Pontos que ainda precisam ser resolvidos antes da obra.",
     ],
     image: scope,
-    alt: "Ilustração: definição técnica do escopo com planta, materiais, régua de medição e calculadora",
+    alt: "Definição técnica do escopo com planta, materiais, régua de medição e calculadora",
   },
   {
     number: "03",
@@ -46,7 +46,7 @@ const steps = [
       "Alterações de escopo tratadas com clareza.",
     ],
     image: work,
-    alt: "Ilustração: construção de piscina acompanhada por supervisor técnico de capacete e tablet",
+    alt: "Construção de piscina com acompanhamento técnico, capacete e tablet",
   },
   {
     number: "04",
@@ -59,7 +59,7 @@ const steps = [
       "Canal aberto para dúvidas após a conclusão.",
     ],
     image: delivery,
-    alt: "Ilustração: inspeção final de piscina concluída com checklist de entrega e orientação",
+    alt: "Inspeção final de piscina concluída com checklist de entrega e orientação",
   },
 ];
 ---
@@ -86,11 +86,10 @@ const steps = [
             <h3>{heading}</h3>
             <ul>{items.map((item) => <li>{item}</li>)}</ul>
           </div>
-          <Image src={image} widths={[480, 740]} sizes="(min-width: 48rem) 50vw, 100vw" alt={alt} loading={number === "01" ? "eager" : "lazy"} decoding="async" data-image-provenance="generated-illustrative" />
+          <Image src={image} widths={[480, 740]} sizes="(min-width: 48rem) 50vw, 100vw" alt={alt} loading={number === "01" ? "eager" : "lazy"} decoding="async" />
         </li>
       ))}
     </ol>
-    <p class="method-depth__note" data-image-provenance-note style="margin-top: 1rem; font-size: 0.875rem;">Imagens ilustrativas: não retratam a equipe nem obras executadas pela Royal Splash.</p>
   </section>
 
   <section class="experience-conversion" aria-labelledby="method-conversion">

@@ -67,7 +67,7 @@ for (const viewport of viewports) {
       if (ctaBox && whatsappBox) expect(overlaps(ctaBox, whatsappBox)).toBe(false);
     }
 
-    const heroImage = page.getByRole("img", { name: "Ilustração de sauna e spa residenciais" });
+    const heroImage = page.getByRole("img", { name: "Sauna e spa residenciais" });
     await expect(heroImage).toHaveAttribute("srcset", /\s390w(?:,|$)/);
     await expect(heroImage).toHaveAttribute("srcset", /\s1792w(?:,|$)/);
     await expect(heroImage).toHaveAttribute("sizes", "100vw");
@@ -152,7 +152,7 @@ for (const viewport of viewports) {
       if (ctaBox && whatsappBox) expect(overlaps(ctaBox, whatsappBox)).toBe(false);
     }
 
-    const heroImage = page.getByRole("img", { name: "Ilustração de área de lazer residencial" });
+    const heroImage = page.getByRole("img", { name: "Área de lazer residencial" });
     await expect(heroImage).toHaveAttribute("srcset", /\s390w(?:,|$)/);
     await expect(heroImage).toHaveAttribute("srcset", /\s1792w(?:,|$)/);
     await expect(heroImage).toHaveAttribute("sizes", "100vw");

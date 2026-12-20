@@ -1,5 +1,4 @@
 ---
-import IllustrativeImageBadge from '../../components/IllustrativeImageBadge.astro';
 import '../../styles/global.css';
 import LandingLayout from '../../layouts/LandingLayout.astro';
 import GTMHead from '../../components/GTMHead.astro';
@@ -25,8 +24,7 @@ import lazerNoturno from '../../assets/lazer-noturno.jpg';
   <LPHeader slot="header" visualMode="brand" />
 
   <section class="lazer-hero site-primitive-surface--dark">
-    <Image src={servicoLazer} alt="Ilustração de área de lazer residencial" data-image-provenance="generated-illustrative" widths={[390, 640, 768, 1024, 1280, 1536, 1792, 2400]} sizes="100vw" priority class="lazer-hero__image" />
-    <IllustrativeImageBadge />
+    <Image src={servicoLazer} alt="Área de lazer residencial" widths={[390, 640, 768, 1024, 1280, 1536, 1792, 2400]} sizes="100vw" priority class="lazer-hero__image" />
     <div class="lazer-hero__veil"></div>
     <div class="lazer-hero__content">
       <h1 class="site-primitive-page-title">Sua área de lazer completa, do projeto à entrega</h1>

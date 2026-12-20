@@ -75,13 +75,13 @@ test("/lp/vazamento does not attribute editorial media to an unverified geograph
   expect(response?.ok()).toBe(true);
 
   const heroImage = page.locator(
-    'img[alt^="Ilustração de inspeção de vazamento em piscina"]',
+    'img[alt^="Inspeção de vazamento em piscina"]',
   );
 
   await expect(heroImage).toHaveCount(1);
 
   await expect(heroImage).toHaveAttribute(
     "alt",
-    "Ilustração de inspeção de vazamento em piscina",
+    "Inspeção de vazamento em piscina",
   );
 });

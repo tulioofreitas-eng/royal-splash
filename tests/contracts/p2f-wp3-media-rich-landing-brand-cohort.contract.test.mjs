@@ -100,7 +100,7 @@ test("Lazer preserves metadata, tracking, conversion providers, and CTAs", async
 
 test("Lazer preserves responsive hero and exact GaleriaZoom media semantics", async () => {
   const source = await read("src/pages/lp/lazer.astro");
-  assert.match(source, /src=\{servicoLazer\} alt="Ilustração de área de lazer residencial" data-image-provenance="generated-illustrative" widths=\{\[390, 640, 768, 1024, 1280, 1536, 1792, 2400\]\} sizes="100vw" priority/);
+  assert.match(source, /src=\{servicoLazer\} alt="Área de lazer residencial" widths=\{\[390, 640, 768, 1024, 1280, 1536, 1792, 2400\]\} sizes="100vw" priority/);
   assert.match(source, /<GaleriaZoom imagens=\{\[\s*\{ src: lazerGeral, alt: 'Área de lazer completa' \},\s*\{ src: lazerGourmet, alt: 'Área gourmet integrada' \},\s*\{ src: lazerDeck, alt: 'Deck e paisagismo' \},\s*\{ src: lazerNoturno, alt: 'Área de lazer à noite' \},\s*\]\} \/>/);
   for (const asset of ["servicoLazer", "lazerGeral", "lazerGourmet", "lazerDeck", "lazerNoturno"]) assert.match(source, new RegExp(`import ${asset} from`));
   assert.doesNotMatch(source, /lightbox-img|galeria-zoom-item|querySelector/);
@@ -157,7 +157,7 @@ test("Sauna preserves metadata, tracking, conversion providers, and CTAs", async
 
 test("Sauna preserves responsive hero and exact GaleriaZoom media semantics", async () => {
   const source = await read("src/pages/lp/sauna.astro");
-  assert.match(source, /src=\{servicoSauna\} alt="Ilustração de sauna e spa residenciais" data-image-provenance="generated-illustrative" widths=\{\[390, 640, 768, 1024, 1280, 1536, 1792, 2400\]\} sizes="100vw" priority/);
+  assert.match(source, /src=\{servicoSauna\} alt="Sauna e spa residenciais" widths=\{\[390, 640, 768, 1024, 1280, 1536, 1792, 2400\]\} sizes="100vw" priority/);
   assert.match(source, /<GaleriaZoom imagens=\{\[\s*\{ src: saunaInterior, alt: 'Sauna residencial de alto padrão' \},\s*\{ src: saunaSpa, alt: 'Spa e ofurô' \},\s*\{ src: saunaEspacoIntegrado, alt: 'Espaço integrado de spa' \},\s*\{ src: saunaAquecedor, alt: 'Detalhe do aquecedor de sauna' \},\s*\]\} \/>/);
   for (const asset of ["servicoSauna", "saunaInterior", "saunaSpa", "saunaAquecedor", "saunaEspacoIntegrado"]) assert.match(source, new RegExp(`import ${asset} from`));
   assert.doesNotMatch(source, /lightbox-img|galeria-zoom-item|querySelector/);

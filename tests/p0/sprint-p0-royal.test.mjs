@@ -85,14 +85,14 @@ test("piscinas-rj target icon exists", async () => {
   assert.match(icon, /name === 'target'/);
 });
 
-test("no proof labels over generated images; illustrative disclosure present", async () => {
+test("no proof labels over generated images; no image-label disclosure (RS-01.2)", async () => {
   const files = ["src/pages/index.astro", "src/components/site/SegmentContextPage.astro", "src/pages/sobre.astro", "src/pages/lp/fibra.astro"];
   for (const f of files) {
     const src = await readFile(f, "utf8");
     assert.doesNotMatch(src, /Execução real|como prova|Fotografias de projetos realizados|Evidência visual|Antes e depois/, f);
   }
-  assert.match(await readFile("src/components/GaleriaZoom.astro", "utf8"), /Imagens ilustrativas/);
-  assert.match(await readFile("src/components/LPFooter.astro", "utf8"), /ilustrativas/);
+  assert.doesNotMatch(await readFile("src/components/GaleriaZoom.astro", "utf8"), /nota = '[^']+'/);
+  assert.doesNotMatch(await readFile("src/components/LPFooter.astro", "utf8"), /ilustrativ/);
 });
 
 test("retired AI-look images are no longer imported by public pages", async () => {
@@ -159,19 +159,26 @@ test("P0.1: consent label is a single short sentence on every general LP form", 
   }
 });
 
-test("P0.1: LP footer publishes no invented legal data and keeps the illustrative-image note", async () => {
+test("P0.1: LP footer publishes no invented legal data and no image-label note (RS-01.2)", async () => {
   const footer = await readFile("src/components/LPFooter.astro", "utf8");
   assert.doesNotMatch(footer, /\d{2}\.\d{3}\.\d{3}\/\d{4}-\d{2}/);
-  assert.match(footer, /ilustrativas e não retratam obras executadas/);
+  assert.doesNotMatch(footer, /ilustrativ|não retratam/);
 });
 
 test("P0.1: new illustrative images are registered with generated provenance", async () => {
   const reg = await readFile("docs/image-provenance-p0.md", "utf8");
-  for (const f of ["corp-piscina-condominio-ilustrativa.jpg", "sobre-borda-piscina-ilustrativa.jpg"]) {
+  // RS-01.2: neutral file names; provenance stays in the internal register.
+  for (const f of ["src/assets/corp-piscina-condominio.jpg", "src/assets/sobre-borda-piscina.jpg"]) {
     assert.ok(reg.includes(f), `${f} missing from provenance register`);
   }
+  const json = JSON.parse(await readFile("docs/image-provenance-p0.json", "utf8"));
+  for (const f of ["corp-piscina-condominio", "sobre-borda-piscina"]) {
+    const entry = json.find((e) => e.file === `src/assets/${f}.jpg`);
+    assert.ok(entry && entry.previousFile === `src/assets/${f}-ilustrativa.jpg`, `${f} registry rename`);
+    assert.equal(entry.authorizedProof, false);
+  }
   const sobre = await readFile("src/pages/sobre.astro", "utf8");
-  assert.match(sobre, /Ilustração de/);
+  assert.doesNotMatch(sobre, /Ilustraç|ilustrativ/);
 });
 
 test("P0.1: lead ingestion tolerates a visitor clock a few minutes ahead, but not hours", () => {

@@ -1,5 +1,4 @@
 ---
-import IllustrativeImageBadge from '../../components/IllustrativeImageBadge.astro';
 import '../../styles/global.css';
 import LandingLayout from '../../layouts/LandingLayout.astro';
 import GTMHead from '../../components/GTMHead.astro';
@@ -25,8 +24,7 @@ import saunaEspacoIntegrado from '../../assets/sauna-espaco-integrado.jpg';
   <LPHeader slot="header" visualMode="brand" />
 
   <section class="sauna-hero site-primitive-surface--dark">
-    <Image src={servicoSauna} alt="Ilustração de sauna e spa residenciais" data-image-provenance="generated-illustrative" widths={[390, 640, 768, 1024, 1280, 1536, 1792, 2400]} sizes="100vw" priority class="sauna-hero__image" />
-    <IllustrativeImageBadge />
+    <Image src={servicoSauna} alt="Sauna e spa residenciais" widths={[390, 640, 768, 1024, 1280, 1536, 1792, 2400]} sizes="100vw" priority class="sauna-hero__image" />
     <div class="sauna-hero__veil"></div>
     <div class="sauna-hero__content">
       <h1 class="site-primitive-page-title">Transforme sua casa em um refúgio de bem-estar</h1>

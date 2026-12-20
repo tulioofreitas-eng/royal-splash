@@ -17,10 +17,10 @@ test.describe("Método Royal page closure R1", () => {
     await page.goto("/metodo-royal");
 
     const expected = [
-      ["01", "Primeira conversa", /Ilustração: conversa de entendimento do projeto/],
+      ["01", "Primeira conversa", /Conversa de entendimento do projeto/],
       ["02", "Clareza técnica", /planta, materiais, régua de medição e calculadora/],
-      ["03", "Execução acompanhada", /supervisor técnico de capacete e tablet/],
-      ["04", "Conclusão e apoio", /Ilustração: inspeção final de piscina concluída/],
+      ["03", "Execução acompanhada", /Construção de piscina com acompanhamento técnico, capacete e tablet/],
+      ["04", "Conclusão e apoio", /Inspeção final de piscina concluída/],
     ] as const;
 
     for (const [number, heading, alt] of expected) {

@@ -1,5 +1,4 @@
 ---
-import IllustrativeImageBadge from '../../components/IllustrativeImageBadge.astro';
 import '../../styles/global.css';
 import LandingLayout from '../../layouts/LandingLayout.astro';
 import GTMHead from '../../components/GTMHead.astro';
@@ -26,8 +25,7 @@ import obra4 from '../../assets/processo-impermeabilizacao.jpg';
   <LPHeader slot="header" visualMode="brand" />
 
   <section class="piscinas-rj-hero site-primitive-surface--dark">
-    <Image src={servicoPiscinas} alt="Ilustração de piscina com borda infinita em residência" data-image-provenance="generated-illustrative" widths={[390, 640, 768, 1024, 1280, 1536, 1792, 2400]} sizes="100vw" priority class="piscinas-rj-hero__image" />
-    <IllustrativeImageBadge />
+    <Image src={servicoPiscinas} alt="Piscina com borda infinita em residência" widths={[390, 640, 768, 1024, 1280, 1536, 1792, 2400]} sizes="100vw" priority class="piscinas-rj-hero__image" />
     <div class="piscinas-rj-hero__veil"></div>
     <div class="piscinas-rj-hero__content">
       <h1 class="site-primitive-page-title">
@@ -58,10 +56,10 @@ import obra4 from '../../assets/processo-impermeabilizacao.jpg';
       </div>
       <div class="piscinas-rj-gallery">
         <GaleriaZoom imagens={[
-          { src: obra1, alt: 'Ilustração de estrutura armada de piscina em execução', quality: 55 },
-          { src: servicoPiscinas, alt: 'Ilustração de piscina com borda infinita' },
-          { src: obra3, alt: 'Ilustração de piscina integrada a deck e área de lazer' },
-          { src: obra4, alt: 'Ilustração de impermeabilização de piscina em execução', quality: 55 },
+          { src: obra1, alt: 'Estrutura armada de piscina em execução', quality: 55 },
+          { src: servicoPiscinas, alt: 'Piscina com borda infinita' },
+          { src: obra3, alt: 'Piscina integrada a deck e área de lazer' },
+          { src: obra4, alt: 'Impermeabilização de piscina em execução', quality: 55 },
         ]} />
       </div>
     </div>

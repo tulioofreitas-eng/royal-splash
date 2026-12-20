@@ -26,8 +26,8 @@ Gerado em 2026-12-17 a partir dos arquivos do repositório (metadados XMP/EXIF l
 | `prova real autorizada` | nenhuma — exige original de câmera + autorização |
 
 ## Inventário
-| `src/assets/corp-piscina-condominio-ilustrativa.jpg` | 221 | IPTC trainedAlgorithmicMedia | gerada ilustrativa (nova) | src/pages/lp/corporativo.astro — Piscina de condomínio esvaziada, com manutenção de rejunte e fita de isolamento. Gerada, ilustrativa; substitui processo-impermeabilizacao em /lp/corporativo. |
-| `src/assets/sobre-borda-piscina-ilustrativa.jpg` | 188 | IPTC trainedAlgorithmicMedia | gerada ilustrativa (nova) | src/pages/sobre.astro — Borda de piscina residencial com ferramentas de acabamento. Gerada, ilustrativa; substitui processo-acabamento em /sobre. |
+| `src/assets/corp-piscina-condominio.jpg` | 221 | IPTC trainedAlgorithmicMedia | gerada ilustrativa (nova) | src/pages/lp/corporativo.astro — Piscina de condomínio esvaziada, com manutenção de rejunte e fita de isolamento. Gerada, ilustrativa; substitui processo-impermeabilizacao em /lp/corporativo. |
+| `src/assets/sobre-borda-piscina.jpg` | 188 | IPTC trainedAlgorithmicMedia | gerada ilustrativa (nova) | src/pages/sobre.astro — Borda de piscina residencial com ferramentas de acabamento. Gerada, ilustrativa; substitui processo-acabamento em /sobre. |
 
 | Arquivo | KB | Metadado de origem | Categoria | Onde aparece |
 |---|---:|---|---|---|

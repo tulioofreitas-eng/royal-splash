@@ -1,5 +1,4 @@
 ---
-import IllustrativeImageBadge from '../../components/IllustrativeImageBadge.astro';
 import '../../styles/global.css';
 import LandingLayout from '../../layouts/LandingLayout.astro';
 import GTMHead from '../../components/GTMHead.astro';
@@ -31,9 +30,8 @@ import GaleriaZoom from '../../components/GaleriaZoom.astro';
   <section class="vazamento-hero site-primitive-surface--dark">
     <picture class="vazamento-hero__image-wrapper">
       <source media="(max-width: 52rem)" srcset={mobileHero.src} />
-      <img src={desktopHero.src} alt="Ilustração de inspeção de vazamento em piscina" data-image-provenance="generated-illustrative" class="vazamento-hero__image" />
+      <img src={desktopHero.src} alt="Inspeção de vazamento em piscina" class="vazamento-hero__image" />
     </picture>
-    <IllustrativeImageBadge />
     <div class="vazamento-hero__veil"></div>
     <div class="vazamento-hero__content">
       <h1 class="site-primitive-page-title">Sua piscina está perdendo água?</h1>
@@ -142,9 +140,8 @@ import GaleriaZoom from '../../components/GaleriaZoom.astro';
           <a href="#orcamento" class="site-primitive-action site-primitive-action--primary">Falar com um especialista</a>
         </div>
       </div>
-      <div class="vazamento-cta__image-container" style="position: relative;">
-        <Image src={imgReparoCTA} alt="Ilustração de reparo em piscina" widths={[400, 800]} class="vazamento-cta__image" data-image-provenance="generated-illustrative" />
-        <IllustrativeImageBadge placement="inline" />
+      <div class="vazamento-cta__image-container">
+        <Image src={imgReparoCTA} alt="Reparo em piscina" widths={[400, 800]} class="vazamento-cta__image" />
       </div>
     </div>
   </section>

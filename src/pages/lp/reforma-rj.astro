@@ -1,5 +1,4 @@
 ---
-import IllustrativeImageBadge from '../../components/IllustrativeImageBadge.astro';
 import '../../styles/global.css';
 import LandingLayout from '../../layouts/LandingLayout.astro';
 import GTMHead from '../../components/GTMHead.astro';
@@ -26,8 +25,7 @@ import reformaDepois from '../../assets/reforma-depois.jpg';
   <LPHeader slot="header" visualMode="brand" />
 
   <section class="reforma-hero site-primitive-surface--dark">
-    <Image src={servicoReforma} alt="Ilustração de piscina residencial reformada" data-image-provenance="generated-illustrative" widths={[390, 640, 768, 1024, 1280, 1536, 1792, 2400]} sizes="100vw" priority class="reforma-hero__image" />
-    <IllustrativeImageBadge />
+    <Image src={servicoReforma} alt="Piscina residencial reformada" widths={[390, 640, 768, 1024, 1280, 1536, 1792, 2400]} sizes="100vw" priority class="reforma-hero__image" />
     <div class="reforma-hero__veil"></div>
     <div class="reforma-hero__content">
       <h1 class="site-primitive-page-title">
@@ -58,10 +56,10 @@ import reformaDepois from '../../assets/reforma-depois.jpg';
       </div>
       <div class="reforma-gallery">
         <GaleriaZoom imagens={[
-          { src: reformaAntes, alt: 'Ilustração de piscina com revestimento desgastado' },
-          { src: reformaRemocao, alt: 'Ilustração de remoção de revestimento' },
-          { src: reformaAplicacao, alt: 'Ilustração de preparação para novo acabamento' },
-          { src: reformaDepois, alt: 'Ilustração de piscina com revestimento renovado' },
+          { src: reformaAntes, alt: 'Etapa típica de reforma: piscina com revestimento desgastado' },
+          { src: reformaRemocao, alt: 'Etapa típica de reforma: remoção de revestimento' },
+          { src: reformaAplicacao, alt: 'Etapa típica de reforma: preparação para novo acabamento' },
+          { src: reformaDepois, alt: 'Etapa típica de reforma: piscina com revestimento renovado' },
         ]} />
       </div>
     </div>

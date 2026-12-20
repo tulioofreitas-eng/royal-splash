@@ -11,7 +11,7 @@
  * that records the request. No real lead, credential or production endpoint.
  */
 import assert from "node:assert/strict";
-import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import test from "node:test";
 
@@ -330,16 +330,17 @@ test("every sitelink anchor exists exactly once on its LP", () => {
 
 // ------------------------------------------------------------- copy/proof
 
-test("every LP hero image is labeled 'Imagem ilustrativa' with an 'Ilustração' alt", () => {
+test("RS-01.2: every LP hero has a neutral alt, no label, badge or provenance marker", () => {
   for (const lp of LPS) {
     const source = read(`src/pages/lp/${lp}.astro`);
     const hero = source.split("\n").find((line) => /hero__image"/.test(line) && /<(Image|img)\b/.test(line));
     assert.ok(hero, `${lp} hero`);
-    assert.match(hero, /alt="Ilustração de /, `${lp} hero alt`);
-    assert.match(hero, /data-image-provenance="generated-illustrative"/, `${lp} provenance`);
-    assert.match(source, /<IllustrativeImageBadge \/>/, `${lp} visible label`);
+    const alt = hero.match(/alt="([^"]+)"/)?.[1] ?? "";
+    assert.ok(alt.length >= 10, `${lp} hero alt present`);
+    assert.doesNotMatch(alt, /ilustra|conceitua|gerad|render|\bIA\b|Royal|noss[ao]|equipe|especialista|executad|entregue|client/i, `${lp} hero alt neutral`);
+    assert.doesNotMatch(source, /data-image-provenance|IllustrativeImageBadge|data-illustrative-badge/, `${lp} no label/marker`);
   }
-  assert.match(read("src/components/IllustrativeImageBadge.astro"), />Imagem ilustrativa</);
+  assert.equal(existsSync(new URL("src/components/IllustrativeImageBadge.astro", root)), false);
 });
 
 test("no unproven work, team or before/after claims in the LPs and the method page", () => {
@@ -352,7 +353,45 @@ test("no unproven work, team or before/after claims in the LPs and the method pa
     assert.doesNotMatch(source, /alt="(Especialista|Mergulhador realizando|Reforma de piscina de alto padrão)/, file);
     assert.doesNotMatch(source, /materiais premium|visual premium|acabamentos? (de excelência|premium)|pastilhas premium/i, file);
   }
-  assert.match(read("src/pages/metodo-royal.astro"), /não retratam a equipe nem obras executadas pela Royal Splash/);
+  // RS-01.2: no note any more, so the method images must not suggest the team.
+  const metodo = read("src/pages/metodo-royal.astro");
+  for (const m of metodo.matchAll(/alt: "([^"]+)"/g)) {
+    assert.doesNotMatch(m[1], /equipe|supervisor|especialista|Royal|noss[ao]|ilustra/i, `metodo alt: ${m[1]}`);
+  }
+  // Stage galleries read as typical service stages, never as one job's before/after.
+  for (const lp of ["reforma", "reforma-rj"]) {
+    const alts = [...read(`src/pages/lp/${lp}.astro`).matchAll(/alt: '([^']+)'/g)].map((m) => m[1]);
+    assert.equal(alts.length, 4, lp);
+    for (const alt of alts) assert.match(alt, /^Etapa típica de reforma: /, `${lp}: ${alt}`);
+  }
+  for (const lp of ["fibra", "fibra-rj"]) {
+    const alts = [...read(`src/pages/lp/${lp}.astro`).matchAll(/alt: '([^']+)'/g)].map((m) => m[1]);
+    assert.equal(alts.length, 3, lp);
+    for (const alt of alts) assert.match(alt, /^Etapa típica de recuperação de fibra: /, `${lp}: ${alt}`);
+  }
+});
+
+test("RS-01.2: zero AI / illustration references in public source and public file names", () => {
+  const words = /Imagem ilustrativa|Imagens ilustrativas|ilustrativ|ilustraç|conceitua|intelig[eê]ncia artificial|gerad[ao]s? (por|com) (IA|intelig)|imagem gerada|\brenders?\b|data-image-provenance|data-illustrative-badge|illustrative-badge|trainedAlgorithmicMedia/i;
+  const acronyms = /\bIA\b|\bAI\b/;
+  const walk = (dir) => readdirSync(new URL(dir, root), { withFileTypes: true })
+    .flatMap((e) => (e.isDirectory() ? walk(`${dir}/${e.name}`) : [`${dir}/${e.name}`]));
+  const strip = (t) => t.replace(/<!--[\s\S]*?-->/g, "").replace(/\/\*[\s\S]*?\*\//g, "").replace(/(^|\s)\/\/.*$/gm, "");
+  const files = ["src/pages", "src/components", "src/layouts"].flatMap(walk).filter((f) => /\.astro$/.test(f));
+  assert.ok(files.length > 30, `scanned ${files.length}`);
+  for (const f of files) {
+    const text = strip(read(f));
+    assert.doesNotMatch(text, words, f);
+    assert.doesNotMatch(text, acronyms, f);
+  }
+  for (const f of [...walk("public"), ...walk("src/assets")]) {
+    const name = f.split("/").pop();
+    assert.doesNotMatch(name, /ilustra|conceit|gerad|render|illustr|generated/i, f);
+    assert.doesNotMatch(name, /(^|[_.-])(ia|ai)([_.-]|$)/i, f);
+  }
+  for (const f of ["src/components/LPFooter.astro", "src/components/GaleriaZoom.astro", "src/pages/index.astro", "src/components/site/SegmentContextPage.astro", "src/pages/sobre.astro", "src/pages/metodo-royal.astro"]) {
+    assert.doesNotMatch(strip(read(f)), /não retratam/, f);
+  }
 });
 
 test("Gel Coat/PU are presented as alternatives defined by technical evaluation", () => {
