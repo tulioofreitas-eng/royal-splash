@@ -29,10 +29,12 @@ const { placement = "hero" } = Astro.props;
     width: max-content;
   }
 
+  /* Top-right of the hero: clear of the fixed WhatsApp button (bottom-right)
+     and of the hero copy/CTA. */
   .illustrative-badge--hero {
     position: absolute;
+    top: 0.75rem;
     right: 0.75rem;
-    bottom: 0.75rem;
     z-index: 1;
   }
 

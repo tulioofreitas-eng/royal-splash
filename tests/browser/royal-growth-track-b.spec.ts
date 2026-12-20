@@ -31,6 +31,10 @@ test("First Touch stays ephemeral until valid consented submission", async ({
     });
   });
 
+  // RS-01: attribution requires Marketing consent; simulate the production runtime.
+  await page.addInitScript(() => {
+    (window as any).__royalMeasurementConsent = { get: () => ({ analytics: false, marketing: true }) };
+  });
   await page.goto(
     "/inicie-seu-projeto?utm_campaign=launch.01&utm_medium=paid_search&utm_source=google&source=site_header&pageRef=%2Fsobre",
   );

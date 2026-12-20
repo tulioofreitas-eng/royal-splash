@@ -6,7 +6,7 @@ import {
 const cases = [
   {
     route: "/lp/corporativo",
-    alt: "Áreas de lazer corporativas",
+    alt: "Ilustração de área de lazer corporativa",
   },
   {
     route: "/lp/fibra",
@@ -14,7 +14,7 @@ const cases = [
   },
   {
     route: "/lp/lazer",
-    alt: "Área de lazer de alto padrão",
+    alt: "Ilustração de área de lazer residencial",
   },
   {
     route: "/lp/piscinas",
@@ -26,11 +26,11 @@ const cases = [
   },
   {
     route: "/lp/sauna",
-    alt: "Sauna e spa de alto padrão",
+    alt: "Ilustração de sauna e spa residenciais",
   },
   {
     route: "/lp/vazamento",
-    alt: "Detecção de vazamento em piscina",
+    alt: "Ilustração de inspeção de vazamento em piscina",
   },
 ];
 

@@ -993,8 +993,9 @@ test.describe("Vazamento-RJ Structured Intake Form", () => {
       });
     });
 
-    // Simulate firstTouch
+    // Simulate firstTouch (RS-01: with Marketing consent granted)
     await page.evaluateHandle(() => {
+      (window as any).__royalMeasurementConsent = { get: () => ({ analytics: false, marketing: true }) };
       (window as any).__royalGrowthAttribution = {
         readPersisted: () => ({
           campaignRef: "test-campaign",

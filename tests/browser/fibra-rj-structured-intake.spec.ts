@@ -864,6 +864,8 @@ test.describe("Fibra RJ — Form Behavior", () => {
       });
     });
 
+    // RS-01: attribution requires Marketing consent; simulate the production runtime.
+    await page.addInitScript(() => { (window as any).__royalMeasurementConsent = { get: () => ({ analytics: false, marketing: true }) }; });
     // Navigate with UTM params
     await page.goto("/lp/fibra-rj?utm_source=google&utm_medium=cpc&utm_campaign=test-campaign");
     await page.fill('input[name="nome"]', "Maria Silva");

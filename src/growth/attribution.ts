@@ -689,20 +689,30 @@ export function collectConsentedAttribution(
   browserWindow: Window,
   now: Date = new Date(),
 ): GrowthAttribution | undefined {
-  const runtime = getBrowserGrowthAttributionRuntime(browserWindow);
+  // Attribution must never block a lead: any failure (blocked storage, a
+  // replaced or older runtime object) yields "no attribution".
+  try {
+    const runtime: Partial<BrowserGrowthAttributionRuntime> =
+      getBrowserGrowthAttributionRuntime(browserWindow);
 
-  if (!hasBrowserMarketingConsent(browserWindow)) {
-    runtime.revokeMarketingConsent();
+    if (!hasBrowserMarketingConsent(browserWindow)) {
+      runtime.revokeMarketingConsent?.();
+      return undefined;
+    }
+
+    const firstTouch =
+      runtime.persistAfterConsent?.(now) ?? runtime.readPersisted?.(now);
+    const submissionTouch = observeSubmissionTouch(
+      new URL(browserWindow.location.href),
+    );
+
+    return composeGrowthAttribution(
+      firstTouch ?? undefined,
+      submissionTouch,
+    );
+  } catch {
     return undefined;
   }
-
-  const firstTouch =
-    runtime.persistAfterConsent(now) ?? runtime.readPersisted(now);
-  const submissionTouch = observeSubmissionTouch(
-    new URL(browserWindow.location.href),
-  );
-
-  return composeGrowthAttribution(firstTouch, submissionTouch);
 }
 
 /**
