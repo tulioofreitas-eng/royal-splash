@@ -22,7 +22,7 @@ const cases = [
   },
   {
     route: "/lp/reforma",
-    alt: "Reforma de piscina de alto padrão",
+    alt: "Ilustração de piscina residencial reformada",
   },
   {
     route: "/lp/sauna",

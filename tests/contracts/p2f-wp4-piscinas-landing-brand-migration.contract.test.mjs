@@ -108,7 +108,7 @@ test("Piscinas preserves metadata, conversion, integrations, and hero delivery",
     /href="#orcamento"[^>]*>Falar com um especialista<\/a>/,
     // P0 visual curation: obra-2 retired; hero is an illustrative render.
     /import obra2 from '\.\.\/\.\.\/assets\/obra-7\.jpg'/,
-    /src=\{obra2\} alt="Ilustração de piscina com borda infinita em residência" widths=\{\[390, 640, 768, 1024, 1280, 1536, 1792, 2400\]\} sizes="100vw" priority/,
+    /src=\{obra2\} alt="Ilustração de piscina com borda infinita em residência" data-image-provenance="generated-illustrative" widths=\{\[390, 640, 768, 1024, 1280, 1536, 1792, 2400\]\} sizes="100vw" priority/,
   ]) assert.match(source, pattern);
   assert.equal((source.match(/href="#orcamento"/g) ?? []).length, 2);
   assert.match(source, /\.piscinas-cta \.site-primitive-section \{ display: block; \}/);

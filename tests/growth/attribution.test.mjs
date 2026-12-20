@@ -66,7 +66,8 @@ test("new First Touch remains ephemeral before consent", () => {
 
 test("explicit consent commits the observed First Touch", () => {
   const storage = new MemoryStorage();
-  const runtime = createBrowserGrowthAttributionRuntime(storage);
+  // RS-01: the runtime reads Marketing consent at the moment of use.
+  const runtime = createBrowserGrowthAttributionRuntime(storage, () => true);
   runtime.observe({
     url: new URL("https://royalsplash.com.br/lp/piscinas"),
     now: NOW,
@@ -196,7 +197,9 @@ test("all and only Atlas 0163 medium/source values are observed", () => {
     assert.equal(touch.source, source);
   }
 
-  for (const alias of ["cpc", "fb", "email", "twitter", "email_marketing"]) {
+  // RS-01: cpc/ppc are canonicalized to paid_search (covered in
+  // tests/rs01); every other alias is still dropped.
+  for (const alias of ["fb", "email", "twitter", "email_marketing"]) {
     const touch = observeSubmissionTouch(
       new URL(
         `https://royalsplash.com.br/inicie-seu-projeto?utm_medium=${alias}&utm_source=${alias}`,
