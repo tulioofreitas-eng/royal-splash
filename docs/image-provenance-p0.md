@@ -108,3 +108,15 @@ Regras comuns: fotorrealista, luz natural plausível, contexto residencial ou co
 | `/lp/fibra` e `/lp/fibra-rj` — "antes/depois" | par gerado, agora rotulado como "Etapas da restauração" | Só voltar a chamar de antes/depois com **par real de câmera e autorização do cliente**. |
 
 > **Status P0.1:** os briefs de `/sobre` e `/lp/corporativo` foram atendidos com imagens geradas e ilustrativas (ver inventário). Persistem como brief: galeria de `/lp/piscinas*`, home "Escopos" e fibra "antes/depois".
+
+## RS-02 — "Role. A piscina nasce." (2026-12-20)
+
+Origem: `royal-scroll-transformacao-imagens.zip` (Muse), sha256 `36ec3105d50615ca4d1f977f36ec1f5056345d8bcaba83e1fa05b4bbede2b71a`, extraído em pasta nova e vazia. Cinco WebP sem EXIF/XMP/IPTC/ICC, sem pessoas, texto ou selo. Registro de câmera: as cinco coincidem pixel a pixel na mesma escala; a etapa 02 (1599×879) é o quadro das demais sem 6 px no topo, 8 px na base e 1 px à direita. Normalização sem distorção: recorte controlado de 01/03/04/05 para a área comum (x 0–1598, y 6–884); 02 sem alteração. Uso: `src/components/site/PiscinaNasce.astro` (home). `authorizedProof: false` — nunca obra executada, cliente ou prova.
+
+| Arquivo | sha256 | Origem no zip | Tratamento |
+|---|---|---|---|
+| `src/assets/transformacao/royal-transformacao-01-escavacao.webp` | `b26d0a3f41adebdc87bc35ca0a4489ed89f0735d940ccbfafcf72d3a9f3f00a9` | `etapa-01-escavacao.webp` (`e64954c359fc499c75567d84bbdb0a1a7328cf40681df6918ca491f33de63b15`) | recorte controlado 1600×893 → 1599×879 (x 0–1598, y 6–884), sem reamostragem; WebP q86 |
+| `src/assets/transformacao/royal-transformacao-02-estrutura.webp` | `f58c1e01e3a8795ecc6fc1a5716601b1f30a65f7b470f79f5d0fc8fd70cbc4d8` | `etapa-02-estrutura.webp` (`f58c1e01e3a8795ecc6fc1a5716601b1f30a65f7b470f79f5d0fc8fd70cbc4d8`) | sem alteração (bytes idênticos ao zip); define o quadro comum 1599×879. PVC marrom só na vala externa, nenhuma tubulação dentro da piscina (conferido em resolução original) |
+| `src/assets/transformacao/royal-transformacao-03-impermeabilizacao.webp` | `349e409fa3da4d939310e4036d82669c753f4bb72fbe773572991cf952736f58` | `etapa-03-impermeabilizacao.webp` (`31e238a39d17dd26f27a861d91cf2e4189b941420c82d394bbaf9f54438410e8`) | recorte controlado 1600×893 → 1599×879 (x 0–1598, y 6–884), sem reamostragem; WebP q86 |
+| `src/assets/transformacao/royal-transformacao-04-revestimento-borda.webp` | `07ccc80705942d63ad64759509b38451b6ca5b94423b03f99c386991ef47bb60` | `etapa-04-revestimento-borda.webp` (`cc7a63576497e6da1012e56810e8069a4cd2bb2c97eb4750d9a184bb252cde07`) | recorte controlado 1600×893 → 1599×879 (x 0–1598, y 6–884), sem reamostragem; WebP q86 |
+| `src/assets/transformacao/royal-transformacao-05-agua-ambiente-pronto.webp` | `819f6632e635575b2a3d2ab2360771d19008304f27dbcb178d73049461b34f1e` | `etapa-05-agua-ambiente-pronto.webp` (`cf6ab6cc2d34ad57179cac9d27df5d7c7851772e8f7e109a86c9e0e492d1b985`) | recorte controlado 1600×893 → 1599×879 (x 0–1598, y 6–884), sem reamostragem; WebP q86 |

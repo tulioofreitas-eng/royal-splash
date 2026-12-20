@@ -13,33 +13,34 @@ async function expectNoHorizontalOverflow(page: Page): Promise<void> {
 }
 
 test.describe("Método Royal page closure R1", () => {
-  test("maps the four approved process concepts in sequence", async ({ page }) => {
+  // RS-02: six official stages (Entender, Conceber, Integrar, Conduzir, Executar, Entregar).
+  // The four existing images stay on the stages they illustrate; Integrar and Conduzir are text only.
+  test("maps the six official method stages in sequence", async ({ page }) => {
     await page.goto("/metodo-royal");
 
     const expected = [
-      ["01", "Primeira conversa", /Conversa de entendimento do projeto/],
-      ["02", "Clareza técnica", /planta, materiais, régua de medição e calculadora/],
-      ["03", "Execução acompanhada", /Construção de piscina com acompanhamento técnico, capacete e tablet/],
-      ["04", "Conclusão e apoio", /Inspeção final de piscina concluída/],
+      ["01", "Entender antes de propor", /Conversa de entendimento do projeto/],
+      ["02", "Uma solução para o contexto", /planta, materiais, régua de medição e calculadora/],
+      ["03", "Integrar antes de fragmentar", null],
+      ["04", "Conduzir com clareza", null],
+      ["05", "Executar com responsabilidade", /Construção de piscina com acompanhamento técnico, capacete e tablet/],
+      ["06", "Entregar o que foi prometido", /Inspeção final de piscina concluída/],
     ] as const;
 
     for (const [number, heading, alt] of expected) {
       const step = page.locator(`[data-method-step="${number}"]`);
       await expect(step.getByRole("heading", { level: 3, name: heading })).toBeVisible();
-      await expect(step.getByRole("img", { name: alt })).toBeVisible();
+      if (alt) await expect(step.getByRole("img", { name: alt })).toBeVisible();
+      else await expect(step.locator("img")).toHaveCount(0);
     }
   });
 
-  test("keeps the desktop process heading on one line", async ({ page }) => {
+  test("shows the six-stage process heading without overflow on desktop", async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 1000 });
     await page.goto("/metodo-royal");
-    const heading = page.getByRole("heading", { level: 2, name: "Entendimento → Escopo → Obra → Entrega" });
+    const heading = page.getByRole("heading", { level: 2, name: "Entender → Conceber → Integrar → Conduzir → Executar → Entregar" });
     await expect(heading).toBeVisible();
-    expect(await heading.evaluate((element) => {
-      const range = document.createRange();
-      range.selectNodeContents(element);
-      return range.getClientRects().length;
-    })).toBe(1);
+    expect(await heading.evaluate((element) => element.scrollWidth <= element.clientWidth)).toBe(true);
   });
 
   test("preserves responsive integrity, intrinsic image ratios and natural scroll", async ({ page }) => {

@@ -18,7 +18,7 @@ test("SC-R16 public experiences protect substantive semantic structure", async (
   assert.doesNotMatch(acervo, /fibraAntes|fibraAplicacao|fibraDetalhe/);
   assert.match(segment, /Como a água entra no projeto residencial/);
   assert.match(segment, /O que muda em espaços coletivos/);
-  assert.match(method, /Entendimento → Escopo → Obra → Entrega/);
+  assert.match(method, /Entender → Conceber → Integrar → Conduzir → Executar → Entregar/);
   assert.match(method, /<ol class="method-depth">/);
   assert.match(about, /Prática e identidade/);
   assert.match(contact, /Ir para Inicie seu Projeto/);

@@ -8,11 +8,14 @@ import work from "../assets/metodo-process-obra-supervisionada.png";
 import delivery from "../assets/metodo-process-entrega.png";
 import "../styles/complete-experience.css";
 
+// RS-02: Método Royal em seis etapas oficiais (Entender, Conceber, Integrar, Conduzir,
+// Executar, Entregar — Brand Book V1 + decisão de 2026-12-20). As quatro imagens
+// existentes ficam nas etapas que já ilustravam; Integrar e Conduzir são só texto.
 const steps = [
   {
     number: "01",
-    phase: "Entendimento",
-    heading: "Primeira conversa",
+    phase: "Entender",
+    heading: "Entender antes de propor",
     items: [
       "O que o projeto envolve e qual é a condição atual.",
       "Contexto residencial, corporativo ou institucional.",
@@ -24,12 +27,11 @@ const steps = [
   },
   {
     number: "02",
-    phase: "Escopo",
-    heading: "Clareza técnica",
+    phase: "Conceber",
+    heading: "Uma solução para o contexto",
     items: [
       "Definição técnica da solução, dos materiais e sistemas.",
-      "Fases e cronograma compatíveis com o contexto.",
-      "Responsabilidades e próximos passos claros.",
+      "Função e beleza tratadas juntas desde o primeiro desenho.",
       "Pontos que ainda precisam ser resolvidos antes da obra.",
     ],
     image: scope,
@@ -37,21 +39,40 @@ const steps = [
   },
   {
     number: "03",
-    phase: "Obra",
-    heading: "Execução acompanhada",
+    phase: "Integrar",
+    heading: "Integrar antes de fragmentar",
+    items: [
+      "A água pensada com a arquitetura, a circulação e o uso do espaço.",
+      "Iluminação, aquecimento e automação considerados no projeto.",
+      "Compatibilização com as demais frentes da obra.",
+    ],
+  },
+  {
+    number: "04",
+    phase: "Conduzir",
+    heading: "Conduzir com clareza",
+    items: [
+      "Fases e cronograma compatíveis com o contexto.",
+      "Responsabilidades e próximos passos claros.",
+      "Alterações de escopo tratadas com clareza.",
+    ],
+  },
+  {
+    number: "05",
+    phase: "Executar",
+    heading: "Executar com responsabilidade",
     items: [
       "Acompanhamento das fases previstas.",
       "Comunicação sobre avanço e questões da execução.",
       "Atenção a materiais, procedimentos e integração.",
-      "Alterações de escopo tratadas com clareza.",
     ],
     image: work,
     alt: "Construção de piscina com acompanhamento técnico, capacete e tablet",
   },
   {
-    number: "04",
-    phase: "Entrega",
-    heading: "Conclusão e apoio",
+    number: "06",
+    phase: "Entregar",
+    heading: "Entregar o que foi prometido",
     items: [
       "Inspeção final e verificação de funcionamento.",
       "Orientações de uso e cuidados específicos.",
@@ -70,23 +91,23 @@ const steps = [
   <section class="experience-entry" aria-labelledby="method-heading">
     <p class="experience-kicker">Método Royal</p>
     <h1 id="method-heading">Como a conversa se organiza em execução.</h1>
-    <p class="experience-lead">Quatro fases legíveis, do primeiro contato até a entrega.</p>
+    <p class="experience-lead">Seis etapas legíveis, do primeiro contato até a entrega.</p>
   </section>
 
   <section class="experience-section" aria-labelledby="process-heading">
     <div class="experience-section__intro method-process-intro">
-      <h2 id="process-heading">Entendimento → Escopo → Obra → Entrega</h2>
+      <h2 id="process-heading">Entender → Conceber → Integrar → Conduzir → Executar → Entregar</h2>
     </div>
 
     <ol class="method-depth">
-      {steps.map(({ number, phase, heading, items, image, alt }) => (
-        <li data-method-step={number}>
+      {steps.map(({ number, phase, heading, items, image, alt }: { number: string; phase: string; heading: string; items: string[]; image?: ImageMetadata; alt?: string }) => (
+        <li data-method-step={number} class:list={[!image && "method-depth__text-only"]}>
           <div class="method-depth__copy">
             <span>{number} / {phase}</span>
             <h3>{heading}</h3>
             <ul>{items.map((item) => <li>{item}</li>)}</ul>
           </div>
-          <Image src={image} widths={[480, 740]} sizes="(min-width: 48rem) 50vw, 100vw" alt={alt} loading={number === "01" ? "eager" : "lazy"} decoding="async" />
+          {image && <Image src={image} widths={[480, 740]} sizes="(min-width: 48rem) 50vw, 100vw" alt={alt ?? ""} loading={number === "01" ? "eager" : "lazy"} decoding="async" />}
         </li>
       ))}
     </ol>
@@ -117,9 +138,12 @@ const steps = [
     .method-depth > li { grid-template-columns: 1fr 1fr; align-items: center; }
     .method-depth > li:nth-child(even) img { grid-column: 1; grid-row: 1; }
     .method-depth > li:nth-child(even) .method-depth__copy { grid-column: 2; }
+    /* Integrar / Conduzir: text only, one column. */
+    .method-depth > li.method-depth__text-only { grid-template-columns: 1fr; }
+    .method-depth > li.method-depth__text-only .method-depth__copy { grid-column: 1; max-width: 40rem; }
   }
 
   @media (min-width: 64rem) {
-    .method-process-intro h2 { font-size: clamp(3rem, 4.25vw, 3.8rem); white-space: nowrap; }
+    .method-process-intro h2 { font-size: clamp(2.4rem, 3.4vw, 3.2rem); }
   }
 </style>

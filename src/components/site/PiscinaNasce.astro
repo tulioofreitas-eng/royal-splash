@@ -1,0 +1,479 @@
+---
+/**
+ * RS-02 — "Role. A piscina nasce."
+ * Uma área de lazer, câmera fixa, cinco etapas ligadas ao scroll.
+ *
+ * Imagens: zip Muse `royal-scroll-transformacao-imagens.zip` (sha256 no teste
+ * tests/rs02). Normalização sem distorção: as cinco foram registradas na mesma
+ * câmera e recortadas para a área comum 1599×879 (etapa 02 sem alteração).
+ *
+ * Aprimoramento progressivo:
+ * - Sem JS ou com prefers-reduced-motion: lista estática e ordenada de cinco
+ *   figuras com legenda; o trilho vira âncoras.
+ * - Com JS e movimento permitido: `is-scrolly` (posto por script inline logo
+ *   após a seção, antes do layout de animação da home) — bloco sticky, imagens
+ *   empilhadas trocam por opacidade conforme a posição do scroll.
+ * - Etapa 05: ondulação suave recortada só no espelho d'água (clip-path).
+ */
+import { Image } from "astro:assets";
+import escavacao from "../../assets/transformacao/royal-transformacao-01-escavacao.webp";
+import estrutura from "../../assets/transformacao/royal-transformacao-02-estrutura.webp";
+import impermeabilizacao from "../../assets/transformacao/royal-transformacao-03-impermeabilizacao.webp";
+import revestimento from "../../assets/transformacao/royal-transformacao-04-revestimento-borda.webp";
+import agua from "../../assets/transformacao/royal-transformacao-05-agua-ambiente-pronto.webp";
+
+const etapas = [
+  {
+    id: "escavacao",
+    titulo: "Escavação",
+    frase: "Gabarito marcado e terreno aberto na forma e na profundidade do projeto.",
+    imagem: escavacao,
+    alt: "Quintal com casa, área gourmet e coqueiros; no centro, terreno escavado para a piscina, com gabarito de estacas e linhas",
+  },
+  {
+    id: "estrutura",
+    titulo: "Estrutura",
+    frase: "Concreto armado com esperas rente às paredes; tubulação em vala externa.",
+    imagem: estrutura,
+    alt: "Mesma vista com a estrutura da piscina em concreto armado, esperas de aço no topo das paredes e tubulação marrom em vala externa",
+  },
+  {
+    id: "impermeabilizacao",
+    titulo: "Impermeabilização",
+    frase: "Camada contínua em paredes, piso e degraus antes de qualquer acabamento.",
+    imagem: impermeabilizacao,
+    alt: "Mesma vista com a piscina impermeabilizada em cinza, degraus formados e entorno em contrapiso",
+  },
+  {
+    id: "revestimento-borda",
+    titulo: "Revestimento e borda",
+    frase: "Pastilhas, borda em pedra e deck: o acabamento que define a leitura da água.",
+    imagem: revestimento,
+    alt: "Mesma vista com a piscina revestida em pastilhas verde-azuladas, borda em pedra, deck de madeira e espreguiçadeiras",
+  },
+  {
+    id: "agua-ambiente-pronto",
+    titulo: "Água e ambiente pronto",
+    frase: "Água, luz e cascata em funcionamento: a área de lazer pronta para uso.",
+    imagem: agua,
+    alt: "Mesma vista ao anoitecer com a piscina cheia e iluminada, cascata ligada e área de lazer pronta para uso",
+  },
+];
+const last = etapas.length - 1;
+const sizes = "(min-width: 75rem) 1152px, (min-width: 48rem) 92vw, 100vw";
+const pad = (n: number) => String(n).padStart(2, "0");
+---
+
+<section class="nasce" aria-labelledby="nasce-title" data-piscina-nasce style={`--steps: ${etapas.length}`}>
+  <div class="nasce-head">
+    <p class="nasce-kicker">Da escavação à água</p>
+    <h2 id="nasce-title" class="nasce-title">Role. A piscina nasce.</h2>
+    <p class="nasce-lead">A mesma câmera, cinco etapas de uma piscina: o que cada fase resolve antes da seguinte.</p>
+  </div>
+
+  <div class="nasce-track" data-nasce-track>
+    <div class="nasce-sticky">
+      <div class="nasce-frame">
+        <span class="nasce-corners" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        <ol class="nasce-steps" role="list">
+          {etapas.map((e, i) => (
+            <li class="nasce-step" id={`nasce-${e.id}`} data-nasce-step={i} data-active={i === 0 ? "" : undefined}>
+              <figure class="nasce-figure">
+                <div class="nasce-media">
+                  <Image src={e.imagem} widths={[640, 800, 1024, 1440]} quality={68} sizes={sizes} alt={e.alt} loading="lazy" decoding="async" class="nasce-image" />
+                  {i === last && <span class="nasce-wave" aria-hidden="true" data-nasce-wave></span>}
+                </div>
+                <figcaption class="nasce-caption">
+                  <span class="nasce-num" aria-hidden="true">{pad(i + 1)}</span>
+                  <span class="nasce-caption-text">
+                    <strong class="nasce-step-title"><span class="nasce-sr">Etapa {i + 1} de {etapas.length}: </span>{e.titulo}</strong>
+                    <span class="nasce-phrase">{e.frase}</span>
+                  </span>
+                </figcaption>
+              </figure>
+            </li>
+          ))}
+        </ol>
+      </div>
+
+      <nav class="nasce-rail" aria-label="Etapas da piscina">
+        <span class="nasce-progress" aria-hidden="true"><span class="nasce-progress-bar" data-nasce-bar></span></span>
+        <ol role="list">
+          {etapas.map((e, i) => (
+            <li>
+              <a href={`#nasce-${e.id}`} class="nasce-rail-link" data-nasce-go={i} aria-current={i === 0 ? "step" : undefined}>
+                <span class="nasce-rail-num" aria-hidden="true">{pad(i + 1)}</span>
+                <span class="nasce-rail-name">{e.titulo}</span>
+              </a>
+            </li>
+          ))}
+        </ol>
+      </nav>
+    </div>
+  </div>
+</section>
+<script is:inline>
+  // Scroll mode is decided before first layout so the home's ScrollTrigger measures the final height.
+  (function () {
+    var s = document.currentScript && document.currentScript.previousElementSibling;
+    if (s && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) s.classList.add("is-scrolly");
+  })();
+</script>
+
+<script>
+  function initNasce(section: HTMLElement) {
+    const track = section.querySelector<HTMLElement>("[data-nasce-track]");
+    const steps = [...section.querySelectorAll<HTMLElement>("[data-nasce-step]")];
+    const links = [...section.querySelectorAll<HTMLAnchorElement>("[data-nasce-go]")];
+    const bar = section.querySelector<HTMLElement>("[data-nasce-bar]");
+    if (!track || steps.length < 2) return;
+    const last = steps.length - 1;
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let active = 0;
+    let frame = 0;
+    let visible = false;
+
+    const setActive = (i: number) => {
+      if (i === active) return;
+      active = i;
+      steps.forEach((s, k) => s.toggleAttribute("data-active", k === i));
+      links.forEach((l, k) => (k === i ? l.setAttribute("aria-current", "step") : l.removeAttribute("aria-current")));
+    };
+
+    const range = () => {
+      const top = track.getBoundingClientRect().top + window.scrollY;
+      const span = Math.max(1, track.offsetHeight - window.innerHeight);
+      return { top, span };
+    };
+
+    const update = () => {
+      frame = 0;
+      if (!section.classList.contains("is-scrolly")) return;
+      const { top, span } = range();
+      const t = Math.min(1, Math.max(0, (window.scrollY - top) / span));
+      const p = t * last;
+      // Frame k fades in over frame k-1 around the midpoint between them.
+      steps.forEach((s, k) => {
+        s.style.setProperty("--o", k === 0 ? "1" : String(Math.min(1, Math.max(0, (p - (k - 1) - 0.25) / 0.5))));
+      });
+      if (bar) bar.style.transform = `scaleX(${t})`;
+      setActive(Math.min(last, Math.round(p)));
+    };
+    const schedule = () => { if (visible && !frame) frame = requestAnimationFrame(update); };
+
+    const apply = () => {
+      const on = !reduce.matches;
+      section.classList.toggle("is-scrolly", on);
+      if (!on) {
+        steps.forEach((s) => s.style.removeProperty("--o"));
+        if (bar) bar.style.transform = "";
+      }
+      update();
+    };
+
+    new IntersectionObserver((entries) => {
+      visible = entries.some((e) => e.isIntersecting);
+      section.toggleAttribute("data-in-view", visible);
+      schedule();
+    }, { rootMargin: "200px 0px" }).observe(track);
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", schedule, { passive: true });
+    reduce.addEventListener("change", apply);
+
+    links.forEach((link, i) => {
+      link.addEventListener("click", (ev) => {
+        if (!section.classList.contains("is-scrolly")) return; // static: native anchor
+        ev.preventDefault();
+        const { top, span } = range();
+        window.scrollTo({ top: top + (span * i) / last + 1, behavior: "smooth" });
+        setActive(i);
+      });
+    });
+
+    apply();
+  }
+
+  document.querySelectorAll<HTMLElement>("[data-piscina-nasce]").forEach(initNasce);
+</script>
+
+<style>
+  .nasce {
+    --nasce-gold: #d9b746;
+    --nasce-ink: #0e1317;
+    --nasce-gutter: var(--site-layout-gutter, 1.25rem);
+    padding: clamp(4rem, 9vw, 7.5rem) 0 clamp(3.5rem, 7vw, 6rem);
+    background: var(--nasce-ink);
+    color: #fff;
+    border-top: 1px solid rgba(217, 183, 70, 0.22);
+  }
+
+  .nasce-head,
+  .nasce-sticky {
+    width: min(100% - 2 * var(--nasce-gutter), var(--site-layout-content-max, 72rem));
+    margin-inline: auto;
+  }
+
+  .nasce-head { margin-bottom: clamp(1.75rem, 4vw, 3rem); }
+
+  .nasce-kicker {
+    margin: 0 0 1rem;
+    color: var(--nasce-gold);
+    font: 600 0.75rem / 1.3 var(--site-font-ui);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  .nasce-title {
+    margin: 0 0 1rem;
+    font: 500 clamp(2.6rem, 6vw, 5rem) / 0.95 var(--site-font-display);
+    letter-spacing: -0.015em;
+  }
+
+  .nasce-lead {
+    max-width: 40rem;
+    margin: 0;
+    color: rgba(255, 255, 255, 0.76);
+    font-size: clamp(1rem, 1.4vw, 1.125rem);
+  }
+
+  .nasce-frame {
+    position: relative;
+    padding: clamp(0.5rem, 1vw, 0.75rem);
+    border: 1px solid rgba(217, 183, 70, 0.28);
+  }
+
+  .nasce-corners i {
+    position: absolute;
+    z-index: 3;
+    width: 16px;
+    height: 16px;
+    border: 0 solid var(--nasce-gold);
+    pointer-events: none;
+  }
+  .nasce-corners i:nth-child(1) { top: -1px; left: -1px; border-top-width: 2px; border-left-width: 2px; }
+  .nasce-corners i:nth-child(2) { top: -1px; right: -1px; border-top-width: 2px; border-right-width: 2px; }
+  .nasce-corners i:nth-child(3) { bottom: -1px; left: -1px; border-bottom-width: 2px; border-left-width: 2px; }
+  .nasce-corners i:nth-child(4) { bottom: -1px; right: -1px; border-bottom-width: 2px; border-right-width: 2px; }
+
+  .nasce-steps {
+    display: grid;
+    gap: clamp(1.75rem, 4vw, 2.75rem);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .nasce-figure { margin: 0; }
+
+  /* Same ratio as the images: never cropped, so the water mask maps 1:1. */
+  .nasce-media {
+    position: relative;
+    aspect-ratio: 1599 / 879;
+    overflow: hidden;
+    background: #1b2228;
+  }
+
+  .nasce-media :global(.nasce-image) {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .nasce-caption {
+    display: flex;
+    gap: clamp(0.85rem, 2vw, 1.5rem);
+    align-items: baseline;
+    padding: clamp(0.85rem, 2vw, 1.25rem) 0.25rem 0.25rem;
+  }
+
+  .nasce-num {
+    flex: none;
+    color: var(--nasce-gold);
+    font: 500 clamp(2rem, 3.4vw, 2.8rem) / 1 var(--site-font-display);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .nasce-caption-text { display: grid; gap: 0.25rem; }
+
+  .nasce-step-title {
+    font: 500 clamp(1.35rem, 2.2vw, 1.75rem) / 1.1 var(--site-font-display);
+  }
+
+  .nasce-phrase {
+    color: rgba(255, 255, 255, 0.76);
+    font-size: clamp(0.95rem, 1.3vw, 1.05rem);
+    line-height: 1.5;
+  }
+
+  .nasce-sr {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+
+  .nasce-rail { margin-top: clamp(1rem, 2.4vw, 1.5rem); }
+
+  .nasce-progress {
+    display: none;
+    height: 2px;
+    margin-bottom: 0.6rem;
+    background: rgba(255, 255, 255, 0.14);
+  }
+
+  .nasce-progress-bar {
+    display: block;
+    height: 100%;
+    background: var(--nasce-gold);
+    transform: scaleX(0);
+    transform-origin: left center;
+  }
+
+  .nasce-rail ol {
+    display: grid;
+    grid-template-columns: repeat(var(--steps), minmax(0, 1fr));
+    gap: 0.5rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .nasce-rail-link {
+    display: flex;
+    gap: 0.5rem;
+    align-items: baseline;
+    min-height: 44px;
+    padding: 0.65rem 0.25rem;
+    border-top: 2px solid transparent;
+    color: rgba(255, 255, 255, 0.72);
+    font: 500 0.875rem / 1.3 var(--site-font-ui);
+    text-decoration: none;
+    transition: color 0.2s ease, border-color 0.2s ease;
+  }
+
+  .nasce-rail-link:hover,
+  .nasce-rail-link[aria-current="step"] {
+    border-top-color: var(--nasce-gold);
+    color: #fff;
+  }
+
+  .nasce-rail-link:focus-visible {
+    outline: 2px solid var(--nasce-gold);
+    outline-offset: 2px;
+  }
+
+  .nasce-rail-num {
+    color: var(--nasce-gold);
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Water ripple: only inside the pool outline of stage 05 (points measured on the 1599×879 frame). */
+  .nasce-wave {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    clip-path: polygon(20.01% 61.77%, 41.4% 60.18%, 43.03% 63.71%, 60.98% 78.04%, 51.91% 83.05%, 35.02% 85.1%, 29.39% 79.64%, 20.01% 78.5%);
+    /* Feather toward the outline so the mask edge never reads as a line. */
+    -webkit-mask-image: radial-gradient(ellipse 23% 14% at 40% 71%, #000 45%, transparent 100%);
+    mask-image: radial-gradient(ellipse 23% 14% at 40% 71%, #000 45%, transparent 100%);
+    mix-blend-mode: screen;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.8s ease;
+  }
+
+  .nasce-wave::before,
+  .nasce-wave::after {
+    content: "";
+    position: absolute;
+    inset: -12%;
+    background-image: radial-gradient(ellipse at center, rgba(214, 255, 250, 0.55) 0, rgba(214, 255, 250, 0) 65%);
+    background-size: 5.5% 1.6%;
+    will-change: transform;
+  }
+
+  .nasce-wave::after {
+    background-image: radial-gradient(ellipse at center, rgba(255, 255, 255, 0.4) 0, rgba(255, 255, 255, 0) 60%);
+    background-size: 8.5% 2.4%;
+    background-position: 2.7% 1.2%;
+  }
+
+  /* ---------- Scroll mode (JS on, motion allowed) ---------- */
+  .nasce.is-scrolly .nasce-track { height: calc(var(--steps) * 88svh); }
+
+  .nasce.is-scrolly .nasce-sticky {
+    position: sticky;
+    top: clamp(4.5rem, 9vh, 6rem);
+    /* Keep image + caption + rail inside the viewport on short screens. */
+    width: min(100% - 2 * var(--nasce-gutter), var(--site-layout-content-max, 72rem), calc((100svh - 19rem) * 1599 / 879));
+  }
+
+  .nasce.is-scrolly .nasce-steps {
+    display: grid;
+    gap: 0;
+  }
+
+  .nasce.is-scrolly .nasce-step { grid-area: 1 / 1; }
+
+  .nasce.is-scrolly .nasce-step .nasce-media { opacity: var(--o, 0); }
+  .nasce.is-scrolly .nasce-step:first-child .nasce-media { opacity: 1; }
+
+  .nasce.is-scrolly .nasce-caption {
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.25s ease, visibility 0s linear 0.25s;
+  }
+
+  .nasce.is-scrolly .nasce-step[data-active] .nasce-caption {
+    opacity: 1;
+    visibility: visible;
+    transition: opacity 0.25s ease;
+  }
+
+  .nasce.is-scrolly .nasce-progress { display: block; }
+
+  .nasce.is-scrolly[data-in-view] .nasce-step[data-active] .nasce-wave { opacity: 0.7; }
+  .nasce.is-scrolly[data-in-view] .nasce-step[data-active] .nasce-wave::before { animation: nasce-wave-a 6s ease-in-out infinite alternate; }
+  .nasce.is-scrolly[data-in-view] .nasce-step[data-active] .nasce-wave::after { animation: nasce-wave-b 8s ease-in-out infinite alternate; }
+
+  @keyframes nasce-wave-a {
+    from { transform: translate3d(-3%, -0.6%, 0); }
+    to { transform: translate3d(3%, 1.2%, 0); }
+  }
+
+  @keyframes nasce-wave-b {
+    from { transform: translate3d(2%, 1%, 0); }
+    to { transform: translate3d(-2%, -0.6%, 0); }
+  }
+
+  @media (max-width: 47.99rem) {
+    .nasce-rail-name {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0 0 0 0);
+      white-space: nowrap;
+    }
+
+    .nasce-rail-link { justify-content: center; }
+
+    .nasce.is-scrolly .nasce-track { height: calc(var(--steps) * 76svh); }
+
+    /* Centre the sticky block (image + caption + rail ≈ 25rem) in the viewport. */
+    .nasce.is-scrolly .nasce-sticky { top: max(4.5rem, calc(50svh - 12.5rem)); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .nasce-rail-link,
+    .nasce.is-scrolly .nasce-caption,
+    .nasce-wave { transition: none; }
+    .nasce-wave,
+    .nasce-wave::before,
+    .nasce-wave::after { animation: none !important; opacity: 0 !important; }
+  }
+</style>

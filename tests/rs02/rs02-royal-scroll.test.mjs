@@ -1,0 +1,138 @@
+/**
+ * RS-02 Royal — "Role. A piscina nasce." (preview only).
+ *
+ * Covers: home order (hero → manifesto → scroll section → 01 escalas), the five
+ * fixed-camera stages and their pinned images (Muse zip, controlled crop to the
+ * common 1599×879 frame, no resampling), progressive enhancement (static list
+ * without JS / with reduced motion), the water ripple confined to stage 05, the
+ * six-stage Método Royal and the copy rules (no AI/illustration wording, no
+ * executed-work/client/proof claims, no fixed instalment terms).
+ */
+import assert from "node:assert/strict";
+import { createHash } from "node:crypto";
+import { readFileSync } from "node:fs";
+import test from "node:test";
+import sharp from "sharp";
+
+const root = new URL("../../", import.meta.url);
+const read = (path) => readFileSync(new URL(path, root), "utf8");
+const sha = (path) => createHash("sha256").update(readFileSync(new URL(path, root))).digest("hex");
+
+// Source: royal-scroll-transformacao-imagens.zip
+// sha256 36ec3105d50615ca4d1f977f36ec1f5056345d8bcaba83e1fa05b4bbede2b71a
+const IMAGES = [
+  ["royal-transformacao-01-escavacao.webp", "b26d0a3f41adebdc87bc35ca0a4489ed89f0735d940ccbfafcf72d3a9f3f00a9"],
+  // Stage 02 is the zip file byte for byte (etapa-02-estrutura.webp).
+  ["royal-transformacao-02-estrutura.webp", "f58c1e01e3a8795ecc6fc1a5716601b1f30a65f7b470f79f5d0fc8fd70cbc4d8"],
+  ["royal-transformacao-03-impermeabilizacao.webp", "349e409fa3da4d939310e4036d82669c753f4bb72fbe773572991cf952736f58"],
+  ["royal-transformacao-04-revestimento-borda.webp", "07ccc80705942d63ad64759509b38451b6ca5b94423b03f99c386991ef47bb60"],
+  ["royal-transformacao-05-agua-ambiente-pronto.webp", "819f6632e635575b2a3d2ab2360771d19008304f27dbcb178d73049461b34f1e"],
+];
+
+const STAGES = ["Escavação", "Estrutura", "Impermeabilização", "Revestimento e borda", "Água e ambiente pronto"];
+const METHOD = ["Entender", "Conceber", "Integrar", "Conduzir", "Executar", "Entregar"];
+const BANNED = /ilustrativ|ilustraç|conceitua|intelig[eê]ncia artificial|\bIA\b|imagem gerada|\brenders?\b|obra executada|obras realizadas|nossos clientes|cliente real|prova de obra|\b(60|12)\s?x\b/i;
+
+test("home keeps hero, then manifesto, then 'Role. A piscina nasce.', then 01 escalas", () => {
+  const home = read("src/pages/index.astro");
+  const hero = home.indexOf('class="cinematic-hero"');
+  const manifesto = home.indexOf("<HomeManifesto />");
+  const nasce = home.indexOf("<PiscinaNasce />");
+  const escalas = home.indexOf('class="context-transition"');
+  assert.ok(hero > -1 && manifesto > hero && nasce > manifesto && escalas > nasce, JSON.stringify({ hero, manifesto, nasce, escalas }));
+  assert.match(home, /Água como parte da arquitetura\./);
+});
+
+test("manifesto is the Muse reference text, static in the markup", () => {
+  const src = read("src/components/site/HomeManifesto.astro");
+  const text = src.match(/<p data-manifesto-text>([\s\S]*?)<\/p>/)[1].replace(/<[^>]+>/g, "");
+  assert.equal(text, "A piscina certa não é colocada no terreno. Ela nasce do projeto — da luz, da circulação e do modo de viver — e é executada com a engenharia que a água exige.");
+  assert.match(src, /prefers-reduced-motion: reduce/);
+  assert.doesNotMatch(src.replace(/<script>[\s\S]*?<\/script>/, ""), /class="[^"]*is-scrub/);
+});
+
+test("section has the title, five stages in order and one rail link per stage", () => {
+  const src = read("src/components/site/PiscinaNasce.astro");
+  assert.match(src, /Role\. A piscina nasce\./);
+  const titles = [...src.matchAll(/titulo: "([^"]+)"/g)].map((m) => m[1]);
+  assert.deepEqual(titles, STAGES);
+  for (const frase of [...src.matchAll(/frase: "([^"]+)"/g)].map((m) => m[1])) assert.ok(frase.length <= 90, frase);
+  assert.match(src, /aria-current=\{i === 0 \? "step" : undefined\}/);
+  assert.match(src, /aria-label="Etapas da piscina"/);
+  // Stage 02: concrete, starter bars at the walls and pipes only in the external trench.
+  assert.match(src, /Concreto armado com esperas rente às paredes; tubulação em vala externa\./);
+});
+
+test("images are the pinned 1599×879 masters, all from the same frame", async () => {
+  const src = read("src/components/site/PiscinaNasce.astro");
+  for (const [file, digest] of IMAGES) {
+    const path = `src/assets/transformacao/${file}`;
+    assert.equal(sha(path), digest, file);
+    const meta = await sharp(new URL(path, root).pathname).metadata();
+    assert.deepEqual([meta.width, meta.height, meta.format], [1599, 879, "webp"], file);
+    assert.equal(meta.exif ?? null, null, `${file} has no EXIF`);
+    assert.ok(src.includes(`../../assets/transformacao/${file}`), `${file} imported`);
+  }
+  assert.match(src, /aspect-ratio: 1599 \/ 879/);
+  assert.match(src, /widths=\{\[640, 800, 1024, 1440\]\}/);
+  assert.match(src, /loading="lazy"/);
+});
+
+test("without JS or with reduced motion the section is a static list", () => {
+  const src = read("src/components/site/PiscinaNasce.astro");
+  const markup = src.split("---")[2].split("<script")[0];
+  assert.doesNotMatch(markup, /is-scrolly/);
+  assert.match(src, /<script is:inline>[\s\S]*prefers-reduced-motion: reduce[\s\S]*classList\.add\("is-scrolly"\)/);
+  assert.match(src, /reduce\.addEventListener\("change", apply\)/);
+  // Every scroll-mode rule is scoped to .is-scrolly.
+  const css = src.slice(src.indexOf("<style>"));
+  for (const m of css.matchAll(/position: sticky|grid-area: 1 \/ 1|var\(--steps\) \* \d+svh/g)) {
+    const open = css.lastIndexOf("{", m.index);
+    const selector = css.slice(css.lastIndexOf("}", open) + 1, open).trim();
+    assert.match(selector, /\.is-scrolly/, `unscoped scroll rule: ${selector} { ${m[0]} }`);
+  }
+  assert.match(src, /\.nasce\.is-scrolly \.nasce-sticky \{\s*position: sticky;/);
+  assert.match(src, /@media \(prefers-reduced-motion: reduce\)[\s\S]*animation: none !important/);
+});
+
+test("water ripple exists only on stage 05 and only inside the pool outline", () => {
+  const src = read("src/components/site/PiscinaNasce.astro");
+  assert.equal((src.match(/data-nasce-wave/g) || []).length, 1);
+  assert.match(src, /\{i === last && <span class="nasce-wave"/);
+  assert.match(src, /clip-path: polygon\(20\.01% 61\.77%/);
+  assert.match(src, /\.nasce\.is-scrolly\[data-in-view\] \.nasce-step\[data-active\] \.nasce-wave \{/);
+});
+
+test("Método Royal has the six official stages on the home and on /metodo-royal", () => {
+  const home = read("src/pages/index.astro");
+  const homeSteps = [...home.match(/const steps=\[(.*?)\] as const;/)[1].matchAll(/\["([^"]+)","/g)].map((m) => m[1]);
+  assert.deepEqual(homeSteps, METHOD);
+  const method = read("src/pages/metodo-royal.astro");
+  assert.deepEqual([...method.matchAll(/phase: "([^"]+)"/g)].map((m) => m[1]), METHOD);
+  assert.match(method, /Entender → Conceber → Integrar → Conduzir → Executar → Entregar/);
+  assert.match(method, /Seis etapas legíveis/);
+  assert.doesNotMatch(method, /Entendimento → Escopo → Obra → Entrega|Quatro fases/);
+  // Brand Book V1 phrases.
+  for (const phrase of ["Entender antes de propor", "Integrar antes de fragmentar", "Conduzir com clareza", "Executar com responsabilidade", "Entregar o que foi prometido"]) {
+    assert.ok(method.includes(phrase), phrase);
+  }
+});
+
+test("new copy has no AI/illustration wording, proof claims or fixed instalment terms", () => {
+  for (const path of ["src/components/site/PiscinaNasce.astro", "src/components/site/HomeManifesto.astro", "src/pages/metodo-royal.astro"]) {
+    const text = read(path).replace(/\/\*\*[\s\S]*?\*\//g, "").replace(/^\s*\/\/.*$/gm, "");
+    assert.doesNotMatch(text, BANNED, path);
+  }
+});
+
+test("the five images are in the internal provenance register, never as proof", () => {
+  const json = JSON.parse(read("docs/image-provenance-p0.json"));
+  const md = read("docs/image-provenance-p0.md");
+  for (const [file, digest] of IMAGES) {
+    const entry = json.find((e) => e.file === `src/assets/transformacao/${file}`);
+    assert.ok(entry, `${file} registered`);
+    assert.equal(entry.sha256, digest);
+    assert.equal(entry.authorizedProof, false);
+    assert.ok(md.includes(digest), `${file} in md register`);
+  }
+});
