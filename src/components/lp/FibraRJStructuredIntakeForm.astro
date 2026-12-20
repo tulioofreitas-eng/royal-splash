@@ -104,7 +104,7 @@
 </div>
 
 <script>
-  import { observeFirstTouch, observeSubmissionTouch } from "../../growth/attribution.ts";
+  import { collectConsentedAttribution } from "../../growth/attribution.ts";
   import { setupIntakeAttachmentField } from "../../growth/intake-attachments.ts";
   import { emitIntakeCreatedOnce } from "../../growth/emitIntakeCreatedOnce.ts";
   import { getMeasurementRequestHeaders } from "../../privacy/measurement-request.ts";
@@ -255,11 +255,8 @@
       try {
         const consentCapturedAt = new Date().toISOString();
 
-        // Capture attribution
-        const runtime = (window as any).__royalGrowthAttribution;
-        runtime?.persistAfterConsent?.();
-        const firstTouch = runtime?.readPersisted?.();
-        const submissionTouch = observeSubmissionTouch(new URL(window.location.href));
+        // RS-01: attribution (UTM + click id) only with Marketing consent.
+        const attribution = collectConsentedAttribution(window);
 
         const prazo = fields.prazo.value.trim();
         const prazoParts = [];
@@ -293,10 +290,8 @@
           payload.message = prazoParts.join("\n");
         }
 
-        if (firstTouch || submissionTouch) {
-          payload.attribution = {};
-          if (firstTouch) payload.attribution.firstTouch = firstTouch;
-          if (submissionTouch) payload.attribution.submissionTouch = submissionTouch;
+        if (attribution) {
+          payload.attribution = attribution;
         }
 
         const response = await fetch("/api/site-lead", {

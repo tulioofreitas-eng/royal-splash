@@ -190,3 +190,22 @@ export function normalizeSiteLeadRequest(
     },
   };
 }
+
+/**
+ * RS-01 — advertising attribution (UTM and Google click identifiers) is kept
+ * only when the request carries Marketing consent
+ * (`X-Royal-Marketing-Consent: granted`, sent by the browser only when the
+ * production consent runtime records it). Otherwise it is removed before
+ * the lead reaches any adapter. The lead itself is never rejected for this.
+ */
+export function applyMarketingConsentToLead(
+  lead: SiteLeadIngress,
+  marketingConsentGranted: boolean,
+): SiteLeadIngress {
+  if (marketingConsentGranted || lead.attribution === undefined) {
+    return lead;
+  }
+
+  const { attribution: _withheld, ...withoutAttribution } = lead;
+  return withoutAttribution;
+}

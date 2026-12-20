@@ -15,15 +15,11 @@
     lpLeadIdentityKey,
     type LpProjectContext,
   } from "../../growth/lp-lead-capture.ts";
-  import { observeSubmissionTouch } from "../../growth/attribution.ts";
+  import { collectConsentedAttribution } from "../../growth/attribution.ts";
   import { getMeasurementRequestHeaders } from "../../privacy/measurement-request.ts";
 
   type GrowthWindow = Window & {
     __royalLpLeadCaptureBound?: boolean;
-    __royalGrowthAttribution?: {
-      persistAfterConsent?: () => unknown;
-      readPersisted?: () => unknown;
-    };
   };
 
   const w = window as GrowthWindow;
@@ -32,16 +28,9 @@
     return `RS-lp-${crypto.randomUUID()}`;
   }
 
+  // RS-01: attribution (UTM + click id) only with Marketing consent.
   function attributionFor(): Record<string, unknown> | undefined {
-    const runtime = w.__royalGrowthAttribution;
-    runtime?.persistAfterConsent?.();
-    const firstTouch = runtime?.readPersisted?.();
-    const submissionTouch = observeSubmissionTouch(new URL(window.location.href));
-    if (!firstTouch && !submissionTouch) return undefined;
-    return {
-      ...(firstTouch ? { firstTouch } : {}),
-      ...(submissionTouch ? { submissionTouch } : {}),
-    };
+    return collectConsentedAttribution(window) as Record<string, unknown> | undefined;
   }
 
   function onSubmit(event: Event) {

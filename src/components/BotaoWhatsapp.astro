@@ -100,7 +100,8 @@ const { serviceIntent, ctaSurface = "floating_button" } = Astro.props;
     type FibraProjectContext,
     type VazamentoProjectContext,
   } from "../utils/whatsapp-composer.ts";
-  import { observeSubmissionTouch } from "../growth/attribution.ts";
+  import { collectConsentedAttribution } from "../growth/attribution.ts";
+  import { lpLeadIdentityKey } from "../growth/lp-lead-capture.ts";
   import { emitIntakeCreatedOnce } from "../growth/emitIntakeCreatedOnce.ts";
   import { getMeasurementRequestHeaders } from "../privacy/measurement-request.ts";
 
@@ -224,17 +225,25 @@ const { serviceIntent, ctaSurface = "floating_button" } = Astro.props;
     POOL_LEAK_DETECTION: { experiment_id: "HV-RJ-POOL-LEAK-DETECTION" },
   };
 
+  const whatsappIntakeRefs = new Map<string, string>();
+
   function submitMinimalWhatsAppIntake(
     nome: string,
     telefone: string,
     serviceIntent: string,
     pageRef: string,
   ): void {
-    const submissionRef = `RS-whatsapp-${crypto.randomUUID()}`;
-    const runtime = (window as any).__royalGrowthAttribution;
-    runtime?.persistAfterConsent?.();
-    const firstTouch = runtime?.readPersisted?.();
-    const submissionTouch = observeSubmissionTouch(new URL(window.location.href));
+    // RS-01: the same person re-sending the modal on this page reuses the
+    // submissionRef, so Atlas replays instead of creating a second lead and
+    // intake_created is not emitted twice. Kept in memory only (no PII stored).
+    const identity = `${serviceIntent}|${lpLeadIdentityKey(nome, telefone)}`;
+    let submissionRef = whatsappIntakeRefs.get(identity);
+    if (!submissionRef) {
+      submissionRef = `RS-whatsapp-${crypto.randomUUID()}`;
+      whatsappIntakeRefs.set(identity, submissionRef);
+    }
+    // RS-01: attribution (UTM + click id) only with Marketing consent.
+    const attribution = collectConsentedAttribution(window);
 
     const payload: any = {
       submissionRef,
@@ -247,10 +256,8 @@ const { serviceIntent, ctaSurface = "floating_button" } = Astro.props;
       pageRef,
     };
 
-    if (firstTouch || submissionTouch) {
-      payload.attribution = {};
-      if (firstTouch) payload.attribution.firstTouch = firstTouch;
-      if (submissionTouch) payload.attribution.submissionTouch = submissionTouch;
+    if (attribution) {
+      payload.attribution = attribution;
     }
 
     fetch('/api/site-lead', {

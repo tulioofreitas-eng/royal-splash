@@ -7,6 +7,7 @@ import { SITE_LEAD_TIMELINES } from "../../domains/leads/contracts.ts";
 import {
   InvalidGrowthAttributionError,
   normalizeGrowthAttribution,
+  toAtlasSiteOriginAttribution,
 } from "../../growth/attribution.ts";
 
 export const ATLAS_SITE_INTAKE_SCHEMA_VERSION =
@@ -204,9 +205,10 @@ export function mapSiteLeadToAtlasPayload(
   let attribution: GrowthAttribution | undefined;
 
   try {
-    attribution = normalizeGrowthAttribution(
-      lead.attribution,
-      now,
+    // RS-01: Google click identifiers travel up to this boundary but are
+    // not part of the Atlas site-origin schema; they are omitted here.
+    attribution = toAtlasSiteOriginAttribution(
+      normalizeGrowthAttribution(lead.attribution, now),
     );
   } catch (error) {
     if (error instanceof InvalidGrowthAttributionError) {

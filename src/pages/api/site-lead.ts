@@ -15,6 +15,7 @@ import {
 import { InMemoryLeadIngressAdapter } from "../../integrations/leads/in-memory.ts";
 import { sendOpenAILeadCreated } from "../../integrations/ads/openai-conversions.ts";
 import {
+  applyMarketingConsentToLead,
   InvalidSiteLeadSubmissionError,
   normalizeSiteLeadRequest,
   type SiteLeadRequestPayload,
@@ -51,7 +52,12 @@ export const POST: APIRoute = async ({ request }) => {
 
   try {
     const body = (await request.json()) as SiteLeadRequestPayload;
-    const lead = normalizeSiteLeadRequest(body);
+    const marketingConsent =
+      request.headers.get("x-royal-marketing-consent") === "granted";
+    const lead = applyMarketingConsentToLead(
+      normalizeSiteLeadRequest(body),
+      marketingConsent,
+    );
     const environment = getCurrentEnvironmentContract();
     const adapter = resolveLeadProvider(environment, {
       mock: () => new InMemoryLeadIngressAdapter() as SiteLeadIngressPort,
@@ -67,9 +73,6 @@ export const POST: APIRoute = async ({ request }) => {
       !("mock" in receipt) &&
       receipt.replay !== true
     ) {
-      const marketingConsent =
-        request.headers.get("x-royal-marketing-consent") === "granted";
-
       const conversionResult = await sendOpenAILeadCreated({
         apiKey: import.meta.env.OPENAI_ADS_CONVERSION_API_KEY,
         submissionRef: lead.submissionRef,
