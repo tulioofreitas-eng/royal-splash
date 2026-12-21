@@ -31,18 +31,18 @@ Gerado em 2026-12-17 a partir dos arquivos do repositório (metadados XMP/EXIF l
 
 | Arquivo | KB | Metadado de origem | Categoria | Onde aparece |
 |---|---:|---|---|---|
-| `src/assets/corp-hotel.jpg` | 7471 | IPTC trainedAlgorithmicMedia | atual mantida (ilustrativa) | src/components/site/SegmentContextPage.astro, src/pages/index.astro, src/pages/lp/corporativo.astro |
+| `src/assets/corp-hotel.jpg` | 7471 | IPTC trainedAlgorithmicMedia | atual mantida (ilustrativa) | src/components/site/SegmentContextPage.astro, src/pages/lp/corporativo.astro |
 | `src/assets/corp-manutencao.jpg` | 7476 | IPTC trainedAlgorithmicMedia | atual mantida (ilustrativa) | src/components/site/SegmentContextPage.astro, src/pages/lp/corporativo.astro |
-| `src/assets/corp-olimpica.jpg` | 7528 | IPTC trainedAlgorithmicMedia | atual mantida (ilustrativa) | src/components/site/SegmentContextPage.astro, src/pages/index.astro, src/pages/lp/corporativo.astro |
+| `src/assets/corp-olimpica.jpg` | 7528 | IPTC trainedAlgorithmicMedia | atual mantida (ilustrativa) | src/components/site/SegmentContextPage.astro, src/pages/lp/corporativo.astro |
 | `src/assets/corp-revestimento.jpg` | 8763 | IPTC trainedAlgorithmicMedia | retirada | — — mergulhador assentando revestimento sem luvas (implausível) |
 | `src/assets/fibra-antes.jpg` | 2090 | IPTC trainedAlgorithmicMedia | atual mantida (ilustrativa) | src/pages/lp/fibra-rj.astro, src/pages/lp/fibra.astro |
-| `src/assets/fibra-aplicacao.jpg` | 1743 | IPTC trainedAlgorithmicMedia | atual mantida (ilustrativa) | src/pages/index.astro, src/pages/lp/fibra-rj.astro, src/pages/lp/fibra.astro |
+| `src/assets/fibra-aplicacao.jpg` | 1743 | IPTC trainedAlgorithmicMedia | atual mantida (ilustrativa) | src/pages/lp/fibra-rj.astro, src/pages/lp/fibra.astro |
 | `src/assets/fibra-depois.jpg` | 2194 | IPTC trainedAlgorithmicMedia | atual mantida (ilustrativa) | src/pages/lp/fibra-rj.astro, src/pages/lp/fibra.astro |
 | `src/assets/fibra-detalhe.jpg` | 2155 | IPTC trainedAlgorithmicMedia | retirada | — — duplicada da galeria de fibra |
-| `src/assets/home-hero-r2-poster.jpg` | 105 | sem marcador | atual mantida (ilustrativa) | src/pages/index.astro |
-| `src/assets/home-hero-r2.mp4` | 3282 | n/a | atual mantida (ilustrativa) | src/pages/index.astro |
+| `src/assets/home-hero-r2-poster.jpg` | 105 | sem marcador | retirada | — RS-02.4: substituído pelo hero r3 |
+| `src/assets/home-hero-r2.mp4` | 3282 | n/a | retirada | — RS-02.4: substituído pelo hero r3 |
 | `src/assets/lazer-deck.jpg` | 2205 | IPTC trainedAlgorithmicMedia | atual mantida (ilustrativa) | src/pages/lp/lazer.astro |
-| `src/assets/lazer-geral.jpg` | 1970 | IPTC trainedAlgorithmicMedia | atual mantida (ilustrativa) | src/components/site/SegmentContextPage.astro, src/pages/index.astro, src/pages/lp/lazer.astro |
+| `src/assets/lazer-geral.jpg` | 1970 | IPTC trainedAlgorithmicMedia | atual mantida (ilustrativa) | src/components/site/SegmentContextPage.astro, src/pages/lp/lazer.astro |
 | `src/assets/lazer-gourmet.jpg` | 2087 | IPTC trainedAlgorithmicMedia | atual mantida (ilustrativa) | src/pages/lp/lazer.astro |
 | `src/assets/lazer-noturno.jpg` | 1962 | IPTC trainedAlgorithmicMedia | atual mantida (ilustrativa) | src/pages/lp/lazer.astro |
 | `src/assets/metodo-process-entendimento.png` | 443 | sem marcador | atual mantida (ilustrativa) | src/components/site/SegmentContextPage.astro, src/pages/metodo-royal.astro |
@@ -51,7 +51,7 @@ Gerado em 2026-12-17 a partir dos arquivos do repositório (metadados XMP/EXIF l
 | `src/assets/metodo-process-obra-supervisionada.png` | 423 | sem marcador | atual mantida (ilustrativa) | src/pages/metodo-royal.astro |
 | `src/assets/obra-1.jpg` | 6769 | IPTC trainedAlgorithmicMedia | retirada | — — gerada, era usada como prova de obra em /lp/piscinas |
 | `src/assets/obra-2.jpg` | 6570 | IPTC trainedAlgorithmicMedia | retirada | — — gerada; deixou de ser poster do vídeo (6,5 MB) — poster agora é frame do próprio vídeo |
-| `src/assets/obra-3.jpg` | 8938 | IPTC trainedAlgorithmicMedia | atual mantida (ilustrativa) | src/pages/index.astro, src/pages/lp/piscinas-rj.astro, src/pages/lp/piscinas.astro |
+| `src/assets/obra-3.jpg` | 8938 | IPTC trainedAlgorithmicMedia | atual mantida (ilustrativa) | src/pages/lp/piscinas-rj.astro, src/pages/lp/piscinas.astro |
 | `src/assets/obra-4.jpg` | 9267 | IPTC trainedAlgorithmicMedia | retirada | — — gerada, era usada como prova de obra em /lp/piscinas |
 | `src/assets/obra-5.jpg` | 7309 | IPTC trainedAlgorithmicMedia | fora de uso | — — não referenciada já em produção |
 | `src/assets/obra-6.jpg` | 8773 | IPTC trainedAlgorithmicMedia | fora de uso | — — não referenciada já em produção |
@@ -60,7 +60,7 @@ Gerado em 2026-12-17 a partir dos arquivos do repositório (metadados XMP/EXIF l
 | `src/assets/processo-acabamento.jpg` | 1677 | IPTC trainedAlgorithmicMedia | fora de uso | — — substituída por imagem ilustrativa nova (P0.1) |
 | `src/assets/processo-concretagem.jpg` | 9425 | IPTC trainedAlgorithmicMedia | fora de uso | — — não referenciada já em produção |
 | `src/assets/processo-escavacao.jpg` | 9183 | IPTC trainedAlgorithmicMedia | fora de uso | — — não referenciada já em produção |
-| `src/assets/processo-estrutura.jpg` | 10109 | IPTC trainedAlgorithmicMedia | atual mantida (ilustrativa) | src/pages/index.astro, src/pages/lp/piscinas-rj.astro, src/pages/lp/piscinas.astro |
+| `src/assets/processo-estrutura.jpg` | 10109 | IPTC trainedAlgorithmicMedia | atual mantida (ilustrativa) | src/pages/lp/piscinas-rj.astro, src/pages/lp/piscinas.astro |
 | `src/assets/processo-gourmet.jpg` | 5199 | IPTC trainedAlgorithmicMedia | fora de uso | — — não referenciada já em produção |
 | `src/assets/processo-impermeabilizacao.jpg` | 2847 | IPTC trainedAlgorithmicMedia | atual mantida (ilustrativa) | src/components/site/SegmentContextPage.astro, src/pages/lp/piscinas-rj.astro, src/pages/lp/piscinas.astro |
 | `src/assets/reforma-antes.jpg` | 2264 | IPTC trainedAlgorithmicMedia | atual mantida (ilustrativa) | src/pages/lp/reforma-rj.astro, src/pages/lp/reforma.astro |
@@ -120,3 +120,19 @@ Origem: `royal-scroll-transformacao-imagens.zip` (Muse), sha256 `36ec3105d50615c
 | `src/assets/transformacao/royal-transformacao-03-impermeabilizacao.webp` | `349e409fa3da4d939310e4036d82669c753f4bb72fbe773572991cf952736f58` | `etapa-03-impermeabilizacao.webp` (`31e238a39d17dd26f27a861d91cf2e4189b941420c82d394bbaf9f54438410e8`) | recorte controlado 1600×893 → 1599×879 (x 0–1598, y 6–884), sem reamostragem; WebP q86 |
 | `src/assets/transformacao/royal-transformacao-04-revestimento-borda.webp` | `07ccc80705942d63ad64759509b38451b6ca5b94423b03f99c386991ef47bb60` | `etapa-04-revestimento-borda.webp` (`cc7a63576497e6da1012e56810e8069a4cd2bb2c97eb4750d9a184bb252cde07`) | recorte controlado 1600×893 → 1599×879 (x 0–1598, y 6–884), sem reamostragem; WebP q86 |
 | `src/assets/transformacao/royal-transformacao-05-agua-ambiente-pronto.webp` | `819f6632e635575b2a3d2ab2360771d19008304f27dbcb178d73049461b34f1e` | `etapa-05-agua-ambiente-pronto.webp` (`cf6ab6cc2d34ad57179cac9d27df5d7c7851772e8f7e109a86c9e0e492d1b985`) | recorte controlado 1600×893 → 1599×879 (x 0–1598, y 6–884), sem reamostragem; WebP q86 |
+
+## RS-02.4 — home narrativa (2026-12-21)
+
+Origem: `preview-royal-splash (1).html` (Muse, Downloads, 21/12 09:50), sha256 `67f337c4cf0534ba388d26af28b352826d441fa6929a38fedcb4b0b3fb417049`; dados embutidos extraídos em pasta nova e vazia. Todas tratadas como geradas: o vídeo traz a marca Veo no contêiner e a foto de "Quem projeta" traz C2PA `trainedAlgorithmicMedia`; as demais vieram sem metadados de origem. Nenhuma legenda pública afirma obra, cliente ou local reais. `authorizedProof: false` em todas. Imagens das cinco etapas do Role: as mesmas do RS-02 (a etapa 02 da referência é byte a byte igual).
+
+| Arquivo | sha256 | Metadado de origem | Uso | Tratamento |
+|---|---|---|---|---|
+| `src/assets/home-hero-r3.mp4` | `f6729fb1cfe10576a01bddcb79621cd6e93d3744aa34c997ba1290b84db617b2` | Veo (marca no contêiner) | hero da home: água e cascata ao entardecer, cena distinta das cinco etapas do Role | reencodado H.264 1280×720, 2,2 Mbps (2 passadas), sem áudio, faststart; SSIM 0,964 frente ao original |
+| `src/assets/home-hero-r3-poster.jpg` | `afb923ab3499362267b43893fcf4f1914f47fec7f47ce56b2ad9ada24e2a8a7a` | sem marcador | quadro do vídeo do hero (poster); servido em WebP 1280 q72 | sem alteração |
+| `src/assets/home/residencial-manha.webp` | `e820ec9ee1f8526d0fd11d70c8995bb2d543c9a439b51c4a5e9d810739ac12f9` | sem marcador | Residencial — manhã | sem alteração |
+| `src/assets/home/residencial-tarde.jpg` | `bb8d0ae9bf563b8ef79d01c09e6b8498ca5582df59f650e16867c0c5e3adb66f` | sem marcador | Residencial — tarde | sem alteração |
+| `src/assets/home/residencial-noite.jpg` | `92b3c740ed946c9fc5d4d44fa10e62136467b75530b015cb4e9a57f6206827ae` | sem marcador | Residencial — noite | sem alteração |
+| `src/assets/home/ponte-escala.jpg` | `45abe15b690a0ef3dca08bcb0bbd89919e13ea756f740380e8ce8a8a66c7b38b` | XMP com referência Veo | ponte Capacidades → Corporativo (decorativa, alt vazio), altura contida | sem alteração |
+| `src/assets/home/corporativo-uso-coletivo.webp` | `399c44263ed94e14dae8bdd0ede1f8312f58c5cacfb73585f3489c5c70c2f940` | sem marcador | Corporativo / Institucional — piscina coberta de uso coletivo | sem alteração |
+| `src/assets/home/quem-projeta.webp` | `946e2419ea40b7fd91b6294cec201987fa3b147cecd3a4b9c07d6a52a1c05534` | C2PA digitalSourceType trainedAlgorithmicMedia | A Royal (Quem projeta) — dois profissionais com EPI e planta; camisa com marca de onda. Mantida nesta ordem por decisão de Marco/Muse; personagens a refazer por especialista de imagem | sem alteração |
+| `src/assets/home/passagem-entardecer.jpg` | `a2996cbf28d9b0de0049e87e34281bda8ae89ef276fd5353840bc34b5bb9e7ba` | sem marcador (Google no contêiner) | passagem Quem projeta → Inicie, faixa baixa | sem alteração |

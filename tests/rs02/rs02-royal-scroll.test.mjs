@@ -33,22 +33,23 @@ const STAGES = ["Escavação", "Estrutura", "Impermeabilização", "Revestimento
 const METHOD = ["Entender", "Conceber", "Integrar", "Conduzir", "Executar", "Entregar"];
 const BANNED = /ilustrativ|ilustraç|conceitua|intelig[eê]ncia artificial|\bIA\b|imagem gerada|\brenders?\b|obra executada|obras realizadas|nossos clientes|cliente real|prova de obra|\b(60|12)\s?x\b/i;
 
-test("home keeps hero, then manifesto, then 'Role. A piscina nasce.', then 01 escalas", () => {
+test("home keeps hero, then manifesto, then 'Role. A piscina nasce.', then Residencial (RS-02.4)", () => {
   const home = read("src/pages/index.astro");
   const hero = home.indexOf('class="cinematic-hero"');
   const manifesto = home.indexOf("<HomeManifesto />");
   const nasce = home.indexOf("<PiscinaNasce />");
-  const escalas = home.indexOf('class="context-transition"');
-  assert.ok(hero > -1 && manifesto > hero && nasce > manifesto && escalas > nasce, JSON.stringify({ hero, manifesto, nasce, escalas }));
+  const residencial = home.indexOf("<HomeResidencial />");
+  assert.ok(hero > -1 && manifesto > hero && nasce > manifesto && residencial > nasce, JSON.stringify({ hero, manifesto, nasce, residencial }));
   assert.match(home, /Água como parte da arquitetura\./);
 });
 
 test("manifesto is the Muse reference text, static in the markup", () => {
   const src = read("src/components/site/HomeManifesto.astro");
-  const text = src.match(/<p data-manifesto-text>([\s\S]*?)<\/p>/)[1].replace(/<[^>]+>/g, "");
+  const text = src.match(/<p data-manifesto-text[^>]*>([\s\S]*?)<\/p>/)[1].replace(/<[^>]+>/g, "");
   assert.equal(text, "A piscina certa não é colocada no terreno. Ela nasce do projeto — da luz, da circulação e do modo de viver — e é executada com a engenharia que a água exige.");
   assert.match(src, /prefers-reduced-motion: reduce/);
-  assert.doesNotMatch(src.replace(/<script>[\s\S]*?<\/script>/, ""), /class="[^"]*is-scrub/);
+  // RS-02.4: light and compact, no word-by-word scrub script.
+  assert.doesNotMatch(src, /<script|is-scrub/);
 });
 
 test("section has the title, five stages in order and one rail link per stage", () => {
@@ -147,7 +148,8 @@ test("water ripple exists only on stage 05 and only inside the pool outline", ()
 });
 
 test("Método Royal has the six official stages on the home and on /metodo-royal", () => {
-  const home = read("src/pages/index.astro");
+  // RS-02.4: the home's method lives in HomeMetodo (horizontal, connected).
+  const home = read("src/components/site/HomeMetodo.astro");
   const homeSteps = [...home.match(/const steps=\[(.*?)\] as const;/)[1].matchAll(/\["([^"]+)","/g)].map((m) => m[1]);
   assert.deepEqual(homeSteps, METHOD);
   const method = read("src/pages/metodo-royal.astro");
@@ -177,7 +179,7 @@ test("/servicos follows the same six official stages, without the old four phase
   assert.equal((block.match(/, null, ""\]/g) || []).length, 2);
   assert.match(src, /\.segment-process li\.segment-process__text-only>div\{grid-column:1\}/);
   // Same Conceber phrase on the home and on /metodo-royal.
-  assert.match(read("src/pages/index.astro"), /\["Conceber","uma solução para cada contexto\."\]/);
+  assert.match(read("src/components/site/HomeMetodo.astro"), /\["Conceber","uma solução para cada contexto\."\]/);
   assert.match(read("src/pages/metodo-royal.astro"), /heading: "Conceber uma solução para cada contexto"/);
 });
 

@@ -6,11 +6,10 @@
     "cameraExif": false,
     "usedIn": [
       "src/components/site/SegmentContextPage.astro",
-      "src/pages/index.astro",
       "src/pages/lp/corporativo.astro"
     ],
     "category": "atual mantida (ilustrativa)",
-    "note": "",
+    "note": "RS-02.4: saiu da home.",
     "authorizedProof": false
   },
   {
@@ -33,11 +32,10 @@
     "cameraExif": false,
     "usedIn": [
       "src/components/site/SegmentContextPage.astro",
-      "src/pages/index.astro",
       "src/pages/lp/corporativo.astro"
     ],
     "category": "atual mantida (ilustrativa)",
-    "note": "",
+    "note": "RS-02.4: saiu da home.",
     "authorizedProof": false
   },
   {
@@ -69,12 +67,11 @@
     "marker": "IPTC trainedAlgorithmicMedia",
     "cameraExif": false,
     "usedIn": [
-      "src/pages/index.astro",
       "src/pages/lp/fibra-rj.astro",
       "src/pages/lp/fibra.astro"
     ],
     "category": "atual mantida (ilustrativa)",
-    "note": "",
+    "note": "RS-02.4: saiu da home.",
     "authorizedProof": false
   },
   {
@@ -105,11 +102,9 @@
     "kb": 105,
     "marker": "sem marcador",
     "cameraExif": false,
-    "usedIn": [
-      "src/pages/index.astro"
-    ],
-    "category": "atual mantida (ilustrativa)",
-    "note": "",
+    "usedIn": [],
+    "category": "retirada",
+    "note": "RS-02.4: saiu da home (substituído pelo poster r3).",
     "authorizedProof": false
   },
   {
@@ -117,11 +112,9 @@
     "kb": 3282,
     "marker": "n/a",
     "cameraExif": false,
-    "usedIn": [
-      "src/pages/index.astro"
-    ],
-    "category": "atual mantida (ilustrativa)",
-    "note": "",
+    "usedIn": [],
+    "category": "retirada",
+    "note": "RS-02.4: saiu da home.",
     "authorizedProof": false
   },
   {
@@ -143,11 +136,10 @@
     "cameraExif": false,
     "usedIn": [
       "src/components/site/SegmentContextPage.astro",
-      "src/pages/index.astro",
       "src/pages/lp/lazer.astro"
     ],
     "category": "atual mantida (ilustrativa)",
-    "note": "",
+    "note": "RS-02.4: saiu da home.",
     "authorizedProof": false
   },
   {
@@ -249,12 +241,11 @@
     "marker": "IPTC trainedAlgorithmicMedia",
     "cameraExif": false,
     "usedIn": [
-      "src/pages/index.astro",
       "src/pages/lp/piscinas-rj.astro",
       "src/pages/lp/piscinas.astro"
     ],
     "category": "atual mantida (ilustrativa)",
-    "note": "",
+    "note": "RS-02.4: saiu da home.",
     "authorizedProof": false
   },
   {
@@ -346,12 +337,11 @@
     "marker": "IPTC trainedAlgorithmicMedia",
     "cameraExif": false,
     "usedIn": [
-      "src/pages/index.astro",
       "src/pages/lp/piscinas-rj.astro",
       "src/pages/lp/piscinas.astro"
     ],
     "category": "atual mantida (ilustrativa)",
-    "note": "",
+    "note": "RS-02.4: saiu da home.",
     "authorizedProof": false
   },
   {
@@ -865,6 +855,159 @@
       "sha256": "cf6ab6cc2d34ad57179cac9d27df5d7c7851772e8f7e109a86c9e0e492d1b985"
     },
     "note": "RS-02 \"Role. A piscina nasce.\": recorte controlado 1600×893 → 1599×879 (x 0–1598, y 6–884), sem reamostragem; WebP q86. Sem pessoas, texto ou selo. Nunca apresentar como obra executada, cliente ou prova.",
+    "authorizedProof": false
+  },
+  {
+    "file": "src/assets/home-hero-r3.mp4",
+    "kb": 2664,
+    "marker": "Veo (marca no contêiner)",
+    "cameraExif": false,
+    "usedIn": [
+      "src/pages/index.astro"
+    ],
+    "category": "Muse RS-02.4 (referência preview-royal-splash)",
+    "sha256": "f6729fb1cfe10576a01bddcb79621cd6e93d3744aa34c997ba1290b84db617b2",
+    "source": {
+      "file": "preview-royal-splash (1).html (dados embutidos)",
+      "sha256": "67f337c4cf0534ba388d26af28b352826d441fa6929a38fedcb4b0b3fb417049"
+    },
+    "note": "RS-02.4: hero da home: água e cascata ao entardecer, cena distinta das cinco etapas do Role. Tratamento: reencodado H.264 1280×720, 2,2 Mbps (2 passadas), sem áudio, faststart; SSIM 0,964 frente ao original. Gerada; nunca apresentar como obra executada, cliente ou prova.",
+    "authorizedProof": false
+  },
+  {
+    "file": "src/assets/home-hero-r3-poster.jpg",
+    "kb": 73,
+    "marker": "sem marcador",
+    "cameraExif": false,
+    "usedIn": [
+      "src/pages/index.astro"
+    ],
+    "category": "Muse RS-02.4 (referência preview-royal-splash)",
+    "sha256": "afb923ab3499362267b43893fcf4f1914f47fec7f47ce56b2ad9ada24e2a8a7a",
+    "source": {
+      "file": "preview-royal-splash (1).html (dados embutidos)",
+      "sha256": "67f337c4cf0534ba388d26af28b352826d441fa6929a38fedcb4b0b3fb417049"
+    },
+    "note": "RS-02.4: quadro do vídeo do hero (poster); servido em WebP 1280 q72. Tratamento: sem alteração. Gerada; nunca apresentar como obra executada, cliente ou prova.",
+    "authorizedProof": false
+  },
+  {
+    "file": "src/assets/home/residencial-manha.webp",
+    "kb": 177,
+    "marker": "sem marcador",
+    "cameraExif": false,
+    "usedIn": [
+      "src/components/site/HomeResidencial.astro"
+    ],
+    "category": "Muse RS-02.4 (referência preview-royal-splash)",
+    "sha256": "e820ec9ee1f8526d0fd11d70c8995bb2d543c9a439b51c4a5e9d810739ac12f9",
+    "source": {
+      "file": "preview-royal-splash (1).html (dados embutidos)",
+      "sha256": "67f337c4cf0534ba388d26af28b352826d441fa6929a38fedcb4b0b3fb417049"
+    },
+    "note": "RS-02.4: Residencial — manhã. Tratamento: sem alteração. Gerada; nunca apresentar como obra executada, cliente ou prova.",
+    "authorizedProof": false
+  },
+  {
+    "file": "src/assets/home/residencial-tarde.jpg",
+    "kb": 133,
+    "marker": "sem marcador",
+    "cameraExif": false,
+    "usedIn": [
+      "src/components/site/HomeResidencial.astro"
+    ],
+    "category": "Muse RS-02.4 (referência preview-royal-splash)",
+    "sha256": "bb8d0ae9bf563b8ef79d01c09e6b8498ca5582df59f650e16867c0c5e3adb66f",
+    "source": {
+      "file": "preview-royal-splash (1).html (dados embutidos)",
+      "sha256": "67f337c4cf0534ba388d26af28b352826d441fa6929a38fedcb4b0b3fb417049"
+    },
+    "note": "RS-02.4: Residencial — tarde. Tratamento: sem alteração. Gerada; nunca apresentar como obra executada, cliente ou prova.",
+    "authorizedProof": false
+  },
+  {
+    "file": "src/assets/home/residencial-noite.jpg",
+    "kb": 78,
+    "marker": "sem marcador",
+    "cameraExif": false,
+    "usedIn": [
+      "src/components/site/HomeResidencial.astro"
+    ],
+    "category": "Muse RS-02.4 (referência preview-royal-splash)",
+    "sha256": "92b3c740ed946c9fc5d4d44fa10e62136467b75530b015cb4e9a57f6206827ae",
+    "source": {
+      "file": "preview-royal-splash (1).html (dados embutidos)",
+      "sha256": "67f337c4cf0534ba388d26af28b352826d441fa6929a38fedcb4b0b3fb417049"
+    },
+    "note": "RS-02.4: Residencial — noite. Tratamento: sem alteração. Gerada; nunca apresentar como obra executada, cliente ou prova.",
+    "authorizedProof": false
+  },
+  {
+    "file": "src/assets/home/ponte-escala.jpg",
+    "kb": 124,
+    "marker": "XMP com referência Veo",
+    "cameraExif": false,
+    "usedIn": [
+      "src/components/site/HomeCorporativo.astro"
+    ],
+    "category": "Muse RS-02.4 (referência preview-royal-splash)",
+    "sha256": "45abe15b690a0ef3dca08bcb0bbd89919e13ea756f740380e8ce8a8a66c7b38b",
+    "source": {
+      "file": "preview-royal-splash (1).html (dados embutidos)",
+      "sha256": "67f337c4cf0534ba388d26af28b352826d441fa6929a38fedcb4b0b3fb417049"
+    },
+    "note": "RS-02.4: ponte Capacidades → Corporativo (decorativa, alt vazio), altura contida. Tratamento: sem alteração. Gerada; nunca apresentar como obra executada, cliente ou prova.",
+    "authorizedProof": false
+  },
+  {
+    "file": "src/assets/home/corporativo-uso-coletivo.webp",
+    "kb": 161,
+    "marker": "sem marcador",
+    "cameraExif": false,
+    "usedIn": [
+      "src/components/site/HomeCorporativo.astro"
+    ],
+    "category": "Muse RS-02.4 (referência preview-royal-splash)",
+    "sha256": "399c44263ed94e14dae8bdd0ede1f8312f58c5cacfb73585f3489c5c70c2f940",
+    "source": {
+      "file": "preview-royal-splash (1).html (dados embutidos)",
+      "sha256": "67f337c4cf0534ba388d26af28b352826d441fa6929a38fedcb4b0b3fb417049"
+    },
+    "note": "RS-02.4: Corporativo / Institucional — piscina coberta de uso coletivo. Tratamento: sem alteração. Gerada; nunca apresentar como obra executada, cliente ou prova.",
+    "authorizedProof": false
+  },
+  {
+    "file": "src/assets/home/quem-projeta.webp",
+    "kb": 609,
+    "marker": "C2PA digitalSourceType trainedAlgorithmicMedia",
+    "cameraExif": false,
+    "usedIn": [
+      "src/components/site/HomeQuemProjeta.astro"
+    ],
+    "category": "Muse RS-02.4 (referência preview-royal-splash)",
+    "sha256": "946e2419ea40b7fd91b6294cec201987fa3b147cecd3a4b9c07d6a52a1c05534",
+    "source": {
+      "file": "preview-royal-splash (1).html (dados embutidos)",
+      "sha256": "67f337c4cf0534ba388d26af28b352826d441fa6929a38fedcb4b0b3fb417049"
+    },
+    "note": "RS-02.4: A Royal (Quem projeta) — dois profissionais com EPI e planta; camisa com marca de onda. Mantida nesta ordem por decisão de Marco/Muse; personagens a refazer por especialista de imagem. Tratamento: sem alteração. Gerada; nunca apresentar como obra executada, cliente ou prova.",
+    "authorizedProof": false
+  },
+  {
+    "file": "src/assets/home/passagem-entardecer.jpg",
+    "kb": 120,
+    "marker": "sem marcador (Google no contêiner)",
+    "cameraExif": false,
+    "usedIn": [
+      "src/components/site/HomeQuemProjeta.astro"
+    ],
+    "category": "Muse RS-02.4 (referência preview-royal-splash)",
+    "sha256": "a2996cbf28d9b0de0049e87e34281bda8ae89ef276fd5353840bc34b5bb9e7ba",
+    "source": {
+      "file": "preview-royal-splash (1).html (dados embutidos)",
+      "sha256": "67f337c4cf0534ba388d26af28b352826d441fa6929a38fedcb4b0b3fb417049"
+    },
+    "note": "RS-02.4: passagem Quem projeta → Inicie, faixa baixa. Tratamento: sem alteração. Gerada; nunca apresentar como obra executada, cliente ou prova.",
     "authorizedProof": false
   }
 ]

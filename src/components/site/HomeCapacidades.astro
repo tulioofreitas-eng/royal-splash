@@ -1,0 +1,125 @@
+---
+/**
+ * RS-02.4 — Capacidades compacta: as seis especialidades numa lista editorial
+ * sem foto, uma aberta por vez (<details name> nativo: sem JS, teclado e leitor
+ * de tela). Título e link ao lado da lista no desktop, para não alongar.
+ */
+const capacidades = [
+  ["Piscinas", "Projeto e construção de piscinas residenciais e corporativas, com leitura técnica do espaço e integração à arquitetura."],
+  ["Sauna", "Sauna e spa dimensionados para o uso real: calor, vapor, materiais e manutenção pensados desde o projeto."],
+  ["Lazer", "A área de lazer como um todo: deck, gourmet, paisagismo e água no mesmo desenho."],
+  ["Reforma", "Modernização de piscinas existentes: revestimento, bordas, iluminação e sistemas, sem refazer o que está certo."],
+  ["Vazamento", "Investigação técnica e reparo localizado: encontrar a causa antes de quebrar."],
+  ["Fibra", "Recuperação e pintura de piscinas de fibra, devolvendo cor, brilho e vida útil à superfície."],
+] as const;
+---
+
+<section id="capacidades" class="hn hn--light hn-cap capabilities" aria-labelledby="cap-heading" data-motion-section>
+  <div class="hn-wrap hn-cap__grid">
+    <div class="hn-cap__intro" data-motion-reveal>
+      <p class="hn-kicker">Capacidades</p>
+      <h2 id="cap-heading" class="hn-title">Do projeto à <em>intervenção técnica.</em></h2>
+      <p class="hn-lead">Seis especialidades compõem a prática Royal.</p>
+      <a class="hn-link" href="/servicos">Conhecer serviços</a>
+    </div>
+    <div class="hn-cap__list" data-motion-reveal>
+      {capacidades.map(([titulo, texto], i) => (
+        <details name="hn-capacidades" open={i === 0}>
+          <summary>
+            <span class="hn-cap__n" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
+            <span class="hn-cap__t">{titulo}</span>
+            <span class="hn-cap__plus" aria-hidden="true"></span>
+          </summary>
+          <p>{texto}</p>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .hn-cap { padding-block: clamp(3.5rem, 7vw, 5.5rem); }
+
+  .hn-cap__grid {
+    display: grid;
+    gap: clamp(2rem, 5vw, 5rem);
+    align-items: start;
+  }
+
+  .hn-cap__list { border-top: 1px solid var(--hn-line-d); }
+
+  .hn-cap__list details { border-bottom: 1px solid var(--hn-line-d); }
+
+  .hn-cap__list summary {
+    display: flex;
+    align-items: baseline;
+    gap: 1.25rem;
+    padding: 1.05rem 0.25rem;
+    cursor: pointer;
+    list-style: none;
+  }
+
+  .hn-cap__list summary::-webkit-details-marker { display: none; }
+
+  .hn-cap__list summary:focus-visible {
+    outline: 2px solid var(--hn-gold-deep);
+    outline-offset: 2px;
+  }
+
+  .hn-cap__n {
+    color: var(--hn-gold-deep);
+    font: 700 0.75rem / 1 var(--site-font-ui);
+    letter-spacing: 0.12em;
+  }
+
+  .hn-cap__t {
+    flex: 1;
+    font: 500 clamp(1.65rem, 2.8vw, 2.4rem) / 1.05 var(--site-font-display);
+    color: rgba(18, 23, 28, 0.62);
+    transition: color 0.3s ease;
+  }
+
+  .hn-cap__list summary:hover .hn-cap__t,
+  .hn-cap__list details[open] .hn-cap__t { color: var(--hn-ink); }
+
+  .hn-cap__plus {
+    position: relative;
+    width: 0.9rem;
+    height: 0.9rem;
+    align-self: center;
+    transition: transform 0.35s ease;
+  }
+
+  .hn-cap__plus::before,
+  .hn-cap__plus::after {
+    content: "";
+    position: absolute;
+    inset: 50% 0 auto;
+    height: 1.5px;
+    background: var(--hn-gold-deep);
+  }
+
+  .hn-cap__plus::after { transform: rotate(90deg); }
+
+  .hn-cap__list details[open] .hn-cap__plus { transform: rotate(45deg); }
+
+  .hn-cap__list p {
+    max-width: 34rem;
+    margin: 0;
+    padding: 0 0.25rem 1.3rem 2.6rem;
+    color: var(--hn-muted-d);
+    font-size: 1rem;
+  }
+
+  @media (min-width: 48rem) {
+    .hn-cap__grid { grid-template-columns: 0.85fr 1.15fr; }
+  }
+
+  @media (max-width: 30rem) {
+    .hn-cap__list p { padding-left: 0.25rem; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hn-cap__t, .hn-cap__plus { transition: none; }
+  }
+</style>

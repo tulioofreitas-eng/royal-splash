@@ -1,0 +1,251 @@
+---
+/**
+ * RS-02.4 — A Royal ("Quem projeta também executa") e a passagem para
+ * "Inicie seu projeto".
+ *
+ * Foto da equipe: a da referência Muse, mantida nesta ordem (os personagens
+ * serão refeitos depois por especialista de imagem). Legenda descritiva, sem
+ * afirmar obra, cliente ou local reais. Princípios iguais aos de /sobre.
+ *
+ * Passagem: trilho "01 A Royal → 02 Seu projeto" cujo filete enche conforme a
+ * passagem cruza a tela (só transform); faixa de foto baixa. Sem JS ou com
+ * movimento reduzido, o trilho aparece cheio.
+ */
+import { Image } from "astro:assets";
+import equipe from "../../assets/home/quem-projeta.webp";
+import entardecer from "../../assets/home/passagem-entardecer.jpg";
+
+const principios = [
+  ["01", "Projeto", "Desenho antes de número"],
+  ["02", "Execução", "Presença técnica em cada fase"],
+  ["03", "Relacionamento", "Conversa clara do início ao fim"],
+] as const;
+---
+
+<section id="a-royal" class="hn hn-royal" aria-labelledby="royal-title" data-motion-section>
+  <div class="hn-wrap hn-royal__grid">
+    <div data-motion-reveal>
+      <p class="hn-kicker">A Royal</p>
+      <h2 id="royal-title" class="hn-title">Quem projeta também <em>executa.</em></h2>
+      <p class="hn-lead">Projeto e execução no mesmo percurso: quem desenha acompanha a obra e responde pelo que constrói.</p>
+      <p class="hn-lead">Cada projeto segue as seis etapas do Método Royal, com clareza técnica da primeira conversa à entrega.</p>
+      <ol class="hn-royal__principios" role="list">
+        {principios.map(([n, titulo, frase]) => (
+          <li><span aria-hidden="true">{n}</span><strong>{titulo}</strong><em>{frase}</em></li>
+        ))}
+      </ol>
+      <a class="hn-link" href="/sobre">Conhecer a Royal</a>
+    </div>
+    <figure class="hn-royal__fig" data-motion-reveal>
+      <Image src={equipe} widths={[480, 720, 960, 1280]} sizes="(min-width: 48rem) 52vw, 100vw" alt="Dois profissionais de capacete e luvas conferem a impermeabilização da caixa de uma piscina; um deles segura a planta enrolada" loading="lazy" decoding="async" />
+      <figcaption>Conferência da impermeabilização</figcaption>
+    </figure>
+  </div>
+</section>
+
+<div class="hn-pass" aria-label="Passagem para Inicie seu projeto" role="group" data-hn-pass>
+  <div class="hn-wrap">
+    <div class="hn-pass__rail">
+      <span class="hn-pass__label"><b>01</b>A Royal</span>
+      <span class="hn-pass__track" aria-hidden="true"><i data-hn-pass-fill></i></span>
+      <a class="hn-pass__label hn-pass__next" href="#inicie"><b>02</b>Seu projeto <span aria-hidden="true">↓</span></a>
+    </div>
+    <div class="hn-pass__row">
+      <div class="hn-pass__txt">
+        <p class="hn-pass__line">Quem projeta você já conheceu.<br />Agora, <em>a sua água.</em></p>
+        <p class="hn-pass__sub">Você conta o essencial em poucas respostas, e a conversa começa com o contexto certo.</p>
+      </div>
+      <figure class="hn-pass__fig">
+        <Image src={entardecer} widths={[480, 800, 1200, 1399]} sizes="(min-width: 48rem) 55vw, 100vw" alt="Piscina iluminada ao entardecer, ao lado do deck de madeira" loading="lazy" decoding="async" />
+      </figure>
+    </div>
+  </div>
+</div>
+
+<script>
+  const pass = document.querySelector<HTMLElement>("[data-hn-pass]");
+  const fill = pass?.querySelector<HTMLElement>("[data-hn-pass-fill]");
+  if (pass && fill && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    pass.classList.add("is-animated");
+    let frame = 0;
+    let visible = false;
+    const update = () => {
+      frame = 0;
+      const rect = pass.getBoundingClientRect();
+      const vh = window.innerHeight;
+      const p = Math.max(0, Math.min(1, (vh * 0.85 - rect.top) / Math.max(1, rect.height * 0.8)));
+      fill.style.transform = `scaleX(${p.toFixed(3)})`;
+      pass.classList.toggle("is-arrived", p > 0.7);
+    };
+    const schedule = () => { if (visible && !frame) frame = requestAnimationFrame(update); };
+    new IntersectionObserver((entries) => { visible = entries.some((e) => e.isIntersecting); schedule(); }).observe(pass);
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", schedule, { passive: true });
+  }
+</script>
+
+<style>
+  .hn-royal { padding-bottom: clamp(2.5rem, 5vw, 3.5rem); }
+
+  .hn-royal__grid {
+    display: grid;
+    gap: clamp(2rem, 5vw, 4.5rem);
+    align-items: start;
+  }
+
+  .hn-royal .hn-lead + .hn-lead { margin-top: 0.9rem; }
+
+  .hn-royal__principios {
+    margin: 2rem 0 0;
+    padding: 0;
+    list-style: none;
+    border-top: 1px solid var(--hn-line);
+  }
+
+  .hn-royal__principios li {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.4rem 1.1rem;
+    padding: 0.95rem 0.1rem;
+    border-bottom: 1px solid var(--hn-line);
+  }
+
+  .hn-royal__principios span {
+    color: var(--hn-gold);
+    font: 700 0.72rem / 1 var(--site-font-ui);
+    letter-spacing: 0.12em;
+  }
+
+  .hn-royal__principios strong {
+    font: 500 1.6rem / 1 var(--site-font-display);
+  }
+
+  .hn-royal__principios em {
+    margin-left: auto;
+    color: var(--hn-muted);
+    font-size: 0.9rem;
+    font-style: normal;
+  }
+
+  .hn-royal__fig { margin: 0; }
+
+  .hn-royal__fig :global(img) {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 3.2;
+    object-fit: cover;
+  }
+
+  .hn-royal__fig figcaption {
+    margin-top: 0.75rem;
+    color: var(--hn-muted);
+    font: 700 0.68rem / 1.3 var(--site-font-ui);
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+  }
+
+  /* Passagem */
+  .hn-pass {
+    padding-block: clamp(1.5rem, 3vw, 2.25rem) clamp(3.5rem, 7vw, 5rem);
+    background: var(--hn-ink, #12171c);
+    color: #fff;
+  }
+
+  .hn-pass__rail {
+    display: flex;
+    align-items: center;
+    gap: 1.1rem;
+  }
+
+  .hn-pass__label {
+    color: rgba(255, 255, 255, 0.76);
+    font: 700 0.72rem / 1.3 var(--site-font-ui);
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    text-decoration: none;
+    transition: color 0.4s ease;
+  }
+
+  .hn-pass__label b { margin-right: 0.6rem; color: #d9b746; }
+
+  .hn-pass__next:hover,
+  .hn-pass.is-arrived .hn-pass__next,
+  .hn-pass:not(.is-animated) .hn-pass__next { color: #f0d47c; }
+
+  .hn-pass__next:focus-visible { outline: 2px solid #d9b746; outline-offset: 3px; }
+
+  .hn-pass__track {
+    position: relative;
+    flex: 1;
+    height: 1px;
+    background: rgba(255, 255, 255, 0.18);
+  }
+
+  .hn-pass__track i {
+    position: absolute;
+    inset: -0.25px 0;
+    background: #d9b746;
+    transform-origin: left;
+  }
+
+  .hn-pass.is-animated .hn-pass__track i { transform: scaleX(0); }
+
+  .hn-pass__row {
+    display: grid;
+    gap: 1.75rem;
+    align-items: center;
+    margin-top: clamp(2rem, 4vw, 3rem);
+  }
+
+  .hn-pass__line {
+    margin: 0;
+    font: italic 300 clamp(1.9rem, 3.8vw, 3rem) / 1.14 var(--site-font-display);
+  }
+
+  .hn-pass__line em { color: #f0d47c; }
+
+  .hn-pass__sub {
+    max-width: 24rem;
+    margin: 1.1rem 0 0;
+    color: rgba(255, 255, 255, 0.76);
+  }
+
+  .hn-pass__fig {
+    position: relative;
+    margin: 0;
+    overflow: hidden;
+    height: clamp(9.5rem, 18vw, 13rem);
+    background: #1a2129;
+  }
+
+  .hn-pass__fig :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 34% 55%;
+  }
+
+  .hn-pass__fig::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, rgba(18, 23, 28, 0.6), transparent 40%);
+  }
+
+  @media (min-width: 48rem) {
+    .hn-royal__grid { grid-template-columns: 0.95fr 1.05fr; }
+    .hn-pass__row { grid-template-columns: 0.9fr 1.1fr; }
+  }
+
+  @media (max-width: 30rem) {
+    .hn-pass__label { letter-spacing: 0.14em; font-size: 0.66rem; }
+    .hn-pass__label b { margin-right: 0.35rem; }
+    .hn-royal__principios em { display: none; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hn-pass__label { transition: none; }
+  }
+</style>

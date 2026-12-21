@@ -1,0 +1,270 @@
+---
+/**
+ * RS-02.4 — Método Royal horizontal e conectado: as seis etapas oficiais
+ * (Entender, Conceber, Integrar, Conduzir, Executar, Entregar — Brand Book V1)
+ * numa linha só, com o progresso até a etapa escolhida e, abaixo, o que ela
+ * resolve e os entregáveis. Textos alinhados a /metodo-royal.
+ *
+ * Seletor: seis rádios nativos (setas do teclado, leitor de tela, sem JS);
+ * o painel e o preenchimento da linha trocam por :has(). Sem :has(), o
+ * navegador mostra a primeira etapa. Movimento reduzido: troca imediata.
+ */
+const steps=[["Entender","antes de propor."],["Conceber","uma solução para cada contexto."],["Integrar","antes de fragmentar."],["Conduzir","com clareza."],["Executar","com responsabilidade."],["Entregar","o que foi prometido."]] as const;
+const details = [
+  {
+    texto: "Escuta do espaço, do uso e da expectativa, antes de qualquer desenho ou número.",
+    entregaveis: ["Leitura do local", "Contexto e escala", "Restrições conhecidas"],
+  },
+  {
+    texto: "Solução técnica, materiais e sistemas definidos para aquele terreno e aquele uso.",
+    entregaveis: ["Solução técnica", "Materiais e sistemas", "Pontos a resolver antes da obra"],
+  },
+  {
+    texto: "A água pensada com a arquitetura, a circulação e as demais frentes da obra.",
+    entregaveis: ["Compatibilização", "Iluminação, aquecimento e automação previstos", "Uso do espaço"],
+  },
+  {
+    texto: "Fases, cronograma e responsabilidades definidos; mudanças de escopo registradas antes de seguir.",
+    entregaveis: ["Fases e cronograma", "Responsabilidades", "Alterações registradas"],
+  },
+  {
+    texto: "Acompanhamento das fases previstas, com comunicação sobre o avanço e atenção a materiais e procedimentos.",
+    entregaveis: ["Acompanhamento por fase", "Comunicação de avanço", "Materiais e procedimentos"],
+  },
+  {
+    texto: "Inspeção final, verificação de funcionamento e orientação de uso, com canal aberto depois da conclusão.",
+    entregaveis: ["Inspeção final", "Orientação de uso", "Canal após a entrega"],
+  },
+];
+const pad = (n: number) => String(n).padStart(2, "0");
+---
+
+<section id="metodo" class="hn hn--light hn-met method-stage" aria-labelledby="home-method" data-motion-section style={`--steps:${steps.length}`}>
+  <div class="hn-wrap">
+    <div class="hn-met__head" data-motion-reveal>
+      <div>
+        <p class="hn-kicker">Método Royal</p>
+        <h2 id="home-method" class="hn-title">Seis etapas, um <em>percurso.</em></h2>
+      </div>
+      <p class="hn-lead">Do primeiro entendimento à entrega, sem salto de fase. Escolha uma etapa para ver o que ela entrega.</p>
+    </div>
+
+    <div class="hn-met__track" data-motion-reveal>
+      <span class="hn-met__line" aria-hidden="true"><span class="hn-met__fill"></span></span>
+      <div class="hn-met__nodes" role="radiogroup" aria-label="Etapas do Método Royal">
+        {steps.map(([step], i) => (
+          <>
+            <input class="hn-choice" type="radio" name="hn-met" id={`hn-met-${i + 1}`} value={step} checked={i === 0} data-method-stage={step} />
+            <label class="hn-met__node" for={`hn-met-${i + 1}`}>
+              <span class="hn-met__dot" aria-hidden="true">{pad(i + 1)}</span>
+              <span class="hn-met__name">{step}</span>
+            </label>
+          </>
+        ))}
+      </div>
+    </div>
+
+    <div class="hn-met__panels" aria-live="polite" data-motion-reveal>
+      {steps.map(([step, phrase], i) => (
+        <article class={`hn-met__panel hn-met__panel--${i + 1}`}>
+          <p class="hn-met__count">Etapa {pad(i + 1)} de {pad(steps.length)}</p>
+          <h3 class="method-stage__item"><strong>{step}</strong> <em>{phrase}</em></h3>
+          <p class="hn-met__text">{details[i].texto}</p>
+          <p class="hn-met__label">Entregáveis</p>
+          <ul role="list">
+            {details[i].entregaveis.map((item) => <li>{item}</li>)}
+          </ul>
+        </article>
+      ))}
+    </div>
+
+    <a class="hn-link" href="/metodo-royal">Conhecer o método</a>
+  </div>
+</section>
+
+<style>
+  .hn-met { padding-block: clamp(3.5rem, 7vw, 5.5rem); }
+
+  .hn-met__head {
+    display: grid;
+    gap: 1rem 4rem;
+    align-items: end;
+  }
+
+  .hn-met__head .hn-lead { margin: 0; }
+
+  .hn-met__track {
+    position: relative;
+    margin-top: clamp(2.25rem, 5vw, 3.5rem);
+  }
+
+  /* A linha passa pelo centro dos marcadores (2.75rem de altura). */
+  .hn-met__line {
+    position: absolute;
+    top: 1.375rem;
+    left: calc(100% / var(--steps) / 2);
+    right: calc(100% / var(--steps) / 2);
+    height: 1px;
+    background: var(--hn-line-d);
+  }
+
+  .hn-met__fill {
+    position: absolute;
+    inset: -0.5px auto -0.5px 0;
+    width: 0%;
+    background: var(--hn-gold-deep);
+    transition: width 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .hn-met__nodes {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(var(--steps), 1fr);
+  }
+
+  .hn-met__node {
+    display: grid;
+    justify-items: center;
+    gap: 0.65rem;
+    padding-bottom: 0.25rem;
+    cursor: pointer;
+    text-align: center;
+  }
+
+  .hn-met__dot {
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border: 1.5px solid rgba(18, 23, 28, 0.28);
+    border-radius: 50%;
+    background: var(--hn-paper);
+    color: rgba(18, 23, 28, 0.72);
+    font: 700 0.75rem / 1 var(--site-font-ui);
+    letter-spacing: 0.06em;
+    transition: background-color 0.35s ease, border-color 0.35s ease, color 0.35s ease;
+  }
+
+  .hn-met__name {
+    color: rgba(18, 23, 28, 0.72);
+    font: 500 clamp(0.72rem, 1.6vw, 1.35rem) / 1.1 var(--site-font-display);
+    transition: color 0.35s ease;
+  }
+
+  .hn-met__node:hover .hn-met__dot { border-color: var(--hn-gold-deep); }
+
+  /* Etapas já percorridas e a etapa escolhida. */
+  .hn-met__nodes input:checked + .hn-met__node .hn-met__dot {
+    background: var(--hn-gold);
+    border-color: var(--hn-gold);
+    color: var(--hn-ink);
+  }
+
+  .hn-met__nodes input:checked + .hn-met__node .hn-met__name { color: var(--hn-ink); font-weight: 600; }
+
+  .hn-met__nodes .hn-choice:has(~ .hn-choice:checked) + .hn-met__node .hn-met__dot {
+    border-color: var(--hn-gold-deep);
+    color: var(--hn-gold-deep);
+  }
+
+  .hn-met:has(#hn-met-2:checked) .hn-met__fill { width: 20%; }
+  .hn-met:has(#hn-met-3:checked) .hn-met__fill { width: 40%; }
+  .hn-met:has(#hn-met-4:checked) .hn-met__fill { width: 60%; }
+  .hn-met:has(#hn-met-5:checked) .hn-met__fill { width: 80%; }
+  .hn-met:has(#hn-met-6:checked) .hn-met__fill { width: 100%; }
+
+  .hn-met__panels {
+    margin-top: clamp(1.75rem, 4vw, 2.5rem);
+    border-top: 1px solid var(--hn-line-d);
+  }
+
+  .hn-met__panel {
+    display: none;
+    padding-top: 1.5rem;
+  }
+
+  .hn-met__panel--1 { display: block; }
+
+  .hn-met:has(.hn-met__nodes input:checked) .hn-met__panel--1 { display: none; }
+
+  .hn-met:has(#hn-met-1:checked) .hn-met__panel--1,
+  .hn-met:has(#hn-met-2:checked) .hn-met__panel--2,
+  .hn-met:has(#hn-met-3:checked) .hn-met__panel--3,
+  .hn-met:has(#hn-met-4:checked) .hn-met__panel--4,
+  .hn-met:has(#hn-met-5:checked) .hn-met__panel--5,
+  .hn-met:has(#hn-met-6:checked) .hn-met__panel--6 {
+    display: grid;
+  }
+
+  .hn-met__count {
+    margin: 0 0 0.5rem;
+    color: var(--hn-gold-deep);
+    font: 700 0.7rem / 1.3 var(--site-font-ui);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+  }
+
+  .method-stage__item {
+    margin: 0;
+    font: 500 clamp(1.9rem, 3.4vw, 2.75rem) / 1.05 var(--site-font-display);
+  }
+
+  .method-stage__item em {
+    color: var(--hn-gold-deep);
+    font-style: italic;
+    font-weight: 400;
+  }
+
+  .hn-met__text {
+    max-width: 38rem;
+    margin: 0.85rem 0 0;
+    color: var(--hn-muted-d);
+    font-size: 1.03rem;
+  }
+
+  .hn-met__label {
+    margin: 1.4rem 0 0.7rem;
+    color: var(--hn-gold-deep);
+    font: 700 0.7rem / 1.3 var(--site-font-ui);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+  }
+
+  .hn-met__panel ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .hn-met__panel li {
+    padding: 0.5rem 0.95rem;
+    border: 1px solid rgba(111, 85, 0, 0.35);
+    color: var(--hn-ink);
+    font: 600 0.86rem / 1.3 var(--site-font-ui);
+  }
+
+  @media (min-width: 48rem) {
+    .hn-met__head { grid-template-columns: 1fr 1fr; }
+    .hn-met__panel {
+      grid-template-columns: 1fr 1fr;
+      column-gap: 4rem;
+      align-content: start;
+    }
+    .hn-met__count, .method-stage__item, .hn-met__text { grid-column: 1; }
+    .hn-met__label { grid-column: 2; grid-row: 1; margin-top: 0; }
+    .hn-met__panel ul { grid-column: 2; grid-row: 2 / span 2; align-self: start; }
+  }
+
+  @media (max-width: 30rem) {
+    .hn-met__dot { width: 2.4rem; height: 2.4rem; font-size: 0.7rem; }
+    .hn-met__line { top: 1.2rem; }
+    .hn-met__name { font-family: var(--site-font-ui); font-size: 0.66rem; font-weight: 600; letter-spacing: 0.01em; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hn-met__fill, .hn-met__dot, .hn-met__name { transition: none; }
+  }
+</style>
