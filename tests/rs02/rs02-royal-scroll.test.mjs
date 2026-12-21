@@ -78,12 +78,46 @@ test("images are the pinned 1599×879 masters, all from the same frame", async (
     assert.ok(src.includes(`../../assets/transformacao/${file}`), `${file} imported`);
   }
   assert.match(src, /aspect-ratio: 1599 \/ 879/);
-  assert.match(src, /widths=\{\[640, 800, 1024, 1440\]\}/);
-  assert.match(src, /loading="lazy"/);
+  assert.match(src, /getImage\(\{ src: e\.imagem, widths: \[640, 800, 1024, 1440\], quality: 68 \}\)/);
   // Desktop CLS: the section's images must not compete with the display font of the hero.
   // Preload only from 48rem: on mobile it delayed LCP (1.2 → 2.0 s) and mobile had no CLS.
   assert.match(src, /fetchpriority="low"/);
   assert.match(read("src/pages/index.astro"), /<link slot="head" rel="preload" href="\/brand\/fonts\/cormorant-garamond\/CormorantGaramond-Medium\.woff2" as="font" type="font\/woff2" crossorigin media="\(min-width: 48rem\)" \/>/);
+});
+
+test("RS-02.3: the five images stay out of the initial load, with the same variants and a no-JS fallback", () => {
+  const src = read("src/components/site/PiscinaNasce.astro");
+  const markup = src.split("---")[2].split("<script")[0];
+  // Deferred <img>: empty 1×1 GIF + real URLs in data attributes, intrinsic 1599×879 reserved.
+  assert.match(markup, /<img src=\{vazio\} data-nasce-src=\{imagens\[i\]\.src\} data-nasce-srcset=\{imagens\[i\]\.srcSet\.attribute\} sizes=\{sizes\} alt=\{e\.alt\} width="1599" height="879"[^>]*data-nasce-deferred \/>/);
+  assert.doesNotMatch(markup, /<Image\b/);
+  // No JS: the real image, lazy, inside <noscript>; the empty placeholder is hidden.
+  assert.match(markup, /<noscript><img src=\{imagens\[i\]\.src\} srcset=\{imagens\[i\]\.srcSet\.attribute\} sizes=\{sizes\} alt=\{e\.alt\} width="1599" height="879" loading="lazy"/);
+  assert.match(src, /\.nasce:not\(\.nasce-js\) \.nasce-media :global\(img\[data-nasce-deferred\]\) \{ display: none; \}/);
+  // JS: applied on the first scroll or when the section really enters the viewport (no margin).
+  const inline = src.slice(src.indexOf("<script is:inline>"), src.indexOf("</script>"));
+  assert.match(inline, /classList\.add\("nasce-js"\)/);
+  assert.match(inline, /window\.addEventListener\("scroll", load, \{ passive: true \}\)/);
+  assert.match(inline, /rootMargin: "0px"/);
+  assert.match(inline, /imgs\[k\]\.srcset = imgs\[k\]\.getAttribute\("data-nasce-srcset"\)/);
+  assert.match(inline, /imgs\[k\]\.src = imgs\[k\]\.getAttribute\("data-nasce-src"\)/);
+  // Reduced motion does not block loading: the loader runs before/independently of is-scrolly.
+  assert.ok(inline.indexOf("nasce-js") < inline.indexOf("prefers-reduced-motion"));
+});
+
+test("RS-02.3: the 12 LPs reserve the header signature box and use metric-matched font fallbacks", () => {
+  const header = read("src/components/LPHeader.astro");
+  // viewBox 6339.338 × 1381.250 of royal-splash-signature-h1-gold.svg
+  assert.match(header, /class="lp-brand-signature" width="6339" height="1381" \/>/);
+  assert.match(read("public/brand/identity/signatures/royal-splash-signature-h1-gold.svg"), /viewBox="0 0 6339\.338 1381\.25/);
+  assert.match(read("src/layouts/LandingLayout.astro"), /import "\.\.\/styles\/lp-font-fallback\.css";/);
+  const css = read("src/styles/lp-font-fallback.css");
+  assert.match(css, /font-family: "Royal Display Fallback";[\s\S]*size-adjust: 96%;\s*ascent-override: 96\.25%;\s*descent-override: 29\.9%;/);
+  assert.match(css, /font-family: "Royal Text Fallback";[\s\S]*size-adjust: 99\.5%;\s*ascent-override: 100\.5%;\s*descent-override: 30\.45%;/);
+  assert.match(css, /html body\[data-template-family="landing"\]\[data-site-visual="brand"\] \{\s*--site-font-display: "Cormorant Garamond", "Royal Display Fallback"/);
+  assert.doesNotMatch(css, /url\(/, "fallback faces are local only: nothing downloaded");
+  // Brand faces untouched.
+  assert.doesNotMatch(read("src/styles/brand-foundation.css"), /Royal (Display|Text) Fallback|local\(/);
 });
 
 test("without JS or with reduced motion the section is a static list", () => {

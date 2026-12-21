@@ -14,8 +14,15 @@
  *   após a seção, antes do layout de animação da home) — bloco sticky, imagens
  *   empilhadas trocam por opacidade conforme a posição do scroll.
  * - Etapa 05: ondulação suave recortada só no espelho d'água (clip-path).
+ *
+ * Carregamento (RS-02.3): as cinco imagens não entram no carregamento inicial.
+ * Saem com um marcador vazio e os endereços reais em data-nasce-src/srcset; o
+ * script inline logo após a seção os aplica no primeiro scroll da página (a
+ * seção fica a mais de uma tela do topo) ou quando ela entra na área visível
+ * (âncora, retorno com posição restaurada). Sem JS, <noscript> traz as imagens
+ * reais (lista estática). Mesmas variantes 640/800/1024/1440, q68.
  */
-import { Image } from "astro:assets";
+import { getImage } from "astro:assets";
 import escavacao from "../../assets/transformacao/royal-transformacao-01-escavacao.webp";
 import estrutura from "../../assets/transformacao/royal-transformacao-02-estrutura.webp";
 import impermeabilizacao from "../../assets/transformacao/royal-transformacao-03-impermeabilizacao.webp";
@@ -60,6 +67,9 @@ const etapas = [
   },
 ];
 const last = etapas.length - 1;
+const imagens = await Promise.all(etapas.map((e) => getImage({ src: e.imagem, widths: [640, 800, 1024, 1440], quality: 68 })));
+// 1×1 transparent GIF: valid src for the deferred <img> until the real one is applied.
+const vazio = "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7";
 const sizes = "(min-width: 75rem) 1152px, (min-width: 48rem) 92vw, 100vw";
 const pad = (n: number) => String(n).padStart(2, "0");
 ---
@@ -80,7 +90,8 @@ const pad = (n: number) => String(n).padStart(2, "0");
             <li class="nasce-step" id={`nasce-${e.id}`} data-nasce-step={i} data-active={i === 0 ? "" : undefined}>
               <figure class="nasce-figure">
                 <div class="nasce-media">
-                  <Image src={e.imagem} widths={[640, 800, 1024, 1440]} quality={68} sizes={sizes} alt={e.alt} loading="lazy" decoding="async" fetchpriority="low" class="nasce-image" />
+                  <img src={vazio} data-nasce-src={imagens[i].src} data-nasce-srcset={imagens[i].srcSet.attribute} sizes={sizes} alt={e.alt} width="1599" height="879" decoding="async" fetchpriority="low" class="nasce-image" data-nasce-deferred />
+                  <noscript><img src={imagens[i].src} srcset={imagens[i].srcSet.attribute} sizes={sizes} alt={e.alt} width="1599" height="879" loading="lazy" decoding="async" class="nasce-image" /></noscript>
                   {i === last && <span class="nasce-wave" aria-hidden="true" data-nasce-wave></span>}
                 </div>
                 <figcaption class="nasce-caption">
@@ -116,7 +127,33 @@ const pad = (n: number) => String(n).padStart(2, "0");
   // Scroll mode is decided before first layout so the home's ScrollTrigger measures the final height.
   (function () {
     var s = document.currentScript && document.currentScript.previousElementSibling;
-    if (s && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) s.classList.add("is-scrolly");
+    if (!s) return;
+    s.classList.add("nasce-js");
+    if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) s.classList.add("is-scrolly");
+    // RS-02.3: the five images stay out of the initial load; applied on the first scroll or when the section enters the viewport.
+    var done = false;
+    var io = null;
+    function load() {
+      if (done) return;
+      done = true;
+      if (io) io.disconnect();
+      window.removeEventListener("scroll", load);
+      var imgs = s.querySelectorAll("img[data-nasce-deferred]");
+      for (var k = 0; k < imgs.length; k++) {
+        imgs[k].srcset = imgs[k].getAttribute("data-nasce-srcset");
+        imgs[k].src = imgs[k].getAttribute("data-nasce-src");
+        imgs[k].removeAttribute("data-nasce-deferred");
+      }
+    }
+    if ("IntersectionObserver" in window) {
+      io = new IntersectionObserver(function (entries) {
+        for (var k = 0; k < entries.length; k++) if (entries[k].isIntersecting) load();
+      }, { rootMargin: "0px" });
+      io.observe(s);
+      window.addEventListener("scroll", load, { passive: true });
+    } else {
+      load();
+    }
   })();
 </script>
 
@@ -279,6 +316,9 @@ const pad = (n: number) => String(n).padStart(2, "0");
     height: 100%;
     object-fit: cover;
   }
+
+  /* Without JS the <noscript> image is shown; the empty deferred placeholder is not. */
+  .nasce:not(.nasce-js) .nasce-media :global(img[data-nasce-deferred]) { display: none; }
 
   .nasce-caption {
     display: flex;

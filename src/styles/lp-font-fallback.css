@@ -1,0 +1,66 @@
+/*
+ * ROYAL SPLASH — LP DISPLAY FONT FALLBACK (RS-02.3)
+ *
+ * SITE_SPECIFIC (brand-foundation.css: "Site defines fallback stacks"):
+ * metric-matched fallback for the display face on the landing template only.
+ *
+ * Why: the 12 LP heroes anchor their content to the bottom. With
+ * `font-display: swap`, the first paint used Georgia/Times at their natural
+ * width; the wider fallback wrapped the hero h1 into one more line, and the
+ * swap to Cormorant Garamond moved the whole hero (Lighthouse "Web font
+ * loaded", CLS 0.0182 on /lp/piscinas-rj). The fallback below is scaled so its
+ * average glyph width and vertical metrics match Cormorant Garamond Medium.
+ *
+ * Metrics (read from the font files with @capsizecss/unpack):
+ *   Cormorant Garamond Medium — UPM 1000, ascent 924, descent 287, lineGap 0, xWidthAvg 395
+ *   Liberation Serif Regular  — UPM 2048, xWidthAvg 832 (metric-compatible with Times New Roman)
+ *   average-width estimate: (395/1000) / (832/2048) = 97.23%
+ *
+ * Calibrated on the real LP h1 texts (12 LPs × 9 widths, 360–1440 px,
+ * fallback vs Cormorant line count): 97.23% still differed in 1 of 108
+ * (reforma-rj @ 412 px — "Reforma de piscinas" is 379 px in a 380 px box);
+ * 95%–96.5% matched 108 of 108. 96% sits in the middle of that window.
+ *   size-adjust      = 96%
+ *   ascent-override  = 0.924 / 0.96 = 96.25%
+ *   descent-override = 0.287 / 0.96 = 29.90%
+ *
+ * The Brand faces, weights and URLs are untouched (brand-foundation.css).
+ * Only `local()` system fonts are referenced here: nothing is downloaded.
+ */
+
+@font-face {
+  font-family: "Royal Display Fallback";
+  src: local("Times New Roman"), local("TimesNewRomanPSMT"), local("Liberation Serif"), local("LiberationSerif");
+  size-adjust: 96%;
+  ascent-override: 96.25%;
+  descent-override: 29.9%;
+  line-gap-override: 0%;
+}
+
+/*
+ * Text face (Hanken Grotesk) — same reason, for the hero paragraph/actions.
+ *   Hanken Grotesk Regular — UPM 1000, ascent 1000, descent 303, lineGap 0, xWidthAvg 450
+ *   Liberation Sans Regular — UPM 2048, xWidthAvg 913 (metric-compatible with Arial)
+ * Calibrated on the LP hero blocks (12 LPs × 9 widths, geometry of every
+ * element in the hero content, fallback vs web font): plain Arial differed in
+ * 2 of 108; 94%–99% in 3–17; 99.5% in 1 (sauna @ 430 px); 100.94% (the
+ * average-width estimate) in 6.
+ *   size-adjust      = 99.5%
+ *   ascent-override  = 1.000 / 0.995 = 100.5%
+ *   descent-override = 0.303 / 0.995 = 30.45%
+ */
+@font-face {
+  font-family: "Royal Text Fallback";
+  src: local("Arial"), local("ArialMT"), local("Liberation Sans"), local("LiberationSans");
+  size-adjust: 99.5%;
+  ascent-override: 100.5%;
+  descent-override: 30.45%;
+  line-gap-override: 0%;
+}
+
+/* `html` raises specificity above site-brand.css, which defines the same tokens and loads later. */
+html body[data-template-family="landing"][data-site-visual="brand"] {
+  --site-font-display: "Cormorant Garamond", "Royal Display Fallback", Georgia, "Times New Roman", serif;
+  --site-font-text: "Hanken Grotesk", "Royal Text Fallback", Arial, Helvetica, sans-serif;
+  --site-font-ui: "Hanken Grotesk", "Royal Text Fallback", Arial, Helvetica, sans-serif;
+}
