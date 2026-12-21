@@ -20,7 +20,7 @@ test.describe("Método Royal page closure R1", () => {
 
     const expected = [
       ["01", "Entender antes de propor", /Conversa de entendimento do projeto/],
-      ["02", "Uma solução para o contexto", /planta, materiais, régua de medição e calculadora/],
+      ["02", "Conceber uma solução para cada contexto", /planta, materiais, régua de medição e calculadora/],
       ["03", "Integrar antes de fragmentar", null],
       ["04", "Conduzir com clareza", null],
       ["05", "Executar com responsabilidade", /Construção de piscina com acompanhamento técnico, capacete e tablet/],

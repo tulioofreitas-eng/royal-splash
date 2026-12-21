@@ -59,8 +59,12 @@ test("section has the title, five stages in order and one rail link per stage", 
   for (const frase of [...src.matchAll(/frase: "([^"]+)"/g)].map((m) => m[1])) assert.ok(frase.length <= 90, frase);
   assert.match(src, /aria-current=\{i === 0 \? "step" : undefined\}/);
   assert.match(src, /aria-label="Etapas da piscina"/);
-  // Stage 02: concrete, starter bars at the walls and pipes only in the external trench.
-  assert.match(src, /Concreto armado com esperas rente às paredes; tubulação em vala externa\./);
+  // Stage 02: concrete walls, starter bars at the top and pipes only in the external trench.
+  assert.match(src, /Paredes em concreto armado, esperas no topo e tubulação em vala externa\./);
+  // RS-02.2: the visible copy never implies a real camera record of an executed work.
+  const visible = src.split("---")[2].split("<script")[0].replace(/<[^>]+>/g, " ");
+  assert.doesNotMatch(visible, /câmera/i);
+  assert.match(src, /Cinco etapas de uma piscina, vistas do mesmo ponto: o que cada fase resolve antes da seguinte\./);
 });
 
 test("images are the pinned 1599×879 masters, all from the same frame", async () => {
@@ -122,8 +126,34 @@ test("Método Royal has the six official stages on the home and on /metodo-royal
   }
 });
 
+test("/servicos follows the same six official stages, without the old four phases or the transformation images", () => {
+  const src = read("src/components/site/SegmentContextPage.astro");
+  const block = src.match(/const method:[\s\S]*?\n\];/)[0];
+  assert.deepEqual([...block.matchAll(/\["0\d", "([^"]+)"/g)].map((m) => m[1]), METHOD);
+  for (const phrase of ["Entender antes de propor", "Conceber uma solução para cada contexto", "Integrar antes de fragmentar", "Conduzir com clareza", "Executar com responsabilidade", "Entregar o que foi prometido"]) {
+    assert.ok(block.includes(phrase), phrase);
+  }
+  assert.match(src, /<p class="experience-kicker">Método Royal<\/p><h2 id="residential-method">Seis etapas, do entendimento à entrega<\/h2>/);
+  assert.match(src, /Entender → Conceber → Integrar → Conduzir → Executar → Entregar/);
+  assert.match(src, /href="\/metodo-royal">Conhecer o método</);
+  assert.doesNotMatch(src, /"Escopo e proposta"|"Obra"|Do entendimento à entrega<\/h2>/);
+  assert.doesNotMatch(src, /transformacao/);
+  // Integrar and Conduzir are text only; text-only rows leave the zigzag.
+  assert.equal((block.match(/, null, ""\]/g) || []).length, 2);
+  assert.match(src, /\.segment-process li\.segment-process__text-only>div\{grid-column:1\}/);
+  // Same Conceber phrase on the home and on /metodo-royal.
+  assert.match(read("src/pages/index.astro"), /\["Conceber","uma solução para cada contexto\."\]/);
+  assert.match(read("src/pages/metodo-royal.astro"), /heading: "Conceber uma solução para cada contexto"/);
+});
+
+test("/sobre keeps three practice principles and points to the six-stage method", () => {
+  const src = read("src/pages/sobre.astro");
+  assert.deepEqual([...src.matchAll(/\["0\d", "([^"]+)"/g)].map((m) => m[1]), ["Projeto", "Execução", "Relacionamento"]);
+  assert.match(src, /São princípios da prática; o percurso de cada projeto segue as seis etapas do Método Royal\./);
+});
+
 test("new copy has no AI/illustration wording, proof claims or fixed instalment terms", () => {
-  for (const path of ["src/components/site/PiscinaNasce.astro", "src/components/site/HomeManifesto.astro", "src/pages/metodo-royal.astro"]) {
+  for (const path of ["src/components/site/PiscinaNasce.astro", "src/components/site/HomeManifesto.astro", "src/pages/metodo-royal.astro", "src/components/site/SegmentContextPage.astro", "src/pages/sobre.astro"]) {
     const text = read(path).replace(/\/\*\*[\s\S]*?\*\//g, "").replace(/^\s*\/\/.*$/gm, "");
     assert.doesNotMatch(text, BANNED, path);
   }
