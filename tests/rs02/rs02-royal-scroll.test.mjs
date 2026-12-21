@@ -105,16 +105,17 @@ test("RS-02.3: the five images stay out of the initial load, with the same varia
   assert.ok(inline.indexOf("nasce-js") < inline.indexOf("prefers-reduced-motion"));
 });
 
-test("RS-02.3: the 12 LPs reserve the header signature box and use metric-matched font fallbacks", () => {
+test("RS-02.3: the 12 LPs reserve the header signature box; LPs and site use metric-matched font fallbacks", () => {
   const header = read("src/components/LPHeader.astro");
   // viewBox 6339.338 × 1381.250 of royal-splash-signature-h1-gold.svg
   assert.match(header, /class="lp-brand-signature" width="6339" height="1381" \/>/);
   assert.match(read("public/brand/identity/signatures/royal-splash-signature-h1-gold.svg"), /viewBox="0 0 6339\.338 1381\.25/);
-  assert.match(read("src/layouts/LandingLayout.astro"), /import "\.\.\/styles\/lp-font-fallback\.css";/);
-  const css = read("src/styles/lp-font-fallback.css");
+  assert.match(read("src/layouts/LandingLayout.astro"), /import "\.\.\/styles\/brand-font-fallback\.css";/);
+  assert.match(read("src/layouts/SiteLayout.astro"), /import "\.\.\/styles\/site-system\.css";\nimport "\.\.\/styles\/brand-font-fallback\.css";/);
+  const css = read("src/styles/brand-font-fallback.css");
   assert.match(css, /font-family: "Royal Display Fallback";[\s\S]*size-adjust: 96%;\s*ascent-override: 96\.25%;\s*descent-override: 29\.9%;/);
   assert.match(css, /font-family: "Royal Text Fallback";[\s\S]*size-adjust: 99\.5%;\s*ascent-override: 100\.5%;\s*descent-override: 30\.45%;/);
-  assert.match(css, /html body\[data-template-family="landing"\]\[data-site-visual="brand"\] \{\s*--site-font-display: "Cormorant Garamond", "Royal Display Fallback"/);
+  assert.match(css, /html body:is\(\[data-template-family="site"\], \[data-template-family="landing"\]\)\[data-site-visual="brand"\] \{\s*--site-font-display: "Cormorant Garamond", "Royal Display Fallback"/);
   assert.doesNotMatch(css, /url\(/, "fallback faces are local only: nothing downloaded");
   // Brand faces untouched.
   assert.doesNotMatch(read("src/styles/brand-foundation.css"), /Royal (Display|Text) Fallback|local\(/);
