@@ -1,40 +1,23 @@
 ---
 /**
- * RS-02.4 — Método Royal horizontal e conectado: as seis etapas oficiais
- * (Entender, Conceber, Integrar, Conduzir, Executar, Entregar — Brand Book V1)
- * numa linha só, com o progresso até a etapa escolhida e, abaixo, o que ela
- * resolve e os entregáveis. Textos alinhados a /metodo-royal.
+ * RS-02.5 — Método Royal compacto: as seis etapas oficiais (Entender,
+ * Conceber, Integrar, Conduzir, Executar, Entregar — Brand Book V1) numa
+ * sequência horizontal conectada, com progresso dourado até a etapa ativa
+ * e uma única linha curta com o que ela entrega. Sem bloco editorial por
+ * etapa: o aprofundamento fica em /metodo-royal.
  *
- * Seletor: seis rádios nativos (setas do teclado, leitor de tela, sem JS);
- * o painel e o preenchimento da linha trocam por :has(). Sem :has(), o
- * navegador mostra a primeira etapa. Movimento reduzido: troca imediata.
+ * Seletor: seis rádios nativos (clique, setas do teclado, leitor de tela,
+ * sem JS); a linha e a entrega trocam por :has(). Sem :has(), fica a
+ * primeira etapa. Movimento reduzido: troca imediata.
  */
 const steps=[["Entender","antes de propor."],["Conceber","uma solução para cada contexto."],["Integrar","antes de fragmentar."],["Conduzir","com clareza."],["Executar","com responsabilidade."],["Entregar","o que foi prometido."]] as const;
-const details = [
-  {
-    texto: "Escuta do espaço, do uso e da expectativa, antes de qualquer desenho ou número.",
-    entregaveis: ["Leitura do local", "Contexto e escala", "Restrições conhecidas"],
-  },
-  {
-    texto: "Solução técnica, materiais e sistemas definidos para aquele terreno e aquele uso.",
-    entregaveis: ["Solução técnica", "Materiais e sistemas", "Pontos a resolver antes da obra"],
-  },
-  {
-    texto: "A água pensada com a arquitetura, a circulação e as demais frentes da obra.",
-    entregaveis: ["Compatibilização", "Iluminação, aquecimento e automação previstos", "Uso do espaço"],
-  },
-  {
-    texto: "Fases, cronograma e responsabilidades definidos; mudanças de escopo registradas antes de seguir.",
-    entregaveis: ["Fases e cronograma", "Responsabilidades", "Alterações registradas"],
-  },
-  {
-    texto: "Acompanhamento das fases previstas, com comunicação sobre o avanço e atenção a materiais e procedimentos.",
-    entregaveis: ["Acompanhamento por fase", "Comunicação de avanço", "Materiais e procedimentos"],
-  },
-  {
-    texto: "Inspeção final, verificação de funcionamento e orientação de uso, com canal aberto depois da conclusão.",
-    entregaveis: ["Inspeção final", "Orientação de uso", "Canal após a entrega"],
-  },
+const entregas = [
+  "Leitura do local, do uso e das restrições.",
+  "Solução técnica, materiais e sistemas definidos.",
+  "Água compatibilizada com a arquitetura e as demais frentes.",
+  "Fases, cronograma e responsabilidades registrados.",
+  "Acompanhamento por fase, com comunicação de avanço.",
+  "Inspeção final, orientação de uso e canal aberto.",
 ];
 const pad = (n: number) => String(n).padStart(2, "0");
 ---
@@ -44,9 +27,9 @@ const pad = (n: number) => String(n).padStart(2, "0");
     <div class="hn-met__head" data-motion-reveal>
       <div>
         <p class="hn-kicker">Método Royal</p>
-        <h2 id="home-method" class="hn-title">Seis etapas, um <em>percurso.</em></h2>
+        <h2 id="home-method" class="hn-met__title">Seis etapas, um <em>percurso.</em></h2>
       </div>
-      <p class="hn-lead">Do primeiro entendimento à entrega, sem salto de fase. Escolha uma etapa para ver o que ela entrega.</p>
+      <a class="hn-link" href="/metodo-royal">Conhecer o método</a>
     </div>
 
     <div class="hn-met__track" data-motion-reveal>
@@ -56,7 +39,7 @@ const pad = (n: number) => String(n).padStart(2, "0");
           <>
             <input class="hn-choice" type="radio" name="hn-met" id={`hn-met-${i + 1}`} value={step} checked={i === 0} data-method-stage={step} />
             <label class="hn-met__node" for={`hn-met-${i + 1}`}>
-              <span class="hn-met__dot" aria-hidden="true">{pad(i + 1)}</span>
+              <span class="hn-met__dot" aria-hidden="true">{pad(i + 1)}</span>{" "}
               <span class="hn-met__name">{step}</span>
             </label>
           </>
@@ -64,44 +47,48 @@ const pad = (n: number) => String(n).padStart(2, "0");
       </div>
     </div>
 
-    <div class="hn-met__panels" aria-live="polite" data-motion-reveal>
-      {steps.map(([step, phrase], i) => (
-        <article class={`hn-met__panel hn-met__panel--${i + 1}`}>
-          <p class="hn-met__count">Etapa {pad(i + 1)} de {pad(steps.length)}</p>
-          <h3 class="method-stage__item"><strong>{step}</strong> <em>{phrase}</em></h3>
-          <p class="hn-met__text">{details[i].texto}</p>
-          <p class="hn-met__label">Entregáveis</p>
-          <ul role="list">
-            {details[i].entregaveis.map((item) => <li>{item}</li>)}
-          </ul>
-        </article>
+    <p class="hn-met__out" aria-live="polite">
+      {entregas.map((entrega, i) => (
+        <span class={`hn-met__entrega hn-met__entrega--${i + 1}`}>
+          <b>{pad(i + 1)} · Entrega</b>{" "}{entrega}
+        </span>
       ))}
-    </div>
-
-    <a class="hn-link" href="/metodo-royal">Conhecer o método</a>
+    </p>
   </div>
 </section>
 
 <style>
-  .hn-met { padding-block: clamp(3.5rem, 7vw, 5.5rem); }
+  .hn-met { padding-block: clamp(3rem, 6vw, 4.5rem); }
 
   .hn-met__head {
-    display: grid;
-    gap: 1rem 4rem;
+    display: flex;
+    flex-wrap: wrap;
     align-items: end;
+    justify-content: space-between;
+    gap: 1rem 3rem;
   }
 
-  .hn-met__head .hn-lead { margin: 0; }
+  .hn-met__head .hn-kicker { margin-bottom: 0.6rem; }
+
+  .hn-met__title {
+    margin: 0;
+    font: 500 clamp(1.75rem, 3.2vw, 2.5rem) / 1.05 var(--site-font-display);
+    letter-spacing: -0.01em;
+  }
+
+  .hn-met__title em { color: var(--hn-gold-deep); font-style: italic; font-weight: 400; }
+
+  .hn-met__head .hn-link { margin: 0; }
 
   .hn-met__track {
     position: relative;
-    margin-top: clamp(2.25rem, 5vw, 3.5rem);
+    margin-top: clamp(1.75rem, 4vw, 2.5rem);
   }
 
-  /* A linha passa pelo centro dos marcadores (2.75rem de altura). */
+  /* A linha passa pelo centro dos marcadores (2.5rem de altura). */
   .hn-met__line {
     position: absolute;
-    top: 1.375rem;
+    top: 1.25rem;
     left: calc(100% / var(--steps) / 2);
     right: calc(100% / var(--steps) / 2);
     height: 1px;
@@ -125,7 +112,7 @@ const pad = (n: number) => String(n).padStart(2, "0");
   .hn-met__node {
     display: grid;
     justify-items: center;
-    gap: 0.65rem;
+    gap: 0.55rem;
     padding-bottom: 0.25rem;
     cursor: pointer;
     text-align: center;
@@ -134,26 +121,33 @@ const pad = (n: number) => String(n).padStart(2, "0");
   .hn-met__dot {
     display: grid;
     place-items: center;
-    width: 2.75rem;
-    height: 2.75rem;
+    width: 2.5rem;
+    height: 2.5rem;
     border: 1.5px solid rgba(18, 23, 28, 0.28);
     border-radius: 50%;
     background: var(--hn-paper);
     color: rgba(18, 23, 28, 0.72);
-    font: 700 0.75rem / 1 var(--site-font-ui);
+    font: 700 0.72rem / 1 var(--site-font-ui);
     letter-spacing: 0.06em;
-    transition: background-color 0.35s ease, border-color 0.35s ease, color 0.35s ease;
+    transition: background-color 0.35s ease, border-color 0.35s ease, color 0.35s ease, transform 0.35s ease;
   }
 
   .hn-met__name {
     color: rgba(18, 23, 28, 0.72);
-    font: 500 clamp(0.72rem, 1.6vw, 1.35rem) / 1.1 var(--site-font-display);
+    font: 500 clamp(0.72rem, 1.5vw, 1.25rem) / 1.1 var(--site-font-display);
     transition: color 0.35s ease;
   }
 
-  .hn-met__node:hover .hn-met__dot { border-color: var(--hn-gold-deep); }
+  /* Destaque: passar o mouse e foco pelo teclado. */
+  .hn-met__node:hover .hn-met__dot { border-color: var(--hn-gold-deep); transform: scale(1.08); }
+  .hn-met__node:hover .hn-met__name { color: var(--hn-ink); }
 
-  /* Etapas já percorridas e a etapa escolhida. */
+  .hn-met__nodes .hn-choice:focus-visible + .hn-met__node .hn-met__dot {
+    outline: 2px solid var(--hn-gold-deep);
+    outline-offset: 3px;
+  }
+
+  /* Etapas já percorridas e a etapa ativa. */
   .hn-met__nodes input:checked + .hn-met__node .hn-met__dot {
     background: var(--hn-gold);
     border-color: var(--hn-gold);
@@ -173,98 +167,49 @@ const pad = (n: number) => String(n).padStart(2, "0");
   .hn-met:has(#hn-met-5:checked) .hn-met__fill { width: 80%; }
   .hn-met:has(#hn-met-6:checked) .hn-met__fill { width: 100%; }
 
-  .hn-met__panels {
-    margin-top: clamp(1.75rem, 4vw, 2.5rem);
+  /* Uma linha só: a entrega da etapa ativa. */
+  .hn-met__out {
+    min-height: 1.6em;
+    margin: clamp(1.25rem, 3vw, 1.75rem) 0 0;
+    padding-top: 1rem;
     border-top: 1px solid var(--hn-line-d);
-  }
-
-  .hn-met__panel {
-    display: none;
-    padding-top: 1.5rem;
-  }
-
-  .hn-met__panel--1 { display: block; }
-
-  .hn-met:has(.hn-met__nodes input:checked) .hn-met__panel--1 { display: none; }
-
-  .hn-met:has(#hn-met-1:checked) .hn-met__panel--1,
-  .hn-met:has(#hn-met-2:checked) .hn-met__panel--2,
-  .hn-met:has(#hn-met-3:checked) .hn-met__panel--3,
-  .hn-met:has(#hn-met-4:checked) .hn-met__panel--4,
-  .hn-met:has(#hn-met-5:checked) .hn-met__panel--5,
-  .hn-met:has(#hn-met-6:checked) .hn-met__panel--6 {
-    display: grid;
-  }
-
-  .hn-met__count {
-    margin: 0 0 0.5rem;
-    color: var(--hn-gold-deep);
-    font: 700 0.7rem / 1.3 var(--site-font-ui);
-    letter-spacing: 0.2em;
-    text-transform: uppercase;
-  }
-
-  .method-stage__item {
-    margin: 0;
-    font: 500 clamp(1.9rem, 3.4vw, 2.75rem) / 1.05 var(--site-font-display);
-  }
-
-  .method-stage__item em {
-    color: var(--hn-gold-deep);
-    font-style: italic;
-    font-weight: 400;
-  }
-
-  .hn-met__text {
-    max-width: 38rem;
-    margin: 0.85rem 0 0;
     color: var(--hn-muted-d);
-    font-size: 1.03rem;
+    font-size: 1rem;
+    line-height: 1.5;
+    text-align: center;
   }
 
-  .hn-met__label {
-    margin: 1.4rem 0 0.7rem;
+  .hn-met__entrega { display: none; }
+  .hn-met__entrega--1 { display: inline; }
+  .hn-met:has(.hn-met__nodes input:checked) .hn-met__entrega--1 { display: none; }
+
+  .hn-met:has(#hn-met-1:checked) .hn-met__entrega--1,
+  .hn-met:has(#hn-met-2:checked) .hn-met__entrega--2,
+  .hn-met:has(#hn-met-3:checked) .hn-met__entrega--3,
+  .hn-met:has(#hn-met-4:checked) .hn-met__entrega--4,
+  .hn-met:has(#hn-met-5:checked) .hn-met__entrega--5,
+  .hn-met:has(#hn-met-6:checked) .hn-met__entrega--6 {
+    display: inline;
+  }
+
+  .hn-met__entrega b {
+    margin-right: 0.4rem;
     color: var(--hn-gold-deep);
     font: 700 0.7rem / 1.3 var(--site-font-ui);
-    letter-spacing: 0.2em;
+    letter-spacing: 0.16em;
     text-transform: uppercase;
-  }
-
-  .hn-met__panel ul {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.6rem;
-    margin: 0;
-    padding: 0;
-    list-style: none;
-  }
-
-  .hn-met__panel li {
-    padding: 0.5rem 0.95rem;
-    border: 1px solid rgba(111, 85, 0, 0.35);
-    color: var(--hn-ink);
-    font: 600 0.86rem / 1.3 var(--site-font-ui);
-  }
-
-  @media (min-width: 48rem) {
-    .hn-met__head { grid-template-columns: 1fr 1fr; }
-    .hn-met__panel {
-      grid-template-columns: 1fr 1fr;
-      column-gap: 4rem;
-      align-content: start;
-    }
-    .hn-met__count, .method-stage__item, .hn-met__text { grid-column: 1; }
-    .hn-met__label { grid-column: 2; grid-row: 1; margin-top: 0; }
-    .hn-met__panel ul { grid-column: 2; grid-row: 2 / span 2; align-self: start; }
   }
 
   @media (max-width: 30rem) {
-    .hn-met__dot { width: 2.4rem; height: 2.4rem; font-size: 0.7rem; }
-    .hn-met__line { top: 1.2rem; }
-    .hn-met__name { font-family: var(--site-font-ui); font-size: 0.66rem; font-weight: 600; letter-spacing: 0.01em; }
+    .hn-met__dot { width: 2.25rem; height: 2.25rem; font-size: 0.68rem; }
+    .hn-met__line { top: 1.125rem; }
+    .hn-met__name { font-family: var(--site-font-ui); font-size: 0.64rem; font-weight: 600; letter-spacing: 0.01em; }
+    .hn-met__out { text-align: left; font-size: 0.95rem; }
+    .hn-met__entrega b { display: block; margin: 0 0 0.25rem; }
   }
 
   @media (prefers-reduced-motion: reduce) {
     .hn-met__fill, .hn-met__dot, .hn-met__name { transition: none; }
+    .hn-met__node:hover .hn-met__dot { transform: none; }
   }
 </style>

@@ -3,6 +3,8 @@ export const ROYAL_WHATSAPP_NUMBER = "5521982590643";
 export interface ProjectContext {
   nome: string;
   tipoProjeto: "residencial" | "corporativo";
+  /** RS-02.5: escolha do briefing guiado (ex.: "Construir piscina"). */
+  objetivo?: string;
   escala?: string;
   prazo?: "urgente" | "proximos_meses" | "aberto" | "";
   questao?: string;
@@ -53,6 +55,8 @@ export function composeProjectMessage(context: ProjectContext): string {
     `Tipo: ${projectTypeLabels[context.tipoProjeto]}`,
   ];
 
+  const objetivo = context.objetivo?.trim();
+  if (objetivo) lines.push(`Objetivo: ${objetivo}`);
   const escala = context.escala?.trim();
   const questao = context.questao?.trim();
   if (escala) lines.push(`Escala: ${escala}`);

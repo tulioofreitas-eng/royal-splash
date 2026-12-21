@@ -95,9 +95,9 @@ const pad = (n: number) => String(n).padStart(2, "0");
                   {i === last && <span class="nasce-wave" aria-hidden="true" data-nasce-wave></span>}
                 </div>
                 <figcaption class="nasce-caption">
-                  <span class="nasce-num" aria-hidden="true">{pad(i + 1)}</span>
+                  <span class="nasce-num" aria-hidden="true">{pad(i + 1)}</span>{" "}
                   <span class="nasce-caption-text">
-                    <strong class="nasce-step-title"><span class="nasce-sr">Etapa {i + 1} de {etapas.length}: </span>{e.titulo}</strong>
+                    <strong class="nasce-step-title"><span class="nasce-sr">Etapa {i + 1} de {etapas.length}: </span>{e.titulo}</strong>{" "}
                     <span class="nasce-phrase">{e.frase}</span>
                   </span>
                 </figcaption>
@@ -107,13 +107,13 @@ const pad = (n: number) => String(n).padStart(2, "0");
         </ol>
       </div>
 
-      <nav class="nasce-rail" aria-label="Etapas da piscina">
+      <nav class="nasce-rail" aria-label="Etapas da piscina" data-wa-avoid>
         <span class="nasce-progress" aria-hidden="true"><span class="nasce-progress-bar" data-nasce-bar></span></span>
         <ol role="list">
           {etapas.map((e, i) => (
             <li>
               <a href={`#nasce-${e.id}`} class="nasce-rail-link" data-nasce-go={i} aria-current={i === 0 ? "step" : undefined}>
-                <span class="nasce-rail-num" aria-hidden="true">{pad(i + 1)}</span>
+                <span class="nasce-rail-num" aria-hidden="true">{pad(i + 1)}</span>{" "}
                 <span class="nasce-rail-name">{e.titulo}</span>
               </a>
             </li>

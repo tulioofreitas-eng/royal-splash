@@ -998,16 +998,14 @@
     "kb": 120,
     "marker": "sem marcador (Google no contêiner)",
     "cameraExif": false,
-    "usedIn": [
-      "src/components/site/HomeQuemProjeta.astro"
-    ],
-    "category": "Muse RS-02.4 (referência preview-royal-splash)",
+    "usedIn": [],
+    "category": "retirada",
     "sha256": "a2996cbf28d9b0de0049e87e34281bda8ae89ef276fd5353840bc34b5bb9e7ba",
     "source": {
       "file": "preview-royal-splash (1).html (dados embutidos)",
       "sha256": "67f337c4cf0534ba388d26af28b352826d441fa6929a38fedcb4b0b3fb417049"
     },
-    "note": "RS-02.4: passagem Quem projeta → Inicie, faixa baixa. Tratamento: sem alteração. Gerada; nunca apresentar como obra executada, cliente ou prova.",
+    "note": "RS-02.4: passagem Quem projeta → Inicie, faixa baixa. RS-02.5: retirada (repetia a cena da etapa 05 do Role); a passagem ficou só tipográfica. Tratamento: sem alteração. Gerada; nunca apresentar como obra executada, cliente ou prova.",
     "authorizedProof": false
   }
 ]

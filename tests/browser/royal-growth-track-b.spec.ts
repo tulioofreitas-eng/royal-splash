@@ -5,11 +5,13 @@ const FIRST_TOUCH_KEY = "royal_growth_first_touch.v1";
 async function fillValidProjectForm(
   page: import("@playwright/test").Page,
 ): Promise<void> {
+  // RS-02.5: guided briefing — one click per question, then contact.
+  await page.locator(".pb-choice", { hasText: "Construir piscina" }).click();
+  await page.locator(".pb-choice", { hasText: "Nos próximos meses" }).click();
   await page.locator("#project-name").fill("Pessoa Growth");
-  await page.locator("#project-type").selectOption("residencial");
   await page.locator("#project-city").fill("Rio de Janeiro");
-  await page.locator("#project-scale").fill("Piscina e deck");
-  await page.locator("#project-question").fill("Avaliar implantação");
+  await page.locator(".pb-more summary").click();
+  await page.locator("#project-question").fill("Piscina e deck; avaliar implantação");
   await page.locator("#project-email").fill("growth@example.com");
   await page.locator("#project-consent").check();
 }

@@ -26,7 +26,7 @@ const capacidades = [
       {capacidades.map(([titulo, texto], i) => (
         <details name="hn-capacidades" open={i === 0}>
           <summary>
-            <span class="hn-cap__n" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
+            <span class="hn-cap__n" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>{" "}
             <span class="hn-cap__t">{titulo}</span>
             <span class="hn-cap__plus" aria-hidden="true"></span>
           </summary>

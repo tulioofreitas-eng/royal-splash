@@ -1,7 +1,28 @@
 ---
 const path = Astro.url.pathname;
+// RS-02.5: the floating button tucks away while a marked zone ([data-wa-avoid]; "mobile" = only
+// below 48rem) crosses the bottom band of the viewport, so it never covers rails, step choices or
+// form actions. It stays visible on load and everywhere else; no zone, no change.
 ---
 <a class="persistent-whatsapp" href="https://wa.me/5521982590643" target="_blank" rel="noopener noreferrer" aria-label="Conversa WhatsApp com Royal Splash (abre em nova janela)" data-persistent-whatsapp data-analytics-cta data-analytics-component="persistent_whatsapp" data-analytics-subject={path} data-analytics-channel="whatsapp"><span aria-hidden="true">WA</span><strong>WhatsApp</strong></a>
 <style>
-  .persistent-whatsapp{position:fixed;z-index:40;right:clamp(1rem,2.5vw,2rem);bottom:calc(clamp(1rem,2.5vw,2rem) + var(--royal-consent-offset,0px));display:inline-flex;min-height:3.25rem;align-items:center;gap:.65rem;padding:.7rem 1rem;border:1px solid rgba(18,23,28,.22);border-radius:999px;background:#d9b746;color:#12171c;box-shadow:0 12px 34px rgba(0,0,0,.2);font:600 .75rem/1 var(--site-font-ui,sans-serif);letter-spacing:.08em;text-decoration:none;text-transform:uppercase}.persistent-whatsapp span{display:grid;width:1.8rem;height:1.8rem;place-items:center;border:1px solid currentColor;border-radius:50%;font-size:.62rem}.persistent-whatsapp:hover{transform:translateY(-2px)}.persistent-whatsapp:focus-visible{outline:3px solid #fff;outline-offset:4px;box-shadow:0 0 0 7px #12171c}@media(max-width:30rem){.persistent-whatsapp{right:1rem;bottom:calc(1rem + var(--royal-consent-offset,0px));min-width:3.25rem;padding:.7rem}.persistent-whatsapp strong{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}}@media(prefers-reduced-motion:reduce){.persistent-whatsapp{transition:none}.persistent-whatsapp:hover{transform:none}}
+  .persistent-whatsapp{position:fixed;z-index:40;right:clamp(1rem,2.5vw,2rem);bottom:calc(clamp(1rem,2.5vw,2rem) + var(--royal-consent-offset,0px));display:inline-flex;min-height:3.25rem;align-items:center;gap:.65rem;padding:.7rem 1rem;border:1px solid rgba(18,23,28,.22);border-radius:999px;background:#d9b746;color:#12171c;box-shadow:0 12px 34px rgba(0,0,0,.2);font:600 .75rem/1 var(--site-font-ui,sans-serif);letter-spacing:.08em;text-decoration:none;text-transform:uppercase}.persistent-whatsapp span{display:grid;width:1.8rem;height:1.8rem;place-items:center;border:1px solid currentColor;border-radius:50%;font-size:.62rem}.persistent-whatsapp:hover{transform:translateY(-2px)}.persistent-whatsapp:focus-visible{outline:3px solid #fff;outline-offset:4px;box-shadow:0 0 0 7px #12171c}@media(max-width:30rem){.persistent-whatsapp{right:1rem;bottom:calc(1rem + var(--royal-consent-offset,0px));min-width:3.25rem;padding:.7rem}.persistent-whatsapp strong{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}}.persistent-whatsapp{transition:opacity .25s ease,transform .25s ease,visibility 0s linear 0s}.persistent-whatsapp.is-tucked{opacity:0;visibility:hidden;pointer-events:none;transform:translateY(.75rem);transition:opacity .25s ease,transform .25s ease,visibility 0s linear .25s}@media(prefers-reduced-motion:reduce){.persistent-whatsapp,.persistent-whatsapp.is-tucked{transition:none}.persistent-whatsapp.is-tucked{transform:none}.persistent-whatsapp:hover{transform:none}}
 </style>
+<script>
+  const wa = document.querySelector<HTMLElement>("[data-persistent-whatsapp]");
+  const zones = [...document.querySelectorAll<HTMLElement>("[data-wa-avoid]")];
+  if (wa && zones.length && "IntersectionObserver" in window) {
+    const mobile = window.matchMedia("(max-width: 47.99rem)");
+    const hits = new Set<Element>();
+    const update = () => {
+      const tucked = [...hits].some((zone) => (zone as HTMLElement).dataset.waAvoid !== "mobile" || mobile.matches);
+      wa.classList.toggle("is-tucked", tucked);
+    };
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => (entry.isIntersecting ? hits.add(entry.target) : hits.delete(entry.target)));
+      update();
+    }, { rootMargin: "-82% 0px 0px 0px" });
+    zones.forEach((zone) => observer.observe(zone));
+    mobile.addEventListener("change", update);
+  }
+</script>

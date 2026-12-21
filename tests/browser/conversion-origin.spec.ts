@@ -135,10 +135,12 @@ test.describe(
           "/inicie-seu-projeto",
         );
 
+        // RS-02.5: guided briefing — one click per question, then contact.
+        await page.locator(".pb-choice", { hasText: "Reformar" }).click();
+        await page.locator(".pb-choice", { hasText: "Ainda sem data" }).click();
         await page.getByLabel("Nome", { exact: false }).fill("Pessoa Origem");
-        await page.getByLabel("Tipo de projeto", { exact: false }).selectOption("residencial");
-        await page.getByLabel("Cidade / Localização", { exact: false }).fill("Cidade Origem");
-        await page.getByLabel("07 E-mail", { exact: true }).fill("origem@example.com");
+        await page.getByLabel(/^Cidade/).fill("Cidade Origem");
+        await page.getByLabel("E-mail", { exact: true }).fill("origem@example.com");
         await page
           .getByLabel(
             /Li e concordo com a Política de Privacidade/,

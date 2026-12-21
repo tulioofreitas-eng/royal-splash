@@ -9,7 +9,12 @@ import "../styles/complete-experience.css";
   <section class="experience-entry" aria-labelledby="start-heading">
     <p class="experience-kicker">Inicie seu projeto</p>
     <h1 id="start-heading">Organize seu contexto para uma conversa mais útil.</h1>
-    <p class="experience-lead">Preencha apenas o que já souber. Ao continuar, o WhatsApp abre com uma mensagem estruturada para você revisar e enviar.</p>
+    <p class="experience-lead">Três perguntas rápidas: o que você quer fazer, para quando e como a Royal fala com você. Depois do envio, o WhatsApp fica opcional para agilizar a conversa.</p>
   </section>
   <ProjectStartForm />
 </SiteLayout>
+<style>
+  /* RS-02.5: abertura mais curta, para a etapa 01 do briefing aparecer na primeira tela. */
+  section.experience-entry[aria-labelledby="start-heading"] { padding-bottom: clamp(1.75rem, 3.5vw, 2.5rem); }
+  #start-heading { max-width: 20ch; font-size: clamp(2.6rem, 5vw, 4.25rem); }
+</style>

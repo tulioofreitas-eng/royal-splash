@@ -68,7 +68,8 @@ test("hero: new clip (different scene from the Role stages), lighter than the pr
   assert.equal(sha("src/assets/home-hero-r3.mp4"), "f6729fb1cfe10576a01bddcb79621cd6e93d3744aa34c997ba1290b84db617b2");
   // Conversion and tracking of the hero and of the final CTA.
   assert.match(home, /class="site-primitive-action site-primitive-action--primary experience-action" href="\/inicie-seu-projeto">Inicie seu projeto</);
-  assert.match(home, /href="\/inicie-seu-projeto" data-motion-reveal data-analytics-cta data-analytics-component="home_final_project_form" data-analytics-subject="project_start" data-analytics-channel="site_form">Fale com a Royal<\/a>/);
+  // RS-02.5: "Fale com a Royal" stays (same route and tracking) as the secondary way in, after the briefing choices.
+  assert.match(home, /href="\/inicie-seu-projeto" data-analytics-cta data-analytics-component="home_final_project_form" data-analytics-subject="project_start" data-analytics-channel="site_form">Fale com a Royal<\/a>/);
 });
 
 test("Residencial: three distinct photos (morning, afternoon, night) and a no-JS radio selector", () => {
@@ -107,14 +108,17 @@ test("Corporativo is lean: bridge, head, and one panel holding the six-phase tim
 });
 
 test("Método Royal is horizontal and connected: six official stages, progress line and deliverables", () => {
+  // RS-02.5: compact — one short deliverable line for the active stage only, no editorial block per stage.
   const src = read(COMPONENTS[4]);
   const steps = [...src.match(/const steps=\[(.*?)\] as const;/)[1].matchAll(/\["([^"]+)","/g)].map((m) => m[1]);
   assert.deepEqual(steps, ["Entender", "Conceber", "Integrar", "Conduzir", "Executar", "Entregar"]);
-  assert.equal([...src.matchAll(/entregaveis: \[/g)].length, 6);
+  assert.equal([...src.match(/const entregas = \[([\s\S]*?)\];/)[1].matchAll(/^\s+"[^"]+",$/gm)].length, 6);
   assert.match(src, /grid-template-columns: repeat\(var\(--steps\), 1fr\)/);
   for (const [i, w] of [[2, 20], [3, 40], [4, 60], [5, 80], [6, 100]]) assert.match(src, new RegExp(`#hn-met-${i}:checked\\) \\.hn-met__fill \\{ width: ${w}%; \\}`));
-  assert.match(src, /Etapa \{pad\(i \+ 1\)\} de \{pad\(steps\.length\)\}/);
-  assert.match(src, /<p class="hn-met__label">Entregáveis<\/p>/);
+  assert.match(src, /<p class="hn-met__out" aria-live="polite">/);
+  assert.doesNotMatch(src, /<h3|method-stage__item|Etapa \{pad|hn-met__panel/);
+  assert.match(src, /\.hn-met__node:hover \.hn-met__dot/);
+  assert.match(src, /\.hn-choice:focus-visible \+ \.hn-met__node \.hn-met__dot/);
 });
 
 test("Quem projeta keeps the Muse photo (pinned in this order) and leads into Inicie", () => {

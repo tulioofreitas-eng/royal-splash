@@ -8,12 +8,12 @@
  * afirmar obra, cliente ou local reais. Princípios iguais aos de /sobre.
  *
  * Passagem: trilho "01 A Royal → 02 Seu projeto" cujo filete enche conforme a
- * passagem cruza a tela (só transform); faixa de foto baixa. Sem JS ou com
- * movimento reduzido, o trilho aparece cheio.
+ * passagem cruza a tela (só transform). Sem JS ou com movimento reduzido,
+ * o trilho aparece cheio. RS-02.5: sem a faixa de foto (repetia a cena da
+ * etapa 05 do Role); a passagem é só tipográfica.
  */
 import { Image } from "astro:assets";
 import equipe from "../../assets/home/quem-projeta.webp";
-import entardecer from "../../assets/home/passagem-entardecer.jpg";
 
 const principios = [
   ["01", "Projeto", "Desenho antes de número"],
@@ -31,7 +31,7 @@ const principios = [
       <p class="hn-lead">Cada projeto segue as seis etapas do Método Royal, com clareza técnica da primeira conversa à entrega.</p>
       <ol class="hn-royal__principios" role="list">
         {principios.map(([n, titulo, frase]) => (
-          <li><span aria-hidden="true">{n}</span><strong>{titulo}</strong><em>{frase}</em></li>
+          <li><span aria-hidden="true">{n}</span>{" "}<strong>{titulo}</strong>{" "}<em>{frase}</em></li>
         ))}
       </ol>
       <a class="hn-link" href="/sobre">Conhecer a Royal</a>
@@ -45,19 +45,16 @@ const principios = [
 
 <div class="hn-pass" aria-label="Passagem para Inicie seu projeto" role="group" data-hn-pass>
   <div class="hn-wrap">
-    <div class="hn-pass__rail">
-      <span class="hn-pass__label"><b>01</b>A Royal</span>
+    <div class="hn-pass__rail" data-wa-avoid>
+      <span class="hn-pass__label"><b>01</b> A Royal</span>
       <span class="hn-pass__track" aria-hidden="true"><i data-hn-pass-fill></i></span>
-      <a class="hn-pass__label hn-pass__next" href="#inicie"><b>02</b>Seu projeto <span aria-hidden="true">↓</span></a>
+      <a class="hn-pass__label hn-pass__next" href="#inicie"><b>02</b> Seu projeto <span aria-hidden="true">↓</span></a>
     </div>
     <div class="hn-pass__row">
       <div class="hn-pass__txt">
         <p class="hn-pass__line">Quem projeta você já conheceu.<br />Agora, <em>a sua água.</em></p>
         <p class="hn-pass__sub">Você conta o essencial em poucas respostas, e a conversa começa com o contexto certo.</p>
       </div>
-      <figure class="hn-pass__fig">
-        <Image src={entardecer} widths={[480, 800, 1200, 1399]} sizes="(min-width: 48rem) 55vw, 100vw" alt="Piscina iluminada ao entardecer, ao lado do deck de madeira" loading="lazy" decoding="async" />
-      </figure>
     </div>
   </div>
 </div>
@@ -168,7 +165,7 @@ const principios = [
     transition: color 0.4s ease;
   }
 
-  .hn-pass__label b { margin-right: 0.6rem; color: #d9b746; }
+  .hn-pass__label b { margin-right: 0.35rem; color: #d9b746; }
 
   .hn-pass__next:hover,
   .hn-pass.is-arrived .hn-pass__next,
@@ -212,36 +209,14 @@ const principios = [
     color: rgba(255, 255, 255, 0.76);
   }
 
-  .hn-pass__fig {
-    position: relative;
-    margin: 0;
-    overflow: hidden;
-    height: clamp(9.5rem, 18vw, 13rem);
-    background: #1a2129;
-  }
-
-  .hn-pass__fig :global(img) {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: 34% 55%;
-  }
-
-  .hn-pass__fig::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(90deg, rgba(18, 23, 28, 0.6), transparent 40%);
-  }
 
   @media (min-width: 48rem) {
     .hn-royal__grid { grid-template-columns: 0.95fr 1.05fr; }
-    .hn-pass__row { grid-template-columns: 0.9fr 1.1fr; }
   }
 
   @media (max-width: 30rem) {
     .hn-pass__label { letter-spacing: 0.14em; font-size: 0.66rem; }
-    .hn-pass__label b { margin-right: 0.35rem; }
+    .hn-pass__label b { margin-right: 0.15rem; }
     .hn-royal__principios em { display: none; }
   }
 
