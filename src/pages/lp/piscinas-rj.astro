@@ -20,7 +20,7 @@ import obra3 from '../../assets/obra-3.jpg';
 import obra4 from '../../assets/processo-impermeabilizacao.jpg';
 
 // RS-02.10 — visual do tema escuro aprovado em Vazamento RJ. Textos da própria LP;
-// cobertura e garantia conforme a decisão de Marco de 2026-12-22.
+// cobertura estadual, garantia e briefing por cliques conforme Marco em 2026-12-22 (RS-02.10-R).
 const altoPadrao = [
   'Estrutura em alvenaria armada, conforme projeto',
   'Revestimento e acabamento definidos em contrato',
@@ -32,12 +32,12 @@ const perguntas = [
   { pergunta: 'É possível construir piscina em qualquer espaço?', resposta: 'A maioria dos espaços permite construção. Avaliamos o terreno, legislação local e condições do solo para definir as melhores soluções técnicas para sua propriedade.' },
   { pergunta: 'Qual o prazo para construir uma piscina?', resposta: 'O prazo varia conforme o tamanho, complexidade do projeto e características da construção. Após avaliar seu espaço, fornecemos um cronograma realista.' },
   { pergunta: 'Vocês oferecem garantia nas construções?', resposta: 'Sim. Segue o contrato, o escopo contratado e a legislação aplicável, e é apresentada por escrito na proposta.' },
-  { pergunta: 'Quais regiões vocês atendem?', resposta: 'Atendemos o Rio de Janeiro e a Região Metropolitana; demais localidades, sob avaliação.' },
-  { pergunta: 'Como solicitar uma avaliação?', resposta: 'Preencha o formulário desta página com seu nome e contexto para abrir uma conversa com a equipe Royal Splash pelo WhatsApp.' },
+  { pergunta: 'Quais regiões vocês atendem?', resposta: 'Atendemos todo o Estado do Rio de Janeiro.' },
+  { pergunta: 'Como solicitar uma avaliação?', resposta: 'Responda ao briefing desta página, uma pergunta por vez. No fim, com o seu aceite, registramos o seu contato.' },
 ];
 ---
 
-<LandingLayout title="Construção de Piscinas no Rio de Janeiro e Região Metropolitana — Royal Splash" description="Construção de piscinas sob medida no Rio de Janeiro e Região Metropolitana; demais localidades sob avaliação. Borda infinita, iluminação, aquecimento e automação." robots="noindex, nofollow" visualMode="brand" bodyClass="site-brand-lp-piscinas-rj site-primitive-page lp-escuro">
+<LandingLayout title="Construção de Piscinas em Todo o Estado do Rio de Janeiro — Royal Splash" description="Construção de piscinas sob medida em todo o Estado do Rio de Janeiro. Borda infinita, iluminação, aquecimento e automação." robots="noindex, nofollow" visualMode="brand" bodyClass="site-brand-lp-piscinas-rj site-primitive-page lp-escuro">
   <GTMHead slot="head" />
   <link slot="head" rel="icon" type="image/x-icon" href="/favicon.ico" />
   <link slot="head" rel="preload" href={fonteItalica} as="font" type="font/woff2" crossorigin />
@@ -50,13 +50,13 @@ const perguntas = [
     </div>
     <div class="lpe-hero__texto">
       <p class="lpe-selo"><span aria-hidden="true">✓</span> Projetos sob medida</p>
-      <h1>Construção de piscinas no <em>Rio de Janeiro</em> e Região Metropolitana</h1>
+      <h1>Construção de piscinas em todo o Estado do <em>Rio de Janeiro</em></h1>
       <p class="lpe-hero__apoio">Projetos personalizados, borda infinita, iluminação, aquecimento e automação para criar a piscina sob medida que sua casa merece.</p>
       <div class="lpe-hero__botoes">
         <a href="#avaliacao" class="lpe-botao lpe-botao--ouro">Solicitar avaliação</a>
         <a href="#avaliacao" class="lpe-botao lpe-botao--contorno">WhatsApp</a>
       </div>
-      <p class="lpe-hero__nota">Demais localidades, sob avaliação.</p>
+      <p class="lpe-hero__nota">Atendemos todo o Estado do Rio de Janeiro.</p>
     </div>
   </section>
 
@@ -104,7 +104,7 @@ const perguntas = [
     <div class="lpe-cartoes lpe-cartoes--apos">
       <div>
         <h3>Atendimento Premium</h3>
-        <p>Consultoria exclusiva do primeiro contato à entrega. Atendemos o Rio de Janeiro e a Região Metropolitana; demais localidades, sob avaliação.</p>
+        <p>Consultoria exclusiva do primeiro contato à entrega. Atendemos todo o Estado do Rio de Janeiro.</p>
       </div>
       <div>
         <h3>Tecnologia de Ponta</h3>
@@ -115,7 +115,7 @@ const perguntas = [
 
   <section class="lpe-secao lpe-area piscinas-rj-galeria">
     <TituloDourado texto="Cada piscina é um projeto único" destaque="projeto único" />
-    <p class="lpe-apoio">Sabemos que cada residência é diferente. Por isso, todos os nossos projetos de piscina são desenvolvidos sob medida, considerando o espaço disponível, o estilo da propriedade e os objetivos de uso. Alvenaria armada, com materiais, revestimento e acabamento definidos em contrato, conforme o projeto, no Rio de Janeiro e Região Metropolitana.</p>
+    <p class="lpe-apoio">Sabemos que cada residência é diferente. Por isso, todos os nossos projetos de piscina são desenvolvidos sob medida, considerando o espaço disponível, o estilo da propriedade e os objetivos de uso. Alvenaria armada, com materiais, revestimento e acabamento definidos em contrato, conforme o projeto, em todo o Estado do Rio de Janeiro.</p>
     <ul class="lpe-lista" role="list">
       <li>Projetos com borda infinita e prainha</li>
       <li>Iluminação LED, aquecimento e automação</li>
@@ -160,9 +160,9 @@ const perguntas = [
 
   <section id="avaliacao" class="lpe-secao lpe-area">
     <div class="lpe-formulario">
-      <p class="lpe-sobrelinha">Construção de piscinas</p>
-      <h2 class="lpe-titulo">Solicite uma Avaliação</h2>
-      <p class="lpe-formulario__apoio">Compartilhe o contexto que já souber e abra uma conversa estruturada com a equipe Royal Splash. Atendemos o Rio de Janeiro e a Região Metropolitana; demais localidades, sob avaliação.</p>
+      <p class="lpe-sobrelinha">Briefing guiado · Construção de piscinas no RJ</p>
+      <h2 class="lpe-titulo">Uma pergunta por vez</h2>
+      <p class="lpe-formulario__apoio">Responda clicando nas opções. No fim, com o seu aceite, <strong>registramos o seu contato</strong>. Atendemos todo o Estado do Rio de Janeiro.</p>
       <PiscinasRJStructuredIntakeForm />
     </div>
   </section>
