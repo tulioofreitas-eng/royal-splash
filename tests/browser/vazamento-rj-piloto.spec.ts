@@ -360,3 +360,21 @@ test("com movimento, os itens surgem ao rolar e terminam visíveis", async ({ pa
   await expect(last).not.toHaveClass(/lpe-espera/);
   await expect(last).toHaveCSS("opacity", "1");
 });
+
+test("rolagem suave só nos links internos; o resultado do envio não se move embaixo do clique", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.route("**/api/site-lead", (route) => route.fulfill(ok));
+  await page.goto(PATH);
+  const behavior = () => page.evaluate(() => getComputedStyle(document.documentElement).scrollBehavior);
+  expect(await behavior()).toBe("auto");
+  await page.locator(".lpe-hero .lpe-botao--ouro").click();
+  expect(await behavior()).toBe("smooth");
+  await expect(page.locator("#avaliacao h2")).toBeInViewport();
+  await expect.poll(behavior).toBe("auto");
+  await fillContact(page);
+  await submit(page);
+  await expect(page.locator("[data-success-state]")).toBeVisible();
+  expect(await behavior()).toBe("auto");
+  await page.locator("[data-close-success]").click();
+  await expect(step(page, 1)).toBeVisible();
+});

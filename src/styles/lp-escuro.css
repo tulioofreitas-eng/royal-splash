@@ -47,8 +47,11 @@ body.lp-escuro.site-primitive-page[data-template-family="landing"][data-site-vis
 
 /* Topo fixo de 61 px: âncora e foco de teclado param abaixo dele. */
 html:has(body.lp-escuro) { scroll-padding-top: 84px; background: #0d1216; }
+/* Rolagem suave só ao clicar num link da própria página (classe posta pelo script
+   da LP). Ligada sempre, ela animaria também o foco no resultado do envio, e o
+   botão se moveria embaixo do clique. */
 @media (prefers-reduced-motion: no-preference) {
-  html:has(body.lp-escuro) { scroll-behavior: smooth; }
+  html.lpe-rolagem:has(body.lp-escuro) { scroll-behavior: smooth; }
 }
 
 body.lp-escuro [data-lp-header-visual="brand"] {

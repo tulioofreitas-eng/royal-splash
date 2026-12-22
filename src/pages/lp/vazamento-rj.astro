@@ -194,6 +194,15 @@ const perguntas = [
 </LandingLayout>
 
 <script>
+  // Rolagem suave só nos links da própria página.
+  const raiz = document.documentElement;
+  for (const link of document.querySelectorAll('main a[href^="#"]')) {
+    link.addEventListener("click", () => {
+      raiz.classList.add("lpe-rolagem");
+      setTimeout(() => raiz.classList.remove("lpe-rolagem"), 1200);
+    });
+  }
+
   // Itens surgem ao rolar. O conteúdo já nasce visível: sem JavaScript, com
   // movimento reduzido ou sem IntersectionObserver, nada muda.
   if (matchMedia("(prefers-reduced-motion: no-preference)").matches && "IntersectionObserver" in window) {
