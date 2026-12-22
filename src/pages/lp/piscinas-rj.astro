@@ -29,8 +29,8 @@ import obra4 from '../../assets/processo-impermeabilizacao.jpg';
     <div class="piscinas-rj-hero__veil"></div>
     <div class="piscinas-rj-hero__content">
       <h1 class="site-primitive-page-title">
-        <span class="piscinas-rj-hero__line">Construção de piscinas</span>
-        <span class="piscinas-rj-hero__line">em todo o estado do</span>
+        <span class="piscinas-rj-hero__line">Construção de piscinas</span>{" "}
+        <span class="piscinas-rj-hero__line">em todo o estado do</span>{" "}
         <span class="piscinas-rj-hero__line piscinas-rj-hero__geo">Rio de Janeiro</span>
       </h1>
       <p class="site-primitive-body">Projetos personalizados, borda infinita, iluminação, aquecimento e automação para criar a piscina sob medida que sua casa merece.</p>
@@ -213,6 +213,11 @@ import obra4 from '../../assets/processo-impermeabilizacao.jpg';
   .piscinas-rj-hero__content { align-self: end; width: min(calc(100% - (2 * var(--site-layout-gutter))), var(--site-layout-content-max)); margin-inline: auto; padding-block: var(--site-space-8); }
   .piscinas-rj-hero h1 { margin: 0; }
   .piscinas-rj-hero__line { display: block; }
+  /* RS-02.7: no celular as duas primeiras linhas correm juntas, sem "do" sozinho numa linha. */
+  @media (max-width: 42rem) {
+    h1 { text-wrap: balance; }
+    .piscinas-rj-hero__line:not(.piscinas-rj-hero__geo) { display: inline; }
+  }
   .piscinas-rj-hero__geo { white-space: nowrap; }
   .piscinas-rj-hero p { max-width: 42rem; margin: var(--site-space-5) 0 0; color: var(--site-color-text-on-dark); }
 

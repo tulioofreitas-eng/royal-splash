@@ -895,6 +895,23 @@
     "authorizedProof": false
   },
   {
+    "file": "src/assets/home-hero-r3-poster-mobile.jpg",
+    "kb": 110,
+    "marker": "sem marcador",
+    "cameraExif": false,
+    "usedIn": [
+      "src/pages/index.astro"
+    ],
+    "category": "Quadro do vídeo já aprovado (RS-02.4)",
+    "sha256": "918d65ca5c880368105ec85a3713f43f17edf693b477311bfe6d9d797453c94b",
+    "source": {
+      "file": "src/assets/home-hero-r3.mp4",
+      "sha256": "f6729fb1cfe10576a01bddcb79621cd6e93d3744aa34c997ba1290b84db617b2"
+    },
+    "note": "RS-02.7: poster vertical do hero no celular. Quadro aos 9 s do mesmo clipe, recorte 560×720 (x 300), sem outra alteração; servido em WebP q74. Nenhuma imagem nova foi gerada. Clipe gerado; nunca apresentar como obra executada, cliente ou prova.",
+    "authorizedProof": false
+  },
+  {
     "file": "src/assets/home/residencial-manha.webp",
     "kb": 177,
     "marker": "sem marcador",

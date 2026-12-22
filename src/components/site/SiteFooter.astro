@@ -1,12 +1,11 @@
 ---
+import { paginasDoSite, inicieSeuProjeto } from "./navegacao.ts";
+
+// RS-02.7: mesma lista e mesma ordem do menu superior; o rodapé acrescenta só Início e Privacidade.
 const navigationItems = [
   { href: "/", label: "Início" },
-  { href: "/servicos", label: "Residencial" },
-  { href: "/corporativo", label: "Corporativo / Institucional" },
-  { href: "/metodo-royal", label: "Método Royal" },
-  { href: "/sobre", label: "A Royal" },
-  { href: "/inicie-seu-projeto", label: "Inicie seu projeto" },
-  { href: "/contato", label: "Contato" },
+  ...paginasDoSite,
+  inicieSeuProjeto,
   { href: "/politica-de-privacidade", label: "Política de Privacidade" },
 ] as const;
 ---
@@ -28,7 +27,7 @@ const navigationItems = [
         ))
       }
     </nav>
-    <p class="site-footer__relationship">Royal Splash • parte do MTM Group</p>
+    <p class="site-footer__relationship">Royal Splash — integrante da MTM Group.</p>
   </div>
 </footer>
 

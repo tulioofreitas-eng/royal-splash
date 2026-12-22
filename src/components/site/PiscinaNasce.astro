@@ -13,6 +13,9 @@
  * - Com JS e movimento permitido: `is-scrolly` (posto por script inline logo
  *   após a seção, antes do layout de animação da home) — bloco sticky, imagens
  *   empilhadas trocam por opacidade conforme a posição do scroll.
+ * - RS-02.7, celular em pé: bloco narrativo compacto. Título fixo no topo, foto alta
+ *   enquadrada na piscina e, colados nela, número, título e frase da etapa e o progresso.
+ *   Só no modo com scroll; a lista estática não muda.
  * - Etapa 05: ondulação suave recortada só no espelho d'água (clip-path).
  *
  * Carregamento (RS-02.3): as cinco imagens não entram no carregamento inicial.
@@ -70,19 +73,20 @@ const last = etapas.length - 1;
 const imagens = await Promise.all(etapas.map((e) => getImage({ src: e.imagem, widths: [640, 800, 1024, 1440], quality: 68 })));
 // 1×1 transparent GIF: valid src for the deferred <img> until the real one is applied.
 const vazio = "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7";
-const sizes = "(min-width: 75rem) 1152px, (min-width: 48rem) 92vw, 100vw";
+// Portrait phones show the photo taller than the screen is wide (cropped on the pool).
+const sizes = "(max-width: 47.99rem) and (orientation: portrait) 130vw, (min-width: 75rem) 1152px, (min-width: 48rem) 92vw, 100vw";
 const pad = (n: number) => String(n).padStart(2, "0");
 ---
 
 <section class="nasce" aria-labelledby="nasce-title" data-piscina-nasce style={`--steps: ${etapas.length}`}>
-  <div class="nasce-head">
+  <div class="nasce-head" data-nasce-head>
     <p class="nasce-kicker">Da escavação à água</p>
     <h2 id="nasce-title" class="nasce-title">Role. A piscina nasce.</h2>
     <p class="nasce-lead">Cinco etapas de uma piscina, vistas do mesmo ponto: o que cada fase resolve antes da seguinte.</p>
   </div>
 
   <div class="nasce-track" data-nasce-track>
-    <div class="nasce-sticky">
+    <div class="nasce-sticky" data-nasce-block>
       <div class="nasce-frame">
         <span class="nasce-corners" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
         <ol class="nasce-steps" role="list">
@@ -166,6 +170,13 @@ const pad = (n: number) => String(n).padStart(2, "0");
     if (!track || steps.length < 2) return;
     const last = steps.length - 1;
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
+    // Portrait phones: the pinned title and the block below it need each other's real heights.
+    const head = section.querySelector<HTMLElement>("[data-nasce-head]");
+    const block = section.querySelector<HTMLElement>("[data-nasce-block]");
+    const measure = () => {
+      if (head) section.style.setProperty("--nasce-head-h", `${head.offsetHeight}px`);
+      if (block) section.style.setProperty("--nasce-block-h", `${block.offsetHeight}px`);
+    };
     let active = 0;
     let frame = 0;
     let visible = false;
@@ -205,9 +216,15 @@ const pad = (n: number) => String(n).padStart(2, "0");
         steps.forEach((s) => s.style.removeProperty("--o"));
         if (bar) bar.style.transform = "";
       }
+      measure();
       update();
     };
 
+    if ("ResizeObserver" in window) {
+      const sizeObserver = new ResizeObserver(measure);
+      if (head) sizeObserver.observe(head);
+      if (block) sizeObserver.observe(block);
+    }
     new IntersectionObserver((entries) => {
       visible = entries.some((e) => e.isIntersecting);
       section.toggleAttribute("data-in-view", visible);
@@ -506,6 +523,108 @@ const pad = (n: number) => String(n).padStart(2, "0");
 
     /* Centre the sticky block (image + caption + rail ≈ 25rem) in the viewport. */
     .nasce.is-scrolly .nasce-sticky { top: max(4.5rem, calc(50svh - 12.5rem)); }
+  }
+
+  /* RS-02.7 — portrait phones: title, photo, caption and progress read as one compact block. */
+  @media (max-width: 47.99rem) and (orientation: portrait) {
+    .nasce.is-scrolly {
+      --nasce-top: 5.5rem; /* site header + breathing room */
+      --nasce-photo: clamp(68vw, calc(100svh - var(--nasce-top) - var(--nasce-head-h, 9rem) - 11.5rem), 118vw);
+      display: grid;
+      padding-block: 2.5rem;
+    }
+
+    .nasce.is-scrolly .nasce-head,
+    .nasce.is-scrolly .nasce-track { grid-area: 1 / 1; min-width: 0; }
+
+    /* The bottom margin makes the title leave the screen together with the block. */
+    .nasce.is-scrolly .nasce-head {
+      position: sticky;
+      top: var(--nasce-top);
+      z-index: 2;
+      align-self: start;
+      margin-bottom: calc(var(--nasce-block-h, 30rem) + 0.75rem);
+    }
+
+    .nasce.is-scrolly .nasce-kicker { margin-bottom: 0.5rem; }
+    .nasce.is-scrolly .nasce-title { margin-bottom: 0.5rem; font-size: clamp(2.2rem, 10.5vw, 3.6rem); }
+    .nasce.is-scrolly .nasce-lead { font-size: 0.95rem; line-height: 1.45; }
+
+    .nasce.is-scrolly .nasce-track {
+      height: calc(var(--steps) * 68svh);
+      padding-top: calc(var(--nasce-head-h, 9rem) + 0.75rem);
+    }
+
+    .nasce.is-scrolly .nasce-sticky {
+      top: calc(var(--nasce-top) + var(--nasce-head-h, 9rem) + 0.75rem);
+      width: 100%;
+    }
+
+    .nasce.is-scrolly .nasce-frame { padding: 0; border-inline: 0; }
+    .nasce.is-scrolly .nasce-corners { display: none; }
+    .nasce.is-scrolly .nasce-steps { position: relative; }
+    .nasce.is-scrolly .nasce-figure { position: relative; }
+    .nasce.is-scrolly .nasce-media { height: var(--nasce-photo); aspect-ratio: auto; }
+
+    /* Photo and water ripple share the same box (whole 1599×879 frame), centred on the pool. */
+    .nasce.is-scrolly .nasce-media :global(.nasce-image),
+    .nasce.is-scrolly .nasce-wave {
+      position: absolute;
+      inset: 0 auto 0 50%;
+      width: auto;
+      max-width: none;
+      height: 100%;
+      aspect-ratio: 1599 / 879;
+      transform: translateX(-42%);
+    }
+
+    .nasce.is-scrolly .nasce-frame { border-bottom: 0; }
+
+    .nasce.is-scrolly .nasce-caption {
+      min-height: 5.25rem;
+      padding: 0.75rem var(--nasce-gutter) 0;
+    }
+
+    .nasce.is-scrolly .nasce-num { font-size: 2.4rem; }
+
+    .nasce.is-scrolly .nasce-rail {
+      width: calc(100% - 2 * var(--nasce-gutter));
+      margin: 0.65rem auto 0;
+    }
+
+    .nasce.is-scrolly .nasce-progress { height: 3px; margin-bottom: 0; }
+    .nasce.is-scrolly .nasce-rail-link { border-top: 0; }
+    .nasce.is-scrolly .nasce-rail-link:not([aria-current]) .nasce-rail-num { color: rgba(255, 255, 255, 0.66); }
+    .nasce.is-scrolly .nasce-rail-link[aria-current="step"] .nasce-rail-num { font-size: 1.05rem; }
+  }
+
+  /* 360 px phones: the lead stays on two lines, so the whole block fits a 640 px tall screen. */
+  @media (max-width: 23.99rem) and (orientation: portrait) {
+    .nasce.is-scrolly .nasce-lead { font-size: 0.87rem; }
+  }
+
+  /* Very narrow phones (320 px): the caption goes over the photo so the progress still fits. */
+  @media (max-width: 22.49rem) and (orientation: portrait) {
+    .nasce.is-scrolly { --nasce-photo: clamp(68vw, calc(100svh - var(--nasce-top) - var(--nasce-head-h, 9rem) - 5.5rem), 118vw); }
+
+    .nasce.is-scrolly .nasce-steps::after {
+      content: "";
+      position: absolute;
+      inset: auto 0 0;
+      z-index: 1;
+      height: 58%;
+      background: linear-gradient(0deg, rgba(10, 14, 18, 0.94) 0%, rgba(10, 14, 18, 0.8) 38%, transparent 100%);
+      pointer-events: none;
+    }
+
+    .nasce.is-scrolly .nasce-caption {
+      position: absolute;
+      inset: auto 0 0;
+      z-index: 2;
+      padding: 0 var(--nasce-gutter) 1.1rem;
+    }
+
+    .nasce.is-scrolly .nasce-phrase { color: rgba(255, 255, 255, 0.88); }
   }
 
   @media (prefers-reduced-motion: reduce) {

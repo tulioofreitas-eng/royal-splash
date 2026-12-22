@@ -16,7 +16,7 @@ test.describe("auxiliary Contact convergence", () => {
     await expect(channels.getByRole("link", { name: "WhatsApp" }))
       .toHaveAttribute("href", "https://wa.me/5521982590643");
     await expect(channels.getByRole("link", { name: "Instagram" }))
-      .toHaveAttribute("href", "https://instagram.com/royalsplashoficial");
+      .toHaveAttribute("href", "https://instagram.com/royalsplash.br");
     await expect(page.getByRole("link", { name: "(21) 98259-0643" }))
       .toHaveAttribute("href", "tel:+5521982590643");
     await expect(page.getByRole("link", { name: "contato@royalsplash.com.br" }))

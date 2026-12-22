@@ -29,8 +29,8 @@ import fibraAplicacao from '../../assets/fibra-aplicacao.jpg';
     <div class="fibra-rj-hero__veil"></div>
     <div class="fibra-rj-hero__content">
       <h1 class="site-primitive-page-title">
-        <span class="fibra-rj-hero__line">Restauração de piscinas</span>
-        <span class="fibra-rj-hero__line">de fibra em todo o estado do</span>
+        <span class="fibra-rj-hero__line">Restauração de piscinas</span>{" "}
+        <span class="fibra-rj-hero__line">de fibra em todo o estado do</span>{" "}
         <span class="fibra-rj-hero__line fibra-rj-hero__geo">Rio de Janeiro</span>
       </h1>
       <p class="site-primitive-body">Recuperação de cor, acabamento e condição da piscina, com avaliação de trincas, rachaduras, desbotamento e desgaste.</p>
@@ -197,6 +197,11 @@ import fibraAplicacao from '../../assets/fibra-aplicacao.jpg';
   .fibra-rj-hero__content { align-self: center; width: min(calc(100% - (2 * var(--site-layout-gutter))), var(--site-layout-content-max)); margin-inline: auto; padding-block-start: 0; padding-block-end: var(--site-space-8); }
   .fibra-rj-hero h1 { margin: 0; max-width: 24ch; font-size: clamp(2.1rem, 7.5vw + 0.4rem, 3.5rem); line-height: 1.12; overflow-wrap: break-word; hyphens: auto; }
   .fibra-rj-hero__line { display: block; }
+  /* RS-02.7: no celular as duas primeiras linhas correm juntas, sem "do" sozinho numa linha. */
+  @media (max-width: 42rem) {
+    h1 { text-wrap: balance; }
+    .fibra-rj-hero__line:not(.fibra-rj-hero__geo) { display: inline; }
+  }
   .fibra-rj-hero__geo { white-space: nowrap; }
   .fibra-rj-hero p { max-width: 42rem; margin: var(--site-space-5) 0 0; color: var(--site-color-text-on-dark); }
 

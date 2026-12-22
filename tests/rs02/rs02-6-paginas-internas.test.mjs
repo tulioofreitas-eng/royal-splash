@@ -67,7 +67,7 @@ test("pages keep routes, SEO, contacts and conversion analytics", () => {
   assert.match(read("src/pages/servicos.astro"), /context="residencial"/);
   assert.match(read("src/pages/corporativo.astro"), /context="corporativo_institucional"/);
   const contato = read(PAGES["/contato"]);
-  for (const href of ["https://wa.me/5521982590643", "tel:+5521982590643", "mailto:contato@royalsplash.com.br", "https://instagram.com/royalsplashoficial"]) assert.ok(contato.includes(href), href);
+  for (const href of ["https://wa.me/5521982590643", "tel:+5521982590643", "mailto:contato@royalsplash.com.br", "https://instagram.com/royalsplash.br"]) assert.ok(contato.includes(href), href);
   assert.equal(contato.split("data-analytics-component={`contact_${").length - 1, 1);
   assert.match(contato, /<h2 id="channels-heading">Canais diretos<\/h2>\{channels\.map/);
   assert.equal(contato.split('href="/inicie-seu-projeto"').length - 1, 1);

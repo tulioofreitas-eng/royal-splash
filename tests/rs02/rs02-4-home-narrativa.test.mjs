@@ -33,20 +33,8 @@ test("home order: hero → manifesto → Role → Residencial → Capacidades �
   assert.doesNotMatch(home, /proof-stage|Duas escalas|03 \/ Escopos/);
 });
 
-test("hybrid home: header anchors only on the home, internal pages linked from each section", () => {
-  const header = read("src/components/site/SiteHeader.astro");
-  assert.match(read(HOME), /<SiteHeader slot="header" visualMode="brand" homeAnchors \/>/);
-  for (const [href, anchor] of [["/servicos", "#residencial"], ["/corporativo", "#corporativo"], ["/metodo-royal", "#metodo"], ["/sobre", "#a-royal"]]) {
-    assert.match(header, new RegExp(`href: "${href}",\\n    anchor: "${anchor}",`));
-  }
-  assert.equal((header.match(/href=\{homeAnchors \? item\.anchor : item\.href\}/g) || []).length, 2);
-  // Project-start CTA in the header always goes to the form, with its analytics.
-  assert.equal((header.match(/href="\/inicie-seu-projeto"/g) || []).length, 2);
-  assert.equal((header.match(/data-analytics-channel="site_contact"/g) || []).length, 2);
-  // Every other page keeps the default (no homeAnchors).
-  for (const page of ["servicos", "corporativo", "metodo-royal", "sobre", "contato", "inicie-seu-projeto"]) {
-    assert.doesNotMatch(read(`src/pages/${page}.astro`), /homeAnchors/, page);
-  }
+test("home sections keep their ids and link to the internal pages (menu anchors retired in RS-02.7)", () => {
+  assert.match(read(HOME), /<SiteHeader slot="header" visualMode="brand" \/>/);
   const ids = { residencial: "HomeResidencial", corporativo: "HomeCorporativo", metodo: "HomeMetodo", "a-royal": "HomeQuemProjeta" };
   for (const [id, comp] of Object.entries(ids)) assert.match(read(`src/components/site/${comp}.astro`), new RegExp(`<section id="${id}"`), id);
   assert.match(read(HOME), /<section id="inicie" class="home-final"/);

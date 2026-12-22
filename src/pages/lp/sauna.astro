@@ -27,7 +27,7 @@ import saunaEspacoIntegrado from '../../assets/sauna-espaco-integrado.jpg';
     <Image src={servicoSauna} alt="Sauna e spa residenciais" widths={[390, 640, 768, 1024, 1280, 1536, 1792, 2400]} sizes="100vw" priority class="sauna-hero__image" />
     <div class="sauna-hero__veil"></div>
     <div class="sauna-hero__content">
-      <h1 class="site-primitive-page-title">Transforme sua casa em um refúgio de bem-estar</h1>
+      <h1 class="site-primitive-page-title">Transforme sua casa em um refúgio de <span class="sauna-hero__word">bem-estar</span></h1>
       <p class="site-primitive-body">Saunas e spas personalizados, com materiais e acabamento definidos em contrato, conforme o projeto.</p>
       <div class="site-primitive-actions"><a href="#orcamento" class="site-primitive-action site-primitive-action--primary">Solicitar orçamento exclusivo</a></div>
     </div>
@@ -156,6 +156,7 @@ import saunaEspacoIntegrado from '../../assets/sauna-espaco-integrado.jpg';
   .sauna-hero p { max-width: 35rem; margin: var(--site-space-5) 0 0; color: var(--site-color-text-on-dark); }
   .sauna-hero .site-primitive-actions { margin-block-start: var(--site-space-6); }
   .sauna-introduction__layout { display: grid; grid-template-columns: minmax(18rem, 0.8fr) minmax(0, 1.2fr); gap: var(--site-space-8); align-items: center; }
+  .sauna-hero__word { white-space: nowrap; }
   .sauna-introduction h2, .sauna-introduction p { margin-block-start: 0; }
   .sauna-introduction__qualities { display: grid; gap: var(--site-space-3); margin: var(--site-space-6) 0 0; padding: var(--site-space-5) 0 0; border-block-start: 1px solid var(--site-color-divider); list-style: none; }
   .sauna-introduction__qualities li { display: flex; gap: var(--site-space-3); align-items: center; }

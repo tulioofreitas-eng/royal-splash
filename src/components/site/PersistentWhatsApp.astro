@@ -14,13 +14,20 @@ const path = Astro.url.pathname;
   if (wa && zones.length && "IntersectionObserver" in window) {
     const mobile = window.matchMedia("(max-width: 47.99rem)");
     const hits = new Set<Element>();
+    let settled = false;
     const update = () => {
       const tucked = [...hits].some((zone) => (zone as HTMLElement).dataset.waAvoid !== "mobile" || mobile.matches);
       wa.classList.toggle("is-tucked", tucked);
     };
     const observer = new IntersectionObserver((entries) => {
       entries.forEach((entry) => (entry.isIntersecting ? hits.add(entry.target) : hits.delete(entry.target)));
+      // RS-02.7: the state on load is applied at once; only later changes fade.
+      if (!settled) wa.style.transition = "none";
       update();
+      if (!settled) {
+        settled = true;
+        requestAnimationFrame(() => requestAnimationFrame(() => wa.style.removeProperty("transition")));
+      }
     }, { rootMargin: "-82% 0px 0px 0px" });
     zones.forEach((zone) => observer.observe(zone));
     mobile.addEventListener("change", update);

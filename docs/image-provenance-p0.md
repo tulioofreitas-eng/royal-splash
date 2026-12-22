@@ -142,3 +142,7 @@ Origem: `preview-royal-splash (1).html` (Muse, Downloads, 21/12 09:50), sha256 `
 A substituição da imagem da impermeabilização foi **adiada por ordem** (RS-02.6, item 3): nada foi substituído nem gerado nesta etapa. Vale para a etapa 03 do Role na home (`src/assets/transformacao/royal-transformacao-03-impermeabilizacao.webp`) e para a foto de execução em `/corporativo` (`src/assets/processo-impermeabilizacao.jpg`). A troca fica para uma etapa posterior, depois do aceite visual do restante do site.
 
 RS-02.6: `servico-lazer.jpg`, `servico-reforma.jpg` e `vazamento-inspecao-localizada.png` passam a ser usadas também em /servicos (SegmentContextPage), na mesma categoria das imagens que a página já usava (ilustrativas, sem valor de prova).
+
+## RS-02.7 — poster vertical do hero no celular
+
+`src/assets/home-hero-r3-poster-mobile.jpg` (`918d65ca5c880368105ec85a3713f43f17edf693b477311bfe6d9d797453c94b`): quadro aos 9 s do próprio `src/assets/home-hero-r3.mp4`, recorte 560×720, servido em WebP. Nenhuma imagem nova foi gerada; mesma categoria do clipe (sem valor de prova).

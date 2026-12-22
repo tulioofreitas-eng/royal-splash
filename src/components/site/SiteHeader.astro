@@ -1,54 +1,20 @@
 ---
+import { paginasDoSite, inicieSeuProjeto } from "./navegacao.ts";
+
 type SiteHeaderVisualMode = "functional" | "brand";
 
 interface Props {
   visualMode?: SiteHeaderVisualMode;
-  /**
-   * RS-02.4 — home narrativa híbrida: na home, os itens do menu levam às
-   * seções da própria página (âncoras). As páginas internas continuam
-   * existindo e recebendo os links das seções e do rodapé (SEO/Ads).
-   * O CTA "Inicie seu projeto" sempre vai ao formulário.
-   */
-  homeAnchors?: boolean;
 }
 
-const { visualMode = "functional", homeAnchors = false } = Astro.props;
+const { visualMode = "functional" } = Astro.props;
 
 const currentPath = Astro.url.pathname;
 
-const navigationItems = [
-  {
-    href: "/servicos",
-    anchor: "#residencial",
-    label: "Residencial",
-    routes: ["/servicos"],
-  },
-  {
-    href: "/corporativo",
-    anchor: "#corporativo",
-    label: "Corporativo / Institucional",
-    routes: ["/corporativo"],
-  },
-  {
-    href: "/metodo-royal",
-    anchor: "#metodo",
-    label: "Método Royal",
-    routes: ["/metodo-royal"],
-  },
-  {
-    href: "/sobre",
-    anchor: "#a-royal",
-    label: "A Royal",
-    routes: ["/sobre"],
-  },
-] as const;
-
-const isCurrent = (routes: readonly string[]) =>
-  routes.some(
-    (route) =>
-      currentPath === route ||
-      currentPath.startsWith(`${route}/`),
-  );
+// RS-02.7: same list as the footer (navegacao.ts); every page, home included, opens the
+// approved internal pages. The home sections no longer compete with them in the menu.
+const isCurrent = (route: string) =>
+  currentPath === route || currentPath.startsWith(`${route}/`);
 
 const projectStartIsCurrent =
   currentPath === "/inicie-seu-projeto" ||
@@ -86,12 +52,11 @@ const projectStartIsCurrent =
 
     <div class="site-header__desktop">
       {
-        navigationItems.map((item) => (
+        paginasDoSite.map((item) => (
           <a
-            href={homeAnchors ? item.anchor : item.href}
-            data-home-anchor={homeAnchors ? "" : undefined}
+            href={item.href}
             aria-current={
-              isCurrent(item.routes)
+              isCurrent(item.href)
                 ? "page"
                 : undefined
             }
@@ -114,7 +79,7 @@ const projectStartIsCurrent =
             : undefined
         }
       >
-        Inicie seu projeto
+        {inicieSeuProjeto.label}
       </a>
     </div>
 
@@ -142,12 +107,11 @@ const projectStartIsCurrent =
   >
     <nav aria-label="Navegação móvel">
       {
-        navigationItems.map((item) => (
+        paginasDoSite.map((item) => (
           <a
-            href={homeAnchors ? item.anchor : item.href}
-            data-home-anchor={homeAnchors ? "" : undefined}
+            href={item.href}
             aria-current={
-              isCurrent(item.routes)
+              isCurrent(item.href)
                 ? "page"
                 : undefined
             }
@@ -170,12 +134,8 @@ const projectStartIsCurrent =
             : undefined
         }
       >
-        Inicie seu projeto
+        {inicieSeuProjeto.label}
       </a>
-
-      <div class="site-header__auxiliary">
-        <a href="/contato">Contato</a>
-      </div>
     </nav>
   </div>
 </header>
@@ -372,12 +332,6 @@ const projectStartIsCurrent =
     font-weight: 700;
   }
 
-  .site-header__auxiliary {
-    margin-block-start: 0.75rem;
-    padding-block-start: 0.75rem;
-    border-block-start: 1px solid currentColor;
-  }
-
   @media (min-width: 64rem) {
     .site-header__desktop {
       display: flex;
@@ -433,6 +387,11 @@ const projectStartIsCurrent =
     color: var(--site-color-text-on-dark);
   }
 
+  /* Below 80rem the brand header is hamburger-only (links and hamburger used to show together). */
+  .site-header[data-site-header-visual="brand"] .site-header__desktop {
+    display: none;
+  }
+
   .site-header[data-site-header-visual="brand"]
     .site-header__trigger {
     display: block;
@@ -458,11 +417,7 @@ const projectStartIsCurrent =
   }
 
   .site-header[data-site-header-visual="brand"]
-    .site-header__auxiliary {
-    border-block-start-color: var(--site-color-divider);
-  }
-
-  .site-header[data-site-header-visual="brand"] a:focus-visible,
+    .site-header[data-site-header-visual="brand"] a:focus-visible,
   .site-header[data-site-header-visual="brand"] button:focus-visible {
     outline-color: var(--site-color-accent-on-dark);
   }
