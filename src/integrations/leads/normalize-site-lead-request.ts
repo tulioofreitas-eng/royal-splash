@@ -147,6 +147,7 @@ export function normalizeSiteLeadRequest(
     "/lp/corporativo": "piscinas_comerciais",
     "/lp/piscinas": "construcao",
     "/lp/reforma": "reforma_alvenaria",
+    "/lp/lazer": "lazer_completo",
     "/lp/fibra": "revitalizacao_fibra",
     "/lp/vazamento": "vazamento",
   };
