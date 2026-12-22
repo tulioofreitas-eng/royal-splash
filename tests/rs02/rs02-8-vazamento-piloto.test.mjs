@@ -1,0 +1,94 @@
+// RS-02.8 — piloto da LP Vazamento RJ (decisões de Marco, 2026-12-22).
+import assert from "node:assert/strict";
+import { createHash } from "node:crypto";
+import { readFileSync } from "node:fs";
+import test from "node:test";
+
+const root = new URL("../../", import.meta.url);
+const read = (f) => readFileSync(new URL(f, root), "utf8");
+const page = read("src/pages/lp/vazamento-rj.astro");
+const markup = page.slice(page.indexOf("<LandingLayout"), page.indexOf("<style>"));
+
+test("RS-02.8: H1, texto do hero e CTA aprovados", () => {
+  assert.equal((markup.match(/<h1\b/g) ?? []).length, 1);
+  const h1 = markup.match(/<h1[\s\S]*?<\/h1>/)[0].replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
+  assert.equal(h1, "Vazamento em piscina no Rio de Janeiro: localizar antes de quebrar");
+  assert.match(markup, /O nível baixa além da evaporação\? Testamos por exclusão, setor por setor, para reduzir a área de intervenção antes de propor o reparo\./);
+  assert.equal((markup.match(/<a href="#avaliacao"[^>]*>Solicitar diagnóstico<\/a>/g) ?? []).length, 2);
+  assert.match(markup, /Cada dia de vazamento é água — e dinheiro — indo embora\./);
+});
+
+test("RS-02.8: âncoras na ordem e no bloco prometido", () => {
+  const blocks = [
+    ["diagnostico", "O diagnóstico: testar antes de intervir"],
+    ["estrutura-tubulacao", "Estrutura ou tubulação? Testes por setor"],
+    ["reparo", "Reparo e reteste"],
+    ["pagamento", "Condições de pagamento"],
+    ["avaliacao", "Solicite o diagnóstico"],
+  ];
+  let last = -1;
+  for (const [id, title] of blocks) {
+    const at = markup.indexOf(`<section id="${id}"`);
+    assert.ok(at > last, `#${id} na ordem`);
+    last = at;
+    const section = markup.slice(at, markup.indexOf("</section>", at));
+    assert.equal(section.match(/<h2[^>]*>([^<]+)<\/h2>/)[1], title);
+  }
+  const payment = markup.slice(markup.indexOf('<section id="pagamento"'));
+  assert.match(payment, /As formas e as condições de pagamento são apresentadas na proposta, depois da avaliação técnica\./);
+});
+
+test("RS-02.8: grades de quatro itens, quatro etapas e seis perguntas", () => {
+  const count = (name, key) => (page.match(new RegExp(`const ${name} = \\[([\\s\\S]*?)\\n\\];`))[1].match(new RegExp(`${key}: '`, "g")) ?? []).length;
+  assert.equal(count("diagnostico", "titulo"), 4);
+  assert.equal(count("testes", "titulo"), 4);
+  assert.equal(count("etapas", "titulo"), 4);
+  assert.equal(count("perguntas", "pergunta"), 6);
+});
+
+test("RS-02.8: cobertura, garantia e promessas dentro do que foi confirmado", () => {
+  assert.match(page, /Rio de Janeiro e a Região Metropolitana; demais localidades, sob avaliação/);
+  assert.match(page, /description="[^"]*Rio de Janeiro e Região Metropolitana/);
+  assert.match(page, /conforme o contrato, o escopo contratado e a legislação aplicável, por escrito na proposta/);
+  assert.match(page, /material compatível com a instalação existente, definido na proposta, fora da caixa da piscina/);
+  assert.match(page, /bomba de teste hidrostático e manômetro, conforme a prática brasileira/);
+  assert.match(page, /informa o valor antes do agendamento/);
+  assert.match(page, /Quando aplicável, orientamos verificações preliminares/);
+  for (const forbidden of [
+    /todo o estado/i,
+    /\bPVC\b|\bPPR\b|Aquatherm/i,
+    /\bNBR\b|\bABNT\b|\bnormas?\b/i,
+    /teste do balde/i,
+    /mesma equipe|mesmos profissionais/i,
+    /em todos? (os )?atendimentos?/i,
+    /ponto exato (do vazamento )?antes/i,
+    /sem (nenhuma )?quebra|sem quebrar|sem abrir nada/i,
+    /3 meses|6 meses/i,
+    /nenhum contato se perde|seu lead|Você pesquisou|prévia/i,
+    /garantia (total|vitalícia|de \d)/i,
+  ]) assert.doesNotMatch(page, forbidden);
+});
+
+test("RS-02.8: fotos atuais da LP e foto de impermeabilização intocadas", () => {
+  const hashes = {
+    "processo-impermeabilizacao.jpg": "c3fe98eed77d68a5b445f6df977b6ef533d2149d3cf54bc83325a8527088c3ae",
+    "transformacao/royal-transformacao-03-impermeabilizacao.webp": "349e409fa3da4d939310e4036d82669c753f4bb72fbe773572991cf952736f58",
+    "vazamento-hero-panoramico.png": "d12b4dfaa27b14558f501f5319cec51cc911a4bbd2dadcf4b3db2f9b745c13ee",
+    "vazamento-inspecao-localizada.png": "e4f8baa4afc0d2be7f7fe1c55694b8f84ef8c1967df58794ca5e73dc840f0fb1",
+    "vazamento-investigacao-original.png": "7bc0ffb6cba86aa48f9fa2d92047c9c8c041f7735faef7885629ec8fa27b61f7",
+    "vazamento-reparo-localizado.png": "ad2b4c0b9330a4aae566bdfe3407affef7fff20764ea636f9c2d1968558fc1b8",
+    "vazamento-teste-pressao.png": "e951703e92943b94032aa2525ea5e9a6e116f560641a28e03179613fc5d4c754",
+  };
+  for (const [file, hash] of Object.entries(hashes)) {
+    assert.equal(createHash("sha256").update(readFileSync(new URL(`src/assets/${file}`, root))).digest("hex"), hash, file);
+  }
+  for (const file of Object.keys(hashes).filter((f) => f.startsWith("vazamento-"))) assert.ok(page.includes(file), file);
+});
+
+test("RS-02.8: hero do celular com CTA logo após o H1 e flutuante oculto com o aviso aberto", () => {
+  const css = page.slice(page.indexOf("<style>"));
+  assert.match(css, /html\[data-consent-banner-open\] \.site-brand-lp-vazamento-rj \.lp-whatsapp-fab\) \{ display: none; \}/);
+  assert.match(css, /\.vazamento-rj-hero h1 \{ font-size: clamp\(1\.5625rem, 7vw, 1\.75rem\); \}/);
+  assert.match(css, /\.vazamento-rj-hero p \{ order: 1;/);
+  assert.match(css, /\.vazamento-rj-hero \.site-primitive-action \{ width: 100%; \}/);
+});

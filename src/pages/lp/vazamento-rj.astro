@@ -8,7 +8,6 @@ import LPFooter from '../../components/LPFooter.astro';
 import BotaoWhatsapp from '../../components/BotaoWhatsapp.astro';
 import VazamentoRJStructuredIntakeForm from '../../components/lp/VazamentoRJStructuredIntakeForm.astro';
 import GrowthAttribution from '../../components/runtime/GrowthAttribution.astro';
-import Icon from '../../components/Icon.astro';
 import { Image, getImage } from 'astro:assets';
 import heroVazamentoPanoramico from '../../assets/vazamento-hero-panoramico.png';
 import imgInvestigacao from '../../assets/vazamento-investigacao-original.png';
@@ -20,9 +19,37 @@ import imgReparoCTA from '../../assets/vazamento-reparo-original.png';
 const desktopHero = await getImage({ src: heroVazamentoPanoramico, format: 'webp', width: 2400 });
 const mobileHero = await getImage({ src: imgInvestigacao, format: 'webp', width: 800 });
 import GaleriaZoom from '../../components/GaleriaZoom.astro';
+
+// RS-02.8 — piloto. Cobertura, garantia e promessas conforme a decisão de Marco de 2026-12-22.
+const diagnostico = [
+  { titulo: 'Evaporação ou perda real', texto: 'O primeiro passo é separar a evaporação normal da perda de água. Quando aplicável, orientamos verificações preliminares.' },
+  { titulo: 'Conferência da piscina', texto: 'Estrutura, revestimento, ralos, retornos, skimmer, iluminação e casa de máquinas entram na busca por sinais e pontos suspeitos.' },
+  { titulo: 'Sinais do entorno', texto: 'Umidade, manchas, piso ou deck cedendo e áreas sempre molhadas ao redor da piscina também são investigados.' },
+  { titulo: 'Conclusão por escrito', texto: 'Você recebe por escrito a conclusão do diagnóstico: o que os testes indicaram e o caminho de reparo proposto.' },
+];
+const testes = [
+  { titulo: 'Pressão por ramal', texto: 'Quando indicado, o ramal é testado com bomba de teste hidrostático e manômetro, conforme a prática brasileira, para isolar o que perde pressão.' },
+  { titulo: 'Escuta acústica', texto: 'Aplicado conforme o caso, o equipamento de escuta ajuda a estreitar o trecho suspeito no deck e no entorno.' },
+  { titulo: 'Dispositivos um a um', texto: 'Ralos, retornos, skimmer e pontos de iluminação também podem vazar e são avaliados individualmente, conforme o caso.' },
+  { titulo: 'Tubulação externa', texto: 'Quando o reparo envolve tubulação externa, o trecho externo é refeito com material compatível com a instalação existente, definido na proposta, fora da caixa da piscina.' },
+];
+const etapas = [
+  { titulo: 'Relato', texto: 'Você conta o que observou. A equipe retorna para combinar a visita e informa o valor antes do agendamento.' },
+  { titulo: 'Diagnóstico em campo', texto: 'Testes por exclusão, setor por setor: estrutura, revestimento ou hidráulica.' },
+  { titulo: 'Reparo direcionado', texto: 'A intervenção se concentra no trecho indicado pelos testes, com escopo definido na proposta.' },
+  { titulo: 'Reteste final', texto: 'O sistema é testado de novo e você confere o resultado. Na entrega, recebe orientações de manutenção.' },
+];
+const perguntas = [
+  { pergunta: 'Como sei se é vazamento ou só evaporação?', resposta: 'Alguns milímetros por dia podem ser evaporação, conforme sol e vento. Perda maior, constante ou que muda com a bomba ligada pode indicar vazamento. Quando aplicável, orientamos verificações preliminares.' },
+  { pergunta: 'O diagnóstico encontra o ponto exato?', resposta: 'Nem sempre. Os testes reduzem a área a um setor e, quando possível, a um trecho. Em alguns casos é preciso uma abertura exploratória limitada, combinada antes com você.' },
+  { pergunta: 'Precisa esvaziar a piscina?', resposta: 'Nem sempre. Muitos testes são feitos com ela cheia; o esvaziamento só entra quando necessário e é combinado antes.' },
+  { pergunta: 'Vai ser preciso quebrar o deck ou o revestimento?', resposta: 'Pode ser. A proposta é abrir o mínimo, no trecho indicado pelos testes. Se o acesso exigir uma abertura maior, isso consta da proposta.' },
+  { pergunta: 'E se for na tubulação enterrada?', resposta: 'O teste de pressão ajuda a isolar o ramal. O trecho externo é refeito fora da caixa da piscina, com material compatível com a instalação existente, definido na proposta.' },
+  { pergunta: 'Qual é a garantia?', resposta: 'Segue o contrato, o escopo contratado e a legislação aplicável, e é apresentada por escrito na proposta.' },
+];
 ---
 
-<LandingLayout title="Detecção de Vazamento em Piscinas no Rio de Janeiro — Royal Splash" description="Detectamos e reparamos vazamentos em piscinas em todo o estado do Rio de Janeiro. Investigação técnica e reparo, com condições de pagamento na proposta." robots="noindex, nofollow" visualMode="brand" bodyClass="site-brand-lp-vazamento-rj site-primitive-page">
+<LandingLayout title="Vazamento em Piscina no RJ — Diagnóstico e Reparo | Royal Splash" description="Diagnóstico de vazamento em piscinas no Rio de Janeiro e Região Metropolitana: testes por exclusão, reparo direcionado e reteste final." robots="noindex, nofollow" visualMode="brand" bodyClass="site-brand-lp-vazamento-rj site-primitive-page">
   <GTMHead slot="head" />
   <link slot="head" rel="icon" type="image/x-icon" href="/favicon.ico" />
   <GTMBody slot="body-start" />
@@ -37,13 +64,12 @@ import GaleriaZoom from '../../components/GaleriaZoom.astro';
     <div class="vazamento-rj-hero__veil"></div>
     <div class="vazamento-rj-hero__content">
       <h1 class="site-primitive-page-title">
-        <span class="vazamento-rj-hero__line">Solução para vazamentos em piscinas</span>
-        <span class="vazamento-rj-hero__line">em todo o estado do</span>
-        <span class="vazamento-rj-hero__line vazamento-rj-hero__geo">Rio de Janeiro</span>
+        <span class="vazamento-rj-hero__line">Vazamento em piscina no <span class="vazamento-rj-hero__geo">Rio de Janeiro:</span></span>
+        <span class="vazamento-rj-hero__line">localizar antes de quebrar</span>
       </h1>
-      <p class="site-primitive-body">Investigação técnica para identificar a origem da perda de água e definir a intervenção adequada.</p>
+      <p class="site-primitive-body">O nível baixa além da evaporação? Testamos por exclusão, setor por setor, para reduzir a área de intervenção antes de propor o reparo.</p>
       <div class="site-primitive-actions">
-        <a href="#avaliacao" class="site-primitive-action site-primitive-action--primary">Solicitar avaliação</a>
+        <a href="#avaliacao" class="site-primitive-action site-primitive-action--primary">Solicitar diagnóstico</a>
       </div>
     </div>
   </section>
@@ -51,13 +77,15 @@ import GaleriaZoom from '../../components/GaleriaZoom.astro';
   <section id="diagnostico" class="vazamento-rj-narrative site-primitive-surface--light site-primitive-datum-bottom">
     <div class="site-primitive-section site-primitive-section--entry vazamento-rj-narrative__layout">
       <div class="vazamento-rj-narrative__copy">
-        <h2 class="site-primitive-display">Investigação antes da intervenção</h2>
-        <div class="site-primitive-reading">
-          <p class="site-primitive-body site-primitive-supporting">Cada sinal de perda de água precisa ser avaliado de acordo com as características da piscina. A investigação técnica ajuda a identificar indícios e possíveis fontes do problema antes da definição da intervenção mais adequada.</p>
-        </div>
-        <ul class="vazamento-rj-narrative__scope">
-          <li><Icon name="check" class="vazamento-rj-narrative__icon" /> Investigação completa para identificar indícios</li>
-          <li><Icon name="check" class="vazamento-rj-narrative__icon" /> Intervenção definida de acordo com cada situação</li>
+        <h2 class="site-primitive-display">O diagnóstico: testar antes de intervir</h2>
+        <p class="site-primitive-body site-primitive-supporting">O que é conferido e o que você recebe ao final, antes de qualquer proposta de reparo.</p>
+        <ul class="vazamento-rj-grid" role="list">
+          {diagnostico.map((item) => (
+            <li>
+              <h3 class="site-primitive-subtitle">{item.titulo}</h3>
+              <p class="site-primitive-body site-primitive-supporting">{item.texto}</p>
+            </li>
+          ))}
         </ul>
       </div>
       <div class="vazamento-rj-gallery">
@@ -73,45 +101,33 @@ import GaleriaZoom from '../../components/GaleriaZoom.astro';
 
   <section id="estrutura-tubulacao" class="vazamento-rj-services site-primitive-surface--muted site-primitive-datum-bottom">
     <div class="site-primitive-section">
-      <h2 class="site-primitive-section-title">Avaliação de Estrutura e Tubulação</h2>
-      <div class="vazamento-rj-services__list">
-        <article class="vazamento-rj-service">
-          <Icon name="droplet" class="vazamento-rj-service__icon" />
-          <div>
-            <h3 class="site-primitive-subtitle">Investigação e Diagnóstico</h3>
-            <p class="site-primitive-body site-primitive-supporting">Avaliação técnica para identificar indícios e possíveis fontes de perda de água na estrutura, tubulação ou revestimento.</p>
-          </div>
-        </article>
-        <article class="vazamento-rj-service">
-          <Icon name="wrench" class="vazamento-rj-service__icon" />
-          <div>
-            <h3 class="site-primitive-subtitle">Análise da Condição Existente</h3>
-            <p class="site-primitive-body site-primitive-supporting">Avaliação de indícios estruturais, linhas hidráulicas e acabamentos para delimitar a área e a natureza do problema.</p>
-          </div>
-        </article>
-      </div>
+      <h2 class="site-primitive-section-title">Estrutura ou tubulação? Testes por setor</h2>
+      <p class="site-primitive-body vazamento-rj-lead">Cada setor é avaliado separadamente, para que a intervenção, se houver, já comece direcionada.</p>
+      <ul class="vazamento-rj-grid" role="list">
+        {testes.map((item) => (
+          <li>
+            <h3 class="site-primitive-subtitle">{item.titulo}</h3>
+            <p class="site-primitive-body site-primitive-supporting">{item.texto}</p>
+          </li>
+        ))}
+      </ul>
     </div>
   </section>
 
-  <section id="reparo" class="vazamento-rj-trust site-primitive-surface--light site-primitive-datum-bottom">
+  <section id="reparo" class="vazamento-rj-steps site-primitive-surface--light site-primitive-datum-bottom">
     <div class="site-primitive-section">
-      <h2 class="site-primitive-section-title">Reparo Adequado ao Diagnóstico</h2>
-      <div class="vazamento-rj-trust__list">
-        <article class="vazamento-rj-trust__entry">
-          <Icon name="wrench" class="vazamento-rj-trust__icon" />
-          <div>
-            <h3 class="site-primitive-subtitle">Intervenção Técnica</h3>
-            <p class="site-primitive-body site-primitive-supporting">A Royal Splash executa a correção definida após investigação, seja em estrutura, tubulação ou acabamento.</p>
-          </div>
-        </article>
-        <article class="vazamento-rj-trust__entry">
-          <Icon name="check" class="vazamento-rj-trust__icon" />
-          <div>
-            <h3 class="site-primitive-subtitle">Solução Integrada</h3>
-            <p class="site-primitive-body site-primitive-supporting">Do diagnóstico inicial até a conclusão do reparo, você tem uma solução completa e orientada por evidências técnicas.</p>
-          </div>
-        </article>
-      </div>
+      <h2 class="site-primitive-section-title">Reparo e reteste</h2>
+      <p class="site-primitive-body vazamento-rj-lead">Do relato à entrega, em quatro etapas.</p>
+      <ol class="vazamento-rj-steps__list" role="list">
+        {etapas.map((etapa, i) => (
+          <li>
+            <span class="vazamento-rj-steps__number" aria-hidden="true">{`0${i + 1}`}</span>
+            <h3 class="site-primitive-subtitle">{etapa.titulo}</h3>
+            <p class="site-primitive-body site-primitive-supporting">{etapa.texto}</p>
+          </li>
+        ))}
+      </ol>
+      <p class="site-primitive-body vazamento-rj-steps__warranty"><strong>Garantia:</strong> conforme o contrato, o escopo contratado e a legislação aplicável, por escrito na proposta.</p>
     </div>
   </section>
 
@@ -125,10 +141,36 @@ import GaleriaZoom from '../../components/GaleriaZoom.astro';
     </div>
   </section>
 
+  <section class="vazamento-rj-faq site-primitive-surface--muted site-primitive-datum-bottom">
+    <div class="site-primitive-section vazamento-rj-faq__layout">
+      <h2 class="site-primitive-display">Perguntas frequentes</h2>
+      <div class="vazamento-rj-faq__list">
+        {perguntas.map((item) => (
+          <details class="vazamento-rj-faq__item">
+            <summary class="site-primitive-subtitle">
+              {item.pergunta}
+              <span aria-hidden="true">+</span>
+            </summary>
+            <p class="site-primitive-body site-primitive-supporting">{item.resposta}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="vazamento-rj-cta site-primitive-surface--dark">
+    <div class="site-primitive-section">
+      <h2 class="site-primitive-display">Cada dia de vazamento é água — e dinheiro — indo embora.</h2>
+      <div class="site-primitive-actions">
+        <a href="#avaliacao" class="site-primitive-action site-primitive-action--primary">Solicitar diagnóstico</a>
+      </div>
+    </div>
+  </section>
+
   <section id="avaliacao" class="site-primitive-section vazamento-rj-form">
     <div class="site-primitive-reading vazamento-rj-form__heading">
-      <h2 class="site-primitive-section-title">Solicite sua Avaliação</h2>
-      <p class="site-primitive-body site-primitive-supporting">Compartilhe o contexto da perda de água observada. Após receber sua solicitação, nossa equipe entrará em contato para agendar a investigação técnica. Atendemos em todo o estado do Rio de Janeiro.</p>
+      <h2 class="site-primitive-section-title">Solicite o diagnóstico</h2>
+      <p class="site-primitive-body site-primitive-supporting">Conte o que você observou. A equipe retorna para combinar o diagnóstico. Atendemos o Rio de Janeiro e a Região Metropolitana; demais localidades, sob avaliação.</p>
     </div>
     <VazamentoRJStructuredIntakeForm />
   </section>
@@ -150,49 +192,79 @@ import GaleriaZoom from '../../components/GaleriaZoom.astro';
   .vazamento-rj-hero p { max-width: 42rem; margin: var(--site-space-5) 0 0; color: var(--site-color-text-on-dark); }
   .vazamento-rj-hero .site-primitive-actions { margin-block-start: var(--site-space-6); }
 
-  .vazamento-rj-narrative__layout { display: grid; grid-template-columns: minmax(18rem, 0.85fr) minmax(0, 1.15fr); gap: var(--site-space-8); align-items: center; }
-  .vazamento-rj-narrative h2 { margin-block-start: 0; margin-block-end: var(--site-space-4); }
-  .vazamento-rj-narrative p { margin-block-start: 0; }
-  .vazamento-rj-narrative__scope { display: grid; gap: var(--site-space-3); margin: var(--site-space-6) 0 0; padding: var(--site-space-5) 0 0; border-block-start: 1px solid var(--site-color-divider); list-style: none; }
-  .vazamento-rj-narrative__scope li { display: flex; gap: var(--site-space-3); align-items: center; }
-  :global(.vazamento-rj-narrative__icon) { width: 1.25rem; height: 1.25rem; flex: none; color: var(--site-color-text-primary); }
+  .vazamento-rj-narrative__layout { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(18rem, 0.75fr); gap: var(--site-space-8); align-items: center; }
+  .vazamento-rj-narrative h2 { margin-block: 0 var(--site-space-4); }
   .vazamento-rj-gallery { min-width: 0; }
 
-  .vazamento-rj-services h2, .vazamento-rj-services h3, .vazamento-rj-trust h2, .vazamento-rj-trust h3, .vazamento-rj-financing h2, .vazamento-rj-form h2 { margin-block-start: 0; }
-  .vazamento-rj-services h2, .vazamento-rj-trust h2, .vazamento-rj-financing h2 { margin-block-end: var(--site-space-6); }
-  .vazamento-rj-services .site-primitive-supporting { color: var(--site-color-text-primary); }
+  /* Diagnóstico e testes por setor: grade 2×2. */
+  .vazamento-rj-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--site-space-5) var(--site-space-7); margin: var(--site-space-6) 0 0; padding: 0; list-style: none; }
+  .vazamento-rj-grid li { border-block-start: 1px solid var(--site-color-divider); padding-block-start: var(--site-space-4); }
+  .vazamento-rj-grid h3, .vazamento-rj-steps__list h3 { margin-block: 0 var(--site-space-2); }
+  .vazamento-rj-grid p, .vazamento-rj-steps__list p, .vazamento-rj-narrative__copy > p { margin-block: 0; }
+  .vazamento-rj-lead { max-width: var(--site-layout-reading-max); margin-block: 0; }
 
-  .vazamento-rj-services__list { max-width: var(--site-layout-reading-max); border-block: 1px solid var(--site-color-divider); }
-  .vazamento-rj-service { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--site-space-4); padding-block: var(--site-space-6); }
-  .vazamento-rj-service + .vazamento-rj-service { border-block-start: 1px solid var(--site-color-divider); }
-  .vazamento-rj-service p, .vazamento-rj-trust p, .vazamento-rj-form p { margin-block-end: 0; }
-  :global(.vazamento-rj-service__icon), :global(.vazamento-rj-trust__icon) { width: 1.5rem !important; height: 1.5rem !important; flex: none; min-width: 1.5rem; max-width: 1.5rem; }
+  .vazamento-rj-services h2, .vazamento-rj-steps h2 { margin-block: 0 var(--site-space-3); }
+  .vazamento-rj-financing h2 { margin-block: 0 var(--site-space-6); }
+  .vazamento-rj-form h2, .vazamento-rj-faq h2 { margin-block-start: 0; }
+  .vazamento-rj-services .site-primitive-supporting, .vazamento-rj-faq .site-primitive-supporting { color: var(--site-color-text-primary); }
 
-  .vazamento-rj-trust__list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 60rem; }
-  .vazamento-rj-trust__entry { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--site-space-4); padding-block: var(--site-space-5); border-block-start: 1px solid var(--site-color-divider); }
-  .vazamento-rj-trust__entry + .vazamento-rj-trust__entry { margin-inline-start: var(--site-space-7); }
+  .vazamento-rj-steps__list { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--site-space-5) var(--site-space-6); margin: var(--site-space-6) 0 0; padding: 0; list-style: none; }
+  .vazamento-rj-steps__list li { border-block-start: 2px solid var(--site-color-accent-on-dark); padding-block-start: var(--site-space-4); }
+  .vazamento-rj-steps__number { display: block; margin-block-end: var(--site-space-2); color: var(--site-color-text-secondary); font-weight: var(--site-font-weight-ui-strong); font-variant-numeric: tabular-nums; }
+  .vazamento-rj-steps__warranty { max-width: var(--site-layout-reading-max); margin-block: var(--site-space-7) 0; }
+
+  .vazamento-rj-faq__layout { display: grid; grid-template-columns: minmax(14rem, 0.7fr) minmax(0, 1.3fr); align-items: center; gap: var(--site-space-8); }
+  .vazamento-rj-faq h2 { max-width: 12ch; margin-block-end: 0; }
+  .vazamento-rj-faq__list { border-block-start: 1px solid var(--site-color-divider); }
+  .vazamento-rj-faq__item { border-block-end: 1px solid var(--site-color-divider); }
+  .vazamento-rj-faq__item summary { display: flex; justify-content: space-between; gap: var(--site-space-4); padding-block: var(--site-space-5); cursor: pointer; list-style: none; }
+  .vazamento-rj-faq__item summary::-webkit-details-marker { display: none; }
+  .vazamento-rj-faq__item summary:focus-visible { outline: 3px solid var(--site-color-required-boundary); outline-offset: 3px; }
+  .vazamento-rj-faq__item summary span { transition: transform 160ms ease; }
+  .vazamento-rj-faq__item[open] summary span { transform: rotate(45deg); }
+  .vazamento-rj-faq__item p { margin: 0; padding: 0 0 var(--site-space-5); }
+
+  .vazamento-rj-cta .site-primitive-section { display: block; }
+  .vazamento-rj-cta h2 { max-width: 28ch; margin: 0; }
+  .vazamento-rj-cta .site-primitive-actions { margin-block-start: var(--site-space-6); }
 
   .vazamento-rj-form { padding-block-end: calc(var(--site-space-8) + 4.5rem); }
   .vazamento-rj-form__heading { margin: 0 auto var(--site-space-7); text-align: center; }
+  .vazamento-rj-form__heading p { margin-block-end: 0; }
 
   .vazamento-rj-financing__content { max-width: var(--site-layout-reading-max); }
   .vazamento-rj-financing p { margin-block-end: 0; }
   .vazamento-rj-financing__disclaimer { display: block; margin-block-start: var(--site-space-4); color: var(--site-color-text-secondary); }
 
+  /* Com o aviso de medição aberto, o botão flutuante cobriria o título ou o CTA. */
+  :global(html[data-consent-banner-open] .site-brand-lp-vazamento-rj .lp-whatsapp-fab) { display: none; }
+
+  /* Celular e tablet: conteúdo no topo do hero e CTA logo após o H1, em posição
+     fixa acima do aviso de medição (sem salto quando ele abre). */
   @media (max-width: 52rem) {
-    .vazamento-rj-narrative__layout { grid-template-columns: 1fr; gap: var(--site-space-7); }
+    .vazamento-rj-hero { min-height: max(30rem, 85svh); }
+    .vazamento-rj-hero__content { align-self: start; display: flex; flex-direction: column; align-items: center; padding-block: var(--site-space-5) var(--site-space-7); text-align: center; }
+    .vazamento-rj-hero p { order: 1; margin: var(--site-space-4) auto 0; }
+    .vazamento-rj-hero h1 { margin-inline: auto; }
+    .vazamento-rj-hero .site-primitive-actions { justify-content: center; width: 100%; margin-block-start: var(--site-space-4); }
+    .vazamento-rj-narrative__layout, .vazamento-rj-faq__layout { grid-template-columns: 1fr; gap: var(--site-space-7); }
+    .vazamento-rj-faq__layout { align-items: stretch; gap: var(--site-space-5); }
+    .vazamento-rj-faq h2, .vazamento-rj-cta h2 { max-width: none; }
     .vazamento-rj-gallery { width: min(100%, 38rem); margin-inline: auto; }
-    .vazamento-rj-hero__content { text-align: center; padding-block: var(--site-space-7); }
-    .vazamento-rj-hero h1, .vazamento-rj-hero p { margin-inline: auto; }
-    .vazamento-rj-hero .site-primitive-actions { justify-content: center; }
-    .vazamento-rj-services h2, .vazamento-rj-trust h2, .vazamento-rj-financing h2 { text-align: center; }
-    .vazamento-rj-trust__list { grid-template-columns: 1fr; }
-    .vazamento-rj-trust__entry + .vazamento-rj-trust__entry { margin-inline-start: 0; }
+    .vazamento-rj-services h2, .vazamento-rj-steps h2, .vazamento-rj-financing h2, .vazamento-rj-faq h2, .vazamento-rj-lead, .vazamento-rj-cta { text-align: center; }
+    .vazamento-rj-lead { margin-inline: auto; }
+    .vazamento-rj-cta .site-primitive-actions { justify-content: center; }
+    .vazamento-rj-steps__list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+
+  @media (max-width: 40rem) {
+    .vazamento-rj-grid, .vazamento-rj-steps__list { grid-template-columns: 1fr; }
   }
 
   @media (max-width: 30rem) {
-    .vazamento-rj-hero { min-height: calc(100svh + 2rem); }
     .vazamento-rj-hero__image { object-position: 75% center; }
+    .vazamento-rj-hero h1 { font-size: clamp(1.5625rem, 7vw, 1.75rem); }
+    .vazamento-rj-hero .site-primitive-action { width: 100%; }
     .vazamento-rj-form { padding-block-end: calc(var(--site-space-7) + 5rem); }
   }
 </style>
