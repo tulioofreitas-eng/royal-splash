@@ -318,7 +318,7 @@ for (const width of [320, 390]) {
 
 test("galeria: legenda visível na página e na foto ampliada, com Fechar em texto", async ({ page }) => {
   await page.goto(PATH);
-  const captions = ["Escuta acústica no deck", "Teste de pressão", "Inspeção localizada", "Reparo localizado"];
+  const captions = ["Escuta acústica", "Teste de pressão", "Inspeção localizada", "Reparo localizado"];
   expect(await page.locator(".galeria-zoom-figura figcaption").allTextContents()).toEqual(captions);
   for (const [i, caption] of captions.entries()) {
     await page.locator(".galeria-zoom-item").nth(i).click();
@@ -377,4 +377,19 @@ test("rolagem suave só nos links internos; o resultado do envio não se move em
   expect(await behavior()).toBe("auto");
   await page.locator("[data-close-success]").click();
   await expect(step(page, 1)).toBeVisible();
+});
+
+test("computador: o WhatsApp flutuante fica na margem, sem cobrir o conteúdo", async ({ page }) => {
+  for (const [width, height, label] of [[1024, 768, false], [1280, 720, false], [1440, 900, false], [1536, 864, true]] as const) {
+    await page.setViewportSize({ width, height });
+    await page.goto(PATH);
+    const fab = page.getByRole("button", { name: "Falar no WhatsApp" });
+    await expect(fab).toBeVisible();
+    const box = (await fab.boundingBox())!;
+    const edge = await page.locator(".lpe-area").evaluateAll((els) => Math.max(...els.map((el) => el.getBoundingClientRect().right)));
+    expect(box.x).toBeGreaterThanOrEqual(edge);
+    expect(box.x + box.width).toBeLessThanOrEqual(width);
+    expect(Math.min(box.width, box.height)).toBeGreaterThanOrEqual(44);
+    expect(box.width > 100).toBe(label);
+  }
 });

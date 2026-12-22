@@ -55,7 +55,7 @@ test("RS-02.8-C: ordem das seções da referência", () => {
 
 test("RS-02.8-C: garantias, pagamento e galeria só com o que foi aprovado", () => {
   for (const title of ["Coordenação do atendimento", "Garantia conforme o contrato", "Entrega orientada", "Valor da visita", "Proposta do reparo", "Condições na proposta"]) assert.ok(page.includes(`titulo: '${title}'`), title);
-  assert.deepEqual([...page.matchAll(/legenda: '([^']+)'/g)].map((m) => m[1]), ["Escuta acústica no deck", "Teste de pressão", "Inspeção localizada", "Reparo localizado"]);
+  assert.deepEqual([...page.matchAll(/legenda: '([^']+)'/g)].map((m) => m[1]), ["Escuta acústica", "Teste de pressão", "Inspeção localizada", "Reparo localizado"]);
   assert.doesNotMatch(page, /valor fechado|diagnóstico <em>em campo|obra (real|entregue|executada)/i);
 });
 

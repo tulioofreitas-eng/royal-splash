@@ -204,6 +204,16 @@ body.lp-escuro .lpe-rodape { margin-block-start: 56px; border-block-start: 1px s
 .lp-escuro .lpe-rodape__legal a { display: inline-flex; align-items: center; min-height: 2.75rem; color: var(--lpe-suave); }
 .lp-escuro .lpe-rodape a:hover { color: var(--lpe-ouro); }
 
+/* Entre 821 e 1535 px a pílula não cabe na margem lateral e cobria o conteúdo:
+   ali o flutuante mostra só o ícone, dentro da margem (o nome acessível não muda). */
+@media (min-width: 821px) and (max-width: 1535px) {
+  body.lp-escuro [data-lp-header-visual="brand"] { padding-inline: max(44px, calc((100% - 1180px) / 2)); }
+  .lp-escuro :is(.lpe-area, .lpe-rodape__colunas, .lpe-rodape__legal) { width: min(100% - 128px, 1140px); }
+  body.lp-escuro .lp-whatsapp-fab { right: 12px; justify-content: center; width: 44px; min-height: 44px; padding: 0; }
+  body.lp-escuro .lp-whatsapp-fab svg { display: block; }
+  body.lp-escuro .lp-whatsapp-fab .lp-whatsapp-fab__label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+}
+
 @media (max-width: 820px) {
   body.lp-escuro .lp-whatsapp-fab { padding: 11px 16px; font-size: 0.85rem; }
 
