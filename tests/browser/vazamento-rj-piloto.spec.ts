@@ -313,3 +313,50 @@ for (const width of [320, 390]) {
     await check();
   });
 }
+
+// --- RS-02.8-C: visual do Muse ---------------------------------------------
+
+test("galeria: legenda visível na página e na foto ampliada, com Fechar em texto", async ({ page }) => {
+  await page.goto(PATH);
+  const captions = ["Escuta acústica no deck", "Teste de pressão", "Inspeção localizada", "Reparo localizado"];
+  expect(await page.locator(".galeria-zoom-figura figcaption").allTextContents()).toEqual(captions);
+  for (const [i, caption] of captions.entries()) {
+    await page.locator(".galeria-zoom-item").nth(i).click();
+    await expect(page.locator("#lightbox")).toBeVisible();
+    await expect(page.locator("#lightbox-legenda")).toHaveText(caption);
+    await expect(page.locator(".galeria-zoom-fechar")).toContainText("Fechar");
+    await page.keyboard.press("Escape");
+    await expect(page.locator("#lightbox")).toBeHidden();
+  }
+});
+
+test("topo fixo não cobre o título das âncoras", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  for (const id of ["diagnostico", "estrutura-tubulacao", "reparo", "pagamento", "avaliacao"]) {
+    await page.goto(`${PATH}#${id}`);
+    await expect.poll(() => page.evaluate((anchor) => {
+      const header = document.querySelector("[data-lp-header-visual]")!.getBoundingClientRect();
+      const title = document.querySelector(`#${anchor} h2`)!.getBoundingClientRect();
+      return header.top === 0 && header.height === 61 && title.top >= header.bottom && title.top < innerHeight;
+    }, id)).toBe(true);
+  }
+});
+
+test.describe("seções sem JavaScript", () => {
+  test.use({ javaScriptEnabled: false });
+  test("todo o conteúdo fica visível", async ({ page }) => {
+    await page.goto(PATH);
+    for (const item of await page.locator(".lpe-item").all()) await expect(item).toHaveCSS("opacity", "1");
+    await expect(page.locator(".lpe-item")).toHaveCount(8);
+  });
+});
+
+test("com movimento, os itens surgem ao rolar e terminam visíveis", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.goto(PATH);
+  const last = page.locator(".lpe-item").last();
+  await expect(last).toHaveClass(/lpe-espera/);
+  await last.scrollIntoViewIfNeeded();
+  await expect(last).not.toHaveClass(/lpe-espera/);
+  await expect(last).toHaveCSS("opacity", "1");
+});

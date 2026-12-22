@@ -7,7 +7,7 @@ import test from "node:test";
 const root = new URL("../../", import.meta.url);
 const read = (f) => readFileSync(new URL(f, root), "utf8");
 const page = read("src/pages/lp/vazamento-rj.astro");
-const markup = page.slice(page.indexOf("<LandingLayout"), page.indexOf("<style>"));
+const markup = page.slice(page.indexOf("<LandingLayout"), page.indexOf("</LandingLayout>"));
 
 test("RS-02.8: H1, texto do hero e CTA aprovados", () => {
   assert.equal((markup.match(/<h1\b/g) ?? []).length, 1);
@@ -32,10 +32,10 @@ test("RS-02.8: âncoras na ordem e no bloco prometido", () => {
     assert.ok(at > last, `#${id} na ordem`);
     last = at;
     const section = markup.slice(at, markup.indexOf("</section>", at));
-    assert.equal(section.match(/<h2[^>]*>([^<]+)<\/h2>/)[1], title);
+    assert.equal((section.match(/<TituloDourado texto="([^"]+)"/) ?? section.match(/<h2[^>]*>([^<]+)<\/h2>/))[1], title);
   }
-  const payment = markup.slice(markup.indexOf('<section id="pagamento"'));
-  assert.match(payment, /As formas e as condições de pagamento são apresentadas na proposta, depois da avaliação técnica\./);
+  assert.match(markup.slice(markup.indexOf('<section id="pagamento"')), /\{pagamento\.map/);
+  assert.match(page, /As formas e as condições de pagamento são apresentadas na proposta, depois da avaliação técnica\./);
 });
 
 test("RS-02.8: grades de quatro itens, quatro etapas e seis perguntas", () => {
@@ -49,7 +49,7 @@ test("RS-02.8: grades de quatro itens, quatro etapas e seis perguntas", () => {
 test("RS-02.8: cobertura, garantia e promessas dentro do que foi confirmado", () => {
   assert.match(page, /Rio de Janeiro e a Região Metropolitana; demais localidades, sob avaliação/);
   assert.match(page, /description="[^"]*Rio de Janeiro e Região Metropolitana/);
-  assert.match(page, /conforme o contrato, o escopo contratado e a legislação aplicável, por escrito na proposta/);
+  assert.match(page, /Segue o contrato, o escopo contratado e a legislação aplicável, por escrito na proposta/);
   assert.match(page, /material compatível com a instalação existente, definido na proposta, fora da caixa da piscina/);
   assert.match(page, /bomba de teste hidrostático e manômetro, conforme a prática brasileira/);
   assert.match(page, /informa o valor antes do agendamento/);

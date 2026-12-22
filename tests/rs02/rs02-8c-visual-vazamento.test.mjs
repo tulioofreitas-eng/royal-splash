@@ -46,3 +46,20 @@ test("RS-02.8-C: hero com selo aprovado, itálico no lugar e dois botões para o
   assert.deepEqual([...hero.matchAll(/<a href="([^"]+)"[^>]*>([^<]+)<\/a>/g)].map((m) => [m[1], m[2]]),
     [["#avaliacao", "Solicitar diagnóstico"], ["#avaliacao", "WhatsApp"]]);
 });
+
+test("RS-02.8-C: ordem das seções da referência", () => {
+  const order = ['vazamento-rj-hero', 'id="diagnostico"', 'id="estrutura-tubulacao"', 'id="reparo"', 'vazamento-rj-galeria', 'id="pagamento"', 'vazamento-rj-faq', 'vazamento-rj-cta', 'id="avaliacao"']
+    .map((mark) => page.indexOf(mark, page.indexOf("<LandingLayout")));
+  assert.ok(order.every((at, i) => at > 0 && (i === 0 || at > order[i - 1])), order.join(","));
+});
+
+test("RS-02.8-C: garantias, pagamento e galeria só com o que foi aprovado", () => {
+  for (const title of ["Coordenação do atendimento", "Garantia conforme o contrato", "Entrega orientada", "Valor da visita", "Proposta do reparo", "Condições na proposta"]) assert.ok(page.includes(`titulo: '${title}'`), title);
+  assert.deepEqual([...page.matchAll(/legenda: '([^']+)'/g)].map((m) => m[1]), ["Escuta acústica no deck", "Teste de pressão", "Inspeção localizada", "Reparo localizado"]);
+  assert.doesNotMatch(page, /valor fechado|diagnóstico <em>em campo|obra (real|entregue|executada)/i);
+});
+
+test("RS-02.8-C: conteúdo visível por padrão; só o script esconde, e só com movimento permitido", () => {
+  assert.doesNotMatch(page.slice(page.indexOf("<LandingLayout"), page.indexOf("</LandingLayout>")), /lpe-espera/);
+  assert.match(page, /prefers-reduced-motion: no-preference[\s\S]*classList\.add\("lpe-espera"\)/);
+});

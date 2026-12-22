@@ -104,6 +104,62 @@ body.lp-escuro .lp-brand-signature { width: 9.25rem; }
 .lp-escuro .lpe-hero__botoes { display: flex; flex-wrap: wrap; gap: 12px; margin-block-start: 6px; }
 .lp-escuro .lpe-hero .lpe-hero__nota { margin-block-start: -2px; color: var(--lpe-suave); font-size: 0.82rem; }
 
+/* Seções */
+.lp-escuro .lpe-secao { padding-block: 44px 6px; }
+.lp-escuro .lpe-secao :is(h3, p) { margin: 0; }
+.lp-escuro .lpe-secao h3 { font-family: var(--site-font-display); font-weight: 500; line-height: 1.08; }
+.lp-escuro .lpe-secao .lpe-apoio { max-width: 64ch; margin-block-end: 22px; color: var(--lpe-suave); }
+
+/* Diagnóstico e testes: 2×2 numerado, linha dourada. */
+.lp-escuro .lpe-grade { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 0; padding: 0; list-style: none; }
+.lp-escuro .lpe-grade li { border-block-start: 1px solid var(--lpe-linha-ouro); padding: 16px 4px 4px; }
+.lp-escuro .lpe-grade span { color: var(--lpe-ouro); font-size: 0.75rem; letter-spacing: 0.16em; }
+.lp-escuro .lpe-grade h3 { margin-block: 6px; font-size: 1.3rem; }
+.lp-escuro .lpe-grade p { color: var(--lpe-suave); font-size: 0.93rem; }
+.lp-escuro .lpe-item { transition: opacity 0.6s ease, transform 0.6s ease; }
+.lp-escuro .lpe-item.lpe-espera { opacity: 0; transform: translateY(14px); }
+
+/* Reparo: quadro único de etapas. */
+.lp-escuro .lpe-etapas { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); margin: 0; border: 1px solid var(--lpe-linha); border-radius: var(--lpe-raio); padding: 0; list-style: none; overflow: hidden; }
+.lp-escuro .lpe-etapas li { border-inline-end: 1px solid var(--lpe-linha); padding: 20px; background: var(--lpe-ink2); }
+.lp-escuro .lpe-etapas li:last-child { border-inline-end: 0; }
+.lp-escuro .lpe-etapas b { display: block; color: var(--lpe-ouro); font: 500 2rem/1 var(--site-font-display); }
+.lp-escuro .lpe-etapas h3 { margin-block: 8px 5px; font-size: 1.22rem; }
+.lp-escuro .lpe-etapas p { color: var(--lpe-suave); font-size: 0.9rem; }
+
+/* Garantias e pagamento */
+.lp-escuro .lpe-cartoes { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+.lp-escuro .lpe-cartoes--apos { margin-block-start: 16px; }
+.lp-escuro .lpe-cartoes > div { border: 1px solid var(--lpe-linha); border-radius: var(--lpe-raio); padding: 20px; background: var(--lpe-ink2); }
+.lp-escuro .lpe-cartoes h3 { margin-block-end: 6px; color: var(--lpe-ouro); font-size: 1.25rem; }
+.lp-escuro .lpe-cartoes p { color: var(--lpe-suave); font-size: 0.92rem; }
+
+/* Galeria com legenda e foto ampliada */
+.lp-escuro .lpe-galeria { grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; }
+.lp-escuro .galeria-zoom-figura { margin: 0; border: 1px solid var(--lpe-linha); border-radius: 12px; background: var(--lpe-ink2); overflow: hidden; }
+.lp-escuro .galeria-zoom-figura button { display: block; width: 100%; border: 0; padding: 0; background: none; cursor: zoom-in; }
+.lp-escuro .galeria-zoom-figura button:focus-visible { outline: 3px solid #f0d47c; outline-offset: -3px; }
+.lp-escuro .galeria-zoom-figura img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+.lp-escuro .galeria-zoom-figura figcaption { padding: 10px 14px; color: var(--lpe-suave); font-size: 0.88rem; }
+body.lp-escuro #lightbox { flex-direction: column; gap: 12px; padding: 20px; background: rgba(6, 9, 11, 0.93); }
+body.lp-escuro #lightbox-img { max-width: min(920px, 94vw); max-height: 76vh; border-radius: 12px; }
+body.lp-escuro #lightbox-legenda { margin: 0; color: var(--lpe-suave); font-size: 0.92rem; text-align: center; }
+body.lp-escuro .galeria-zoom-fechar { position: absolute; top: 14px; right: 16px; min-height: 2.75rem; border: 0; border-radius: 999px; padding: 10px 18px; background: var(--lpe-ouro); color: #14100a; font: 700 0.9rem/1 var(--site-font-ui); cursor: pointer; }
+body.lp-escuro .galeria-zoom-fechar:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+
+/* Perguntas */
+.lp-escuro .lpe-pergunta { border-block-end: 1px solid var(--lpe-linha); padding-block: 4px; }
+.lp-escuro .lpe-pergunta summary { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 2px; font: 400 1.3rem/1.55 var(--site-font-display); list-style: none; cursor: pointer; }
+.lp-escuro .lpe-pergunta summary::-webkit-details-marker { display: none; }
+.lp-escuro .lpe-pergunta summary::after { content: "+" / ""; color: var(--lpe-ouro); font: 400 1.3rem/1.55 var(--site-font-ui); }
+.lp-escuro .lpe-pergunta[open] summary::after { content: "–" / ""; }
+.lp-escuro .lpe-pergunta p { max-width: 68ch; margin-block-end: 14px; color: var(--lpe-suave); }
+
+/* Chamada final */
+.lp-escuro .lpe-chamada { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px; border: 1px solid var(--lpe-linha-ouro); border-radius: 18px; padding: 30px 32px; background: linear-gradient(120deg, var(--lpe-ink3), var(--lpe-ink2)); }
+.lp-escuro .lpe-chamada h2 { max-width: 22ch; margin: 0; font-size: clamp(1.6rem, 3vw, 2.2rem); }
+.lp-escuro .lpe-chamada p { max-width: 56ch; margin-block-start: 6px; color: var(--lpe-suave); }
+
 /* Botão flutuante e janela do WhatsApp: só a aparência. */
 body.lp-escuro .lp-whatsapp-fab {
   right: 16px;
@@ -151,6 +207,13 @@ body.lp-escuro .lpe-rodape { margin-block-start: 56px; border-block-start: 1px s
   .lp-escuro .lpe-hero__botoes .lpe-botao { padding: 12px 10px; font-size: 0.8rem; }
   .lp-escuro .lpe-hero__botoes .lpe-botao--ouro { flex: 1 1 auto; }
   .lp-escuro .lpe-hero .lpe-hero__nota { display: none; }
+  .lp-escuro .lpe-etapas li { border-inline-end: 0; border-block-end: 1px solid var(--lpe-linha); }
+  .lp-escuro .lpe-etapas li:last-child { border-block-end: 0; }
+  .lp-escuro .lpe-chamada { padding: 24px 20px; }
+}
+
+@media (max-width: 640px) {
+  .lp-escuro .lpe-grade { grid-template-columns: 1fr; }
 }
 
 /* Telas até 380 px: o texto desce para depois dos botões, e o CTA fica acima do

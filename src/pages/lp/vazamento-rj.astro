@@ -6,6 +6,7 @@ import LandingLayout from '../../layouts/LandingLayout.astro';
 import GTMHead from '../../components/GTMHead.astro';
 import GTMBody from '../../components/GTMBody.astro';
 import LPHeader from '../../components/LPHeader.astro';
+import TituloDourado from '../../components/lp/TituloDourado.astro';
 import LPFooterEscuro from '../../components/lp/LPFooterEscuro.astro';
 import BotaoWhatsapp from '../../components/BotaoWhatsapp.astro';
 import VazamentoRJStructuredIntakeForm from '../../components/lp/VazamentoRJStructuredIntakeForm.astro';
@@ -40,6 +41,16 @@ const etapas = [
   { titulo: 'Diagnóstico em campo', texto: 'Testes por exclusão, setor por setor: estrutura, revestimento ou hidráulica.' },
   { titulo: 'Reparo direcionado', texto: 'A intervenção se concentra no trecho indicado pelos testes, com escopo definido na proposta.' },
   { titulo: 'Reteste final', texto: 'O sistema é testado de novo e você confere o resultado. Na entrega, recebe orientações de manutenção.' },
+];
+const garantias = [
+  { titulo: 'Coordenação do atendimento', texto: 'A coordenação do atendimento acompanha o diagnóstico, a proposta e o reparo.' },
+  { titulo: 'Garantia conforme o contrato', texto: 'Segue o contrato, o escopo contratado e a legislação aplicável, por escrito na proposta.' },
+  { titulo: 'Entrega orientada', texto: 'Na entrega, você recebe orientações de manutenção.' },
+];
+const pagamento = [
+  { titulo: 'Valor da visita', texto: 'O valor da visita é informado antes do agendamento.' },
+  { titulo: 'Proposta do reparo', texto: 'Havendo reparo, o escopo é definido em proposta.' },
+  { titulo: 'Condições na proposta', texto: 'As formas e as condições de pagamento são apresentadas na proposta, depois da avaliação técnica.' },
 ];
 const perguntas = [
   { pergunta: 'Como sei se é vazamento ou só evaporação?', resposta: 'Alguns milímetros por dia podem ser evaporação, conforme sol e vento. Perda maior, constante ou que muda com a bomba ligada pode indicar vazamento. Quando aplicável, orientamos verificações preliminares.' },
@@ -76,96 +87,96 @@ const perguntas = [
     </div>
   </section>
 
-  <section id="diagnostico" class="vazamento-rj-narrative site-primitive-surface--light site-primitive-datum-bottom">
-    <div class="site-primitive-section site-primitive-section--entry vazamento-rj-narrative__layout">
-      <div class="vazamento-rj-narrative__copy">
-        <h2 class="site-primitive-display">O diagnóstico: testar antes de intervir</h2>
-        <p class="site-primitive-body site-primitive-supporting">O que é conferido e o que você recebe ao final, antes de qualquer proposta de reparo.</p>
-        <ul class="vazamento-rj-grid" role="list">
-          {diagnostico.map((item) => (
-            <li>
-              <h3 class="site-primitive-subtitle">{item.titulo}</h3>
-              <p class="site-primitive-body site-primitive-supporting">{item.texto}</p>
-            </li>
-          ))}
-        </ul>
-      </div>
-      <div class="vazamento-rj-gallery">
-        <GaleriaZoom imagens={[
-          { src: imgInvestigacao, alt: 'Investigação da estrutura' },
-          { src: imgTestePressao, alt: 'Teste de pressão' },
-          { src: imgInspecao, alt: 'Inspeção localizada' },
-          { src: imgReparoLocal, alt: 'Reparo localizado' },
-        ]} />
-      </div>
+  <section id="diagnostico" class="lpe-secao lpe-area">
+    <TituloDourado texto="O diagnóstico: testar antes de intervir" destaque="testar antes de intervir" />
+    <p class="lpe-apoio">O que é conferido e o que você recebe ao final, antes de qualquer proposta de reparo.</p>
+    <ol class="lpe-grade" role="list">
+      {diagnostico.map((item, i) => (
+        <li class="lpe-item">
+          <span aria-hidden="true">{`0${i + 1}`}</span>
+          <h3>{item.titulo}</h3>
+          <p>{item.texto}</p>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <section id="estrutura-tubulacao" class="lpe-secao lpe-area">
+    <TituloDourado texto="Estrutura ou tubulação? Testes por setor" destaque="Testes por setor" />
+    <p class="lpe-apoio">Cada setor é avaliado separadamente, para que a intervenção, se houver, já comece direcionada.</p>
+    <ol class="lpe-grade" role="list">
+      {testes.map((item, i) => (
+        <li class="lpe-item">
+          <span aria-hidden="true">{`0${i + 1}`}</span>
+          <h3>{item.titulo}</h3>
+          <p>{item.texto}</p>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <section id="reparo" class="lpe-secao lpe-area">
+    <TituloDourado texto="Reparo e reteste" destaque="reteste" />
+    <p class="lpe-apoio">Do relato à entrega, em quatro etapas.</p>
+    <ol class="lpe-etapas" role="list">
+      {etapas.map((etapa, i) => (
+        <li>
+          <b aria-hidden="true">{`0${i + 1}`}</b>
+          <h3>{etapa.titulo}</h3>
+          <p>{etapa.texto}</p>
+        </li>
+      ))}
+    </ol>
+    <div class="lpe-cartoes lpe-cartoes--apos">
+      {garantias.map((item) => (
+        <div>
+          <h3>{item.titulo}</h3>
+          <p>{item.texto}</p>
+        </div>
+      ))}
     </div>
   </section>
 
-  <section id="estrutura-tubulacao" class="vazamento-rj-services site-primitive-surface--muted site-primitive-datum-bottom">
-    <div class="site-primitive-section">
-      <h2 class="site-primitive-section-title">Estrutura ou tubulação? Testes por setor</h2>
-      <p class="site-primitive-body vazamento-rj-lead">Cada setor é avaliado separadamente, para que a intervenção, se houver, já comece direcionada.</p>
-      <ul class="vazamento-rj-grid" role="list">
-        {testes.map((item) => (
-          <li>
-            <h3 class="site-primitive-subtitle">{item.titulo}</h3>
-            <p class="site-primitive-body site-primitive-supporting">{item.texto}</p>
-          </li>
-        ))}
-      </ul>
+  <section class="lpe-secao lpe-area vazamento-rj-galeria">
+    <TituloDourado texto="Como é o diagnóstico" destaque="o diagnóstico" />
+    <p class="lpe-apoio">Toque em uma foto para ampliar.</p>
+    <GaleriaZoom colunas="lpe-galeria" sizes="(min-width: 1180px) 275px, (min-width: 900px) 23vw, (min-width: 520px) 45vw, calc(100vw - 42px)" imagens={[
+      { src: imgInvestigacao, alt: 'Investigação da estrutura', legenda: 'Escuta acústica no deck' },
+      { src: imgTestePressao, alt: 'Teste de pressão', legenda: 'Teste de pressão' },
+      { src: imgInspecao, alt: 'Inspeção localizada', legenda: 'Inspeção localizada' },
+      { src: imgReparoLocal, alt: 'Reparo localizado', legenda: 'Reparo localizado' },
+    ]} />
+  </section>
+
+  <section id="pagamento" class="lpe-secao lpe-area">
+    <TituloDourado texto="Condições de pagamento" destaque="pagamento" />
+    <div class="lpe-cartoes">
+      {pagamento.map((item) => (
+        <div>
+          <h3>{item.titulo}</h3>
+          <p>{item.texto}</p>
+        </div>
+      ))}
     </div>
   </section>
 
-  <section id="reparo" class="vazamento-rj-steps site-primitive-surface--light site-primitive-datum-bottom">
-    <div class="site-primitive-section">
-      <h2 class="site-primitive-section-title">Reparo e reteste</h2>
-      <p class="site-primitive-body vazamento-rj-lead">Do relato à entrega, em quatro etapas.</p>
-      <ol class="vazamento-rj-steps__list" role="list">
-        {etapas.map((etapa, i) => (
-          <li>
-            <span class="vazamento-rj-steps__number" aria-hidden="true">{`0${i + 1}`}</span>
-            <h3 class="site-primitive-subtitle">{etapa.titulo}</h3>
-            <p class="site-primitive-body site-primitive-supporting">{etapa.texto}</p>
-          </li>
-        ))}
-      </ol>
-      <p class="site-primitive-body vazamento-rj-steps__warranty"><strong>Garantia:</strong> conforme o contrato, o escopo contratado e a legislação aplicável, por escrito na proposta.</p>
-    </div>
+  <section class="lpe-secao lpe-area vazamento-rj-faq">
+    <TituloDourado texto="Perguntas frequentes" destaque="frequentes" />
+    {perguntas.map((item) => (
+      <details class="lpe-pergunta">
+        <summary>{item.pergunta}</summary>
+        <p>{item.resposta}</p>
+      </details>
+    ))}
   </section>
 
-  <section id="pagamento" class="vazamento-rj-financing site-primitive-surface--soft site-primitive-datum-bottom">
-    <div class="site-primitive-section">
-      <h2 class="site-primitive-section-title">Condições de pagamento</h2>
-      <div class="vazamento-rj-financing__content">
-        <p class="site-primitive-body">As formas e as condições de pagamento são apresentadas na proposta, depois da avaliação técnica.</p>
-        <p class="vazamento-rj-financing__disclaimer"><small>*Número de parcelas e condições só são informados na proposta.</small></p>
+  <section class="lpe-secao lpe-area vazamento-rj-cta">
+    <div class="lpe-chamada">
+      <div>
+        <h2 class="lpe-titulo">Cada dia de vazamento é água — e dinheiro — indo embora.</h2>
+        <p>Conte o que você observou. A equipe retorna para combinar o diagnóstico.</p>
       </div>
-    </div>
-  </section>
-
-  <section class="vazamento-rj-faq site-primitive-surface--muted site-primitive-datum-bottom">
-    <div class="site-primitive-section vazamento-rj-faq__layout">
-      <h2 class="site-primitive-display">Perguntas frequentes</h2>
-      <div class="vazamento-rj-faq__list">
-        {perguntas.map((item) => (
-          <details class="vazamento-rj-faq__item">
-            <summary class="site-primitive-subtitle">
-              {item.pergunta}
-              <span aria-hidden="true">+</span>
-            </summary>
-            <p class="site-primitive-body site-primitive-supporting">{item.resposta}</p>
-          </details>
-        ))}
-      </div>
-    </div>
-  </section>
-
-  <section class="vazamento-rj-cta site-primitive-surface--dark">
-    <div class="site-primitive-section">
-      <h2 class="site-primitive-display">Cada dia de vazamento é água — e dinheiro — indo embora.</h2>
-      <div class="site-primitive-actions">
-        <a href="#avaliacao" class="site-primitive-action site-primitive-action--primary">Solicitar diagnóstico</a>
-      </div>
+      <a href="#avaliacao" class="lpe-botao lpe-botao--ouro">Solicitar diagnóstico</a>
     </div>
   </section>
 
@@ -181,71 +192,34 @@ const perguntas = [
   <BotaoWhatsapp serviceIntent="POOL_LEAK_DETECTION" rotulo="Falar no WhatsApp" slot="body-end" />
 </LandingLayout>
 
+<script>
+  // Itens surgem ao rolar. O conteúdo já nasce visível: sem JavaScript, com
+  // movimento reduzido ou sem IntersectionObserver, nada muda.
+  if (matchMedia("(prefers-reduced-motion: no-preference)").matches && "IntersectionObserver" in window) {
+    const observer = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        entry.target.classList.remove("lpe-espera");
+        observer.unobserve(entry.target);
+      }
+    });
+    for (const item of document.querySelectorAll(".lpe-item")) {
+      if (item.getBoundingClientRect().top < innerHeight) continue;
+      item.classList.add("lpe-espera");
+      observer.observe(item);
+    }
+  }
+</script>
+
 <style>
   /* Enquadramento da foto do hero desta LP. */
   .vazamento-rj-hero__image { object-position: 70% center; }
-
-  .vazamento-rj-narrative__layout { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(18rem, 0.75fr); gap: var(--site-space-8); align-items: center; }
-  .vazamento-rj-narrative h2 { margin-block: 0 var(--site-space-4); }
-  .vazamento-rj-gallery { min-width: 0; }
-
-  /* Diagnóstico e testes por setor: grade 2×2. */
-  .vazamento-rj-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--site-space-5) var(--site-space-7); margin: var(--site-space-6) 0 0; padding: 0; list-style: none; }
-  .vazamento-rj-grid li { border-block-start: 1px solid var(--site-color-divider); padding-block-start: var(--site-space-4); }
-  .vazamento-rj-grid h3, .vazamento-rj-steps__list h3 { margin-block: 0 var(--site-space-2); }
-  .vazamento-rj-grid p, .vazamento-rj-steps__list p, .vazamento-rj-narrative__copy > p { margin-block: 0; }
-  .vazamento-rj-lead { max-width: var(--site-layout-reading-max); margin-block: 0; }
-
-  .vazamento-rj-services h2, .vazamento-rj-steps h2 { margin-block: 0 var(--site-space-3); }
-  .vazamento-rj-financing h2 { margin-block: 0 var(--site-space-6); }
-  .vazamento-rj-form h2, .vazamento-rj-faq h2 { margin-block-start: 0; }
-  .vazamento-rj-services .site-primitive-supporting, .vazamento-rj-faq .site-primitive-supporting { color: var(--site-color-text-primary); }
-
-  .vazamento-rj-steps__list { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--site-space-5) var(--site-space-6); margin: var(--site-space-6) 0 0; padding: 0; list-style: none; }
-  .vazamento-rj-steps__list li { border-block-start: 2px solid var(--site-color-accent-on-dark); padding-block-start: var(--site-space-4); }
-  .vazamento-rj-steps__number { display: block; margin-block-end: var(--site-space-2); color: var(--site-color-text-secondary); font-weight: var(--site-font-weight-ui-strong); font-variant-numeric: tabular-nums; }
-  .vazamento-rj-steps__warranty { max-width: var(--site-layout-reading-max); margin-block: var(--site-space-7) 0; }
-
-  .vazamento-rj-faq__layout { display: grid; grid-template-columns: minmax(14rem, 0.7fr) minmax(0, 1.3fr); align-items: center; gap: var(--site-space-8); }
-  .vazamento-rj-faq h2 { max-width: 12ch; margin-block-end: 0; }
-  .vazamento-rj-faq__list { border-block-start: 1px solid var(--site-color-divider); }
-  .vazamento-rj-faq__item { border-block-end: 1px solid var(--site-color-divider); }
-  .vazamento-rj-faq__item summary { display: flex; justify-content: space-between; gap: var(--site-space-4); padding-block: var(--site-space-5); cursor: pointer; list-style: none; }
-  .vazamento-rj-faq__item summary::-webkit-details-marker { display: none; }
-  .vazamento-rj-faq__item summary:focus-visible { outline: 3px solid var(--site-color-required-boundary); outline-offset: 3px; }
-  .vazamento-rj-faq__item summary span { transition: transform 160ms ease; }
-  .vazamento-rj-faq__item[open] summary span { transform: rotate(45deg); }
-  .vazamento-rj-faq__item p { margin: 0; padding: 0 0 var(--site-space-5); }
-
-  .vazamento-rj-cta .site-primitive-section { display: block; }
-  .vazamento-rj-cta h2 { max-width: 28ch; margin: 0; }
-  .vazamento-rj-cta .site-primitive-actions { margin-block-start: var(--site-space-6); }
-
   .vazamento-rj-form { padding-block-end: calc(var(--site-space-8) + 4.5rem); }
   .vazamento-rj-form__heading { margin: 0 auto var(--site-space-7); text-align: center; }
   .vazamento-rj-form__heading p { margin-block-end: 0; }
-
-  .vazamento-rj-financing__content { max-width: var(--site-layout-reading-max); }
-  .vazamento-rj-financing p { margin-block-end: 0; }
-  .vazamento-rj-financing__disclaimer { display: block; margin-block-start: var(--site-space-4); color: var(--site-color-text-secondary); }
+  .vazamento-rj-form h2 { margin-block-start: 0; }
 
   @media (max-width: 52rem) {
     .vazamento-rj-hero__image { object-position: 60% 40%; }
-    .vazamento-rj-narrative__layout, .vazamento-rj-faq__layout { grid-template-columns: 1fr; gap: var(--site-space-7); }
-    .vazamento-rj-faq__layout { align-items: stretch; gap: var(--site-space-5); }
-    .vazamento-rj-faq h2, .vazamento-rj-cta h2 { max-width: none; }
-    .vazamento-rj-gallery { width: min(100%, 38rem); margin-inline: auto; }
-    .vazamento-rj-services h2, .vazamento-rj-steps h2, .vazamento-rj-financing h2, .vazamento-rj-faq h2, .vazamento-rj-lead, .vazamento-rj-cta { text-align: center; }
-    .vazamento-rj-lead { margin-inline: auto; }
-    .vazamento-rj-cta .site-primitive-actions { justify-content: center; }
-    .vazamento-rj-steps__list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  }
-
-  @media (max-width: 40rem) {
-    .vazamento-rj-grid, .vazamento-rj-steps__list { grid-template-columns: 1fr; }
-  }
-
-  @media (max-width: 30rem) {
-    .vazamento-rj-form { padding-block-end: calc(var(--site-space-7) + 5rem); }
   }
 </style>
