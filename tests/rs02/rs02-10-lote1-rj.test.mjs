@@ -37,7 +37,9 @@ for (const lp of Object.keys(LPS)) {
     const src = page(lp);
     for (const id of LPS[lp].ids) assert.equal(src.split(`id="${id}"`).length, 2, id);
     const hero = src.slice(src.indexOf(`class="${lp}-hero `), src.indexOf("</section>"));
-    assert.deepEqual([...hero.matchAll(/<a href="([^"]+)"[^>]*>([^<]+)<\/a>/g)].map((m) => [m[1], m[2]]), [["#avaliacao", "Solicitar avaliação"], ["#avaliacao", "WhatsApp"]]);
+    assert.deepEqual([...hero.matchAll(/<a href="([^"]+)"[^>]*>([^<]+)<\/a>/g)].map((m) => [m[1], m[2]]), [["#avaliacao", "Solicitar avaliação"]]);
+    // RS-02.12: "WhatsApp" abre a conversa pela janela do flutuante, nunca o briefing.
+    assert.match(hero, /<button type="button" class="[^"]*\babrir-whatsapp-modal\b" data-service-intent="[A-Z_]+">WhatsApp<\/button>/);
   });
 
   test(`RS-02.10 ${lp}: legendas de etapa ou ambiente, nunca de obra real`, () => {

@@ -39,12 +39,14 @@ test("RS-02.8-C: rodapé com assinatura oficial, Política e sem promessa não v
   assert.doesNotMatch(footer, /quem projeta|respondendo pela entrega/);
 });
 
-test("RS-02.8-C: hero com selo aprovado, itálico no lugar e dois botões para o formulário", () => {
+test("RS-02.8-C: hero com selo aprovado, itálico no lugar, um botão para o formulário e um para o WhatsApp", () => {
   const hero = page.slice(page.indexOf('<section class="vazamento-rj-hero'), page.indexOf('<section id="diagnostico"'));
   assert.match(hero, /<\/span> Todo o Estado do Rio de Janeiro<\/p>/);
   assert.match(hero, /<em>Rio de Janeiro<\/em>/);
   assert.deepEqual([...hero.matchAll(/<a href="([^"]+)"[^>]*>([^<]+)<\/a>/g)].map((m) => [m[1], m[2]]),
-    [["#avaliacao", "Solicitar diagnóstico"], ["#avaliacao", "WhatsApp"]]);
+    [["#avaliacao", "Solicitar diagnóstico"]]);
+  // RS-02.12: "WhatsApp" abre a conversa pela janela do flutuante, nunca o briefing.
+  assert.match(hero, /<button type="button" class="[^"]*\babrir-whatsapp-modal\b" data-service-intent="POOL_LEAK_DETECTION">WhatsApp<\/button>/);
 });
 
 test("RS-02.8-C: ordem das seções da referência", () => {
