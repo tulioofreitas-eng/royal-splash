@@ -256,6 +256,27 @@ export const BRIEFINGS = {
     assunto: "avaliação para sauna ou spa",
     prazoNaMensagem: false,
   },
+  "reparo-subaquatico": {
+    id: "reparo-subaquatico",
+    campo: "tipo",
+    rotulo: "Reparo subaquático",
+    pergunta: "O que precisa de reparo?",
+    opcoes: [
+      { value: "revestimento_solto", label: "Revestimento ou azulejo solto" },
+      { value: "revestimento_danificado", label: "Revestimento ou azulejo danificado" },
+      { value: "rejunte", label: "Rejunte" },
+      { value: "ralos_componentes", label: "Ralos ou outros componentes" },
+      { value: "nao_sei", label: "Não sei dizer" },
+    ],
+    cidadeAjuda: "Município onde fica a piscina.",
+    detalheAjuda: "Por exemplo: tipo de local (clube, hotel, condomínio ou residência) e o tamanho da área.",
+    detalheMax: 200,
+    serviceIntent: "UNDERWATER_REPAIR",
+    experimentId: "LP-GERAL-UNDERWATER-REPAIR",
+    assunto: "avaliação para reparo subaquático",
+    prazoNaMensagem: false,
+    trocaDireta: true,
+  },
 } as const satisfies Record<string, BriefingServico>;
 
 export type BriefingSlug = keyof typeof BRIEFINGS;

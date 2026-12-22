@@ -152,6 +152,7 @@ export function normalizeSiteLeadRequest(
     "/lp/vazamento": "vazamento",
     // Sem código próprio no Atlas: "Áreas externas, saunas e spas" é a descrição deste.
     "/lp/sauna": "lazer_completo",
+    "/lp/reparo-subaquatico": "reparo_subaquatico",
   };
 
   const serviceRef = serviceRefByPage[body.pageRef as string];
