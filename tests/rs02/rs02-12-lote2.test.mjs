@@ -1,6 +1,6 @@
 // RS-02.12 — lote 2: código do serviço no Atlas, Sauna identificada, cobertura e textos ainda não aprovados.
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { readFileSync, readdirSync } from "node:fs";
 import test from "node:test";
 import { BRIEFINGS } from "../../src/components/lp/briefing-servicos.ts";
 import { normalizeSiteLeadRequest } from "../../src/integrations/leads/normalize-site-lead-request.ts";
@@ -47,4 +47,13 @@ test("RS-02.12: o topo das LPs gerais não altera o tema aprovado nem age fora d
   const css = read("src/styles/lp-escuro-geral.css").replace(/\/\*[\s\S]*?\*\//g, "").replace(/@import [^;]+;/, "").replace(/@keyframes[^{]*\{(?:[^{}]*\{[^{}]*\})*[^{}]*\}/g, "");
   for (const [, selector] of css.matchAll(/(?:^|[{}])\s*([^{}@]+?)\s*\{/g)) assert.match(selector, /\.lp-escuro/, selector);
   for (const lp of ["vazamento-rj", "piscinas-rj", "reforma-rj", "fibra-rj"]) assert.doesNotMatch(read(`src/pages/lp/${lp}.astro`), /lp-escuro-geral/);
+});
+
+test("RS-02.12-F: a Política lista como estruturadas exatamente as LPs que usam o briefing", () => {
+  const policy = read("src/pages/politica-de-privacidade.astro");
+  const listed = (title) => [...policy.match(new RegExp(`<strong>${title}:</strong>[^\\n]*`))[0].matchAll(/<code>\/lp\/([^<]+)<\/code>/g)].map((m) => m[1]).sort();
+  const structured = Object.keys(BRIEFINGS).sort();
+  assert.deepEqual(listed("Páginas com fluxo estruturado"), structured);
+  const lps = readdirSync(new URL("../../src/pages/lp/", import.meta.url)).map((f) => f.replace(".astro", ""));
+  assert.deepEqual(listed("Páginas com botão de WhatsApp"), lps.filter((lp) => !structured.includes(lp)).sort());
 });
