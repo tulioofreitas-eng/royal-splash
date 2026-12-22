@@ -37,7 +37,7 @@ const testes = [
   { titulo: 'Tubulação externa', texto: 'Quando o reparo envolve tubulação externa, o trecho externo é refeito com material compatível com a instalação existente, definido na proposta, fora da caixa da piscina.' },
 ];
 const etapas = [
-  { titulo: 'Relato', texto: 'Você conta o que observou. A equipe retorna para combinar a visita e informa o valor antes do agendamento.' },
+  { titulo: 'Relato', texto: 'Você conta o que observou. A equipe retorna para combinar a visita.' },
   { titulo: 'Diagnóstico em campo', texto: 'Testes por exclusão, setor por setor: estrutura, revestimento ou hidráulica.' },
   { titulo: 'Reparo direcionado', texto: 'A intervenção se concentra no trecho indicado pelos testes, com escopo definido na proposta.' },
   { titulo: 'Reteste final', texto: 'O sistema é testado de novo e você confere o resultado. Na entrega, recebe orientações de manutenção.' },
@@ -48,7 +48,7 @@ const garantias = [
   { titulo: 'Entrega orientada', texto: 'Na entrega, você recebe orientações de manutenção.' },
 ];
 const pagamento = [
-  { titulo: 'Valor da visita', texto: 'O valor da visita é informado antes do agendamento.' },
+  { titulo: 'Valor da visita', texto: 'Na cidade do Rio de Janeiro, a visita geralmente não é cobrada. Em outras localidades do Estado, pode haver cobrança, informada antes do agendamento.' },
   { titulo: 'Proposta do reparo', texto: 'Havendo reparo, o escopo é definido em proposta.' },
   { titulo: 'Condições na proposta', texto: 'As formas e as condições de pagamento são apresentadas na proposta, depois da avaliação técnica.' },
 ];
@@ -62,7 +62,7 @@ const perguntas = [
 ];
 ---
 
-<LandingLayout title="Vazamento em Piscina no RJ — Diagnóstico e Reparo | Royal Splash" description="Diagnóstico de vazamento em piscinas no Rio de Janeiro e Região Metropolitana: testes por exclusão, reparo direcionado e reteste final." robots="noindex, nofollow" visualMode="brand" bodyClass="site-brand-lp-vazamento-rj site-primitive-page lp-escuro">
+<LandingLayout title="Vazamento em Piscina no RJ — Diagnóstico e Reparo | Royal Splash" description="Diagnóstico de vazamento em piscinas em todo o Estado do Rio de Janeiro: testes por exclusão, reparo direcionado e reteste final." robots="noindex, nofollow" visualMode="brand" bodyClass="site-brand-lp-vazamento-rj site-primitive-page lp-escuro">
   <GTMHead slot="head" />
   <link slot="head" rel="icon" type="image/x-icon" href="/favicon.ico" />
   <link slot="head" rel="preload" href={fonteItalica} as="font" type="font/woff2" crossorigin />
@@ -76,14 +76,14 @@ const perguntas = [
       <img src={desktopHero.src} alt="Inspeção de vazamento em piscina" class="vazamento-rj-hero__image" />
     </picture>
     <div class="lpe-hero__texto">
-      <p class="lpe-selo"><span aria-hidden="true">✓</span> Rio de Janeiro e Região Metropolitana</p>
+      <p class="lpe-selo"><span aria-hidden="true">✓</span> Todo o Estado do Rio de Janeiro</p>
       <h1>Vazamento em piscina no <em>Rio de Janeiro</em>: localizar antes de quebrar</h1>
       <p class="lpe-hero__apoio">O nível baixa além da evaporação? Testamos por exclusão, setor por setor, para reduzir a área de intervenção antes de propor o reparo.</p>
       <div class="lpe-hero__botoes">
         <a href="#avaliacao" class="lpe-botao lpe-botao--ouro">Solicitar diagnóstico</a>
         <a href="#avaliacao" class="lpe-botao lpe-botao--contorno">WhatsApp</a>
       </div>
-      <p class="lpe-hero__nota">Atendemos o Rio de Janeiro e a Região Metropolitana; demais localidades, sob avaliação.</p>
+      <p class="lpe-hero__nota">Atendemos todo o Estado do Rio de Janeiro.</p>
     </div>
   </section>
 
