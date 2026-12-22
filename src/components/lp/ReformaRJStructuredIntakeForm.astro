@@ -1,83 +1,139 @@
 ---
 // Reforma-RJ structured Intake form → Atlas integration
-// Replaces WhatsApp-only flow on /lp/reforma-rj
-// Aparência: src/styles/lp-escuro-rj.css (RS-02.10).
+//
+// RS-02.10-R — o briefing por cliques aprovado em Vazamento RJ, com as perguntas
+// de Reforma. Marcação e script vêm de VazamentoRJStructuredIntakeForm.astro;
+// só mudam os valores da LP (tests/rs02/rs02-10r-briefing-rj.test.mjs confere).
+// O tipo escolhido entra no texto da necessidade (projectNeed): o contrato com o
+// Atlas não ganha campo. Aparência: src/styles/lp-escuro-rj.css.
+const tipos = [
+  { value: "revestimento", label: "Revestimento ou acabamento" },
+  { value: "iluminacao_aquecimento", label: "Iluminação ou aquecimento" },
+  { value: "automacao", label: "Automação" },
+  { value: "completa", label: "Reforma completa" },
+  { value: "nao_sei", label: "Não sei dizer" },
+] as const;
+const prazos = [
+  { value: "urgente", label: "Urgente", hint: "Próximas semanas" },
+  { value: "proximos_meses", label: "Próximos meses", hint: "Sem pressa imediata" },
+  { value: "aberto", label: "Aberto", hint: "Sem prazo definido" },
+] as const;
 ---
 
-<form class="lpe-form" data-reforma-intake-form novalidate>
-  <div class="lpe-aviso" data-error-summary role="alert" tabindex="-1" hidden></div>
-
-  <!-- Nome -->
-  <div class="lpe-campo">
-    <label for="reforma-nome">Nome <small>Obrigatório</small></label>
-    <p id="reforma-nome-help">Como você prefere ser chamado?</p>
-    <input id="reforma-nome" name="nome" type="text" minlength="2" maxlength="100" autocomplete="name" aria-describedby="reforma-nome-help reforma-nome-error" required />
-    <p id="reforma-nome-error" class="lpe-erro" data-error-for="nome"></p>
+<form class="lpe-form" data-reforma-intake-form method="post" action="/api/site-lead" novalidate>
+  <div class="lpe-form__indisponivel" data-form-unavailable>
+    <p>O formulário precisa de JavaScript. Fale pelo telefone <a href="tel:+5521982590643">(21) 98259-0643</a>, <a href="https://wa.me/5521982590643" target="_blank" rel="noopener noreferrer">WhatsApp</a> ou <a href="mailto:contato@royalsplash.com.br">contato@royalsplash.com.br</a>.</p>
   </div>
+  <script is:inline>
+    (function () {
+      var notice = document.querySelector("[data-form-unavailable]");
+      var form = document.querySelector("[data-reforma-intake-form]");
+      if (!notice || !form) return;
+      notice.hidden = true;
+      function check() {
+        if (form.hasAttribute("data-form-ready")) return;
+        notice.setAttribute("role", "alert");
+        notice.hidden = false;
+      }
+      window.addEventListener("load", function () { setTimeout(check, 1000); });
+      setTimeout(check, 8000);
+    })();
+  </script>
+  <fieldset class="lpe-form__gate" data-form-gate disabled>
+    <span class="vz-bar" aria-hidden="true"><span data-step-bar></span></span>
+    <p class="vz-sr" data-step-status role="status"></p>
+    <div class="lpe-aviso" data-error-summary role="alert" tabindex="-1" hidden></div>
 
-  <!-- Telefone -->
-  <div class="lpe-campo">
-    <label for="reforma-telefone">Telefone / WhatsApp <small>Obrigatório</small></label>
-    <p id="reforma-telefone-help">Com DDD. Exemplo: (21) 98765-4321</p>
-    <input id="reforma-telefone" name="telefone" type="tel" placeholder="(00) 00000-0000" autocomplete="tel" aria-describedby="reforma-telefone-help reforma-telefone-error" required />
-    <p id="reforma-telefone-error" class="lpe-erro" data-error-for="telefone"></p>
-  </div>
+    <fieldset class="vz-step is-current" data-step="1">
+      <legend tabindex="-1"><span class="vz-sr">01 / 03</span> O que você quer reformar?</legend>
+      <div class="vz-choices">
+        {tipos.map((tipo) => (
+          <label class="vz-choice">
+            <input type="radio" name="tipo" value={tipo.value} data-label={tipo.label} aria-describedby="reforma-tipo-error" />
+            <span class="vz-choice__label">{tipo.label}</span>
+          </label>
+        ))}
+      </div>
+      <p id="reforma-tipo-error" class="lpe-erro" data-error-for="tipo"></p>
+      <div class="vz-nav">
+        <button type="button" class="lpe-botao lpe-botao--ouro" data-step-next>Continuar</button>
+      </div>
+    </fieldset>
 
-  <!-- Cidade -->
-  <div class="lpe-campo">
-    <label for="reforma-cidade">Cidade <small>Obrigatório</small></label>
-    <p id="reforma-cidade-help">Município no Rio de Janeiro onde fica o projeto.</p>
-    <input id="reforma-cidade" name="cidade" type="text" maxlength="120" autocomplete="address-level2" aria-describedby="reforma-cidade-help reforma-cidade-error" required />
-    <p id="reforma-cidade-error" class="lpe-erro" data-error-for="cidade"></p>
-  </div>
+    <fieldset class="vz-step" data-step="2">
+      <legend tabindex="-1"><span class="vz-sr">02 / 03</span> Para quando?</legend>
+      <div class="vz-choices">
+        {prazos.map((prazo) => (
+          <label class="vz-choice">
+            <input type="radio" name="prazo" value={prazo.value} data-label={prazo.label} aria-describedby="reforma-prazo-error" />
+            <span class="vz-choice__label">{prazo.label}</span>{" "}
+            <span class="vz-choice__hint">{prazo.hint}</span>
+          </label>
+        ))}
+      </div>
+      <p id="reforma-prazo-error" class="lpe-erro" data-error-for="prazo"></p>
+      <div class="vz-nav">
+        <button type="button" class="vz-back" data-step-back>Voltar</button>
+        <button type="button" class="lpe-botao lpe-botao--ouro" data-step-next>Continuar</button>
+      </div>
+    </fieldset>
 
-  <!-- Contexto/necessidade -->
-  <div class="lpe-campo">
-    <label for="reforma-necessidade">Contexto ou necessidade da reforma <small>Opcional</small></label>
-    <p id="reforma-necessidade-help">Conte brevemente o que deseja renovar, como revestimento, iluminação, aquecimento ou automação.</p>
-    <textarea id="reforma-necessidade" name="necessidade" maxlength="200" rows="4" aria-describedby="reforma-necessidade-help reforma-necessidade-count"></textarea>
-    <output id="reforma-necessidade-count" for="reforma-necessidade">0 / 200 caracteres</output>
-  </div>
+    <fieldset class="vz-step" data-step="3">
+      <legend tabindex="-1"><span class="vz-sr">03 / 03</span> Como a Royal fala com você?</legend>
+      <div class="vz-fields">
+        <div class="lpe-campo">
+          <label for="reforma-nome">Nome <small>Obrigatório</small></label>
+          <input id="reforma-nome" name="nome" type="text" minlength="2" maxlength="100" autocomplete="name" aria-describedby="reforma-nome-error" required />
+          <p id="reforma-nome-error" class="lpe-erro" data-error-for="nome"></p>
+        </div>
+        <div class="lpe-campo">
+          <label for="reforma-telefone">Telefone / WhatsApp <small>Obrigatório</small></label>
+          <input id="reforma-telefone" name="telefone" type="tel" placeholder="(21) 98765-4321" autocomplete="tel" aria-describedby="reforma-telefone-error" required />
+          <p id="reforma-telefone-error" class="lpe-erro" data-error-for="telefone"></p>
+        </div>
+        <div class="lpe-campo vz-wide">
+          <label for="reforma-cidade">Cidade <small>Obrigatório</small></label>
+          <p id="reforma-cidade-help">Município onde fica a piscina.</p>
+          <input id="reforma-cidade" name="cidade" type="text" maxlength="120" autocomplete="address-level2" aria-describedby="reforma-cidade-help reforma-cidade-error" required />
+          <p id="reforma-cidade-error" class="lpe-erro" data-error-for="cidade"></p>
+        </div>
+        <div class="lpe-campo vz-wide">
+          <label for="reforma-necessidade">Quer contar algum detalhe? <small>Opcional</small></label>
+          <p id="reforma-necessidade-help">Por exemplo: o que está desgastado ou o que você quer mudar.</p>
+          <textarea id="reforma-necessidade" name="necessidade" maxlength="200" rows="3" aria-describedby="reforma-necessidade-help reforma-necessidade-count"></textarea>
+          <output id="reforma-necessidade-count" for="reforma-necessidade">0 / 200 caracteres</output>
+        </div>
+        <div class="lpe-campo vz-wide">
+          <label for="reforma-anexos">Fotos ou arquivos <small>Opcional</small></label>
+          <p id="reforma-anexos-help">PDF, JPG, PNG ou WEBP. Até 10 arquivos, 50 MB cada, 200 MB no total.</p>
+          <input
+            id="reforma-anexos"
+            name="anexos"
+            type="file"
+            multiple
+            accept=".pdf,.jpg,.jpeg,.png,.webp"
+            data-attachment-input
+            aria-describedby="reforma-anexos-help reforma-anexos-error"
+          />
+          <p data-attachment-list aria-live="polite"></p>
+          <p id="reforma-anexos-error" class="lpe-erro" data-attachment-error></p>
+        </div>
+      </div>
 
-  <!-- Prazo -->
-  <div class="lpe-campo">
-    <label for="reforma-prazo">Prazo <small>Opcional</small></label>
-    <p id="reforma-prazo-help">Quando espera iniciar a avaliação ou reforma?</p>
-    <select id="reforma-prazo" name="prazo" aria-describedby="reforma-prazo-help">
-      <option value="">Selecione se já souber</option>
-      <option value="urgente">Urgente (próximas semanas)</option>
-      <option value="proximos_meses">Próximos meses</option>
-      <option value="aberto">Aberto (sem prazo definido)</option>
-    </select>
-  </div>
+      <div class="lpe-aceite">
+        <input id="reforma-consentimento" name="consentimento" type="checkbox" aria-describedby="reforma-consentimento-error" required />
+        <label for="reforma-consentimento">
+          Autorizo o envio destas informações para a Royal Splash processar minha solicitação. Li a <a href="/politica-de-privacidade" target="_blank" rel="noopener noreferrer">Política de Privacidade</a>.
+        </label>
+        <p id="reforma-consentimento-error" class="lpe-erro" data-error-for="consentimento"></p>
+      </div>
 
-  <!-- Anexos -->
-  <div class="lpe-campo">
-    <label for="reforma-anexos">Fotos ou arquivos do projeto <small>Opcional</small></label>
-    <p id="reforma-anexos-help">Envie fotos atuais, referências ou PDF. Até 10 arquivos.</p>
-    <input
-      id="reforma-anexos"
-      name="anexos"
-      type="file"
-      multiple
-      accept=".pdf,.jpg,.jpeg,.png,.webp"
-      data-attachment-input
-      aria-describedby="reforma-anexos-help reforma-anexos-error"
-    />
-    <p data-attachment-list aria-live="polite"></p>
-    <p id="reforma-anexos-error" class="lpe-erro" data-attachment-error></p>
-  </div>
-
-  <!-- Consentimento -->
-  <div class="lpe-aceite">
-    <input id="reforma-consentimento" name="consentimento" type="checkbox" aria-describedby="reforma-consentimento-error" required />
-    <label for="reforma-consentimento">
-      Autorizo o envio destas informações para a Royal Splash processar minha solicitação. Li a <a href="/politica-de-privacidade" target="_blank" rel="noopener noreferrer">Política de Privacidade</a>.
-    </label>
-    <p id="reforma-consentimento-error" class="lpe-erro" data-error-for="consentimento"></p>
-  </div>
-
-  <button class="lpe-botao lpe-botao--ouro" type="submit" data-submit-btn>Enviar solicitação</button>
+      <div class="vz-nav">
+        <button type="button" class="vz-back" data-step-back>Voltar</button>
+        <button class="lpe-botao lpe-botao--ouro" type="submit" data-submit-btn>Enviar solicitação</button>
+      </div>
+    </fieldset>
+  </fieldset>
 </form>
 
 <!-- Success state -->
@@ -100,7 +156,10 @@
   <div>
     <p class="lpe-retorno__titulo">Não foi possível enviar a solicitação</p>
     <p data-error-message>Tente novamente mais tarde.</p>
-    <button type="button" class="lpe-botao lpe-botao--contorno" data-retry-btn>Tentar novamente</button>
+    <div class="lpe-retorno__acoes">
+      <button type="button" class="lpe-botao lpe-botao--ouro" data-review-btn hidden>Revisar dados</button>
+      <button type="button" class="lpe-botao lpe-botao--contorno" data-retry-btn>Tentar novamente</button>
+    </div>
   </div>
 </div>
 
@@ -118,11 +177,46 @@
       telefone: form.elements.namedItem("telefone") as HTMLInputElement,
       cidade: form.elements.namedItem("cidade") as HTMLInputElement,
       necessidade: form.elements.namedItem("necessidade") as HTMLTextAreaElement,
-      prazo: form.elements.namedItem("prazo") as HTMLSelectElement,
       consentimento: form.elements.namedItem("consentimento") as HTMLInputElement,
+      prazo: form.elements.namedItem("prazo") as RadioNodeList,
     };
 
     const attachments = setupIntakeAttachmentField(form);
+
+    // --- Passos: uma pergunta por vez -------------------------------------
+    const chosen = (name: string) => form.querySelector<HTMLInputElement>(`input[name="${name}"]:checked`);
+    const steps = [...form.querySelectorAll<HTMLFieldSetElement>("[data-step]")];
+    const stepCurrent = form.querySelector<HTMLElement>("[data-step-current]");
+    const stepBar = form.querySelector<HTMLElement>("[data-step-bar]");
+    const stepStatus = form.querySelector<HTMLElement>("[data-step-status]");
+    const choiceOfStep: Record<number, string> = { 1: "tipo", 2: "prazo" };
+    let step = 1;
+
+    const showStep = (next: number, focus = true) => {
+      const previous = step;
+      step = Math.min(Math.max(next, 1), steps.length);
+      steps.forEach((fieldset, index) => fieldset.classList.toggle("is-current", index + 1 === step));
+      if (stepCurrent) stepCurrent.textContent = String(step).padStart(2, "0");
+      if (stepBar) stepBar.style.width = `${(step / steps.length) * 100}%`;
+      if (stepStatus) {
+        const answer = step > previous ? chosen(choiceOfStep[previous])?.dataset.label : undefined;
+        stepStatus.textContent = `${answer ? `Escolhido: ${answer}. ` : ""}Passo ${step} de ${steps.length}.`;
+      }
+      if (focus) {
+        steps[step - 1]?.querySelector<HTMLElement>("legend")?.focus({ preventScroll: true });
+        form.scrollIntoView({ block: "start", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+      }
+    };
+
+    const advance = () => {
+      const name = choiceOfStep[step];
+      if (name && !chosen(name)) {
+        setError(name, "Escolha uma opção para continuar.");
+        form.querySelector<HTMLInputElement>(`input[name="${name}"]`)?.focus();
+        return;
+      }
+      showStep(step + 1);
+    };
 
     const submitBtn = form.querySelector<HTMLButtonElement>("[data-submit-btn]");
     const successState = document.querySelector<HTMLElement>("[data-success-state]");
@@ -133,32 +227,57 @@
     const whatsappContinueBtn = successState?.querySelector<HTMLButtonElement>("[data-whatsapp-continue]");
     const closeSuccessBtn = successState?.querySelector<HTMLButtonElement>("[data-close-success]");
     const retryBtn = errorState?.querySelector<HTMLButtonElement>("[data-retry-btn]");
+    const reviewBtn = errorState?.querySelector<HTMLButtonElement>("[data-review-btn]");
     const errorMessage = errorState?.querySelector<HTMLElement>("[data-error-message]");
 
     let pendingSubmissionRef: string | null = null;
     let lastReceipt: { caseId: string; protocol?: string; replay: boolean } | null = null;
+    let submissionInProgress = false;
+    // RS-02.8: uma tentativa sem resposta conclusiva (tempo, rede, 5xx) pode ter
+    // sido gravada. Só um 400 sem nenhuma dúvida anterior libera "Revisar dados":
+    // o Atlas responde 400/422 antes de gravar, e recusa (409) a mesma referência
+    // com dados diferentes de um caso já gravado.
+    let outcomeUncertain = false;
+
+    const FETCH_TIMEOUT_MS = 10000;
+
+    // +55 / 0055 / 55 + DDD + número → (DD) número. Demais formatos ficam como digitados.
+    const normalizePhone = (value: string): string => {
+      const typed = value.trim();
+      if (!/^[+\d\s().-]+$/.test(typed)) return typed;
+      const digits = typed.replace(/\D/g, "").replace(/^00/, "");
+      if (!/^55\d{10,11}$/.test(digits)) return typed;
+      const national = digits.slice(2);
+      return `(${national.slice(0, 2)}) ${national.slice(2, -4)}-${national.slice(-4)}`;
+    };
 
     const setError = (fieldName: string, message = "") => {
       const field = fields[fieldName as keyof typeof fields];
       const target = form.querySelector<HTMLElement>(`[data-error-for="${fieldName}"]`);
-      if (field) field.setAttribute("aria-invalid", message ? "true" : "false");
+      if (field instanceof HTMLElement) field.setAttribute("aria-invalid", message ? "true" : "false");
       if (target) target.textContent = message;
     };
 
     const clearErrors = () => {
-      Object.keys(fields).forEach(key => setError(key, ""));
+      [...Object.keys(fields), "tipo"].forEach(key => setError(key, ""));
       if (errorSummary) errorSummary.hidden = true;
     };
 
     const validate = (): boolean => {
       clearErrors();
+      for (const pending of [1, 2]) {
+        if (chosen(choiceOfStep[pending])) continue;
+        showStep(pending, false);
+        advance();
+        return false;
+      }
       const errors: Array<{ field: string; message: string }> = [];
 
       const nome = fields.nome.value.trim();
       if (!nome) errors.push({ field: "nome", message: "Informe seu nome." });
       else if (nome.length < 2) errors.push({ field: "nome", message: "O nome deve ter pelo menos 2 caracteres." });
 
-      const telefone = fields.telefone.value.trim();
+      const telefone = normalizePhone(fields.telefone.value);
       if (!telefone) errors.push({ field: "telefone", message: "Informe seu telefone." });
       else if (!/^\(?\d{2}\)?\s*9?\d{4}-?\d{4}$/.test(telefone.replace(/\s/g, ""))) {
         errors.push({ field: "telefone", message: "Formato de telefone inválido." });
@@ -177,7 +296,7 @@
         errorSummary.textContent = errors.length ? `Revise ${errors.length === 1 ? "o campo indicado" : "os campos indicados"}.` : "";
       }
       if (errors.length && fields[errors[0].field as keyof typeof fields]) {
-        fields[errors[0].field as keyof typeof fields].focus();
+        (fields[errors[0].field as keyof typeof fields] as HTMLElement).focus();
       }
       return errors.length === 0;
     };
@@ -221,7 +340,9 @@
       successState?.focus();
     };
 
-    const showError = (message: string) => {
+    const showError = (message: string, rejected = false) => {
+      if (!rejected) outcomeUncertain = true;
+      if (reviewBtn) reviewBtn.hidden = !rejected || outcomeUncertain;
       form.hidden = true;
       if (successState) successState.hidden = true;
       if (errorState) {
@@ -232,6 +353,9 @@
     };
 
     const submitIntake = async () => {
+      if (submissionInProgress) return;
+      submissionInProgress = true;
+
       if (!pendingSubmissionRef) {
         pendingSubmissionRef = generateSubmissionRef();
       }
@@ -241,24 +365,33 @@
         submitBtn.textContent = "Enviando...";
       }
 
+      const controller = new AbortController();
+      const timeoutId = setTimeout(() => controller.abort(), FETCH_TIMEOUT_MS);
+
       try {
         const consentCapturedAt = new Date().toISOString();
 
         // RS-01: attribution (UTM + click id) only with Marketing consent.
         const attribution = collectConsentedAttribution(window);
 
+        const projectNeed = [
+          `Reforma desejada: ${chosen("tipo")?.dataset.label ?? ""}`,
+          fields.necessidade.value.trim(),
+        ].filter(Boolean).join(". ");
+
         const payload: any = {
           submissionRef: pendingSubmissionRef,
           consentCapturedAt,
           projectContext: "residencial",
-          projectNeed: fields.necessidade.value.trim(),
-          timeline: fields.prazo.value ? fields.prazo.value : undefined,
+          projectNeed,
           city: fields.cidade.value.trim(),
           name: fields.nome.value.trim(),
-          phone: fields.telefone.value.trim(),
+          phone: normalizePhone(fields.telefone.value),
           consent: true,
           source: "site",
-          pageRef: "/lp/reforma-rj"
+          pageRef: "/lp/reforma-rj",
+          // P0: the selected timeline was silently dropped before reaching Atlas.
+          timeline: fields.prazo.value || undefined,
         };
 
         if (attribution) {
@@ -271,14 +404,16 @@
             "Content-Type": "application/json",
             ...getMeasurementRequestHeaders(window),
           },
-          body: JSON.stringify(payload)
+          body: JSON.stringify(payload),
+          signal: controller.signal
         });
 
+        clearTimeout(timeoutId);
         const receipt = await response.json();
 
         if (!response.ok) {
           if (response.status === 400) {
-            showError("Dados inválidos. Revise o formulário.");
+            showError("Dados inválidos. Revise o formulário.", true);
           } else if (response.status === 503) {
             showError("Serviço temporariamente indisponível. Tente novamente mais tarde.");
           } else {
@@ -325,9 +460,15 @@
         showSuccess(normalizedReceipt, attachmentUploadOk);
 
       } catch (error) {
-        console.error("Form submission error:", error);
-        showError("Erro na conexão. Tente novamente.");
+        clearTimeout(timeoutId);
+        if (error instanceof Error && error.name === "AbortError") {
+          showError("Requisição expirou. Tente novamente.");
+        } else {
+          console.error("Form submission error:", error);
+          showError("Erro na conexão. Tente novamente.");
+        }
       } finally {
+        submissionInProgress = false;
         if (submitBtn) {
           submitBtn.disabled = false;
           submitBtn.textContent = "Enviar solicitação";
@@ -337,14 +478,45 @@
 
     form.addEventListener("submit", async (e) => {
       e.preventDefault();
+      // Enter nos passos 01 e 02 avança; só o passo 03 envia.
+      if (step < steps.length) { advance(); return; }
       if (!validate() || !attachments.validate()) return;
       await submitIntake();
+    });
+
+    form.querySelectorAll<HTMLButtonElement>("[data-step-next]").forEach((button) => button.addEventListener("click", advance));
+    form.querySelectorAll<HTMLButtonElement>("[data-step-back]").forEach((button) => button.addEventListener("click", () => showStep(step - 1)));
+    form.addEventListener("change", (event) => {
+      const input = event.target as HTMLInputElement;
+      if (input.name === "tipo" || input.name === "prazo") setError(input.name, "");
+    });
+    // O erro do campo some assim que a pessoa corrige.
+    form.addEventListener("input", (event) => {
+      const name = (event.target as HTMLInputElement).name;
+      if (name in fields && name !== "prazo") setError(name, "");
+    });
+    // Clique (ponteiro) numa escolha avança; no teclado, a seta só seleciona.
+    form.addEventListener("click", (event) => {
+      const target = event.target as Element;
+      if (event.detail === 0 || target instanceof HTMLInputElement || !target.closest(".vz-choice")) return;
+      const from = step;
+      window.setTimeout(() => { if (step === from) advance(); }, 180);
     });
 
     retryBtn?.addEventListener("click", async () => {
       if (errorState) errorState.hidden = true;
       form.hidden = false;
       await submitIntake();
+    });
+
+    reviewBtn?.addEventListener("click", () => {
+      if (errorState) errorState.hidden = true;
+      form.hidden = false;
+      if (errorSummary) {
+        errorSummary.textContent = "Revise os dados abaixo e envie novamente.";
+        errorSummary.hidden = false;
+        errorSummary.focus();
+      }
     });
 
     whatsappContinueBtn?.addEventListener("click", () => {
@@ -370,9 +542,21 @@
         form.hidden = false;
         form.reset();
         attachments.reset();
+        clearErrors();
+        const count = document.getElementById("reforma-necessidade-count");
+        if (count) count.textContent = `0 / ${fields.necessidade.maxLength} caracteres`;
+        showStep(1);
         pendingSubmissionRef = null;
+        outcomeUncertain = false;
         lastReceipt = null;
       }
     });
+
+    // Último passo: só com tudo ligado os controles são ativados.
+    const gate = form.querySelector<HTMLFieldSetElement>("[data-form-gate]");
+    const unavailable = form.querySelector<HTMLElement>("[data-form-unavailable]");
+    if (gate) gate.disabled = false;
+    if (unavailable) unavailable.hidden = true;
+    form.setAttribute("data-form-ready", "");
   }
 </script>
