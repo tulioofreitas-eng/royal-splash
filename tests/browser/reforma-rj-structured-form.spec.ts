@@ -1,10 +1,20 @@
-import { expect, test } from "@playwright/test";
+import { expect, test, type Page } from "@playwright/test";
+
+// RS-02.10-R: briefing por cliques. Escolher o tipo e o prazo leva aos contatos (passo 03).
+async function toContactStep(page: Page, tipo = "revestimento", prazo = "aberto") {
+  await expect(page.locator("[data-reforma-intake-form]")).toHaveAttribute("data-form-ready", "");
+  await page.locator(`.vz-choice:has(input[value="${tipo}"])`).click();
+  await expect(page.locator('[data-step="2"]')).toBeVisible();
+  await page.locator(`.vz-choice:has(input[value="${prazo}"])`).click();
+  await expect(page.locator('[data-step="3"]')).toBeVisible();
+}
 
 test.describe("Reforma-RJ Structured Intake Form", () => {
   test.beforeEach(async ({ page }) => {
     await page.goto("/lp/reforma-rj");
     // Wait for form to be present
     await expect(page.locator("[data-reforma-intake-form]")).toBeVisible();
+    await toContactStep(page);
   });
 
   // Rendering & Field Collection
@@ -25,7 +35,7 @@ test.describe("Reforma-RJ Structured Intake Form", () => {
 
     // Check optional fields
     await expect(form.locator('textarea[name="necessidade"]')).toBeVisible();
-    await expect(form.locator('select[name="prazo"]')).toBeVisible();
+    await expect(form.locator('input[name="anexos"]')).toBeVisible();
   });
 
   // Validation
@@ -179,10 +189,8 @@ test.describe("Reforma-RJ Structured Intake Form", () => {
 
     // Optional fields should have no required validation
     const necessidade = form.locator('textarea[name="necessidade"]');
-    const prazo = form.locator('select[name="prazo"]');
 
     expect(await necessidade.inputValue()).toBe("");
-    expect(await prazo.inputValue()).toBe("");
 
     // Verify no validation errors on optional fields by checking error summary
     const errorSummary = form.locator('[data-error-summary]');

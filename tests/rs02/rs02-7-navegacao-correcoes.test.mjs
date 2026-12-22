@@ -82,6 +82,6 @@ test("LPs: only the audited defects were fixed", () => {
   // RS-02.10: o título das três LPs RJ mudou com a cobertura e o visual aprovados.
   for (const [lp, first] of [["piscinas-rj", "Construção de piscinas"], ["reforma-rj", "Reforma de piscinas"], ["fibra-rj", "Restauração de piscinas de fibra"]]) {
     const src = read(`src/pages/lp/${lp}.astro`);
-    assert.ok(src.includes(`<h1>${first} no <em>Rio de Janeiro</em> e Região Metropolitana</h1>`), lp);
+    assert.ok(src.includes(`<h1>${first} em todo o Estado do <em>Rio de Janeiro</em></h1>`), lp);
   }
 });

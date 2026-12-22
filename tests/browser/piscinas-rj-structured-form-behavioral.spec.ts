@@ -1,4 +1,13 @@
-import { expect, test } from "@playwright/test";
+import { expect, test, type Page } from "@playwright/test";
+
+// RS-02.10-R: briefing por cliques. Escolher o tipo e o prazo leva aos contatos (passo 03).
+async function toContactStep(page: Page, tipo = "casa_pronta", prazo = "aberto") {
+  await expect(page.locator("[data-piscinas-rj-intake-form]")).toHaveAttribute("data-form-ready", "");
+  await page.locator(`.vz-choice:has(input[value="${tipo}"])`).click();
+  await expect(page.locator('[data-step="2"]')).toBeVisible();
+  await page.locator(`.vz-choice:has(input[value="${prazo}"])`).click();
+  await expect(page.locator('[data-step="3"]')).toBeVisible();
+}
 
 test.describe("Piscinas-RJ Structured Intake Form - Behavioral", () => {
   test.beforeEach(async ({ page }) => {
@@ -10,6 +19,7 @@ test.describe("Piscinas-RJ Structured Intake Form - Behavioral", () => {
 
     await page.goto("/lp/piscinas-rj");
     await expect(page.locator("[data-piscinas-rj-intake-form]")).toBeVisible();
+    await toContactStep(page);
   });
 
   // Behavioral: Form submission blocks without required fields
@@ -205,7 +215,6 @@ test.describe("Piscinas-RJ Structured Intake Form - Behavioral", () => {
       telefone: { type: "tel", required: true },
       cidade: { type: "text", required: true },
       necessidade: { type: "textarea", required: false },
-      prazo: { type: "select", required: false },
       consentimento: { type: "checkbox", required: true },
     };
 

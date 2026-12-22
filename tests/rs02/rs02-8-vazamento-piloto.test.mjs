@@ -47,15 +47,15 @@ test("RS-02.8: grades de quatro itens, quatro etapas e seis perguntas", () => {
 });
 
 test("RS-02.8: cobertura, garantia e promessas dentro do que foi confirmado", () => {
-  assert.match(page, /Rio de Janeiro e a Região Metropolitana; demais localidades, sob avaliação/);
-  assert.match(page, /description="[^"]*Rio de Janeiro e Região Metropolitana/);
+  assert.match(page, /Atendemos todo o Estado do Rio de Janeiro\./);
+  assert.match(page, /description="[^"]*em todo o Estado do Rio de Janeiro/);
   assert.match(page, /Segue o contrato, o escopo contratado e a legislação aplicável, por escrito na proposta/);
   assert.match(page, /material compatível com a instalação existente, definido na proposta, fora da caixa da piscina/);
   assert.match(page, /bomba de teste hidrostático e manômetro, conforme a prática brasileira/);
-  assert.match(page, /informa o valor antes do agendamento/);
+  assert.match(page, /Na cidade do Rio de Janeiro, a visita geralmente não é cobrada\. Em outras localidades do Estado, pode haver cobrança, informada antes do agendamento\./);
   assert.match(page, /Quando aplicável, orientamos verificações preliminares/);
   for (const forbidden of [
-    /todo o estado/i,
+    /Região Metropolitana|demais localidades/i,
     /\bPVC\b|\bPPR\b|Aquatherm/i,
     /\bNBR\b|\bABNT\b|\bnormas?\b/i,
     /teste do balde/i,

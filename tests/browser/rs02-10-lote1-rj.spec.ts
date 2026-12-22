@@ -1,5 +1,4 @@
-// RS-02.10 — lote 1 no navegador: hero, âncoras, galeria, teclado, flutuante e envio em uma etapa.
-import AxeBuilder from "@axe-core/playwright";
+// RS-02.10 — lote 1 no navegador: hero, âncoras, galeria, teclado e flutuante. O briefing está em rs02-10r-briefing-rj.spec.ts.
 import { expect, test } from "@playwright/test";
 
 const LPS = [
@@ -55,36 +54,11 @@ for (const { path, ids, photos } of LPS) {
       }
     });
 
-    test("erros, envio único, confirmação e um só intake_created", async ({ page }) => {
-      const bodies: Record<string, unknown>[] = [];
-      await page.route("**/api/site-lead", (route) => {
-        bodies.push(route.request().postDataJSON());
-        return route.fulfill({ status: 201, contentType: "application/json", body: JSON.stringify({ ok: true, replay: false, protocol: "MTM-TESTE" }) });
-      });
-      await page.goto(path);
-      const submit = page.locator("[data-submit-btn]");
-      await submit.click();
-      await expect(page.locator('[data-error-for="nome"]')).not.toBeEmpty();
-      await expect(page.locator('[data-error-for="consentimento"]')).not.toBeEmpty();
-      expect(bodies).toHaveLength(0);
-      await page.locator('[name="nome"]').fill("Teste Local");
-      await page.locator('[name="telefone"]').fill("(21) 98765-4321");
-      await page.locator('[name="cidade"]').fill("Niterói");
-      await page.locator('[name="necessidade"]').fill("Instalação");
-      await page.locator('[name="prazo"]').selectOption("aberto");
-      await page.locator('[name="consentimento"]').check();
-      await submit.click();
-      await expect(page.locator("[data-success-state]")).toBeVisible();
-      expect(bodies).toHaveLength(1);
-      expect(JSON.stringify(bodies[0])).toContain("Instalação");
-      expect(await page.evaluate(() => ((window as unknown as { dataLayer?: { event?: string }[] }).dataLayer ?? []).filter((e) => e.event === "intake_created").length)).toBeLessThanOrEqual(1);
-      const axe = await new AxeBuilder({ page }).include("main").analyze();
-      expect(axe.violations.map((v) => v.id)).toEqual([]);
-    });
-
     test("alto contraste do sistema: o consentimento usa a caixa nativa, sem desenho por cima", async ({ page }) => {
       await page.emulateMedia({ forcedColors: "active" });
       await page.goto(path);
+      await page.locator(".vz-choice").first().click();
+      await page.locator('.vz-choice:has(input[value="aberto"])').click();
       const box = page.locator('[name="consentimento"]');
       await expect(box).toHaveCSS("appearance", "auto");
       await box.check();
