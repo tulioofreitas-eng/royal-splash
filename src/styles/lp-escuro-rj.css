@@ -63,7 +63,7 @@
 @media (forced-colors: active) {
   .lp-escuro .lpe-aceite input { appearance: auto; }
   .lp-escuro .lpe-aceite input::before,
-  .lp-escuro .lpe-aceite input::after { content: none; }
+  .lp-escuro .lpe-aceite input:checked::after { content: none; }
 }
 
 .lp-escuro .lpe-formulario .lpe-erro { margin: 10px 0 0; color: #f0a08c; font-size: 0.86rem; }
