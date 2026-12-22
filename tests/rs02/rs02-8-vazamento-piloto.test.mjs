@@ -11,7 +11,7 @@ const markup = page.slice(page.indexOf("<LandingLayout"), page.indexOf("<style>"
 
 test("RS-02.8: H1, texto do hero e CTA aprovados", () => {
   assert.equal((markup.match(/<h1\b/g) ?? []).length, 1);
-  const h1 = markup.match(/<h1[\s\S]*?<\/h1>/)[0].replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
+  const h1 = markup.match(/<h1[\s\S]*?<\/h1>/)[0].replace(/<[^>]+>/g, "").replace(/\s+/g, " ").trim();
   assert.equal(h1, "Vazamento em piscina no Rio de Janeiro: localizar antes de quebrar");
   assert.match(markup, /O nível baixa além da evaporação\? Testamos por exclusão, setor por setor, para reduzir a área de intervenção antes de propor o reparo\./);
   assert.equal((markup.match(/<a href="#avaliacao"[^>]*>Solicitar diagnóstico<\/a>/g) ?? []).length, 2);
@@ -86,11 +86,11 @@ test("RS-02.8: fotos atuais da LP e foto de impermeabilização intocadas", () =
 });
 
 test("RS-02.8: hero do celular com CTA logo após o H1 e flutuante oculto com o aviso aberto", () => {
-  const css = page.slice(page.indexOf("<style>"));
-  assert.match(read("src/styles/lp-escuro.css"), /html\[data-consent-banner-open\] body\.lp-escuro \.lp-whatsapp-fab \{ display: none; \}/);
-  assert.match(css, /\.vazamento-rj-hero h1 \{ font-size: clamp\(1\.5625rem, 7vw, 1\.75rem\); \}/);
-  assert.match(css, /\.vazamento-rj-hero p \{ order: 1;/);
-  assert.match(css, /\.vazamento-rj-hero \.site-primitive-action \{ width: 100%; \}/);
+  const css = read("src/styles/lp-escuro.css");
+  assert.match(css, /html\[data-consent-banner-open\] body\.lp-escuro \.lp-whatsapp-fab \{ display: none; \}/);
+  const small = css.slice(css.indexOf("@media (max-width: 380px)"));
+  assert.match(small, /\.lpe-hero__apoio \{ order: 1; \}/);
+  assert.match(small, /\.lpe-hero h1 \{ font-size: 1\.6rem; \}/);
 });
 
 const form = read("src/components/lp/VazamentoRJStructuredIntakeForm.astro");

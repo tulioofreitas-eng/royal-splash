@@ -38,3 +38,11 @@ test("RS-02.8-C: rodapé com assinatura oficial, Política e sem promessa não v
   assert.match(footer, /href="\/politica-de-privacidade"/);
   assert.doesNotMatch(footer, /quem projeta|respondendo pela entrega/);
 });
+
+test("RS-02.8-C: hero com selo aprovado, itálico no lugar e dois botões para o formulário", () => {
+  const hero = page.slice(page.indexOf('<section class="vazamento-rj-hero'), page.indexOf('<section id="diagnostico"'));
+  assert.match(hero, /<\/span> Rio de Janeiro e Região Metropolitana<\/p>/);
+  assert.match(hero, /<em>Rio de Janeiro<\/em>/);
+  assert.deepEqual([...hero.matchAll(/<a href="([^"]+)"[^>]*>([^<]+)<\/a>/g)].map((m) => [m[1], m[2]]),
+    [["#avaliacao", "Solicitar diagnóstico"], ["#avaliacao", "WhatsApp"]]);
+});

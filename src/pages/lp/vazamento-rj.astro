@@ -59,21 +59,20 @@ const perguntas = [
   <GrowthAttribution />
   <LPHeader slot="header" visualMode="brand" />
 
-  <section class="vazamento-rj-hero site-primitive-surface--dark">
-    <picture class="vazamento-rj-hero__image-wrapper">
+  <section class="vazamento-rj-hero lpe-hero lpe-area">
+    <picture class="lpe-hero__foto">
       <source media="(max-width: 52rem)" srcset={mobileHero.src} />
       <img src={desktopHero.src} alt="Inspeção de vazamento em piscina" class="vazamento-rj-hero__image" />
     </picture>
-    <div class="vazamento-rj-hero__veil"></div>
-    <div class="vazamento-rj-hero__content">
-      <h1 class="site-primitive-page-title">
-        <span class="vazamento-rj-hero__line">Vazamento em piscina no <span class="vazamento-rj-hero__geo">Rio de Janeiro:</span></span>
-        <span class="vazamento-rj-hero__line">localizar antes de quebrar</span>
-      </h1>
-      <p class="site-primitive-body">O nível baixa além da evaporação? Testamos por exclusão, setor por setor, para reduzir a área de intervenção antes de propor o reparo.</p>
-      <div class="site-primitive-actions">
-        <a href="#avaliacao" class="site-primitive-action site-primitive-action--primary">Solicitar diagnóstico</a>
+    <div class="lpe-hero__texto">
+      <p class="lpe-selo"><span aria-hidden="true">✓</span> Rio de Janeiro e Região Metropolitana</p>
+      <h1>Vazamento em piscina no <em>Rio de Janeiro</em>: localizar antes de quebrar</h1>
+      <p class="lpe-hero__apoio">O nível baixa além da evaporação? Testamos por exclusão, setor por setor, para reduzir a área de intervenção antes de propor o reparo.</p>
+      <div class="lpe-hero__botoes">
+        <a href="#avaliacao" class="lpe-botao lpe-botao--ouro">Solicitar diagnóstico</a>
+        <a href="#avaliacao" class="lpe-botao lpe-botao--contorno">WhatsApp</a>
       </div>
+      <p class="lpe-hero__nota">Atendemos o Rio de Janeiro e a Região Metropolitana; demais localidades, sob avaliação.</p>
     </div>
   </section>
 
@@ -183,17 +182,8 @@ const perguntas = [
 </LandingLayout>
 
 <style>
-  .vazamento-rj-hero { position: relative; display: grid; min-height: max(40rem, 85svh); isolation: isolate; overflow: hidden; }
-  .vazamento-rj-hero__image, .vazamento-rj-hero__veil { position: absolute; inset: 0; width: 100%; height: 100%; }
-  .vazamento-rj-hero__image-wrapper { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -2; }
-  .vazamento-rj-hero__image { object-fit: cover; object-position: center; width: 100%; height: 100%; z-index: -2; }
-  .vazamento-rj-hero__veil { z-index: -1; background: color-mix(in srgb, var(--site-color-surface-dark) 72%, transparent); }
-  .vazamento-rj-hero__content { align-self: center; width: min(calc(100% - (2 * var(--site-layout-gutter))), var(--site-layout-content-max)); margin-inline: auto; padding-block-start: 0; padding-block-end: var(--site-space-8); }
-  .vazamento-rj-hero h1 { margin: 0; max-width: 40ch; font-size: clamp(2.1rem, 7.5vw + 0.4rem, 3.5rem); line-height: 1.12; overflow-wrap: break-word; hyphens: auto; }
-  .vazamento-rj-hero__line { display: block; }
-  .vazamento-rj-hero__geo { white-space: nowrap; }
-  .vazamento-rj-hero p { max-width: 42rem; margin: var(--site-space-5) 0 0; color: var(--site-color-text-on-dark); }
-  .vazamento-rj-hero .site-primitive-actions { margin-block-start: var(--site-space-6); }
+  /* Enquadramento da foto do hero desta LP. */
+  .vazamento-rj-hero__image { object-position: 70% center; }
 
   .vazamento-rj-narrative__layout { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(18rem, 0.75fr); gap: var(--site-space-8); align-items: center; }
   .vazamento-rj-narrative h2 { margin-block: 0 var(--site-space-4); }
@@ -239,14 +229,8 @@ const perguntas = [
   .vazamento-rj-financing p { margin-block-end: 0; }
   .vazamento-rj-financing__disclaimer { display: block; margin-block-start: var(--site-space-4); color: var(--site-color-text-secondary); }
 
-  /* Celular e tablet: conteúdo no topo do hero e CTA logo após o H1, em posição
-     fixa acima do aviso de medição (sem salto quando ele abre). */
   @media (max-width: 52rem) {
-    .vazamento-rj-hero { min-height: max(30rem, 85svh); }
-    .vazamento-rj-hero__content { align-self: start; display: flex; flex-direction: column; align-items: center; padding-block: var(--site-space-5) var(--site-space-7); text-align: center; }
-    .vazamento-rj-hero p { order: 1; margin: var(--site-space-4) auto 0; }
-    .vazamento-rj-hero h1 { margin-inline: auto; }
-    .vazamento-rj-hero .site-primitive-actions { justify-content: center; width: 100%; margin-block-start: var(--site-space-4); }
+    .vazamento-rj-hero__image { object-position: 60% 40%; }
     .vazamento-rj-narrative__layout, .vazamento-rj-faq__layout { grid-template-columns: 1fr; gap: var(--site-space-7); }
     .vazamento-rj-faq__layout { align-items: stretch; gap: var(--site-space-5); }
     .vazamento-rj-faq h2, .vazamento-rj-cta h2 { max-width: none; }
@@ -262,9 +246,6 @@ const perguntas = [
   }
 
   @media (max-width: 30rem) {
-    .vazamento-rj-hero__image { object-position: 75% center; }
-    .vazamento-rj-hero h1 { font-size: clamp(1.5625rem, 7vw, 1.75rem); }
-    .vazamento-rj-hero .site-primitive-action { width: 100%; }
     .vazamento-rj-form { padding-block-end: calc(var(--site-space-7) + 5rem); }
   }
 </style>
