@@ -138,4 +138,4 @@ body[data-template-family="landing"] :is(.piscinas-narrative, .piscinas-rj-narra
 /* Galeria com três fotos (fibra, fibra-rj): a última ocupa a linha inteira, sem buraco. */
 body[data-template-family="landing"] :is(.fibra-gallery, .fibra-rj-gallery) .galeria-zoom-item:nth-child(3):last-child { grid-column: 1 / -1; aspect-ratio: 2 / 1; }
 /* Texto do CTA escuro do Corporativo: contraste 3,49 → acima de 4,5. */
-body[data-template-family="landing"] .corporativo-cta .site-primitive-supporting { color: rgba(255, 255, 255, 0.8); }
+body[data-template-family="landing"][data-site-visual="brand"] .corporativo-cta .site-primitive-supporting { color: rgba(255, 255, 255, 0.8); }
