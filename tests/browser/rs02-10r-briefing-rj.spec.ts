@@ -16,7 +16,7 @@ const TODAS: { path: string; form: string; ref: RegExp; need: string; intent: st
   { path: "/lp/corporativo", form: "[data-corporativo-intake-form]", ref: /^RS-corporativo-/, need: "Necessidade da empresa", intent: "COMMERCIAL_POOL", exp: "LP-GERAL-COMMERCIAL-POOL", context: "corporativo_institucional",
     options: [["piscina_complexo", "Piscina ou complexo aquático"], ["reforma_coletiva", "Reforma de piscina coletiva"], ["lazer_hotel", "Área de lazer para hotel ou resort"], ["revestimento_submerso", "Troca de revestimento com a piscina cheia"], ["manutencao_expressa", "Manutenção expressa"], ["casa_maquinas", "Modernização da casa de máquinas"], ["seguranca_operacao", "Avaliação de segurança e operação"], ["nao_sei", "Ainda não sei"]] },
   { path: "/lp/lazer", form: "[data-lazer-intake-form]", ref: /^RS-lazer-/, need: "Área de lazer", intent: "LEISURE_AREA", exp: "LP-GERAL-LEISURE-AREA",
-    options: [["completo", "Projeto completo"], ["gourmet", "Área gourmet"], ["deck", "Deck"], ["paisagismo_iluminacao", "Paisagismo e iluminação"], ["nao_sei", "Ainda não sei"]] },
+    options: [["completo", "Projeto completo"], ["gourmet", "Área gourmet"], ["deck", "Deck"], ["cobertura_pergolado", "Cobertura e pergolado"], ["paisagismo_iluminacao", "Paisagismo e iluminação"], ["reforma_area", "Reforma de toda a área de lazer"], ["nao_sei", "Ainda não sei"]] },
   { path: "/lp/sauna", form: "[data-sauna-intake-form]", ref: /^RS-sauna-/, need: "Sauna ou spa", intent: "SAUNA_SPA", exp: "LP-GERAL-SAUNA-SPA",
     options: [["seca", "Sauna seca"], ["vapor", "Sauna a vapor"], ["spa_ofuro", "Spa ou ofurô"], ["nao_sei", "Ainda não sei"]] },
 ];
