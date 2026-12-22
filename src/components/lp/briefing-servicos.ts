@@ -193,6 +193,26 @@ export const BRIEFINGS = {
     assunto: "avaliação de piscina de fibra",
     prazoNaMensagem: true,
   },
+  "fibra": {
+    id: "fibra",
+    campo: "tipo",
+    rotulo: "Tipo de serviço",
+    pergunta: "Qual serviço na piscina de fibra?",
+    opcoes: [
+      { value: "restauracao", label: "Restauração" },
+      { value: "reforma", label: "Reforma" },
+      { value: "instalacao", label: "Instalação" },
+      { value: "nao_sei", label: "Não sei dizer" },
+    ],
+    cidadeAjuda: "Município onde fica a piscina.",
+    detalheAjuda: "Por exemplo: desbotamento, trincas ou desgaste.",
+    detalheMax: 200,
+    serviceIntent: "FIBERGLASS_POOL_RESTORATION",
+    experimentId: "LP-GERAL-FIBERGLASS-RESTORATION",
+    assunto: "avaliação de piscina de fibra",
+    prazoNaMensagem: true,
+    trocaDireta: true,
+  },
   // O Atlas registra sauna e área de lazer com o mesmo código. O que separa as duas é
   // o rótulo abaixo, no começo da necessidade, e a página de origem.
   "sauna": {
