@@ -1,0 +1,40 @@
+// RS-02.8-C — visual do HTML do Muse na LP Vazamento RJ (aprovado por Marco em 2026-12-22).
+import assert from "node:assert/strict";
+import { createHash } from "node:crypto";
+import { readFileSync, readdirSync } from "node:fs";
+import test from "node:test";
+
+const root = new URL("../../", import.meta.url);
+const read = (f) => readFileSync(new URL(f, root), "utf8");
+const theme = read("src/styles/lp-escuro.css");
+const page = read("src/pages/lp/vazamento-rj.astro");
+
+test("RS-02.8-C: só a LP piloto liga o tema escuro", () => {
+  const lps = readdirSync(new URL("src/pages/lp/", root)).filter((f) => f.endsWith(".astro"));
+  assert.equal(lps.length, 12);
+  assert.deepEqual(lps.filter((f) => /lp-escuro/.test(read(`src/pages/lp/${f}`))), ["vazamento-rj.astro"]);
+  const rules = theme.replace(/\/\*[\s\S]*?\*\//g, "").replace(/@font-face \{[^}]*\}/g, "");
+  for (const [, selector] of rules.matchAll(/(?:^|[{}])\s*([^{}@]+?)\s*\{/g)) assert.match(selector, /\.lp-escuro/, selector);
+});
+
+test("RS-02.8-C: cores da referência", () => {
+  for (const [name, value] of Object.entries({ ink: "#0d1216", ink2: "#121a20", ink3: "#18222a", ouro: "#d9b746", papel: "#f2eee3", suave: "#a9b0b4", linha: "rgba(242, 238, 227, 0.13)", "linha-ouro": "rgba(217, 183, 70, 0.35)" })) {
+    assert.ok(theme.includes(`--lpe-${name}: ${value};`), name);
+  }
+});
+
+test("RS-02.8-C: itálico servido pelo site, com origem registrada", () => {
+  const file = "src/assets/fonts/CormorantGaramond-MediumItalic-latin.woff2";
+  const bytes = readFileSync(new URL(file, root));
+  assert.equal(bytes.subarray(0, 4).toString("ascii"), "wOF2");
+  assert.ok(bytes.length <= 25_000, `${bytes.length} bytes`);
+  assert.ok(read("src/assets/fonts/PROVENIENCIA.md").includes(createHash("sha256").update(bytes).digest("hex")));
+  assert.doesNotMatch(theme + page, /fonts\.(googleapis|gstatic)\.com/);
+});
+
+test("RS-02.8-C: rodapé com assinatura oficial, Política e sem promessa não validada", () => {
+  const footer = read("src/components/lp/LPFooterEscuro.astro");
+  assert.match(footer, /royal-splash-signature-h1-gold\.svg/);
+  assert.match(footer, /href="\/politica-de-privacidade"/);
+  assert.doesNotMatch(footer, /quem projeta|respondendo pela entrega/);
+});

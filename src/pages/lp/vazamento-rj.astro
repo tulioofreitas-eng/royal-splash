@@ -1,10 +1,12 @@
 ---
 import '../../styles/global.css';
+import '../../styles/lp-escuro.css';
+import fonteItalica from '../../assets/fonts/CormorantGaramond-MediumItalic-latin.woff2?url';
 import LandingLayout from '../../layouts/LandingLayout.astro';
 import GTMHead from '../../components/GTMHead.astro';
 import GTMBody from '../../components/GTMBody.astro';
 import LPHeader from '../../components/LPHeader.astro';
-import LPFooter from '../../components/LPFooter.astro';
+import LPFooterEscuro from '../../components/lp/LPFooterEscuro.astro';
 import BotaoWhatsapp from '../../components/BotaoWhatsapp.astro';
 import VazamentoRJStructuredIntakeForm from '../../components/lp/VazamentoRJStructuredIntakeForm.astro';
 import GrowthAttribution from '../../components/runtime/GrowthAttribution.astro';
@@ -49,9 +51,10 @@ const perguntas = [
 ];
 ---
 
-<LandingLayout title="Vazamento em Piscina no RJ — Diagnóstico e Reparo | Royal Splash" description="Diagnóstico de vazamento em piscinas no Rio de Janeiro e Região Metropolitana: testes por exclusão, reparo direcionado e reteste final." robots="noindex, nofollow" visualMode="brand" bodyClass="site-brand-lp-vazamento-rj site-primitive-page">
+<LandingLayout title="Vazamento em Piscina no RJ — Diagnóstico e Reparo | Royal Splash" description="Diagnóstico de vazamento em piscinas no Rio de Janeiro e Região Metropolitana: testes por exclusão, reparo direcionado e reteste final." robots="noindex, nofollow" visualMode="brand" bodyClass="site-brand-lp-vazamento-rj site-primitive-page lp-escuro">
   <GTMHead slot="head" />
   <link slot="head" rel="icon" type="image/x-icon" href="/favicon.ico" />
+  <link slot="head" rel="preload" href={fonteItalica} as="font" type="font/woff2" crossorigin />
   <GTMBody slot="body-start" />
   <GrowthAttribution />
   <LPHeader slot="header" visualMode="brand" />
@@ -175,8 +178,8 @@ const perguntas = [
     <VazamentoRJStructuredIntakeForm />
   </section>
 
-  <LPFooter slot="footer" visualMode="brand" />
-  <BotaoWhatsapp serviceIntent="POOL_LEAK_DETECTION" slot="body-end" />
+  <LPFooterEscuro slot="footer" />
+  <BotaoWhatsapp serviceIntent="POOL_LEAK_DETECTION" rotulo="Falar no WhatsApp" slot="body-end" />
 </LandingLayout>
 
 <style>
@@ -235,9 +238,6 @@ const perguntas = [
   .vazamento-rj-financing__content { max-width: var(--site-layout-reading-max); }
   .vazamento-rj-financing p { margin-block-end: 0; }
   .vazamento-rj-financing__disclaimer { display: block; margin-block-start: var(--site-space-4); color: var(--site-color-text-secondary); }
-
-  /* Com o aviso de medição aberto, o botão flutuante cobriria o título ou o CTA. */
-  :global(html[data-consent-banner-open] .site-brand-lp-vazamento-rj .lp-whatsapp-fab) { display: none; }
 
   /* Celular e tablet: conteúdo no topo do hero e CTA logo após o H1, em posição
      fixa acima do aviso de medição (sem salto quando ele abre). */

@@ -1,0 +1,13 @@
+---
+// Título de seção do tema escuro: o trecho de destaque vai em itálico dourado.
+// O texto completo fica inteiro no código da página, em uma só frase.
+interface Props {
+  texto: string;
+  destaque: string;
+}
+
+const { texto, destaque } = Astro.props;
+const inicio = texto.indexOf(destaque);
+if (inicio < 0) throw new Error(`TituloDourado: "${destaque}" não está em "${texto}"`);
+---
+<h2 class="lpe-titulo">{texto.slice(0, inicio)}<em>{destaque}</em>{texto.slice(inicio + destaque.length)}</h2>

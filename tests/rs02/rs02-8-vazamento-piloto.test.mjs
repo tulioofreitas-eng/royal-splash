@@ -87,7 +87,7 @@ test("RS-02.8: fotos atuais da LP e foto de impermeabilização intocadas", () =
 
 test("RS-02.8: hero do celular com CTA logo após o H1 e flutuante oculto com o aviso aberto", () => {
   const css = page.slice(page.indexOf("<style>"));
-  assert.match(css, /html\[data-consent-banner-open\] \.site-brand-lp-vazamento-rj \.lp-whatsapp-fab\) \{ display: none; \}/);
+  assert.match(read("src/styles/lp-escuro.css"), /html\[data-consent-banner-open\] body\.lp-escuro \.lp-whatsapp-fab \{ display: none; \}/);
   assert.match(css, /\.vazamento-rj-hero h1 \{ font-size: clamp\(1\.5625rem, 7vw, 1\.75rem\); \}/);
   assert.match(css, /\.vazamento-rj-hero p \{ order: 1;/);
   assert.match(css, /\.vazamento-rj-hero \.site-primitive-action \{ width: 100%; \}/);
