@@ -2,14 +2,13 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 
-const forms = [
-  "src/components/lp/ReformaRJStructuredIntakeForm.astro",
-  "src/components/lp/PiscinasRJStructuredIntakeForm.astro",
-  "src/components/lp/FibraRJStructuredIntakeForm.astro",
-  "src/components/lp/VazamentoRJStructuredIntakeForm.astro",
-];
+// RS-02.11: as quatro LPs RJ usam a mesma peça.
+const forms = ["src/components/lp/BriefingGuiado.astro"];
 
 test("all RJ structured intakes expose optional attachments and shared conversion hardening", () => {
+  for (const lp of ["reforma-rj", "piscinas-rj", "fibra-rj", "vazamento-rj"]) {
+    assert.match(readFileSync(`src/pages/lp/${lp}.astro`, "utf8"), new RegExp(`<BriefingGuiado slug="${lp}" />`));
+  }
   for (const path of forms) {
     const source = readFileSync(path, "utf8");
     assert.match(source, /data-attachment-input/);
@@ -22,7 +21,7 @@ test("all RJ structured intakes expose optional attachments and shared conversio
 });
 
 test("legacy local intake conversion emitters were removed", () => {
-  for (const path of forms.slice(0, 2)) {
+  for (const path of forms) {
     const source = readFileSync(path, "utf8");
     assert.doesNotMatch(source, /getConversionEmittedKey/);
     assert.doesNotMatch(source, /emitIntakeCreatedEvent/);

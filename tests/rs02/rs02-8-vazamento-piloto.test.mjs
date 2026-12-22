@@ -93,10 +93,11 @@ test("RS-02.8: hero do celular com CTA logo após o H1 e flutuante oculto com o 
   assert.match(small, /\.lpe-hero h1 \{ font-size: 1\.6rem; \}/);
 });
 
-const form = read("src/components/lp/VazamentoRJStructuredIntakeForm.astro");
+const form = read("src/components/lp/BriefingGuiado.astro");
+const { BRIEFINGS } = await import("../../src/components/lp/briefing-servicos.ts");
 
 test("RS-02.8: formulário nasce desativado, com aviso, POST e ativação só no fim do script", () => {
-  assert.match(form, /<form [^>]*data-vazamento-intake-form method="post" action="\/api\/site-lead"/);
+  assert.match(form, /<form [^>]*method="post" action="\/api\/site-lead"/);
   assert.match(form, /<fieldset [^>]*data-form-gate disabled>/);
   assert.match(form, /O formulário precisa de JavaScript\. Fale pelo telefone/);
   assert.ok(form.indexOf("gate.disabled = false") > form.lastIndexOf('addEventListener("click"'));
@@ -114,11 +115,13 @@ test("RS-02.8: Revisar dados só em 400 sem tentativa anterior incerta", () => {
 
 test("RS-02.8: três passos no mesmo formulário, sinal no texto da necessidade e nenhum evento novo", () => {
   assert.deepEqual([...form.matchAll(/data-step="(\d)"/g)].map((m) => m[1]), ["1", "2", "3"]);
-  assert.match(form, /`Sinal observado: \$\{chosen\("sinal"\)/);
+  assert.match(form, /`\$\{servico\.rotulo\}: \$\{chosen\(servico\.campo\)/);
+  assert.equal(BRIEFINGS["vazamento-rj"].rotulo, "Sinal observado");
+  assert.equal(BRIEFINGS["vazamento-rj"].campo, "sinal");
   // O contrato com o Atlas não ganha campo: o sinal não vai como chave própria.
   const payload = form.slice(form.indexOf("submissionRef,"), form.indexOf('fetch("/api/site-lead"'));
   assert.doesNotMatch(payload, /^\s*(sinal|signal|symptom)\b/m);
   assert.doesNotMatch(form, /dataLayer|track\(|lp_whatsapp|site_brief/);
   assert.match(form, /accept="\.pdf,\.jpg,\.jpeg,\.png,\.webp"/);
-  assert.doesNotMatch(form.match(/<input id="vazamento-consentimento"[^>]*>/)[0], /\bchecked\b/);
+  assert.doesNotMatch(form.match(/<input id=\{`\$\{id\}-consentimento`\}[^>]*>/)[0], /\bchecked\b/);
 });

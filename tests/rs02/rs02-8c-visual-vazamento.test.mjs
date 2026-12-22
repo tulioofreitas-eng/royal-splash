@@ -65,7 +65,7 @@ test("RS-02.8-C: conteúdo visível por padrão; só o script esconde, e só com
 });
 
 test("RS-02.8-C: briefing só muda de aparência; borda dos campos reforçada", () => {
-  const form = read("src/components/lp/VazamentoRJStructuredIntakeForm.astro");
+  const form = read("src/components/lp/BriefingGuiado.astro");
   assert.match(form, /border: 1px solid rgba\(242, 238, 227, 0\.42\)/);
   assert.equal((form.match(/<fieldset class="vz-step/g) ?? []).length, 3);
   assert.doesNotMatch(page + form, /nenhum contato se perde|só então o WhatsApp/);

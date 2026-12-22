@@ -1,0 +1,107 @@
+/**
+ * O que muda no briefing guiado de uma LP para outra (RS-02.11). Marcação, envio e
+ * aparência ficam em BriefingGuiado.astro.
+ */
+export interface BriefingServico {
+  /** Prefixo dos ids e do atributo data-<id>-intake-form. */
+  id: string;
+  /** Nome do campo do passo 01 no formulário. Não vira chave no contrato com o Atlas. */
+  campo: string;
+  /** "<rotulo>: <opção escolhida>" abre o texto da necessidade (projectNeed). */
+  rotulo: string;
+  pergunta: string;
+  opcoes: readonly { value: string; label: string }[];
+  cidadeAjuda: string;
+  detalheAjuda: string;
+  detalheMax: number;
+  serviceIntent: string;
+  experimentId: string;
+  /** "Acabei de enviar uma solicitação de <assunto> pelo site." */
+  assunto: string;
+  /** Vazamento e Fibra também mandam o prazo por extenso em `message`. */
+  prazoNaMensagem: boolean;
+}
+
+/** A chave é o slug da LP: dá o pageRef (/lp/<slug>) e a referência (RS-<slug>-…). */
+export const BRIEFINGS = {
+  "vazamento-rj": {
+    id: "vazamento",
+    campo: "sinal",
+    rotulo: "Sinal observado",
+    pergunta: "O que está acontecendo?",
+    opcoes: [
+      { value: "nivel_baixando", label: "Nível baixando" },
+      { value: "suspeita_tubulacao", label: "Suspeita na tubulação" },
+      { value: "umidade_entorno", label: "Umidade no entorno" },
+      { value: "ja_reparei", label: "Já reparei e voltou" },
+      { value: "nao_sei", label: "Não sei dizer" },
+    ],
+    cidadeAjuda: "Município onde fica a piscina.",
+    detalheAjuda: "Por exemplo: quanto o nível baixa por dia ou onde aparece a umidade.",
+    detalheMax: 300,
+    serviceIntent: "POOL_LEAK_DETECTION",
+    experimentId: "HV-RJ-POOL-LEAK-DETECTION",
+    assunto: "avaliação de vazamento em piscina",
+    prazoNaMensagem: true,
+  },
+  "piscinas-rj": {
+    id: "piscinas-rj",
+    campo: "tipo",
+    rotulo: "Tipo de projeto",
+    pergunta: "O que você quer construir?",
+    opcoes: [
+      { value: "casa_pronta", label: "Piscina em casa pronta" },
+      { value: "casa_em_obra", label: "Piscina em casa em construção" },
+      { value: "cobertura_laje", label: "Piscina em cobertura ou laje" },
+      { value: "pesquisando", label: "Ainda estou pesquisando" },
+    ],
+    cidadeAjuda: "Município onde fica o projeto.",
+    detalheAjuda: "Por exemplo: espaço disponível, borda infinita, prainha ou aquecimento.",
+    detalheMax: 200,
+    serviceIntent: "POOL_CONSTRUCTION",
+    experimentId: "HV-RJ-POOL-CONSTRUCTION",
+    assunto: "avaliação para construção de piscina",
+    prazoNaMensagem: false,
+  },
+  "reforma-rj": {
+    id: "reforma",
+    campo: "tipo",
+    rotulo: "Reforma desejada",
+    pergunta: "O que você quer reformar?",
+    opcoes: [
+      { value: "revestimento", label: "Revestimento ou acabamento" },
+      { value: "iluminacao_aquecimento", label: "Iluminação ou aquecimento" },
+      { value: "automacao", label: "Automação" },
+      { value: "completa", label: "Reforma completa" },
+      { value: "nao_sei", label: "Não sei dizer" },
+    ],
+    cidadeAjuda: "Município onde fica a piscina.",
+    detalheAjuda: "Por exemplo: o que está desgastado ou o que você quer mudar.",
+    detalheMax: 200,
+    serviceIntent: "MAJOR_RENOVATION",
+    experimentId: "HV-RJ-MAJOR-RENOVATION",
+    assunto: "avaliação para reforma de piscina",
+    prazoNaMensagem: false,
+  },
+  "fibra-rj": {
+    id: "fibra",
+    campo: "tipo",
+    rotulo: "Tipo de serviço",
+    pergunta: "Qual serviço na piscina de fibra?",
+    opcoes: [
+      { value: "restauracao", label: "Restauração" },
+      { value: "reforma", label: "Reforma" },
+      { value: "instalacao", label: "Instalação" },
+      { value: "nao_sei", label: "Não sei dizer" },
+    ],
+    cidadeAjuda: "Município onde fica a piscina.",
+    detalheAjuda: "Por exemplo: desbotamento, trincas ou desgaste.",
+    detalheMax: 200,
+    serviceIntent: "FIBERGLASS_POOL_RESTORATION",
+    experimentId: "HV-RJ-FIBERGLASS-RESTORATION",
+    assunto: "avaliação de piscina de fibra",
+    prazoNaMensagem: true,
+  },
+} as const satisfies Record<string, BriefingServico>;
+
+export type BriefingSlug = keyof typeof BRIEFINGS;

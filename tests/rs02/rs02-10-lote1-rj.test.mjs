@@ -6,18 +6,19 @@ import test from "node:test";
 
 const read = (f) => readFileSync(new URL(`../../${f}`, import.meta.url), "utf8");
 const LPS = {
-  "piscinas-rj": { form: "PiscinasRJ", ids: ["projeto", "alto-padrao", "financiamento", "avaliacao"], legendas: ["Estrutura armada", "Borda infinita", "Deck e área de lazer", "Impermeabilização"] },
-  "reforma-rj": { form: "ReformaRJ", ids: ["revestimentos", "iluminacao-aquecimento", "automacao", "financiamento", "avaliacao"], legendas: 4 },
-  "fibra-rj": { form: "FibraRJ", ids: ["restauracao", "trincas-acabamento", "pu-gelcoat", "pagamento", "avaliacao"], legendas: 3 },
+  "piscinas-rj": { ids: ["projeto", "alto-padrao", "financiamento", "avaliacao"], legendas: ["Estrutura armada", "Borda infinita", "Deck e área de lazer", "Impermeabilização"] },
+  "reforma-rj": { ids: ["revestimentos", "iluminacao-aquecimento", "automacao", "financiamento", "avaliacao"], legendas: 4 },
+  "fibra-rj": { ids: ["restauracao", "trincas-acabamento", "pu-gelcoat", "pagamento", "avaliacao"], legendas: 3 },
 };
 const page = (lp) => read(`src/pages/lp/${lp}.astro`);
-const form = (lp) => read(`src/components/lp/${LPS[lp].form}StructuredIntakeForm.astro`);
+// RS-02.11: peça única mais a tabela de serviços.
+const form = () => read("src/components/lp/BriefingGuiado.astro") + read("src/components/lp/briefing-servicos.ts");
 
 for (const lp of Object.keys(LPS)) {
   test(`RS-02.10 ${lp}: cobertura aprovada no título, no H1 e na descrição`, () => {
     const src = page(lp);
     // RS-02.10-R: Marco revogou a restrição à Região Metropolitana.
-    assert.doesNotMatch(src + form(lp), /Região Metropolitana|demais localidades/i);
+    assert.doesNotMatch(src + form(), /Região Metropolitana|demais localidades/i);
     assert.match(src, /title="[^"]* em Todo o Estado do Rio de Janeiro — Royal Splash"/);
     assert.match(src, /description="[^"]* em todo o Estado do Rio de Janeiro\./);
     assert.match(src, /<h1>[^\n]* em todo o Estado do <em>Rio de Janeiro<\/em><\/h1>/);
@@ -29,7 +30,7 @@ for (const lp of Object.keys(LPS)) {
   test(`RS-02.10 ${lp}: sem promessa ampla de garantia nem texto de visita não aprovado`, () => {
     const src = page(lp);
     assert.doesNotMatch(src, /garantia em estrutura|todas as garantias|garantia total/i);
-    assert.doesNotMatch(src + form(lp), /visita[^.]*(gr[aá]tis|gratuit|sem custo|cobrad|valor)|valor da visita/i);
+    assert.doesNotMatch(src + form(), /visita[^.]*(gr[aá]tis|gratuit|sem custo|cobrad|valor)|valor da visita/i);
   });
 
   test(`RS-02.10 ${lp}: âncoras uma vez cada; hero leva ao formulário`, () => {
@@ -50,8 +51,8 @@ for (const lp of Object.keys(LPS)) {
 test("RS-02.10 fibra: três serviços, alvenaria sob avaliação e regra interna fora do texto público", () => {
   const src = page("fibra-rj");
   assert.match(src, /Restauração, reforma e instalação de piscinas de fibra\. A substituição por uma piscina de alvenaria depende de avaliação técnica\./);
-  assert.doesNotMatch(src + form("fibra-rj"), /fibra por (outra|fibra)|troca de(?: uma)? piscina de fibra|não anunciamos/i);
-  assert.match(form("fibra-rj"), /label: "Restauração" \},\s*\{ value: "reforma", label: "Reforma" \},\s*\{ value: "instalacao", label: "Instalação" \}/);
+  assert.doesNotMatch(src + form(), /fibra por (outra|fibra)|troca de(?: uma)? piscina de fibra|não anunciamos/i);
+  assert.match(form(), /label: "Restauração" \},\s*\{ value: "reforma", label: "Reforma" \},\s*\{ value: "instalacao", label: "Instalação" \}/);
 });
 
 test("RS-02.10 construção: a imagem de impermeabilização continua a mesma", () => {

@@ -1,18 +1,29 @@
 ---
-// Reforma-RJ structured Intake form → Atlas integration
+// Briefing guiado das LPs → /api/site-lead → Atlas (RS-02.11). Uma peça só; o que
+// muda por serviço está em briefing-servicos.ts.
 //
-// RS-02.10-R — o briefing por cliques aprovado em Vazamento RJ, com as perguntas
-// de Reforma. Marcação e script vêm de VazamentoRJStructuredIntakeForm.astro;
-// só mudam os valores da LP (tests/rs02/rs02-10r-briefing-rj.test.mjs confere).
-// O tipo escolhido entra no texto da necessidade (projectNeed): o contrato com o
-// Atlas não ganha campo. Aparência: src/styles/lp-escuro-rj.css.
-const tipos = [
-  { value: "revestimento", label: "Revestimento ou acabamento" },
-  { value: "iluminacao_aquecimento", label: "Iluminação ou aquecimento" },
-  { value: "automacao", label: "Automação" },
-  { value: "completa", label: "Reforma completa" },
-  { value: "nao_sei", label: "Não sei dizer" },
-] as const;
+// Os controles nascem desativados (fieldset disabled) e só o script, depois de ligar
+// todos os eventos, os ativa. Sem JavaScript, ou se o script falhar, nada é enviado e
+// o aviso com os canais diretos fica visível. method="post" é a segunda proteção:
+// nenhum caminho põe dado na URL.
+//
+// Uma pergunta por vez: clicar numa opção avança; Voltar mostra a resposta marcada.
+// A opção do passo 01 entra no texto da necessidade: o contrato com o Atlas não ganha campo.
+import { BRIEFINGS, type BriefingServico, type BriefingSlug } from "./briefing-servicos.ts";
+
+interface Props { slug: BriefingSlug }
+const { slug } = Astro.props;
+const servico: BriefingServico = BRIEFINGS[slug];
+const { id, campo, opcoes, detalheMax } = servico;
+const envio = {
+  slug,
+  campo,
+  rotulo: servico.rotulo,
+  serviceIntent: servico.serviceIntent,
+  experimentId: servico.experimentId,
+  assunto: servico.assunto,
+  prazoNaMensagem: servico.prazoNaMensagem,
+};
 const prazos = [
   { value: "urgente", label: "Urgente", hint: "Próximas semanas" },
   { value: "proximos_meses", label: "Próximos meses", hint: "Sem pressa imediata" },
@@ -20,14 +31,14 @@ const prazos = [
 ] as const;
 ---
 
-<form class="lpe-form" data-reforma-intake-form method="post" action="/api/site-lead" novalidate>
+<form class="lpe-form" {...{ [`data-${id}-intake-form`]: "" }} data-briefing={JSON.stringify(envio)} method="post" action="/api/site-lead" novalidate>
   <div class="lpe-form__indisponivel" data-form-unavailable>
     <p>O formulário precisa de JavaScript. Fale pelo telefone <a href="tel:+5521982590643">(21) 98259-0643</a>, <a href="https://wa.me/5521982590643" target="_blank" rel="noopener noreferrer">WhatsApp</a> ou <a href="mailto:contato@royalsplash.com.br">contato@royalsplash.com.br</a>.</p>
   </div>
   <script is:inline>
     (function () {
       var notice = document.querySelector("[data-form-unavailable]");
-      var form = document.querySelector("[data-reforma-intake-form]");
+      var form = document.querySelector("[data-briefing]");
       if (!notice || !form) return;
       notice.hidden = true;
       function check() {
@@ -45,16 +56,16 @@ const prazos = [
     <div class="lpe-aviso" data-error-summary role="alert" tabindex="-1" hidden></div>
 
     <fieldset class="vz-step is-current" data-step="1">
-      <legend tabindex="-1"><span class="vz-sr">01 / 03</span> O que você quer reformar?</legend>
+      <legend tabindex="-1"><span class="vz-sr">01 / 03</span> {servico.pergunta}</legend>
       <div class="vz-choices">
-        {tipos.map((tipo) => (
+        {opcoes.map((opcao) => (
           <label class="vz-choice">
-            <input type="radio" name="tipo" value={tipo.value} data-label={tipo.label} aria-describedby="reforma-tipo-error" />
-            <span class="vz-choice__label">{tipo.label}</span>
+            <input type="radio" name={campo} value={opcao.value} data-label={opcao.label} aria-describedby={`${id}-${campo}-error`} />
+            <span class="vz-choice__label">{opcao.label}</span>
           </label>
         ))}
       </div>
-      <p id="reforma-tipo-error" class="lpe-erro" data-error-for="tipo"></p>
+      <p id={`${id}-${campo}-error`} class="lpe-erro" data-error-for={campo}></p>
       <div class="vz-nav">
         <button type="button" class="lpe-botao lpe-botao--ouro" data-step-next>Continuar</button>
       </div>
@@ -65,13 +76,13 @@ const prazos = [
       <div class="vz-choices">
         {prazos.map((prazo) => (
           <label class="vz-choice">
-            <input type="radio" name="prazo" value={prazo.value} data-label={prazo.label} aria-describedby="reforma-prazo-error" />
+            <input type="radio" name="prazo" value={prazo.value} data-label={prazo.label} aria-describedby={`${id}-prazo-error`} />
             <span class="vz-choice__label">{prazo.label}</span>{" "}
             <span class="vz-choice__hint">{prazo.hint}</span>
           </label>
         ))}
       </div>
-      <p id="reforma-prazo-error" class="lpe-erro" data-error-for="prazo"></p>
+      <p id={`${id}-prazo-error`} class="lpe-erro" data-error-for="prazo"></p>
       <div class="vz-nav">
         <button type="button" class="vz-back" data-step-back>Voltar</button>
         <button type="button" class="lpe-botao lpe-botao--ouro" data-step-next>Continuar</button>
@@ -82,50 +93,50 @@ const prazos = [
       <legend tabindex="-1"><span class="vz-sr">03 / 03</span> Como a Royal fala com você?</legend>
       <div class="vz-fields">
         <div class="lpe-campo">
-          <label for="reforma-nome">Nome <small>Obrigatório</small></label>
-          <input id="reforma-nome" name="nome" type="text" minlength="2" maxlength="100" autocomplete="name" aria-describedby="reforma-nome-error" required />
-          <p id="reforma-nome-error" class="lpe-erro" data-error-for="nome"></p>
+          <label for={`${id}-nome`}>Nome <small>Obrigatório</small></label>
+          <input id={`${id}-nome`} name="nome" type="text" minlength="2" maxlength="100" autocomplete="name" aria-describedby={`${id}-nome-error`} required />
+          <p id={`${id}-nome-error`} class="lpe-erro" data-error-for="nome"></p>
         </div>
         <div class="lpe-campo">
-          <label for="reforma-telefone">Telefone / WhatsApp <small>Obrigatório</small></label>
-          <input id="reforma-telefone" name="telefone" type="tel" placeholder="(21) 98765-4321" autocomplete="tel" aria-describedby="reforma-telefone-error" required />
-          <p id="reforma-telefone-error" class="lpe-erro" data-error-for="telefone"></p>
+          <label for={`${id}-telefone`}>Telefone / WhatsApp <small>Obrigatório</small></label>
+          <input id={`${id}-telefone`} name="telefone" type="tel" placeholder="(21) 98765-4321" autocomplete="tel" aria-describedby={`${id}-telefone-error`} required />
+          <p id={`${id}-telefone-error`} class="lpe-erro" data-error-for="telefone"></p>
         </div>
         <div class="lpe-campo vz-wide">
-          <label for="reforma-cidade">Cidade <small>Obrigatório</small></label>
-          <p id="reforma-cidade-help">Município onde fica a piscina.</p>
-          <input id="reforma-cidade" name="cidade" type="text" maxlength="120" autocomplete="address-level2" aria-describedby="reforma-cidade-help reforma-cidade-error" required />
-          <p id="reforma-cidade-error" class="lpe-erro" data-error-for="cidade"></p>
+          <label for={`${id}-cidade`}>Cidade <small>Obrigatório</small></label>
+          <p id={`${id}-cidade-help`}>{servico.cidadeAjuda}</p>
+          <input id={`${id}-cidade`} name="cidade" type="text" maxlength="120" autocomplete="address-level2" aria-describedby={`${id}-cidade-help ${id}-cidade-error`} required />
+          <p id={`${id}-cidade-error`} class="lpe-erro" data-error-for="cidade"></p>
         </div>
         <div class="lpe-campo vz-wide">
-          <label for="reforma-necessidade">Quer contar algum detalhe? <small>Opcional</small></label>
-          <p id="reforma-necessidade-help">Por exemplo: o que está desgastado ou o que você quer mudar.</p>
-          <textarea id="reforma-necessidade" name="necessidade" maxlength="200" rows="3" aria-describedby="reforma-necessidade-help reforma-necessidade-count"></textarea>
-          <output id="reforma-necessidade-count" for="reforma-necessidade">0 / 200 caracteres</output>
+          <label for={`${id}-necessidade`}>Quer contar algum detalhe? <small>Opcional</small></label>
+          <p id={`${id}-necessidade-help`}>{servico.detalheAjuda}</p>
+          <textarea id={`${id}-necessidade`} name="necessidade" maxlength={detalheMax} rows="3" aria-describedby={`${id}-necessidade-help ${id}-necessidade-count`}></textarea>
+          <output id={`${id}-necessidade-count`} for={`${id}-necessidade`}>0 / {detalheMax} caracteres</output>
         </div>
         <div class="lpe-campo vz-wide">
-          <label for="reforma-anexos">Fotos ou arquivos <small>Opcional</small></label>
-          <p id="reforma-anexos-help">PDF, JPG, PNG ou WEBP. Até 10 arquivos, 50 MB cada, 200 MB no total.</p>
+          <label for={`${id}-anexos`}>Fotos ou arquivos <small>Opcional</small></label>
+          <p id={`${id}-anexos-help`}>PDF, JPG, PNG ou WEBP. Até 10 arquivos, 50 MB cada, 200 MB no total.</p>
           <input
-            id="reforma-anexos"
+            id={`${id}-anexos`}
             name="anexos"
             type="file"
             multiple
             accept=".pdf,.jpg,.jpeg,.png,.webp"
             data-attachment-input
-            aria-describedby="reforma-anexos-help reforma-anexos-error"
+            aria-describedby={`${id}-anexos-help ${id}-anexos-error`}
           />
           <p data-attachment-list aria-live="polite"></p>
-          <p id="reforma-anexos-error" class="lpe-erro" data-attachment-error></p>
+          <p id={`${id}-anexos-error`} class="lpe-erro" data-attachment-error></p>
         </div>
       </div>
 
       <div class="lpe-aceite">
-        <input id="reforma-consentimento" name="consentimento" type="checkbox" aria-describedby="reforma-consentimento-error" required />
-        <label for="reforma-consentimento">
+        <input id={`${id}-consentimento`} name="consentimento" type="checkbox" aria-describedby={`${id}-consentimento-error`} required />
+        <label for={`${id}-consentimento`}>
           Autorizo o envio destas informações para a Royal Splash processar minha solicitação. Li a <a href="/politica-de-privacidade" target="_blank" rel="noopener noreferrer">Política de Privacidade</a>.
         </label>
-        <p id="reforma-consentimento-error" class="lpe-erro" data-error-for="consentimento"></p>
+        <p id={`${id}-consentimento-error`} class="lpe-erro" data-error-for="consentimento"></p>
       </div>
 
       <div class="vz-nav">
@@ -169,9 +180,14 @@ const prazos = [
   import { emitIntakeCreatedOnce } from "../../growth/emitIntakeCreatedOnce.ts";
   import { getMeasurementRequestHeaders } from "../../privacy/measurement-request.ts";
 
-  const form = document.querySelector<HTMLFormElement>("[data-reforma-intake-form]");
+  // Expose for testing
+  (window as any).__emitIntakeCreatedOnce = emitIntakeCreatedOnce;
+
+  const form = document.querySelector<HTMLFormElement>("[data-briefing]");
 
   if (form) {
+    const servico = JSON.parse(form.dataset.briefing ?? "{}");
+    const pageRef = `/lp/${servico.slug}`;
     const fields = {
       nome: form.elements.namedItem("nome") as HTMLInputElement,
       telefone: form.elements.namedItem("telefone") as HTMLInputElement,
@@ -189,7 +205,7 @@ const prazos = [
     const stepCurrent = form.querySelector<HTMLElement>("[data-step-current]");
     const stepBar = form.querySelector<HTMLElement>("[data-step-bar]");
     const stepStatus = form.querySelector<HTMLElement>("[data-step-status]");
-    const choiceOfStep: Record<number, string> = { 1: "tipo", 2: "prazo" };
+    const choiceOfStep: Record<number, string> = { 1: servico.campo, 2: "prazo" };
     let step = 1;
 
     const showStep = (next: number, focus = true) => {
@@ -259,7 +275,7 @@ const prazos = [
     };
 
     const clearErrors = () => {
-      [...Object.keys(fields), "tipo"].forEach(key => setError(key, ""));
+      [...Object.keys(fields), servico.campo].forEach(key => setError(key, ""));
       if (errorSummary) errorSummary.hidden = true;
     };
 
@@ -302,12 +318,12 @@ const prazos = [
     };
 
     fields.necessidade.addEventListener("input", () => {
-      const count = document.getElementById("reforma-necessidade-count");
+      const count = form.querySelector("output");
       if (count) count.textContent = `${fields.necessidade.value.length} / ${fields.necessidade.maxLength} caracteres`;
     });
 
     const generateSubmissionRef = (): string => {
-      return `RS-reforma-rj-${crypto.randomUUID()}`;
+      return `RS-${servico.slug}-${crypto.randomUUID()}`;
     };
 
     const showSuccess = (
@@ -374,10 +390,22 @@ const prazos = [
         // RS-01: attribution (UTM + click id) only with Marketing consent.
         const attribution = collectConsentedAttribution(window);
 
+        const prazo = fields.prazo.value;
         const projectNeed = [
-          `Reforma desejada: ${chosen("tipo")?.dataset.label ?? ""}`,
+          `${servico.rotulo}: ${chosen(servico.campo)?.dataset.label ?? ""}`,
           fields.necessidade.value.trim(),
         ].filter(Boolean).join(". ");
+        const prazoParts = [];
+        if (prazo && servico.prazoNaMensagem) {
+          const prazolabels: Record<string, string> = {
+            urgente: "Prazo: Urgente (próximas semanas)",
+            proximos_meses: "Prazo: Próximos meses",
+            aberto: "Prazo: Aberto (sem prazo definido)"
+          };
+          if (prazo in prazolabels) {
+            prazoParts.push(prazolabels[prazo]);
+          }
+        }
 
         const payload: any = {
           submissionRef: pendingSubmissionRef,
@@ -389,10 +417,14 @@ const prazos = [
           phone: normalizePhone(fields.telefone.value),
           consent: true,
           source: "site",
-          pageRef: "/lp/reforma-rj",
+          pageRef,
           // P0: the selected timeline was silently dropped before reaching Atlas.
           timeline: fields.prazo.value || undefined,
         };
+
+        if (prazoParts.length > 0) {
+          payload.message = prazoParts.join("\n");
+        }
 
         if (attribution) {
           payload.attribution = attribution;
@@ -437,10 +469,10 @@ const prazos = [
 
         if (normalizedReceipt.replay !== true && submissionRef) {
           emitIntakeCreatedOnce(submissionRef, {
-            service_intent: "MAJOR_RENOVATION",
+            service_intent: servico.serviceIntent,
             acquisition_geography: "RJ",
-            experiment_id: "HV-RJ-MAJOR-RENOVATION",
-            entry_surface: "/lp/reforma-rj",
+            experiment_id: servico.experimentId,
+            entry_surface: pageRef,
             has_attachments: hasAttachments
           });
         }
@@ -488,7 +520,7 @@ const prazos = [
     form.querySelectorAll<HTMLButtonElement>("[data-step-back]").forEach((button) => button.addEventListener("click", () => showStep(step - 1)));
     form.addEventListener("change", (event) => {
       const input = event.target as HTMLInputElement;
-      if (input.name === "tipo" || input.name === "prazo") setError(input.name, "");
+      if (input.name === servico.campo || input.name === "prazo") setError(input.name, "");
     });
     // O erro do campo some assim que a pessoa corrige.
     form.addEventListener("input", (event) => {
@@ -526,7 +558,7 @@ const prazos = [
       const message = [
         "Olá, Royal Splash.",
         "",
-        "Acabei de enviar uma solicitação de avaliação para reforma de piscina pelo site.",
+        `Acabei de enviar uma solicitação de ${servico.assunto} pelo site.`,
         lastReceipt.protocol ? `Protocolo: ${lastReceipt.protocol}` : "",
         "",
         "Gostaria de continuar o atendimento pelo WhatsApp."
@@ -543,7 +575,7 @@ const prazos = [
         form.reset();
         attachments.reset();
         clearErrors();
-        const count = document.getElementById("reforma-necessidade-count");
+        const count = form.querySelector("output");
         if (count) count.textContent = `0 / ${fields.necessidade.maxLength} caracteres`;
         showStep(1);
         pendingSubmissionRef = null;
@@ -560,3 +592,86 @@ const prazos = [
     form.setAttribute("data-form-ready", "");
   }
 </script>
+
+<style is:global>
+  /* Só age dentro de .lp-escuro; cores e botões vêm de src/styles/lp-escuro.css. */
+  .lp-escuro :is(.lpe-form__gate, .vz-step) { min-width: 0; margin: 0; border: 0; padding: 0; }
+  .lp-escuro .lpe-form__gate:disabled { opacity: 0.6; }
+
+  .lp-escuro .lpe-form__indisponivel { max-width: 680px; margin-block: 20px; border: 1px dashed var(--lpe-linha-ouro); border-radius: 10px; padding: 14px 18px; color: var(--lpe-suave); }
+  .lp-escuro .lpe-form__indisponivel p { margin: 0; line-height: 2; }
+  .lp-escuro .lpe-form__indisponivel a { padding-block: 0.7rem; color: var(--lpe-ouro); text-decoration: underline; text-underline-offset: 0.2em; }
+  .lp-escuro .lpe-form__indisponivel[hidden],
+  .lp-escuro .lpe-retorno__acoes [hidden] { display: none !important; }
+
+  /* Três barras separadas por 6 px, sobre a mesma linha de progresso. */
+  .lp-escuro .vz-bar { --vz-passo: calc((100% - 12px) / 3); display: block; height: 3px; margin: 16px 0 20px; background: var(--lpe-linha); overflow: hidden;
+    mask-image: linear-gradient(90deg, #000 0 var(--vz-passo), transparent 0 calc(var(--vz-passo) + 6px), #000 0 calc(2 * var(--vz-passo) + 6px), transparent 0 calc(2 * var(--vz-passo) + 12px), #000 0); }
+  .lp-escuro .vz-bar span { display: block; width: 33.333%; height: 100%; background: var(--lpe-ouro); transition: width 0.45s cubic-bezier(0.16, 1, 0.3, 1); }
+  .lp-escuro .vz-sr { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+  .lp-escuro .vz-step:not(.is-current) { display: none; }
+  .lp-escuro .vz-step legend { margin-block-end: 14px; padding: 0; font: 400 1.55rem/1.55 var(--site-font-display); outline: none; }
+
+  .lp-escuro .vz-choices { display: flex; flex-wrap: wrap; gap: 10px; }
+  .lp-escuro .vz-choice { position: relative; display: inline-flex; flex-wrap: wrap; align-items: baseline; gap: 0 8px; min-height: 2.9rem; border: 1px solid var(--lpe-linha); border-radius: 999px; padding: 10px 18px; background: var(--lpe-ink); font-size: 0.95rem; cursor: pointer; }
+  .lp-escuro .vz-choice input { position: absolute; opacity: 0; pointer-events: none; }
+  .lp-escuro .vz-choice__hint { color: var(--lpe-suave); font-size: 0.85rem; }
+  .lp-escuro .vz-choice:hover { border-color: var(--lpe-ouro); }
+  .lp-escuro .vz-choice:has(input:checked) { border-color: var(--lpe-ouro); background: var(--lpe-ouro); color: #14100a; font-weight: 700; }
+  .lp-escuro .vz-choice:has(input:checked) .vz-choice__hint { color: #14100a; font-weight: 400; }
+  .lp-escuro .vz-choice:has(input:focus-visible) { outline: 3px solid #f0d47c; outline-offset: 3px; }
+
+  .lp-escuro .vz-nav { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-block-start: 22px; }
+  .lp-escuro .vz-back { min-height: 3rem; border: 0; padding: 12px 6px; background: none; color: var(--lpe-suave); font: 400 0.92rem/1.2 var(--site-font-ui); cursor: pointer; }
+  .lp-escuro .vz-back::before { content: "← " / ""; }
+  .lp-escuro .vz-back:hover { color: var(--lpe-ouro); }
+
+  .lp-escuro .lpe-campo { max-width: 520px; margin-block-end: 16px; }
+  .lp-escuro .lpe-campo label { display: block; margin-block-end: 6px; font-weight: 600; font-size: 0.92rem; }
+  .lp-escuro .lpe-campo label small { margin-inline-start: 4px; color: var(--lpe-suave2); font-size: 0.8rem; font-weight: 400; }
+  .lp-escuro .lpe-campo > p:not(.lpe-erro) { margin: 0 0 8px; color: var(--lpe-suave2); font-size: 0.85rem; }
+  .lp-escuro .lpe-campo > p:not(.lpe-erro):empty { margin: 0; }
+
+  /* Borda a 42%: 3:1 sobre o cartão. Na referência são 13%, abaixo do mínimo. */
+  .lp-escuro .lpe-campo :is(input, textarea) { display: block; width: 100%; min-height: 3rem; border: 1px solid rgba(242, 238, 227, 0.42); border-radius: 10px; padding: 12px 14px; background-color: var(--lpe-ink); color: var(--lpe-papel); font: inherit; font-size: 1rem; color-scheme: dark; }
+  .lp-escuro .lpe-campo textarea { min-height: 84px; resize: vertical; }
+  .lp-escuro .lpe-campo input[type="file"] { border-style: dashed; border-color: rgba(217, 183, 70, 0.6); padding: 14px; color: var(--lpe-suave); font-size: 0.92rem; }
+  .lp-escuro .lpe-campo input[type="file"]::file-selector-button { margin-inline-end: 12px; border: 1px solid var(--lpe-linha-ouro); border-radius: 999px; padding: 6px 14px; background: transparent; color: var(--lpe-ouro); font: 600 0.85rem/1.2 var(--site-font-ui); cursor: pointer; }
+  .lp-escuro .lpe-campo ::placeholder { color: var(--lpe-suave2); opacity: 1; }
+  .lp-escuro .lpe-campo output { display: block; margin-block-start: 6px; color: var(--lpe-suave2); font-size: 0.8rem; }
+
+  /* Área de toque de 44 px com caixa visível de 24 px. */
+  .lp-escuro .lpe-aceite { display: grid; grid-template-columns: 2.75rem minmax(0, 1fr); gap: 0 4px; align-items: start; max-width: 640px; border: 1px solid var(--lpe-linha); border-radius: 12px; padding: 8px 18px 8px 10px; background: var(--lpe-ink); }
+  .lp-escuro .lpe-aceite input { appearance: none; position: relative; width: 2.75rem; height: 2.75rem; margin: 0; cursor: pointer; }
+  .lp-escuro .lpe-aceite input::before { content: ""; position: absolute; inset: 0.625rem; border: 2px solid rgba(242, 238, 227, 0.72); border-radius: 4px; }
+  .lp-escuro .lpe-aceite input:checked::before { border-color: var(--lpe-ouro); background: var(--lpe-ouro); }
+  .lp-escuro .lpe-aceite input:checked::after { content: ""; position: absolute; inset-block-start: 0.85rem; inset-inline-start: 1.14rem; width: 0.45rem; height: 0.8rem; border: solid #14100a; border-width: 0 0.18rem 0.18rem 0; transform: rotate(45deg); }
+  .lp-escuro .lpe-aceite label { padding-block: 0.6rem; font-size: 0.94rem; line-height: 1.5; }
+  .lp-escuro .lpe-aceite a { padding-block: 0.7rem; color: var(--lpe-ouro); text-decoration: underline; text-underline-offset: 0.2em; }
+  .lp-escuro .lpe-aceite .lpe-erro { grid-column: 2; }
+  @media (forced-colors: active) {
+    .lp-escuro .lpe-aceite input { appearance: auto; }
+    .lp-escuro .lpe-aceite input::before,
+    .lp-escuro .lpe-aceite input:checked::after { content: none; }
+  }
+
+  .lp-escuro .lpe-formulario .lpe-erro { margin: 0; color: #f0a08c; font-size: 0.86rem; }
+  .lp-escuro .lpe-formulario .lpe-erro:empty { display: none; }
+  .lp-escuro .lpe-aviso { max-width: 680px; margin-block-end: 18px; border: 1px solid #e07a5f; border-radius: 14px; padding: 14px 18px; background: rgba(224, 122, 95, 0.1); }
+  .lp-escuro .lpe-form :is(input, textarea, button, a, .lpe-aviso):focus-visible,
+  .lp-escuro .lpe-retorno:focus-visible { outline: 3px solid #f0d47c; outline-offset: 3px; }
+  .lp-escuro .lpe-campo [aria-invalid="true"] { border: 2px solid #e07a5f; }
+  .lp-escuro .lpe-aceite input[aria-invalid="true"]::before { border-color: #e07a5f; box-shadow: 0 0 0 2px #e07a5f; }
+
+  .lp-escuro .lpe-retorno { max-width: 680px; margin-block-start: 20px; border: 1px solid var(--lpe-linha-ouro); border-radius: 14px; padding: 22px 24px; background: rgba(217, 183, 70, 0.1); scroll-margin-block-start: 1rem; }
+  .lp-escuro .lpe-retorno--erro { border-color: #e07a5f; background: rgba(224, 122, 95, 0.1); }
+  .lp-escuro .lpe-retorno p { margin: 0 0 10px; color: var(--lpe-suave); }
+  .lp-escuro .lpe-retorno .lpe-retorno__titulo { margin-block-end: 8px; color: var(--lpe-papel); font: 500 1.5rem/1.08 var(--site-font-display); }
+  .lp-escuro .lpe-retorno .lpe-retorno__protocolo { color: var(--lpe-papel); font-size: 1.05rem; }
+  .lp-escuro .lpe-retorno__acoes { display: flex; flex-wrap: wrap; gap: 10px; margin-block-start: 16px; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .lp-escuro .vz-bar span { transition: none; }
+  }
+</style>

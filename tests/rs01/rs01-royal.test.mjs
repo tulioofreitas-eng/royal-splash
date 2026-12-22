@@ -178,10 +178,7 @@ test("consent: every /api/site-lead caller uses the consent-gated helper and sen
   const callers = [
     "src/components/lp/LpLeadCaptureRuntime.astro",
     "src/components/BotaoWhatsapp.astro",
-    "src/components/lp/PiscinasRJStructuredIntakeForm.astro",
-    "src/components/lp/ReformaRJStructuredIntakeForm.astro",
-    "src/components/lp/FibraRJStructuredIntakeForm.astro",
-    "src/components/lp/VazamentoRJStructuredIntakeForm.astro",
+    "src/components/lp/BriefingGuiado.astro",
     "src/components/site/ProjectStartForm.astro",
   ];
   for (const file of callers) {

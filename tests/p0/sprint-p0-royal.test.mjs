@@ -65,10 +65,8 @@ test("8 general LP forms opt into lead capture; phone is optional (P0.1) and con
 });
 
 test("RJ structured forms send the selected timeline to Atlas", async () => {
-  for (const comp of ["Piscinas", "Fibra", "Vazamento", "Reforma"]) {
-    const src = await readFile(`src/components/lp/${comp}RJStructuredIntakeForm.astro`, "utf8");
-    assert.match(src, /timeline: fields\.prazo\.value/, comp);
-  }
+  const src = await readFile("src/components/lp/BriefingGuiado.astro", "utf8");
+  assert.match(src, /timeline: fields\.prazo\.value/);
 });
 
 test("consent banner renders the space before the policy link and never uses alert()", async () => {
@@ -117,10 +115,8 @@ test("retired AI-look images are no longer imported by public pages", async () =
 // ---------------------------------------------------------------------------
 
 test("P0.1: phone is mandatory only in the 4 structured RJ diagnostic forms", async () => {
-  for (const comp of ["Piscinas", "Fibra", "Vazamento", "Reforma"]) {
-    const src = await readFile(`src/components/lp/${comp}RJStructuredIntakeForm.astro`, "utf8");
-    assert.match(src, /name="telefone"[^>]*\brequired\b/, comp);
-  }
+  const src = await readFile("src/components/lp/BriefingGuiado.astro", "utf8");
+  assert.match(src, /name="telefone"[^>]*\brequired\b/);
   const runtime = await readFile("src/components/lp/LpLeadCaptureRuntime.astro", "utf8");
   assert.match(runtime, /skipped-no-phone/);
   // a filled-but-malformed phone still blocks; blank never does

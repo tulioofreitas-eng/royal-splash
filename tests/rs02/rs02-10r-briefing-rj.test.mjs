@@ -1,68 +1,62 @@
-// RS-02.10-R — Construção, Reforma e Fibra usam o briefing por cliques do piloto.
+// RS-02.10-R e RS-02.11 — as quatro LPs RJ usam o mesmo briefing por cliques, em uma peça só.
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import test from "node:test";
+import { BRIEFINGS } from "../../src/components/lp/briefing-servicos.ts";
 
-const read = (f) => readFileSync(new URL(`../../${f}`, import.meta.url), "utf8");
-const form = (name) => read(`src/components/lp/${name}StructuredIntakeForm.astro`);
-const scriptOf = (src) => src.slice(src.indexOf("\n<script>"), src.indexOf("\n</script>"));
+const url = (f) => new URL(`../../${f}`, import.meta.url);
+const read = (f) => readFileSync(url(f), "utf8");
+const src = read("src/components/lp/BriefingGuiado.astro");
 
-const LPS = {
-  VazamentoRJ: { field: "sinal", need: "Sinal observado", page: "/lp/vazamento-rj", ref: "RS-vazamento-rj-", data: "vazamento", count: "vazamento", intent: "POOL_LEAK_DETECTION", exp: "HV-RJ-POOL-LEAK-DETECTION", wa: "avaliação de vazamento em piscina" },
-  PiscinasRJ: { field: "tipo", need: "Tipo de projeto", page: "/lp/piscinas-rj", ref: "RS-piscinas-rj-", data: "piscinas-rj", count: "piscinas-rj", intent: "POOL_CONSTRUCTION", exp: "HV-RJ-POOL-CONSTRUCTION", wa: "avaliação para construção de piscina" },
-  ReformaRJ: { field: "tipo", need: "Reforma desejada", page: "/lp/reforma-rj", ref: "RS-reforma-rj-", data: "reforma", count: "reforma", intent: "MAJOR_RENOVATION", exp: "HV-RJ-MAJOR-RENOVATION", wa: "avaliação para reforma de piscina" },
-  FibraRJ: { field: "tipo", need: "Tipo de serviço", page: "/lp/fibra-rj", ref: "RS-fibra-rj-", data: "fibra", count: "fibra", intent: "FIBERGLASS_POOL_RESTORATION", exp: "HV-RJ-FIBERGLASS-RESTORATION", wa: "avaliação de piscina de fibra" },
-};
-
-// Troca os valores próprios da LP por marcas; o que sobra tem de ser igual.
-function neutral(name) {
-  const v = LPS[name];
-  let s = scriptOf(form(name));
-  for (const [from, to] of [
-    [`[data-${v.data}-intake-form]`, "[FORM]"], [`${v.count}-necessidade-count`, "COUNT"], [`${v.need}: `, "NEED: "], [`"${v.field}"`, '"CAMPO"'],
-    [`"${v.page}"`, '"PAGE"'], [v.ref, "REF-"], [v.exp, "EXP"], [v.intent, "INTENT"], [v.wa, "WA"],
-  ]) {
-    assert.ok(s.includes(from), `${name}: ${from}`);
-    s = s.replaceAll(from, to);
+test("RS-02.11: peça única nas quatro LPs, sem cópia do formulário", () => {
+  for (const [lp, name] of [["vazamento-rj", "VazamentoRJ"], ["piscinas-rj", "PiscinasRJ"], ["reforma-rj", "ReformaRJ"], ["fibra-rj", "FibraRJ"]]) {
+    const page = read(`src/pages/lp/${lp}.astro`);
+    assert.equal(page.split(`<BriefingGuiado slug="${lp}" />`).length, 2, lp);
+    assert.doesNotMatch(page, /<form\b/, lp);
+    assert.equal(existsSync(url(`src/components/lp/${name}StructuredIntakeForm.astro`)), false, name);
   }
-  // Construção e Reforma nunca enviaram o prazo repetido em "message": continuam sem ele.
-  return s
-    .replace(/ {8}const prazo = fields\.prazo\.value;\n/, "")
-    .replace(/ {8}const prazoParts = \[\];[\s\S]*?\n {8}\}\n(?=\s*const payload)/, "")
-    .replace(/ {8}if \(prazoParts\.length > 0\) \{[\s\S]*?\n {8}\}\n/, "")
-    .replace(/ {2}\/\/ Expose for testing\n[^\n]*\n/, "")
-    .replace(/\n\s*\n/g, "\n");
-}
-
-test("RS-02.10-R: o script das quatro LPs RJ é o mesmo, fora os valores de cada serviço", () => {
-  const pilot = neutral("VazamentoRJ");
-  for (const name of ["PiscinasRJ", "ReformaRJ", "FibraRJ"]) assert.equal(neutral(name), pilot, name);
+  // Nada de uma LP escrito dentro da peça.
+  assert.doesNotMatch(src, /vazamento|fibra|HV-RJ|POOL_|RENOVATION|-rj\b/i);
 });
 
-for (const name of ["PiscinasRJ", "ReformaRJ", "FibraRJ"]) {
-  test(`RS-02.10-R ${name}: três passos num só formulário, sem controle ativo antes do script`, () => {
-    const src = form(name);
-    assert.deepEqual([...src.matchAll(/data-step="(\d)"/g)].map((m) => m[1]), ["1", "2", "3"]);
-    assert.equal((src.match(/<form\b/g) ?? []).length, 1);
-    assert.match(src, /<form [^>]*method="post" action="\/api\/site-lead"/);
-    assert.match(src, /<fieldset [^>]*data-form-gate disabled>/);
-    assert.ok(src.indexOf("gate.disabled = false") > src.lastIndexOf('addEventListener("click"'));
-    assert.equal((src.match(/fetch\("\/api\/site-lead"/g) ?? []).length, 1);
-    assert.equal((src.match(/emitIntakeCreatedOnce\(submissionRef/g) ?? []).length, 1);
-    assert.doesNotMatch(src, /dataLayer|track\(|lp_whatsapp|site_brief|<select/);
-    assert.doesNotMatch(src.match(/<input id="[^"]*consentimento"[^>]*>/)[0], /\bchecked\b/);
-    assert.match(src, /accept="\.pdf,\.jpg,\.jpeg,\.png,\.webp"/);
-    // O tipo não vira campo novo no contrato com o Atlas.
-    const payload = src.slice(src.indexOf("submissionRef: pendingSubmissionRef"), src.indexOf('fetch("/api/site-lead"'));
-    assert.doesNotMatch(payload, /^\s*(tipo|service\w*|kind)\b/m);
+// Valores que as quatro cópias tinham em 63ce948. Mudar um deles muda o que chega ao Atlas ou à medição.
+test("RS-02.11: identificadores, referência e opções de cada serviço iguais aos de antes", () => {
+  const seen = Object.fromEntries(Object.entries(BRIEFINGS).map(([slug, b]) => [slug, [b.id, b.campo, b.rotulo, b.serviceIntent, b.experimentId, b.assunto, b.detalheMax, b.prazoNaMensagem]]));
+  assert.deepEqual(seen, {
+    "vazamento-rj": ["vazamento", "sinal", "Sinal observado", "POOL_LEAK_DETECTION", "HV-RJ-POOL-LEAK-DETECTION", "avaliação de vazamento em piscina", 300, true],
+    "piscinas-rj": ["piscinas-rj", "tipo", "Tipo de projeto", "POOL_CONSTRUCTION", "HV-RJ-POOL-CONSTRUCTION", "avaliação para construção de piscina", 200, false],
+    "reforma-rj": ["reforma", "tipo", "Reforma desejada", "MAJOR_RENOVATION", "HV-RJ-MAJOR-RENOVATION", "avaliação para reforma de piscina", 200, false],
+    "fibra-rj": ["fibra", "tipo", "Tipo de serviço", "FIBERGLASS_POOL_RESTORATION", "HV-RJ-FIBERGLASS-RESTORATION", "avaliação de piscina de fibra", 200, true],
   });
-}
+  assert.match(src, /`RS-\$\{servico\.slug\}-\$\{crypto\.randomUUID\(\)\}`/);
+  assert.match(src, /const pageRef = `\/lp\/\$\{servico\.slug\}`/);
+  const labels = (slug) => BRIEFINGS[slug].opcoes.map((o) => o.label);
+  assert.deepEqual(labels("vazamento-rj"), ["Nível baixando", "Suspeita na tubulação", "Umidade no entorno", "Já reparei e voltou", "Não sei dizer"]);
+  assert.deepEqual(labels("piscinas-rj"), ["Piscina em casa pronta", "Piscina em casa em construção", "Piscina em cobertura ou laje", "Ainda estou pesquisando"]);
+  assert.deepEqual(labels("reforma-rj"), ["Revestimento ou acabamento", "Iluminação ou aquecimento", "Automação", "Reforma completa", "Não sei dizer"]);
+  assert.deepEqual(labels("fibra-rj"), ["Restauração", "Reforma", "Instalação", "Não sei dizer"]);
+});
 
-test("RS-02.10-R: perguntas de cada serviço no passo 01", () => {
-  const labels = (name) => [...form(name).split("const prazos")[0].matchAll(/label: "([^"]+)"/g)].map((m) => m[1]);
-  assert.deepEqual(labels("PiscinasRJ"), ["Piscina em casa pronta", "Piscina em casa em construção", "Piscina em cobertura ou laje", "Ainda estou pesquisando"]);
-  assert.deepEqual(labels("ReformaRJ"), ["Revestimento ou acabamento", "Iluminação ou aquecimento", "Automação", "Reforma completa", "Não sei dizer"]);
-  assert.deepEqual(labels("FibraRJ"), ["Restauração", "Reforma", "Instalação", "Não sei dizer"]);
+test("RS-02.10-R: três passos num só formulário, sem controle ativo antes do script", () => {
+  assert.deepEqual([...src.matchAll(/data-step="(\d)"/g)].map((m) => m[1]), ["1", "2", "3"]);
+  assert.equal((src.match(/<form\b/g) ?? []).length, 1);
+  assert.match(src, /<form [^>]*method="post" action="\/api\/site-lead"/);
+  assert.match(src, /<fieldset [^>]*data-form-gate disabled>/);
+  assert.ok(src.indexOf("gate.disabled = false") > src.lastIndexOf('addEventListener("click"'));
+  assert.equal((src.match(/fetch\("\/api\/site-lead"/g) ?? []).length, 1);
+  assert.equal((src.match(/emitIntakeCreatedOnce\(submissionRef/g) ?? []).length, 1);
+  assert.doesNotMatch(src, /dataLayer|track\(|lp_whatsapp|site_brief|<select/);
+  assert.doesNotMatch(src.match(/<input id=\{`\$\{id\}-consentimento`\}[^>]*>/)[0], /\bchecked\b/);
+  assert.match(src, /accept="\.pdf,\.jpg,\.jpeg,\.png,\.webp"/);
+  // O tipo não vira campo novo no contrato com o Atlas.
+  const payload = src.slice(src.indexOf("submissionRef: pendingSubmissionRef"), src.indexOf('fetch("/api/site-lead"'));
+  assert.doesNotMatch(payload, /^\s*(tipo|sinal|service\w*|kind)\b/m);
+});
+
+// Voltar em todo passo que tem pergunta anterior, como na referência do Muse.
+test("RS-02.11: Voltar nos passos 02 e 03", () => {
+  const steps = src.split(/data-step="\d"/).slice(1);
+  assert.deepEqual(steps.map((s) => (s.split("</fieldset>")[0].match(/data-step-back>Voltar</g) ?? []).length), [0, 1, 1]);
 });
 
 test("RS-02.10-R: cobertura estadual nas quatro LPs RJ e no rodapé; visita conforme Marco", () => {
