@@ -19,19 +19,19 @@ import fibraAntes from '../../assets/fibra-antes.jpg';
 import fibraAplicacao from '../../assets/fibra-aplicacao.jpg';
 
 // RS-02.10 — visual do tema escuro aprovado em Vazamento RJ. Textos da própria LP;
-// cobertura e garantia conforme a decisão de Marco de 2026-12-22.
+// cobertura estadual, garantia e briefing por cliques conforme Marco em 2026-12-22 (RS-02.10-R).
 const perguntas = [
   { pergunta: 'Quais serviços vocês fazem em piscina de fibra?', resposta: 'Restauração, reforma e instalação de piscinas de fibra. A substituição por uma piscina de alvenaria depende de avaliação técnica.' },
   { pergunta: 'Quais sinais indicam que uma piscina de fibra precisa de restauração?', resposta: 'Desbotamento, perda de brilho, trincas, fissuras e desgaste geral são sinais de que a piscina deve ser avaliada.' },
   { pergunta: 'Vocês restauram piscinas com trincas e fissuras?', resposta: 'Sim. A Royal Splash realiza reparo e recuperação de piscinas com trincas. A condição existente precisa ser avaliada para definir o escopo adequado.' },
   { pergunta: 'É possível recuperar uma piscina de fibra desbotada?', resposta: 'Sim. O desbotamento é um dos principais sinais que motivam a restauração. A avaliação define a melhor abordagem para a recuperação.' },
   { pergunta: 'Gel Coat ou PU: qual é indicado?', resposta: 'São alternativas, não um padrão. A avaliação técnica verifica qual delas, quando aplicável, é compatível com o material e o estado da piscina, e pode concluir que nenhuma se aplica. A escolha fica registrada na proposta.' },
-  { pergunta: 'Quais regiões vocês atendem?', resposta: 'Atendemos o Rio de Janeiro e a Região Metropolitana; demais localidades, sob avaliação.' },
-  { pergunta: 'Como solicitar uma avaliação?', resposta: 'Preencha o formulário desta página com seu nome e contexto para abrir uma conversa estruturada com a equipe Royal Splash pelo WhatsApp.' },
+  { pergunta: 'Quais regiões vocês atendem?', resposta: 'Atendemos todo o Estado do Rio de Janeiro.' },
+  { pergunta: 'Como solicitar uma avaliação?', resposta: 'Responda ao briefing desta página, uma pergunta por vez. No fim, com o seu aceite, registramos o seu contato.' },
 ];
 ---
 
-<LandingLayout title="Restauração de Piscinas de Fibra no Rio de Janeiro e Região Metropolitana — Royal Splash" description="Restauração de piscinas de fibra no Rio de Janeiro e Região Metropolitana; demais localidades sob avaliação. Recuperação de cor e acabamento." robots="noindex, nofollow" visualMode="brand" bodyClass="site-brand-lp-fibra-rj site-primitive-page lp-escuro">
+<LandingLayout title="Restauração de Piscinas de Fibra em Todo o Estado do Rio de Janeiro — Royal Splash" description="Restauração de piscinas de fibra em todo o Estado do Rio de Janeiro. Recuperação de cor e acabamento." robots="noindex, nofollow" visualMode="brand" bodyClass="site-brand-lp-fibra-rj site-primitive-page lp-escuro">
   <GTMHead slot="head" />
   <link slot="head" rel="icon" type="image/x-icon" href="/favicon.ico" />
   <link slot="head" rel="preload" href={fonteItalica} as="font" type="font/woff2" crossorigin />
@@ -45,13 +45,13 @@ const perguntas = [
     </div>
     <div class="lpe-hero__texto">
       <p class="lpe-selo"><span aria-hidden="true">✓</span> Avaliação individual</p>
-      <h1>Restauração de piscinas de fibra no <em>Rio de Janeiro</em> e Região Metropolitana</h1>
+      <h1>Restauração de piscinas de fibra em todo o Estado do <em>Rio de Janeiro</em></h1>
       <p class="lpe-hero__apoio">Recuperação de cor, acabamento e condição da piscina, com avaliação de trincas, rachaduras, desbotamento e desgaste.</p>
       <div class="lpe-hero__botoes">
         <a href="#avaliacao" class="lpe-botao lpe-botao--ouro">Solicitar avaliação</a>
         <a href="#avaliacao" class="lpe-botao lpe-botao--contorno">WhatsApp</a>
       </div>
-      <p class="lpe-hero__nota">Demais localidades, sob avaliação.</p>
+      <p class="lpe-hero__nota">Atendemos todo o Estado do Rio de Janeiro.</p>
     </div>
   </section>
 
@@ -93,7 +93,7 @@ const perguntas = [
     <div class="lpe-cartoes lpe-cartoes--apos">
       <div>
         <h3>Atendimento Premium</h3>
-        <p>Consultoria exclusiva do primeiro contato à entrega. Atendemos o Rio de Janeiro e a Região Metropolitana; demais localidades, sob avaliação.</p>
+        <p>Consultoria exclusiva do primeiro contato à entrega. Atendemos todo o Estado do Rio de Janeiro.</p>
       </div>
       <div>
         <h3>Avaliação Individual</h3>
@@ -145,9 +145,9 @@ const perguntas = [
 
   <section id="avaliacao" class="lpe-secao lpe-area">
     <div class="lpe-formulario">
-      <p class="lpe-sobrelinha">Restauração de piscinas de fibra</p>
-      <h2 class="lpe-titulo">Solicite sua Avaliação</h2>
-      <p class="lpe-formulario__apoio">Compartilhe informações sobre a sua piscina de fibra e receba uma proposta estruturada. Atendemos o Rio de Janeiro e a Região Metropolitana; demais localidades, sob avaliação.</p>
+      <p class="lpe-sobrelinha">Briefing guiado · Piscinas de fibra no RJ</p>
+      <h2 class="lpe-titulo">Uma pergunta por vez</h2>
+      <p class="lpe-formulario__apoio">Responda clicando nas opções. No fim, com o seu aceite, <strong>registramos o seu contato</strong>. Atendemos todo o Estado do Rio de Janeiro.</p>
       <FibraRJStructuredIntakeForm />
     </div>
   </section>
