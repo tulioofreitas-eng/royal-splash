@@ -144,6 +144,22 @@ for (const lp of LPS) {
       expect(await conversions(page)).toBe(0);
     });
 
+    test("o título não desloca a página quando a fonte definitiva chega", async ({ page }) => {
+      const heights = async () => {
+        await page.goto(lp.path);
+        await page.evaluate(() => document.fonts.ready);
+        const out: number[] = [];
+        for (const width of [320, 360, 390, 900, 1350]) {
+          await page.setViewportSize({ width, height: 900 });
+          out.push(await page.locator(".lpe-hero h1").evaluate((el) => Math.round(el.getBoundingClientRect().height)));
+        }
+        return out;
+      };
+      const final = await heights();
+      await page.route(/\.woff2/, (route) => route.abort());
+      expect(await heights()).toEqual(final);
+    });
+
     test("script que não carrega: aviso com canais e nenhum controle ativo", async ({ page }) => {
       await page.route("**/*", (route) => route.request().resourceType() === "script" ? route.abort() : route.continue());
       await page.goto(lp.path);
@@ -172,7 +188,7 @@ for (const lp of LPS) {
           expect(bad).toEqual([]);
           expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
           await page.waitForTimeout(500);
-          expect((await new AxeBuilder({ page }).include("#avaliacao").analyze()).violations.map((v) => v.id)).toEqual([]);
+          expect((await new AxeBuilder({ page }).include("main").analyze()).violations.map((v) => v.id)).toEqual([]);
           if (n < 3) await choice(page, n === 1 ? lp.options[0][0] : "aberto").click();
         }
       });
