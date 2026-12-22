@@ -49,11 +49,22 @@ test("RS-02.12: o topo das LPs gerais não altera o tema aprovado nem age fora d
   for (const lp of ["vazamento-rj", "piscinas-rj", "reforma-rj", "fibra-rj"]) assert.doesNotMatch(read(`src/pages/lp/${lp}.astro`), /lp-escuro-geral/);
 });
 
-test("RS-02.13: a Política põe cada LP em uma lista só, e nenhuma aparece como estruturada sem o briefing", () => {
+test("RS-02.13: a Política lista como estruturadas exatamente as LPs que usam o briefing, e descreve o que o formulário anterior coletava", () => {
   const policy = read("src/pages/politica-de-privacidade.astro");
-  const listed = (title) => [...policy.match(new RegExp(`<strong>${title}:</strong>[^\\n]*`))[0].matchAll(/<code>\/lp\/([^<]+)<\/code>/g)].map((m) => m[1]);
-  const structured = listed("Páginas com fluxo estruturado");
-  for (const slug of structured) assert.ok(slug in BRIEFINGS, slug);
-  const lps = readdirSync(new URL("../../src/pages/lp/", import.meta.url)).map((f) => f.replace(".astro", ""));
-  assert.deepEqual([...structured, ...listed("Páginas com botão de WhatsApp")].sort(), lps.sort());
+  const paragraph = (title) => policy.match(new RegExp(`<strong>${title}:</strong>[^\\n]*`))[0];
+  const listed = (title) => [...paragraph(title).matchAll(/<code>\/lp\/([^<]+)<\/code>/g)].map((m) => m[1]).sort();
+  const lps = readdirSync(new URL("../../src/pages/lp/", import.meta.url)).map((f) => f.replace(".astro", "")).sort();
+  assert.deepEqual(listed("Páginas com fluxo estruturado"), Object.keys(BRIEFINGS).sort());
+  assert.deepEqual(Object.keys(BRIEFINGS).sort(), lps);
+  const before = "Versão anterior, com botão de WhatsApp";
+  const legacy = { fibra: "Fibra", reforma: "Reforma", "reparo-subaquatico": "ReparoSubaquatico", vazamento: "Vazamento" };
+  assert.deepEqual(listed(before), Object.keys(legacy));
+  // Cada dado citado existe no formulário anterior, e nenhum campo dele fica sem citar.
+  for (const name of Object.values(legacy)) {
+    const fields = [...new Set([...read(`src/components/lp/${name}WhatsAppForm.astro`).matchAll(/<(?:input|textarea|select)[^>]*\bname="([^"]+)"/g)].map((m) => m[1]))].sort();
+    assert.deepEqual(fields, ["consentimento", name === "Vazamento" ? "sintomas" : "necessidade", "nome", "prazo", "telefone"].sort(), name);
+  }
+  assert.match(paragraph(before), /pedia nome e, de forma opcional, telefone com DDD, detalhes da necessidade ou dos sintomas e prazo\./);
+  assert.match(paragraph(before), /Nome, detalhes e prazo seguiam na mensagem preparada para o WhatsApp\./);
+  assert.match(paragraph(before), /Se você informou o telefone, nome, telefone, detalhes e prazo também foram registrados/);
 });
