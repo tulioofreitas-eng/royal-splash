@@ -1,37 +1,38 @@
 ---
 // Piscinas-RJ structured Intake form → Atlas integration
 // Mirrors canonical Reforma pattern for Construction service intent
+// Aparência: src/styles/lp-escuro-rj.css (RS-02.10).
 ---
 
-<form class="piscinas-rj-intake-form" data-piscinas-rj-intake-form novalidate>
-  <div class="piscinas-rj-intake-form__summary" data-error-summary role="alert" tabindex="-1" hidden></div>
+<form class="lpe-form" data-piscinas-rj-intake-form novalidate>
+  <div class="lpe-aviso" data-error-summary role="alert" tabindex="-1" hidden></div>
 
   <!-- Nome -->
-  <div class="piscinas-rj-intake-form__field">
+  <div class="lpe-campo">
     <label for="piscinas-rj-nome">Nome <small>Obrigatório</small></label>
     <p id="piscinas-rj-nome-help">Como você prefere ser chamado?</p>
     <input id="piscinas-rj-nome" name="nome" type="text" minlength="2" maxlength="100" autocomplete="name" aria-describedby="piscinas-rj-nome-help piscinas-rj-nome-error" required />
-    <p id="piscinas-rj-nome-error" class="piscinas-rj-intake-form__error" data-error-for="nome"></p>
+    <p id="piscinas-rj-nome-error" class="lpe-erro" data-error-for="nome"></p>
   </div>
 
   <!-- Telefone -->
-  <div class="piscinas-rj-intake-form__field">
+  <div class="lpe-campo">
     <label for="piscinas-rj-telefone">Telefone / WhatsApp <small>Obrigatório</small></label>
     <p id="piscinas-rj-telefone-help">Com DDD. Exemplo: (21) 98765-4321</p>
     <input id="piscinas-rj-telefone" name="telefone" type="tel" placeholder="(00) 00000-0000" autocomplete="tel" aria-describedby="piscinas-rj-telefone-help piscinas-rj-telefone-error" required />
-    <p id="piscinas-rj-telefone-error" class="piscinas-rj-intake-form__error" data-error-for="telefone"></p>
+    <p id="piscinas-rj-telefone-error" class="lpe-erro" data-error-for="telefone"></p>
   </div>
 
   <!-- Cidade -->
-  <div class="piscinas-rj-intake-form__field">
+  <div class="lpe-campo">
     <label for="piscinas-rj-cidade">Cidade <small>Obrigatório</small></label>
     <p id="piscinas-rj-cidade-help">Município no Rio de Janeiro onde fica o projeto.</p>
     <input id="piscinas-rj-cidade" name="cidade" type="text" maxlength="120" autocomplete="address-level2" aria-describedby="piscinas-rj-cidade-help piscinas-rj-cidade-error" required />
-    <p id="piscinas-rj-cidade-error" class="piscinas-rj-intake-form__error" data-error-for="cidade"></p>
+    <p id="piscinas-rj-cidade-error" class="lpe-erro" data-error-for="cidade"></p>
   </div>
 
   <!-- Contexto/necessidade -->
-  <div class="piscinas-rj-intake-form__field">
+  <div class="lpe-campo">
     <label for="piscinas-rj-necessidade">Contexto ou necessidade do projeto <small>Opcional</small></label>
     <p id="piscinas-rj-necessidade-help">Conte brevemente o que já sabe sobre o espaço ou o projeto de piscina desejado.</p>
     <textarea id="piscinas-rj-necessidade" name="necessidade" maxlength="200" rows="4" aria-describedby="piscinas-rj-necessidade-help piscinas-rj-necessidade-count"></textarea>
@@ -39,7 +40,7 @@
   </div>
 
   <!-- Prazo -->
-  <div class="piscinas-rj-intake-form__field">
+  <div class="lpe-campo">
     <label for="piscinas-rj-prazo">Prazo <small>Opcional</small></label>
     <p id="piscinas-rj-prazo-help">Quando espera começar?</p>
     <select id="piscinas-rj-prazo" name="prazo" aria-describedby="piscinas-rj-prazo-help">
@@ -51,7 +52,7 @@
   </div>
 
   <!-- Anexos -->
-  <div class="piscinas-rj-intake-form__field">
+  <div class="lpe-campo">
     <label for="piscinas-rj-anexos">Fotos ou arquivos do projeto <small>Opcional</small></label>
     <p id="piscinas-rj-anexos-help">Envie fotos atuais, referências ou PDF. Até 10 arquivos.</p>
     <input
@@ -64,42 +65,42 @@
       aria-describedby="piscinas-rj-anexos-help piscinas-rj-anexos-error"
     />
     <p data-attachment-list aria-live="polite"></p>
-    <p id="piscinas-rj-anexos-error" class="piscinas-rj-intake-form__error" data-attachment-error></p>
+    <p id="piscinas-rj-anexos-error" class="lpe-erro" data-attachment-error></p>
   </div>
 
   <!-- Consentimento -->
-  <div class="piscinas-rj-intake-form__consent">
+  <div class="lpe-aceite">
     <input id="piscinas-rj-consentimento" name="consentimento" type="checkbox" aria-describedby="piscinas-rj-consentimento-error" required />
     <label for="piscinas-rj-consentimento">
       Autorizo o envio destas informações para a Royal Splash processar minha solicitação. Li a <a href="/politica-de-privacidade" target="_blank" rel="noopener noreferrer">Política de Privacidade</a>.
     </label>
-    <p id="piscinas-rj-consentimento-error" class="piscinas-rj-intake-form__error" data-error-for="consentimento"></p>
+    <p id="piscinas-rj-consentimento-error" class="lpe-erro" data-error-for="consentimento"></p>
   </div>
 
-  <button class="site-primitive-action site-primitive-action--primary" type="submit" data-submit-btn>Enviar solicitação</button>
+  <button class="lpe-botao lpe-botao--ouro" type="submit" data-submit-btn>Enviar solicitação</button>
 </form>
 
 <!-- Success state -->
-<div class="piscinas-rj-intake-form__success" data-success-state role="status" tabindex="-1" hidden>
-  <div class="piscinas-rj-intake-form__success-content">
-    <p class="piscinas-rj-intake-form__success-title">Solicitação recebida!</p>
-    <p class="piscinas-rj-intake-form__success-subtitle" data-protocol-line></p>
-    <p class="piscinas-rj-intake-form__success-body">Recebemos seus dados e nossa equipe poderá dar continuidade ao atendimento.</p>
-    <p class="piscinas-rj-intake-form__success-body" data-attachment-status hidden></p>
+<div class="lpe-retorno" data-success-state role="status" tabindex="-1" hidden>
+  <div>
+    <p class="lpe-retorno__titulo">Solicitação recebida!</p>
+    <p class="lpe-retorno__protocolo" data-protocol-line></p>
+    <p>Recebemos seus dados e nossa equipe poderá dar continuidade ao atendimento.</p>
+    <p data-attachment-status hidden></p>
 
-    <div class="piscinas-rj-intake-form__success-actions">
-      <button type="button" class="site-primitive-action site-primitive-action--primary" data-whatsapp-continue>Continuar pelo WhatsApp</button>
-      <button type="button" class="site-primitive-action site-primitive-action--tertiary" data-close-success>Prefiro aguardar o contato</button>
+    <div class="lpe-retorno__acoes">
+      <button type="button" class="lpe-botao lpe-botao--ouro" data-whatsapp-continue>Continuar pelo WhatsApp</button>
+      <button type="button" class="lpe-botao lpe-botao--contorno" data-close-success>Prefiro aguardar o contato</button>
     </div>
   </div>
 </div>
 
 <!-- Error state -->
-<div class="piscinas-rj-intake-form__error-state" data-error-state role="alert" tabindex="-1" hidden>
-  <div class="piscinas-rj-intake-form__error-content">
-    <p class="piscinas-rj-intake-form__error-title">Não foi possível enviar a solicitação</p>
-    <p class="piscinas-rj-intake-form__error-body" data-error-message>Tente novamente mais tarde.</p>
-    <button type="button" class="site-primitive-action site-primitive-action--secondary" data-retry-btn>Tentar novamente</button>
+<div class="lpe-retorno lpe-retorno--erro" data-error-state role="alert" tabindex="-1" hidden>
+  <div>
+    <p class="lpe-retorno__titulo">Não foi possível enviar a solicitação</p>
+    <p data-error-message>Tente novamente mais tarde.</p>
+    <button type="button" class="lpe-botao lpe-botao--contorno" data-retry-btn>Tentar novamente</button>
   </div>
 </div>
 
@@ -376,183 +377,3 @@
     });
   }
 </script>
-
-<style>
-  .piscinas-rj-intake-form {
-    width: min(100%, var(--site-layout-reading-max));
-    margin-inline: auto;
-  }
-
-  .piscinas-rj-intake-form > button {
-    display: block;
-    margin-inline: auto;
-  }
-
-  .piscinas-rj-intake-form__field {
-    margin-block-end: var(--site-space-6);
-  }
-
-  .piscinas-rj-intake-form__field label {
-    display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: var(--site-space-4);
-    font-weight: var(--site-font-weight-ui-strong);
-  }
-
-  .piscinas-rj-intake-form__field label small {
-    color: var(--site-color-text-secondary);
-    font-weight: var(--site-font-weight-ui);
-  }
-
-  .piscinas-rj-intake-form__field > p:not(.piscinas-rj-intake-form__error) {
-    margin: var(--site-space-2) 0 var(--site-space-3);
-    color: var(--site-color-text-secondary);
-  }
-
-  .piscinas-rj-intake-form input[type="text"],
-  .piscinas-rj-intake-form input[type="tel"],
-  .piscinas-rj-intake-form input[type="file"],
-  .piscinas-rj-intake-form select,
-  .piscinas-rj-intake-form textarea {
-    width: 100%;
-    min-height: 3.25rem;
-    border: 1px solid var(--site-color-divider);
-    border-radius: 0;
-    padding: 0.8rem 1rem;
-    background: var(--site-color-surface);
-    color: var(--site-color-text-primary);
-    font: inherit;
-  }
-
-  .piscinas-rj-intake-form textarea {
-    min-height: 7rem;
-    resize: vertical;
-  }
-
-  .piscinas-rj-intake-form output {
-    display: block;
-    margin-block-start: var(--site-space-2);
-    color: var(--site-color-text-secondary);
-    font-size: 0.8rem;
-    text-align: right;
-  }
-
-  .piscinas-rj-intake-form__consent {
-    display: grid;
-    grid-template-columns: 1.5rem minmax(0, 1fr);
-    gap: var(--site-space-3);
-    margin-block: var(--site-space-7) var(--site-space-6);
-  }
-
-  .piscinas-rj-intake-form__consent input {
-    width: 1.35rem;
-    height: 1.35rem;
-    margin: 0.15rem 0 0;
-  }
-
-  .piscinas-rj-intake-form__consent a {
-    color: inherit;
-    text-decoration: dotted underline;
-    text-decoration-color: var(--site-color-accent-on-dark);
-    text-decoration-thickness: 1px;
-    text-underline-offset: 0.2em;
-    transition: text-decoration-color 160ms ease;
-  }
-
-  .piscinas-rj-intake-form__consent a:hover {
-    text-decoration-color: var(--site-color-accent-on-dark);
-    text-decoration-style: solid;
-  }
-
-  .piscinas-rj-intake-form__consent a:focus-visible {
-    outline: 3px solid var(--site-color-required-boundary);
-    outline-offset: 3px;
-  }
-
-  .piscinas-rj-intake-form__consent .piscinas-rj-intake-form__error {
-    grid-column: 2;
-  }
-
-  .piscinas-rj-intake-form__error {
-    min-height: 1.25rem;
-    margin: var(--site-space-2) 0 0;
-    color: var(--site-color-required-boundary);
-    font-weight: var(--site-font-weight-ui-strong);
-  }
-
-  .piscinas-rj-intake-form__summary {
-    margin-block-end: var(--site-space-5);
-    border-inline-start: 3px solid var(--site-color-required-boundary);
-    padding: var(--site-space-4);
-    background: var(--site-color-surface-muted);
-  }
-
-  .piscinas-rj-intake-form__success,
-  .piscinas-rj-intake-form__error-state {
-    width: min(100%, var(--site-layout-reading-max));
-    margin-inline: auto;
-    margin-block-start: var(--site-space-7);
-    border-block-start: 3px solid var(--site-color-accent-on-dark);
-    padding: var(--site-space-6);
-    background: var(--site-color-surface-muted);
-  }
-
-  .piscinas-rj-intake-form__error-state {
-    border-block-start-color: var(--site-color-required-boundary);
-  }
-
-  .piscinas-rj-intake-form__success-title,
-  .piscinas-rj-intake-form__error-title {
-    margin-block-start: 0;
-    font-weight: 600;
-    font-size: 1.1rem;
-  }
-
-  .piscinas-rj-intake-form__success-subtitle {
-    margin-block: var(--site-space-3);
-    font-weight: 500;
-    color: var(--site-color-text-secondary);
-  }
-
-  .piscinas-rj-intake-form__success-body,
-  .piscinas-rj-intake-form__error-body {
-    margin-block-end: var(--site-space-4);
-    color: var(--site-color-text-primary);
-  }
-
-  .piscinas-rj-intake-form__success-actions {
-    display: flex;
-    flex-direction: column;
-    gap: var(--site-space-3);
-    margin-block-start: var(--site-space-6);
-  }
-
-  .piscinas-rj-intake-form__success-actions button {
-    width: 100%;
-  }
-
-  .piscinas-rj-intake-form :is(input, select, textarea, button, a):focus-visible {
-    outline: 3px solid var(--site-color-required-boundary);
-    outline-offset: 3px;
-  }
-
-  .piscinas-rj-intake-form [aria-invalid="true"] {
-    border: 2px solid var(--site-color-required-boundary);
-  }
-
-  @media (max-width: 30rem) {
-    .piscinas-rj-intake-form .site-primitive-action {
-      width: 100%;
-    }
-
-    .piscinas-rj-intake-form__success,
-    .piscinas-rj-intake-form__error-state {
-      padding: var(--site-space-5);
-    }
-
-    .piscinas-rj-intake-form__success-actions {
-      flex-direction: column;
-    }
-  }
-</style>
