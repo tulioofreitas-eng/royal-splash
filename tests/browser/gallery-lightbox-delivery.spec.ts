@@ -128,6 +128,12 @@ for (
           lightboxSource,
         ).toBeTruthy();
 
+        // RS-02.12-F: a galeria ficou mais abaixo; a foto (lazy) só carrega perto da tela.
+        await thumbnail.scrollIntoViewIfNeeded();
+        await expect
+          .poll(() => thumbnail.evaluate((image) => image.currentSrc))
+          .not.toBe("");
+
         const currentThumbnailSource =
           await thumbnail.evaluate(
             (
