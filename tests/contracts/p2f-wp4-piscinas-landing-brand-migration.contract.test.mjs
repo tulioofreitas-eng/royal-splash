@@ -8,10 +8,13 @@ const ROOT = process.cwd();
 const read = (file) => readFile(path.join(ROOT, file), "utf8");
 const sha = (value) => createHash("sha256").update(value).digest("hex");
 const EXPECTED_FAQ = [
+  ["Qual o tamanho ideal de piscina para meu terreno?", "Depende das dimensões disponíveis, da circulação, da quantidade de usuários e do uso pretendido. Avaliamos essas condições para propor dimensões e configurações adequadas."],
+  ["Como tornar a piscina mais segura para crianças?", "O projeto considera profundidades, acessos, bordas e outras medidas de segurança aplicáveis. Recursos complementares podem ser avaliados conforme a necessidade, sem substituir a supervisão de adultos."],
+  ["Uma piscina exige muita manutenção?", "A frequência e o trabalho dependem do uso, do sistema de filtragem, do tratamento da água e das condições do ambiente. O dimensionamento adequado e soluções de automação podem facilitar a rotina."],
+  ["A Royal Splash também executa o entorno da piscina?", "Sim. Podemos integrar deck, paisagismo, circulação e área gourmet ao projeto, conforme o escopo contratado."],
   ["Como funciona o desenvolvimento de um projeto de piscina?", "O projeto parte do espaço, das necessidades de uso e dos recursos desejados, do conceito à planta executiva."],
   ["É possível reformar ou modernizar uma piscina existente?", "Sim. A piscina existente pode ser avaliada para integrar recursos como iluminação, aquecimento, automação e tratamento."],
   ["Quais recursos podem ser integrados ao projeto?", "Borda infinita, prainha, iluminação, aquecimento, automação e tratamento podem compor o projeto conforme o contexto."],
-  ["O projeto é desenvolvido de acordo com o espaço disponível?", "Sim. O desenho é desenvolvido sob medida para o terreno, o espaço disponível e a forma de uso desejada."],
   ["Como solicitar uma avaliação e orçamento?", "Preencha o formulário desta página para compartilhar seu contexto e receber o contato da equipe Royal Splash."],
 ];
 
@@ -22,7 +25,7 @@ function normalizedControlledRouteText(source) {
   const faq = template.match(/\{\[\s*\{ pergunta:([\s\S]*?)\]\.map\(\(item\) => \([\s\S]*?\)\)\}/);
   assert.ok(faq, "Piscinas FAQ must remain a route-local mapped disclosure");
   const pairs = [...faq[0].matchAll(/\{ pergunta: '([^']+)', resposta: '([^']+)' \}/g)];
-  assert.equal(pairs.length, 5, "Piscinas must expose exactly five Founder-approved FAQ entries");
+  assert.equal(pairs.length, EXPECTED_FAQ.length, "Piscinas must expose exactly the Founder-approved FAQ entries");
   template = template.replace(faq[0], pairs.flatMap((match) => [match[1], match[2]]).join(" "));
   const body = template
     .replace(/<LPFooter\b[^>]*\/>/g, " ")
