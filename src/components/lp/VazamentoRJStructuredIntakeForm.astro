@@ -1,9 +1,33 @@
 ---
 // Vazamento-RJ structured Intake form → Atlas integration
 // Canonical leak detection and repair in pools
+//
+// RS-02.8 — os controles nascem desativados (fieldset disabled) e só o script,
+// depois de ligar todos os eventos, os ativa. Sem JavaScript, ou se o script
+// falhar, o formulário não envia nada e o aviso com os canais diretos fica
+// visível. method="post" é a segunda proteção: nenhum caminho põe dado na URL.
 ---
 
-<form class="vazamento-intake-form" data-vazamento-intake-form novalidate>
+<form class="vazamento-intake-form" data-vazamento-intake-form method="post" action="/api/site-lead" novalidate>
+  <div class="vazamento-intake-form__unavailable" data-form-unavailable>
+    <p>O formulário precisa de JavaScript. Fale pelo telefone <a href="tel:+5521982590643">(21) 98259-0643</a>, <a href="https://wa.me/5521982590643" target="_blank" rel="noopener noreferrer">WhatsApp</a> ou <a href="mailto:contato@royalsplash.com.br">contato@royalsplash.com.br</a>.</p>
+  </div>
+  <script is:inline>
+    (function () {
+      var notice = document.querySelector("[data-form-unavailable]");
+      var form = document.querySelector("[data-vazamento-intake-form]");
+      if (!notice || !form) return;
+      notice.hidden = true;
+      function check() {
+        if (form.hasAttribute("data-form-ready")) return;
+        notice.setAttribute("role", "alert");
+        notice.hidden = false;
+      }
+      window.addEventListener("load", function () { setTimeout(check, 1000); });
+      setTimeout(check, 8000);
+    })();
+  </script>
+  <fieldset class="vazamento-intake-form__gate" data-form-gate disabled>
   <div class="vazamento-intake-form__summary" data-error-summary role="alert" tabindex="-1" hidden></div>
 
   <!-- Nome -->
@@ -25,7 +49,7 @@
   <!-- Cidade -->
   <div class="vazamento-intake-form__field">
     <label for="vazamento-cidade">Cidade <small>Obrigatório</small></label>
-    <p id="vazamento-cidade-help">Município no Rio de Janeiro onde fica a piscina.</p>
+    <p id="vazamento-cidade-help">Município onde fica a piscina.</p>
     <input id="vazamento-cidade" name="cidade" type="text" maxlength="120" autocomplete="address-level2" aria-describedby="vazamento-cidade-help vazamento-cidade-error" required />
     <p id="vazamento-cidade-error" class="vazamento-intake-form__error" data-error-for="cidade"></p>
   </div>
@@ -77,6 +101,7 @@
   </div>
 
   <button class="site-primitive-action site-primitive-action--primary" type="submit" data-submit-btn>Enviar solicitação</button>
+  </fieldset>
 </form>
 
 <!-- Success state -->
@@ -99,7 +124,10 @@
   <div class="vazamento-intake-form__error-content">
     <p class="vazamento-intake-form__error-title">Não foi possível enviar a solicitação</p>
     <p class="vazamento-intake-form__error-body" data-error-message>Tente novamente mais tarde.</p>
-    <button type="button" class="site-primitive-action site-primitive-action--secondary" data-retry-btn>Tentar novamente</button>
+    <div class="vazamento-intake-form__error-actions">
+      <button type="button" class="site-primitive-action site-primitive-action--primary" data-review-btn hidden>Revisar dados</button>
+      <button type="button" class="site-primitive-action site-primitive-action--secondary" data-retry-btn>Tentar novamente</button>
+    </div>
   </div>
 </div>
 
@@ -135,13 +163,29 @@
     const whatsappContinueBtn = successState?.querySelector<HTMLButtonElement>("[data-whatsapp-continue]");
     const closeSuccessBtn = successState?.querySelector<HTMLButtonElement>("[data-close-success]");
     const retryBtn = errorState?.querySelector<HTMLButtonElement>("[data-retry-btn]");
+    const reviewBtn = errorState?.querySelector<HTMLButtonElement>("[data-review-btn]");
     const errorMessage = errorState?.querySelector<HTMLElement>("[data-error-message]");
 
     let pendingSubmissionRef: string | null = null;
     let lastReceipt: { caseId: string; protocol?: string; replay: boolean } | null = null;
     let submissionInProgress = false;
+    // RS-02.8: uma tentativa sem resposta conclusiva (tempo, rede, 5xx) pode ter
+    // sido gravada. Só um 400 sem nenhuma dúvida anterior libera "Revisar dados":
+    // o Atlas responde 400/422 antes de gravar, e recusa (409) a mesma referência
+    // com dados diferentes de um caso já gravado.
+    let outcomeUncertain = false;
 
     const FETCH_TIMEOUT_MS = 10000;
+
+    // +55 / 0055 / 55 + DDD + número → (DD) número. Demais formatos ficam como digitados.
+    const normalizePhone = (value: string): string => {
+      const typed = value.trim();
+      if (!/^[+\d\s().-]+$/.test(typed)) return typed;
+      const digits = typed.replace(/\D/g, "").replace(/^00/, "");
+      if (!/^55\d{10,11}$/.test(digits)) return typed;
+      const national = digits.slice(2);
+      return `(${national.slice(0, 2)}) ${national.slice(2, -4)}-${national.slice(-4)}`;
+    };
 
     const setError = (fieldName: string, message = "") => {
       const field = fields[fieldName as keyof typeof fields];
@@ -163,7 +207,7 @@
       if (!nome) errors.push({ field: "nome", message: "Informe seu nome." });
       else if (nome.length < 2) errors.push({ field: "nome", message: "O nome deve ter pelo menos 2 caracteres." });
 
-      const telefone = fields.telefone.value.trim();
+      const telefone = normalizePhone(fields.telefone.value);
       if (!telefone) errors.push({ field: "telefone", message: "Informe seu telefone." });
       else if (!/^\(?\d{2}\)?\s*9?\d{4}-?\d{4}$/.test(telefone.replace(/\s/g, ""))) {
         errors.push({ field: "telefone", message: "Formato de telefone inválido." });
@@ -226,7 +270,9 @@
       successState?.focus();
     };
 
-    const showError = (message: string) => {
+    const showError = (message: string, rejected = false) => {
+      if (!rejected) outcomeUncertain = true;
+      if (reviewBtn) reviewBtn.hidden = !rejected || outcomeUncertain;
       form.hidden = true;
       if (successState) successState.hidden = true;
       if (errorState) {
@@ -278,7 +324,7 @@
           projectNeed: fields.necessidade.value.trim() || undefined,
           city: fields.cidade.value.trim(),
           name: fields.nome.value.trim(),
-          phone: fields.telefone.value.trim(),
+          phone: normalizePhone(fields.telefone.value),
           consent: true,
           source: "site",
           pageRef: "/lp/vazamento-rj",
@@ -309,7 +355,7 @@
 
         if (!response.ok) {
           if (response.status === 400) {
-            showError("Dados inválidos. Revise o formulário.");
+            showError("Dados inválidos. Revise o formulário.", true);
           } else if (response.status === 503) {
             showError("Serviço temporariamente indisponível. Tente novamente mais tarde.");
           } else {
@@ -384,6 +430,16 @@
       await submitIntake();
     });
 
+    reviewBtn?.addEventListener("click", () => {
+      if (errorState) errorState.hidden = true;
+      form.hidden = false;
+      if (errorSummary) {
+        errorSummary.textContent = "Revise os dados abaixo e envie novamente.";
+        errorSummary.hidden = false;
+        errorSummary.focus();
+      }
+    });
+
     whatsappContinueBtn?.addEventListener("click", () => {
       if (!lastReceipt) return;
 
@@ -408,9 +464,17 @@
         form.reset();
         attachments.reset();
         pendingSubmissionRef = null;
+        outcomeUncertain = false;
         lastReceipt = null;
       }
     });
+
+    // Último passo: só com tudo ligado os controles são ativados.
+    const gate = form.querySelector<HTMLFieldSetElement>("[data-form-gate]");
+    const unavailable = form.querySelector<HTMLElement>("[data-form-unavailable]");
+    if (gate) gate.disabled = false;
+    if (unavailable) unavailable.hidden = true;
+    form.setAttribute("data-form-ready", "");
   }
 </script>
 
@@ -420,9 +484,46 @@
     margin-inline: auto;
   }
 
-  .vazamento-intake-form > button {
+  .vazamento-intake-form__gate > button {
     display: block;
     margin-inline: auto;
+  }
+
+  .vazamento-intake-form__gate {
+    min-width: 0;
+    margin: 0;
+    border: 0;
+    padding: 0;
+  }
+
+  .vazamento-intake-form__unavailable {
+    margin-block-end: var(--site-space-6);
+    border-inline-start: 3px solid var(--site-color-required-boundary);
+    padding: var(--site-space-4);
+    background: var(--site-color-surface-muted);
+  }
+
+  .vazamento-intake-form__unavailable p {
+    margin: 0;
+    line-height: 2;
+  }
+
+  .vazamento-intake-form__unavailable a {
+    padding-block: 0.7rem;
+    color: inherit;
+    font-weight: var(--site-font-weight-ui-strong);
+    text-underline-offset: 0.2em;
+  }
+
+  .vazamento-intake-form__unavailable[hidden],
+  .vazamento-intake-form__error-actions [hidden] {
+    display: none !important;
+  }
+
+  .vazamento-intake-form__error-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--site-space-3);
   }
 
   .vazamento-intake-form__field {

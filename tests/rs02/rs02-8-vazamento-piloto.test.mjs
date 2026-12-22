@@ -92,3 +92,22 @@ test("RS-02.8: hero do celular com CTA logo após o H1 e flutuante oculto com o 
   assert.match(css, /\.vazamento-rj-hero p \{ order: 1;/);
   assert.match(css, /\.vazamento-rj-hero \.site-primitive-action \{ width: 100%; \}/);
 });
+
+const form = read("src/components/lp/VazamentoRJStructuredIntakeForm.astro");
+
+test("RS-02.8: formulário nasce desativado, com aviso, POST e ativação só no fim do script", () => {
+  assert.match(form, /<form [^>]*data-vazamento-intake-form method="post" action="\/api\/site-lead"/);
+  assert.match(form, /<fieldset [^>]*data-form-gate disabled>/);
+  assert.match(form, /O formulário precisa de JavaScript\. Fale pelo telefone/);
+  assert.ok(form.indexOf("gate.disabled = false") > form.lastIndexOf('addEventListener("click"'));
+  // Um único formulário e um único destino.
+  assert.equal((form.match(/<form\b/g) ?? []).length, 1);
+  assert.equal((form.match(/fetch\("\/api\/site-lead"/g) ?? []).length, 1);
+  assert.equal((form.match(/emitIntakeCreatedOnce\(submissionRef/g) ?? []).length, 1);
+});
+
+test("RS-02.8: Revisar dados só em 400 sem tentativa anterior incerta", () => {
+  assert.match(form, /reviewBtn\.hidden = !rejected \|\| outcomeUncertain/);
+  assert.equal((form.match(/showError\([^)]*, true\)/g) ?? []).length, 1);
+  assert.match(form, /response\.status === 400\) \{\s*showError\("Dados inválidos\. Revise o formulário\.", true\)/);
+});
