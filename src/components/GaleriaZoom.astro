@@ -35,8 +35,9 @@ const lightboxSources = await Promise.all(
 </div>
 {nota && <p class="galeria-zoom__nota mt-3 text-xs opacity-70">{nota}</p>}
 
-<div id="lightbox" class="fixed inset-0 bg-black/90 z-[9999] hidden items-center justify-center p-4 md:p-8" onclick="if(event.target === this) closeLightbox()">
-  <button type="button" class="absolute top-4 right-4 text-white p-2 rounded-full hover:bg-white/10 transition-colors" onclick="closeLightbox()" aria-label="Fechar galeria">
+<div id="lightbox" class="fixed inset-0 bg-black/90 z-[9999] hidden items-center justify-center p-4 md:p-8" role="dialog" aria-modal="true" aria-label="Foto ampliada" onclick="if(event.target === this) closeLightbox()">
+  {/* RS-02.8: 44 px de toque com o ícone na mesma posição (estilo na tag para não mudar o CSS das outras páginas). */}
+  <button type="button" class="absolute top-4 right-4 text-white p-2 rounded-full hover:bg-white/10 transition-colors" style="top:0.875rem;right:0.875rem;padding:0.625rem" onclick="closeLightbox()" aria-label="Fechar galeria">
     <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
   </button>
   <img id="lightbox-img" src="" alt="" class="max-w-full max-h-[90vh] object-contain rounded-lg" />
@@ -47,9 +48,15 @@ const lightboxSources = await Promise.all(
   const lightbox = document.getElementById('lightbox')!;
   const lightboxImg = document.getElementById('lightbox-img') as HTMLImageElement;
 
+  const closeBtn = lightbox.querySelector<HTMLButtonElement>('button')!;
+  // RS-02.8: quem abriu a foto recebe o foco de volta ao fechar.
+  let opener: HTMLElement | null = null;
+
   function closeLightbox() {
     lightbox.classList.add('hidden');
     lightbox.classList.remove('flex');
+    opener?.focus({ preventScroll: true });
+    opener = null;
   }
 
   items.forEach((item) => {
@@ -63,12 +70,18 @@ const lightboxSources = await Promise.all(
       lightboxImg.alt = img.alt;
       lightbox.classList.remove('hidden');
       lightbox.classList.add('flex');
+      opener = item as HTMLElement;
+      closeBtn.focus({ preventScroll: true });
     });
   });
 
   document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && !lightbox.classList.contains('hidden')) {
-      closeLightbox();
+    if (lightbox.classList.contains('hidden')) return;
+    if (e.key === 'Escape') closeLightbox();
+    // Fechar é o único controle da foto ampliada: o Tab não sai dela.
+    if (e.key === 'Tab') {
+      e.preventDefault();
+      closeBtn.focus({ preventScroll: true });
     }
   });
 
