@@ -22,7 +22,8 @@ for (const route of routes) {
     expect(response?.ok()).toBe(true);
 
     const alts = await page
-      .locator("img")
+      // Fotos do conteúdo; o logotipo do rodapé se chama Royal Splash.
+      .locator("main img")
       .evaluateAll(
         (images) =>
           images.map(

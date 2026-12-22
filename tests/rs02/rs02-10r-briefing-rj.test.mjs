@@ -21,7 +21,7 @@ test("RS-02.11: peça única nas quatro LPs, sem cópia do formulário", () => {
 
 // Valores que as quatro cópias tinham em 63ce948. Mudar um deles muda o que chega ao Atlas ou à medição.
 test("RS-02.11: identificadores, referência e opções de cada serviço iguais aos de antes", () => {
-  const seen = Object.fromEntries(Object.entries(BRIEFINGS).map(([slug, b]) => [slug, [b.id, b.campo, b.rotulo, b.serviceIntent, b.experimentId, b.assunto, b.detalheMax, b.prazoNaMensagem]]));
+  const seen = Object.fromEntries(Object.entries(BRIEFINGS).filter(([slug]) => slug.endsWith("-rj")).map(([slug, b]) => [slug, [b.id, b.campo, b.rotulo, b.serviceIntent, b.experimentId, b.assunto, b.detalheMax, b.prazoNaMensagem]]));
   assert.deepEqual(seen, {
     "vazamento-rj": ["vazamento", "sinal", "Sinal observado", "POOL_LEAK_DETECTION", "HV-RJ-POOL-LEAK-DETECTION", "avaliação de vazamento em piscina", 300, true],
     "piscinas-rj": ["piscinas-rj", "tipo", "Tipo de projeto", "POOL_CONSTRUCTION", "HV-RJ-POOL-CONSTRUCTION", "avaliação para construção de piscina", 200, false],

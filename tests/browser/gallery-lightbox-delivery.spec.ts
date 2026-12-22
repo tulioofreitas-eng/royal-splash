@@ -8,6 +8,10 @@ const expectedSizes =
   + "(min-width: 768px) calc(44.8vw - 3.36rem), "
   + "calc(89.6vw - 3.58rem)";
 
+// RS-02.12: LPs no tema escuro usam a galeria de quatro colunas com legenda.
+const darkSizes =
+  "(min-width: 1180px) 275px, (min-width: 900px) 23vw, (min-width: 520px) 45vw, calc(100vw - 42px)";
+
 const routes = [
   {
     route: "/lp/lazer",
@@ -52,6 +56,8 @@ for (
       expect(response).not.toBeNull();
       expect(response?.ok()).toBe(true);
 
+      const sizes = (await page.locator("body.lp-escuro").count()) ? darkSizes : expectedSizes;
+
       for (
         const alt
         of items
@@ -83,7 +89,7 @@ for (
           thumbnail,
         ).toHaveAttribute(
           "sizes",
-          expectedSizes,
+          sizes,
         );
 
         const srcset =

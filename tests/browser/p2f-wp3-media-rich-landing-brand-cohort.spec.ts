@@ -57,7 +57,11 @@ for (const viewport of viewports) {
     await expect(whatsapp).toBeVisible();
     const whatsappBox = await whatsapp.boundingBox();
     expect(whatsappBox).not.toBeNull();
-    for (const element of await page.locator("main#main-content :is(h1, h2, h3, p, a)").all()) {
+    // RS-02.12: no tema escuro, até 820 px, o flutuante é a pílula aprovada nas LPs RJ. Parado no
+    // alto da página ele não pode cobrir o topo; no briefing ele some (rs02-11f-flutuante-briefing).
+    const dark = (await page.locator("body.lp-escuro").count()) > 0;
+    const readable = dark && viewport.width <= 820 ? ".lpe-hero" : "main#main-content";
+    for (const element of await page.locator(readable).locator(":is(h1, h2, h3, p, a)").all()) {
       if (!(await element.isVisible())) continue;
       const contentBox = await element.boundingBox();
       if (contentBox && whatsappBox) expect(overlaps(contentBox, whatsappBox), `WhatsApp overlaps readable content: ${await element.innerText()}`).toBe(false);
@@ -70,7 +74,7 @@ for (const viewport of viewports) {
     const heroImage = page.getByRole("img", { name: "Sauna e spa residenciais" });
     await expect(heroImage).toHaveAttribute("srcset", /\s390w(?:,|$)/);
     await expect(heroImage).toHaveAttribute("srcset", /\s1792w(?:,|$)/);
-    await expect(heroImage).toHaveAttribute("sizes", "100vw");
+    await expect(heroImage).toHaveAttribute("sizes", dark ? /100vw$/ : "100vw");
 
     const expectedAlts = ["Sauna residencial de alto padrão", "Spa e ofurô", "Espaço integrado de spa", "Detalhe do aquecedor de sauna"];
     const galleryButtons = page.locator(".galeria-zoom-item");
@@ -79,7 +83,7 @@ for (const viewport of viewports) {
       const thumbnail = galleryButtons.nth(index).getByRole("img", { name: expectedAlts[index] });
       await expect(thumbnail).toBeVisible();
       await expect(thumbnail).toHaveAttribute("srcset", /\s320w(?:,|$)/);
-      await expect(thumbnail).toHaveAttribute("sizes", /min-width: 1072px/);
+      await expect(thumbnail).toHaveAttribute("sizes", dark ? /min-width: 1180px\) 275px/ : /min-width: 1072px/);
     }
     const firstButton = galleryButtons.first();
     const expectedLightboxSrc = await firstButton.getAttribute("data-lightbox-src");

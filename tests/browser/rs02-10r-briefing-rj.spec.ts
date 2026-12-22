@@ -1,15 +1,27 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
+import { BRIEFINGS } from "../../src/components/lp/briefing-servicos";
 
 // RS-02.10-R — o briefing por cliques do piloto em Construção, Reforma e Fibra RJ.
-const LPS = [
+// RS-02.12 — e nas LPs gerais do lote 2, com os mesmos critérios.
+const TODAS: { path: string; form: string; ref: RegExp; need: string; intent: string; exp: string; message?: string; context?: string; options: string[][] }[] = [
   { path: "/lp/piscinas-rj", form: "[data-piscinas-rj-intake-form]", ref: /^RS-piscinas-rj-/, need: "Tipo de projeto", intent: "POOL_CONSTRUCTION", exp: "HV-RJ-POOL-CONSTRUCTION", message: undefined,
     options: [["casa_pronta", "Piscina em casa pronta"], ["casa_em_obra", "Piscina em casa em construção"], ["cobertura_laje", "Piscina em cobertura ou laje"], ["pesquisando", "Ainda estou pesquisando"]] },
   { path: "/lp/reforma-rj", form: "[data-reforma-intake-form]", ref: /^RS-reforma-rj-/, need: "Reforma desejada", intent: "MAJOR_RENOVATION", exp: "HV-RJ-MAJOR-RENOVATION", message: undefined,
     options: [["revestimento", "Revestimento ou acabamento"], ["iluminacao_aquecimento", "Iluminação ou aquecimento"], ["automacao", "Automação"], ["completa", "Reforma completa"], ["nao_sei", "Não sei dizer"]] },
   { path: "/lp/fibra-rj", form: "[data-fibra-intake-form]", ref: /^RS-fibra-rj-/, need: "Tipo de serviço", intent: "FIBERGLASS_POOL_RESTORATION", exp: "HV-RJ-FIBERGLASS-RESTORATION", message: "Prazo: Urgente (próximas semanas)",
     options: [["restauracao", "Restauração"], ["reforma", "Reforma"], ["instalacao", "Instalação"], ["nao_sei", "Não sei dizer"]] },
+  { path: "/lp/piscinas", form: "[data-piscinas-intake-form]", ref: /^RS-piscinas-[0-9a-f]{8}-/, need: "Tipo de projeto", intent: "POOL_CONSTRUCTION", exp: "LP-GERAL-POOL-CONSTRUCTION",
+    options: [["casa_pronta", "Piscina em casa pronta"], ["casa_em_obra", "Piscina em casa em construção"], ["cobertura_laje", "Piscina em cobertura ou laje"], ["pesquisando", "Ainda estou pesquisando"]] },
+  { path: "/lp/corporativo", form: "[data-corporativo-intake-form]", ref: /^RS-corporativo-/, need: "Necessidade da empresa", intent: "COMMERCIAL_POOL", exp: "LP-GERAL-COMMERCIAL-POOL", context: "corporativo_institucional",
+    options: [["piscina_complexo", "Piscina ou complexo aquático"], ["lazer_hotel", "Área de lazer para hotel ou resort"], ["revestimento_submerso", "Troca de revestimento com a piscina cheia"], ["manutencao_expressa", "Manutenção expressa"], ["nao_sei", "Ainda não sei"]] },
+  { path: "/lp/lazer", form: "[data-lazer-intake-form]", ref: /^RS-lazer-/, need: "Área de lazer", intent: "LEISURE_AREA", exp: "LP-GERAL-LEISURE-AREA",
+    options: [["completo", "Projeto completo"], ["gourmet", "Área gourmet"], ["deck", "Deck"], ["paisagismo_iluminacao", "Paisagismo e iluminação"], ["nao_sei", "Ainda não sei"]] },
+  { path: "/lp/sauna", form: "[data-sauna-intake-form]", ref: /^RS-sauna-/, need: "Sauna ou spa", intent: "SAUNA_SPA", exp: "LP-GERAL-SAUNA-SPA",
+    options: [["seca", "Sauna seca"], ["vapor", "Sauna a vapor"], ["spa_ofuro", "Spa ou ofurô"], ["nao_sei", "Ainda não sei"]] },
 ];
+// Uma LP só entra quando usa a peça única: reverter uma LP não derruba os testes das outras.
+const LPS = TODAS.filter(({ path }) => path.slice(4) in BRIEFINGS);
 const ok = { status: 201, json: { ok: true, replay: false, caseId: "c1", protocol: "P1" } };
 const choice = (page: Page, value: string) => page.locator(`.vz-choice:has(input[value="${value}"])`);
 const step = (page: Page, n: number) => page.locator(`[data-step="${n}"]`);
@@ -75,7 +87,7 @@ for (const lp of LPS) {
       expect(submissionRef).toMatch(lp.ref);
       expect(Number.isNaN(Date.parse(consentCapturedAt))).toBe(false);
       expect(rest).toEqual({
-        projectContext: "residencial", projectNeed: `${lp.need}: ${lp.options[1][1]}. Detalhe do teste`, city: "Petrópolis", name: "Teste Teclado",
+        projectContext: lp.context ?? "residencial", projectNeed: `${lp.need}: ${lp.options[1][1]}. Detalhe do teste`, city: "Petrópolis", name: "Teste Teclado",
         phone: "(21) 98765-4321", consent: true, source: "site", pageRef: lp.path, timeline: "urgente", ...(lp.message ? { message: lp.message } : {}),
       });
       expect((await events(page)).slice(before.length)).toEqual(["intake_created"]);

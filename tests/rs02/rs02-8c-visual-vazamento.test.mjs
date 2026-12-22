@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { readFileSync, readdirSync } from "node:fs";
 import test from "node:test";
+import { BRIEFINGS } from "../../src/components/lp/briefing-servicos.ts";
 
 const root = new URL("../../", import.meta.url);
 const read = (f) => readFileSync(new URL(f, root), "utf8");
@@ -12,7 +13,11 @@ const page = read("src/pages/lp/vazamento-rj.astro");
 test("RS-02.8-C/RS-02.10: só as LPs autorizadas ligam o tema escuro", () => {
   const lps = readdirSync(new URL("src/pages/lp/", root)).filter((f) => f.endsWith(".astro"));
   assert.equal(lps.length, 12);
-  assert.deepEqual(lps.filter((f) => /lp-escuro/.test(read(`src/pages/lp/${f}`))), ["fibra-rj.astro", "piscinas-rj.astro", "reforma-rj.astro", "vazamento-rj.astro"]);
+  // RS-02.12: o tema e o briefing por cliques andam juntos; nenhuma LP fica com um só.
+  const themed = lps.filter((f) => /lp-escuro/.test(read(`src/pages/lp/${f}`)));
+  const allowed = ["vazamento-rj", "piscinas-rj", "reforma-rj", "fibra-rj", "piscinas", "corporativo", "lazer", "sauna"];
+  for (const f of themed) assert.ok(allowed.includes(f.slice(0, -".astro".length)), f);
+  assert.deepEqual([...themed].sort(), Object.keys(BRIEFINGS).map((slug) => `${slug}.astro`).sort());
   const rules = theme.replace(/\/\*[\s\S]*?\*\//g, "").replace(/@font-face \{[^}]*\}/g, "");
   for (const [, selector] of rules.matchAll(/(?:^|[{}])\s*([^{}@]+?)\s*\{/g)) assert.match(selector, /\.lp-escuro/, selector);
 });

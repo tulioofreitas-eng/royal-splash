@@ -91,7 +91,10 @@ for (
           semanticHeading,
         ).toHaveCount(1);
 
-        if (
+        // RS-02.12: no tema escuro o tamanho vem do cartão, não de classe no título.
+        if (await page.locator("body.lp-escuro").count()) {
+          await expect(semanticHeading).toHaveCSS("font-family", /Cormorant Garamond/);
+        } else if (
           target.route
           === "/lp/sauna"
           || target.route

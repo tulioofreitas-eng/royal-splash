@@ -20,6 +20,8 @@ export interface BriefingServico {
   assunto: string;
   /** Vazamento e Fibra também mandam o prazo por extenso em `message`. */
   prazoNaMensagem: boolean;
+  /** Contexto do pedido no Atlas. Sem ele, residencial. */
+  contexto?: "corporativo_institucional";
 }
 
 /** A chave é o slug da LP: dá o pageRef (/lp/<slug>) e a referência (RS-<slug>-…). */

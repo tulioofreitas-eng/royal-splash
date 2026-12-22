@@ -8,7 +8,7 @@ const PHONES = [[320, 568], [375, 667], [390, 844], [430, 932]] as const;
 const sweep = (page: Page) =>
   page.evaluate(async () => {
     const fab = document.querySelector<HTMLElement>("#btn-abrir-whatsapp")!;
-    const card = document.querySelector<HTMLElement>("#avaliacao .lpe-formulario")!;
+    const card = document.querySelector<HTMLElement>(".lpe-formulario")!;
     const frame = () => new Promise<void>((done) => requestAnimationFrame(() => setTimeout(done)));
     const max = document.documentElement.scrollHeight - innerHeight;
     const covered = new Set<string>();

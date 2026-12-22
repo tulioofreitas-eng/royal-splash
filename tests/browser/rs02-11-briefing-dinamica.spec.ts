@@ -2,7 +2,7 @@ import { expect, test } from "@playwright/test";
 import { BRIEFINGS } from "../../src/components/lp/briefing-servicos";
 
 // RS-02.11 — padrão aprovado por Marco: clicou, avança sozinho; Voltar mostra a
-// resposta marcada e a troca é um clique. Igual nas quatro LPs RJ.
+// resposta marcada e a troca é um clique. Igual em toda LP que usa a peça única.
 for (const [slug, servico] of Object.entries(BRIEFINGS)) {
   test(`/lp/${slug}: clicar avança; Voltar mostra a resposta marcada; trocar é um clique`, async ({ page }) => {
     await page.goto(`/lp/${slug}`);

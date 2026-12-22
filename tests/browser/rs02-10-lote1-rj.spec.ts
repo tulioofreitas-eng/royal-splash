@@ -1,16 +1,20 @@
 // RS-02.10 — lote 1 no navegador: hero, âncoras, galeria, teclado e flutuante. O briefing está em rs02-10r-briefing-rj.spec.ts.
 import { expect, test } from "@playwright/test";
+import { BRIEFINGS } from "../../src/components/lp/briefing-servicos";
 
-const LPS = [
+const TODAS = [
   { path: "/lp/piscinas-rj", ids: ["projeto", "alto-padrao", "financiamento", "avaliacao"], photos: 4 },
   { path: "/lp/reforma-rj", ids: ["revestimentos", "iluminacao-aquecimento", "automacao", "financiamento", "avaliacao"], photos: 4 },
   { path: "/lp/fibra-rj", ids: ["restauracao", "trincas-acabamento", "pu-gelcoat", "pagamento", "avaliacao"], photos: 3 },
+  // RS-02.12 — lote 2.
+  ...["piscinas", "corporativo", "lazer", "sauna"].map((slug) => ({ path: `/lp/${slug}`, ids: ["orcamento"], photos: 4 })),
 ];
+const LPS = TODAS.filter(({ path }) => path.slice(4) in BRIEFINGS);
 
 for (const { path, ids, photos } of LPS) {
   test.describe(path, () => {
     test("CTA do hero cabe acima do aviso de medição, sem rolagem lateral", async ({ page }) => {
-      for (const [width, height, limit] of [[320, 568, 293], [375, 667, 411], [390, 844, 588]]) {
+      for (const [width, height, limit] of [[320, 568, 293], [375, 667, 411], [390, 844, 588], [430, 932, 695]]) {
         await page.setViewportSize({ width, height });
         await page.goto(path);
         const box = (await page.locator(".lpe-hero .lpe-botao--ouro").boundingBox())!;

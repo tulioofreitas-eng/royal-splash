@@ -23,6 +23,7 @@ const envio = {
   experimentId: servico.experimentId,
   assunto: servico.assunto,
   prazoNaMensagem: servico.prazoNaMensagem,
+  contexto: servico.contexto,
 };
 const prazos = [
   { value: "urgente", label: "Urgente", hint: "Próximas semanas" },
@@ -410,7 +411,7 @@ const prazos = [
         const payload: any = {
           submissionRef: pendingSubmissionRef,
           consentCapturedAt,
-          projectContext: "residencial",
+          projectContext: servico.contexto ?? "residencial",
           projectNeed,
           city: fields.cidade.value.trim(),
           name: fields.nome.value.trim(),
