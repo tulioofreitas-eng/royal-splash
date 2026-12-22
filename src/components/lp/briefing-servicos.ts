@@ -33,9 +33,12 @@ export const BRIEFINGS = {
     pergunta: "O que a sua empresa precisa?",
     opcoes: [
       { value: "piscina_complexo", label: "Piscina ou complexo aquático" },
+      { value: "reforma_coletiva", label: "Reforma de piscina coletiva" },
       { value: "lazer_hotel", label: "Área de lazer para hotel ou resort" },
       { value: "revestimento_submerso", label: "Troca de revestimento com a piscina cheia" },
       { value: "manutencao_expressa", label: "Manutenção expressa" },
+      { value: "casa_maquinas", label: "Modernização da casa de máquinas" },
+      { value: "seguranca_operacao", label: "Avaliação de segurança e operação" },
       { value: "nao_sei", label: "Ainda não sei" },
     ],
     cidadeAjuda: "Município onde fica o empreendimento.",
