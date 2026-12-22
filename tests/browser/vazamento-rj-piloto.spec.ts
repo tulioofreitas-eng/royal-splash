@@ -4,8 +4,16 @@ import { expect, test, type Page } from "@playwright/test";
 const PATH = "/lp/vazamento-rj";
 const FORM = "[data-vazamento-intake-form]";
 
+const choice = (page: Page, value: string) => page.locator(`.vz-choice:has(input[value="${value}"])`);
+const step = (page: Page, n: number) => page.locator(`[data-step="${n}"]`);
+
 async function fillContact(page: Page, phone = "(21) 98765-4321") {
   const form = page.locator(FORM);
+  await expect(form).toHaveAttribute("data-form-ready", "");
+  await choice(page, "nivel_baixando").click();
+  await expect(step(page, 2)).toBeVisible();
+  await choice(page, "aberto").click();
+  await expect(step(page, 3)).toBeVisible();
   await form.locator('input[name="nome"]').fill("Teste Local");
   await form.locator('input[name="telefone"]').fill(phone);
   await form.locator('input[name="cidade"]').fill("Rio de Janeiro");
@@ -144,3 +152,164 @@ test("replay não conta conversão", async ({ page }) => {
   await expect(page.locator("[data-success-state]")).toBeVisible();
   expect(await conversions(page)).toBe(0);
 });
+
+// --- Briefing por cliques -------------------------------------------------
+
+const ok = { status: 201, json: { ok: true, replay: false, caseId: "c1" } };
+
+test("três passos: uma pergunta por vez, opções aprovadas e aceite desmarcado", async ({ page }) => {
+  await page.goto(PATH);
+  await expect(page.locator(FORM)).toHaveAttribute("data-form-ready", "");
+  await expect(step(page, 1)).toBeVisible();
+  await expect(step(page, 2)).toBeHidden();
+  await expect(step(page, 3)).toBeHidden();
+  expect(await step(page, 1).locator(".vz-choice__label").allTextContents()).toEqual(
+    ["Nível baixando", "Suspeita na tubulação", "Umidade no entorno", "Já reparei e voltou", "Não sei dizer"]);
+  expect(await step(page, 2).locator("input").evaluateAll((els) => els.map((el) => (el as HTMLInputElement).value))).toEqual(
+    ["urgente", "proximos_meses", "aberto"]);
+  expect(await page.locator(`${FORM} input:is([type=radio],[type=checkbox]):checked`).count()).toBe(0);
+});
+
+test("clicar na escolha avança, anuncia e leva o foco ao título do passo", async ({ page }) => {
+  await page.goto(PATH);
+  await expect(page.locator(FORM)).toHaveAttribute("data-form-ready", "");
+  await choice(page, "umidade_entorno").click();
+  await expect(step(page, 2).locator("legend")).toBeFocused();
+  await expect(page.locator("[data-step-status]")).toHaveText("Escolhido: Umidade no entorno. Passo 2 de 3.");
+  await choice(page, "urgente").click();
+  await expect(step(page, 3).locator("legend")).toBeFocused();
+  await expect(page.locator("[data-step-status]")).toHaveText("Escolhido: Urgente. Passo 3 de 3.");
+});
+
+test("continuar sem escolher: erro ligado ao grupo e foco na primeira opção", async ({ page }) => {
+  await page.goto(PATH);
+  await expect(page.locator(FORM)).toHaveAttribute("data-form-ready", "");
+  await step(page, 1).locator("[data-step-next]").click();
+  await expect(page.locator('[data-error-for="sinal"]')).toHaveText("Escolha uma opção para continuar.");
+  await expect(step(page, 1).locator("input").first()).toBeFocused();
+  await expect(step(page, 2)).toBeHidden();
+  await choice(page, "nao_sei").click();
+  await expect(step(page, 2)).toBeVisible();
+  await expect(page.locator('[data-error-for="sinal"]')).toHaveText("");
+});
+
+test("erro do campo some assim que a pessoa corrige", async ({ page }) => {
+  await page.goto(PATH);
+  await expect(page.locator(FORM)).toHaveAttribute("data-form-ready", "");
+  await choice(page, "nao_sei").click();
+  await choice(page, "aberto").click();
+  await submit(page);
+  const nome = page.locator(`${FORM} input[name="nome"]`);
+  await expect(nome).toHaveAttribute("aria-invalid", "true");
+  await nome.fill("Teste Local");
+  await expect(nome).toHaveAttribute("aria-invalid", "false");
+  await expect(page.locator('[data-error-for="nome"]')).toHaveText("");
+  await expect(page.locator('[data-error-for="cidade"]')).toHaveText("Informe a cidade.");
+});
+
+test("Voltar conserva todas as respostas", async ({ page }) => {
+  await page.goto(PATH);
+  await fillContact(page);
+  await page.locator(`${FORM} textarea`).fill("Baixa 2 cm por dia");
+  await step(page, 3).locator("[data-step-back]").click();
+  await expect(step(page, 2).locator('input[value="aberto"]')).toBeChecked();
+  await step(page, 2).locator("[data-step-back]").click();
+  await expect(step(page, 1).locator('input[value="nivel_baixando"]')).toBeChecked();
+  await step(page, 1).locator("[data-step-next]").click();
+  await step(page, 2).locator("[data-step-next]").click();
+  await expect(page.locator(`${FORM} input[name="nome"]`)).toHaveValue("Teste Local");
+  await expect(page.locator(`${FORM} textarea`)).toHaveValue("Baixa 2 cm por dia");
+  await expect(page.locator(`${FORM} input[name="consentimento"]`)).toBeChecked();
+});
+
+test("só com o teclado: seta seleciona sem avançar, Enter avança, envio único", async ({ page }) => {
+  const posts: any[] = [];
+  await page.route("**/api/site-lead", (route) => { posts.push(route.request().postDataJSON()); return route.fulfill(ok); });
+  await page.goto(PATH);
+  await expect(page.locator(FORM)).toHaveAttribute("data-form-ready", "");
+  await step(page, 1).locator("input").first().focus();
+  await page.keyboard.press("ArrowDown");
+  await page.waitForTimeout(350);
+  await expect(step(page, 1)).toBeVisible();
+  await expect(step(page, 1).locator('input[value="suspeita_tubulacao"]')).toBeChecked();
+  await page.keyboard.press("Enter");
+  await expect(step(page, 2).locator("legend")).toBeFocused();
+  await page.keyboard.press("Tab");
+  await page.keyboard.press("Space");
+  await page.keyboard.press("Enter");
+  await expect(step(page, 3).locator("legend")).toBeFocused();
+  await page.keyboard.press("Tab"); await page.keyboard.type("Teste Teclado");
+  await page.keyboard.press("Tab"); await page.keyboard.type("+55 21 98765-4321");
+  await page.keyboard.press("Tab"); await page.keyboard.type("Niterói");
+  await page.locator(`${FORM} input[name="consentimento"]`).focus();
+  await page.keyboard.press("Space");
+  await page.locator(`${FORM} [data-submit-btn]`).focus();
+  await page.keyboard.press("Enter");
+  await expect(page.locator("[data-success-state]")).toBeVisible();
+  expect(posts).toHaveLength(1);
+  expect(posts[0]).toMatchObject({
+    projectNeed: "Sinal observado: Suspeita na tubulação",
+    timeline: "urgente",
+    message: "Prazo: Urgente (próximas semanas)",
+    pageRef: "/lp/vazamento-rj",
+    projectContext: "residencial",
+    source: "site",
+    city: "Niterói",
+    phone: "(21) 98765-4321",
+    consent: true,
+  });
+  expect(posts[0].submissionRef).toMatch(/^RS-vazamento-rj-/);
+  expect(Number.isNaN(Date.parse(posts[0].consentCapturedAt))).toBe(false);
+  expect(await conversions(page)).toBe(1);
+});
+
+test("os passos não criam evento de medição; o envio cria só intake_created", async ({ page }) => {
+  await page.route("**/api/site-lead", (route) => route.fulfill(ok));
+  await page.goto(PATH);
+  const names = () => page.evaluate(() => ((window as any).dataLayer || []).map((e: any) => e.event).filter(Boolean));
+  const before = await names();
+  await fillContact(page);
+  expect(await names()).toEqual(before);
+  await submit(page);
+  await expect(page.locator("[data-success-state]")).toBeVisible();
+  expect((await names()).slice(before.length)).toEqual(["intake_created"]);
+});
+
+test("depois do sucesso, novo pedido recomeça limpo no passo 01 com outra referência", async ({ page }) => {
+  const refs: string[] = [];
+  await page.route("**/api/site-lead", (route) => { refs.push(route.request().postDataJSON().submissionRef); return route.fulfill(ok); });
+  await page.goto(PATH);
+  await fillContact(page);
+  await submit(page);
+  await page.locator("[data-close-success]").click();
+  await expect(step(page, 1)).toBeVisible();
+  expect(await page.locator(`${FORM} input:checked`).count()).toBe(0);
+  await fillContact(page);
+  await submit(page);
+  await expect(page.locator("[data-success-state]")).toBeVisible();
+  expect(refs).toHaveLength(2);
+  expect(refs[1]).not.toBe(refs[0]);
+});
+
+for (const width of [320, 390]) {
+  test(`${width} px: sem rolagem lateral e alvos de 44 px nos três passos`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 844 });
+    await page.goto(PATH);
+    await expect(page.locator(FORM)).toHaveAttribute("data-form-ready", "");
+    const check = async () => {
+      const bad = await page.evaluate((selector) => [...document.querySelectorAll<HTMLElement>(`${selector} :is(.vz-choice, button, input:not([type=radio]), textarea)`)]
+        .map((el) => ({ el: el.outerHTML.slice(0, 60), r: el.getBoundingClientRect() }))
+        .filter(({ r }) => r.width > 0 && (r.height < 44 || r.width < 44))
+        .map(({ el, r }) => `${el} ${r.width}x${r.height}`), FORM);
+      expect(bad).toEqual([]);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBe(0);
+    };
+    await check();
+    await choice(page, "nao_sei").click();
+    await expect(step(page, 2)).toBeVisible();
+    await check();
+    await choice(page, "proximos_meses").click();
+    await expect(step(page, 3)).toBeVisible();
+    await check();
+  });
+}

@@ -1,9 +1,19 @@
-import { expect, test } from "@playwright/test";
+import { expect, test, type Page } from "@playwright/test";
+
+// RS-02.8: briefing por cliques. Escolher sinal e prazo leva aos contatos (passo 03).
+async function toContactStep(page: Page, sinal = "nivel_baixando", prazo = "aberto") {
+  await expect(page.locator("[data-vazamento-intake-form]")).toHaveAttribute("data-form-ready", "");
+  await page.locator(`.vz-choice:has(input[value="${sinal}"])`).click();
+  await expect(page.locator('[data-step="2"]')).toBeVisible();
+  await page.locator(`.vz-choice:has(input[value="${prazo}"])`).click();
+  await expect(page.locator('[data-step="3"]')).toBeVisible();
+}
 
 test.describe("Vazamento-RJ Structured Intake Form", () => {
   test.beforeEach(async ({ page }) => {
     await page.goto("/lp/vazamento-rj");
     await expect(page.locator("[data-vazamento-intake-form]")).toBeVisible();
+    await toContactStep(page);
   });
 
   // Structural tests
@@ -21,7 +31,7 @@ test.describe("Vazamento-RJ Structured Intake Form", () => {
   test("structure: optional fields render", async ({ page }) => {
     const form = page.locator("[data-vazamento-intake-form]");
     await expect(form.locator('textarea[name="necessidade"]')).toBeVisible();
-    await expect(form.locator('select[name="prazo"]')).toBeVisible();
+    await expect(form.locator('input[name="anexos"]')).toBeVisible();
   });
 
   test("structure: legacy WhatsApp form not used", async ({ page }) => {
@@ -106,6 +116,7 @@ test.describe("Vazamento-RJ Structured Intake Form", () => {
   test("responsive: form is usable at 390px (mobile)", async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto("/lp/vazamento-rj");
+    await toContactStep(page);
 
     const form = page.locator("[data-vazamento-intake-form]");
     await expect(form).toBeVisible();
@@ -120,6 +131,7 @@ test.describe("Vazamento-RJ Structured Intake Form", () => {
   test("responsive: form is usable at 768px (tablet)", async ({ page }) => {
     await page.setViewportSize({ width: 768, height: 1024 });
     await page.goto("/lp/vazamento-rj");
+    await toContactStep(page);
 
     const form = page.locator("[data-vazamento-intake-form]");
     await expect(form).toBeVisible();
@@ -128,6 +140,7 @@ test.describe("Vazamento-RJ Structured Intake Form", () => {
   test("responsive: form is usable at 1440px (desktop)", async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto("/lp/vazamento-rj");
+    await toContactStep(page);
 
     const form = page.locator("[data-vazamento-intake-form]");
     await expect(form).toBeVisible();
@@ -524,7 +537,8 @@ test.describe("Vazamento-RJ Structured Intake Form", () => {
     const closeSuccessBtn = successState.locator("[data-close-success]");
     await closeSuccessBtn.click();
 
-    // Second submission (new ref)
+    // Second submission (new ref): o briefing recomeça no passo 01
+    await toContactStep(page);
     await nomeInput.fill("Maria Santos");
     await telefoneInput.fill("(21) 99876-5432");
     await cidadeInput.fill("Niterói");
@@ -832,6 +846,7 @@ test.describe("Vazamento-RJ Structured Intake Form", () => {
     await form.evaluate(el => (el as HTMLFormElement).reset());
 
     // Second successful evaluation with SAME submissionRef
+    await toContactStep(page);
     await nomeInput.fill("João Silva");
     await telefoneInput.fill("(21) 98765-4321");
     await cidadeInput.fill("Rio de Janeiro");
@@ -893,6 +908,7 @@ test.describe("Vazamento-RJ Structured Intake Form", () => {
     await expect(successState).not.toHaveAttribute("hidden");
 
     expect(payload.necessidade).toBeUndefined();
+    expect(payload.projectNeed).toBe("Sinal observado: Nível baixando");
   });
 
   test("behavioral: optional necessidade preserved in payload", async ({ page }) => {
@@ -930,7 +946,7 @@ test.describe("Vazamento-RJ Structured Intake Form", () => {
     const successState = page.locator("[data-success-state]");
     await expect(successState).not.toHaveAttribute("hidden");
 
-    expect(payload.projectNeed).toBe("Perda de água constante no fundo");
+    expect(payload.projectNeed).toBe("Sinal observado: Nível baixando. Perda de água constante no fundo");
   });
 
   test("behavioral: optional prazo preserved in payload", async ({ page }) => {
@@ -938,7 +954,6 @@ test.describe("Vazamento-RJ Structured Intake Form", () => {
     const nomeInput = form.locator('input[name="nome"]');
     const telefoneInput = form.locator('input[name="telefone"]');
     const cidadeInput = form.locator('input[name="cidade"]');
-    const prazoSelect = form.locator('select[name="prazo"]');
     const consentInput = form.locator('input[name="consentimento"]');
 
     let payload: any = null;
@@ -956,10 +971,14 @@ test.describe("Vazamento-RJ Structured Intake Form", () => {
       });
     });
 
+    // Volta do contato ao prazo e troca a escolha
+    await form.locator('[data-step="3"] [data-step-back]').click();
+    await form.locator('.vz-choice:has(input[value="urgente"])').click();
+    await expect(form.locator('[data-step="3"]')).toBeVisible();
+
     await nomeInput.fill("João Silva");
     await telefoneInput.fill("(21) 98765-4321");
     await cidadeInput.fill("Rio de Janeiro");
-    await prazoSelect.selectOption("urgente");
     await consentInput.check();
 
     const submitBtn = form.locator('button[type="submit"]');
@@ -968,6 +987,7 @@ test.describe("Vazamento-RJ Structured Intake Form", () => {
     const successState = page.locator("[data-success-state]");
     await expect(successState).not.toHaveAttribute("hidden");
 
+    expect(payload.timeline).toBe("urgente");
     expect(payload.message).toContain("Prazo: Urgente");
   });
 

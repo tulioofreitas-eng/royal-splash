@@ -6,6 +6,23 @@
 // depois de ligar todos os eventos, os ativa. Sem JavaScript, ou se o script
 // falhar, o formulário não envia nada e o aviso com os canais diretos fica
 // visível. method="post" é a segunda proteção: nenhum caminho põe dado na URL.
+//
+// Briefing por cliques (opção B de Marco), no padrão de /inicie-seu-projeto: uma
+// pergunta por vez, Voltar conserva as respostas. Envio, referência, anexos,
+// consentimento, atribuição e intake_created são os mesmos da tela única; o
+// sinal escolhido entra no texto da necessidade (projectNeed).
+const sinais = [
+  { value: "nivel_baixando", label: "Nível baixando" },
+  { value: "suspeita_tubulacao", label: "Suspeita na tubulação" },
+  { value: "umidade_entorno", label: "Umidade no entorno" },
+  { value: "ja_reparei", label: "Já reparei e voltou" },
+  { value: "nao_sei", label: "Não sei dizer" },
+] as const;
+const prazos = [
+  { value: "urgente", label: "Urgente", hint: "Próximas semanas" },
+  { value: "proximos_meses", label: "Próximos meses", hint: "Sem pressa imediata" },
+  { value: "aberto", label: "Aberto", hint: "Sem prazo definido" },
+] as const;
 ---
 
 <form class="vazamento-intake-form" data-vazamento-intake-form method="post" action="/api/site-lead" novalidate>
@@ -28,79 +45,103 @@
     })();
   </script>
   <fieldset class="vazamento-intake-form__gate" data-form-gate disabled>
-  <div class="vazamento-intake-form__summary" data-error-summary role="alert" tabindex="-1" hidden></div>
+  <div class="vz-head">
+      <h3>Briefing em três passos</h3>
+      <p class="vz-progress" aria-hidden="true"><b data-step-current>01</b> / 03</p>
+    </div>
+    <span class="vz-bar" aria-hidden="true"><span data-step-bar></span></span>
+    <p class="vz-sr" data-step-status role="status"></p>
+    <div class="vazamento-intake-form__summary" data-error-summary role="alert" tabindex="-1" hidden></div>
 
-  <!-- Nome -->
-  <div class="vazamento-intake-form__field">
-    <label for="vazamento-nome">Nome <small>Obrigatório</small></label>
-    <p id="vazamento-nome-help">Como você prefere ser chamado?</p>
-    <input id="vazamento-nome" name="nome" type="text" minlength="2" maxlength="100" autocomplete="name" aria-describedby="vazamento-nome-help vazamento-nome-error" required />
-    <p id="vazamento-nome-error" class="vazamento-intake-form__error" data-error-for="nome"></p>
-  </div>
+    <fieldset class="vz-step is-current" data-step="1">
+      <legend tabindex="-1"><span>01 / 03</span> O que está acontecendo?</legend>
+      <div class="vz-choices">
+        {sinais.map((sinal) => (
+          <label class="vz-choice">
+            <input type="radio" name="sinal" value={sinal.value} data-label={sinal.label} aria-describedby="vazamento-sinal-error" />
+            <span class="vz-choice__label">{sinal.label}</span>
+          </label>
+        ))}
+      </div>
+      <p id="vazamento-sinal-error" class="vazamento-intake-form__error" data-error-for="sinal"></p>
+      <div class="vz-nav">
+        <button type="button" class="vz-next" data-step-next>Continuar</button>
+      </div>
+    </fieldset>
 
-  <!-- Telefone -->
-  <div class="vazamento-intake-form__field">
-    <label for="vazamento-telefone">Telefone / WhatsApp <small>Obrigatório</small></label>
-    <p id="vazamento-telefone-help">Com DDD. Exemplo: (21) 98765-4321</p>
-    <input id="vazamento-telefone" name="telefone" type="tel" placeholder="(00) 00000-0000" autocomplete="tel" aria-describedby="vazamento-telefone-help vazamento-telefone-error" required />
-    <p id="vazamento-telefone-error" class="vazamento-intake-form__error" data-error-for="telefone"></p>
-  </div>
+    <fieldset class="vz-step" data-step="2">
+      <legend tabindex="-1"><span>02 / 03</span> Para quando?</legend>
+      <div class="vz-choices vz-choices--3">
+        {prazos.map((prazo) => (
+          <label class="vz-choice">
+            <input type="radio" name="prazo" value={prazo.value} data-label={prazo.label} aria-describedby="vazamento-prazo-error" />
+            <span class="vz-choice__label">{prazo.label}</span>{" "}
+            <span class="vz-choice__hint">{prazo.hint}</span>
+          </label>
+        ))}
+      </div>
+      <p id="vazamento-prazo-error" class="vazamento-intake-form__error" data-error-for="prazo"></p>
+      <div class="vz-nav">
+        <button type="button" class="vz-back" data-step-back>Voltar</button>
+        <button type="button" class="vz-next" data-step-next>Continuar</button>
+      </div>
+    </fieldset>
 
-  <!-- Cidade -->
-  <div class="vazamento-intake-form__field">
-    <label for="vazamento-cidade">Cidade <small>Obrigatório</small></label>
-    <p id="vazamento-cidade-help">Município onde fica a piscina.</p>
-    <input id="vazamento-cidade" name="cidade" type="text" maxlength="120" autocomplete="address-level2" aria-describedby="vazamento-cidade-help vazamento-cidade-error" required />
-    <p id="vazamento-cidade-error" class="vazamento-intake-form__error" data-error-for="cidade"></p>
-  </div>
+    <fieldset class="vz-step" data-step="3">
+      <legend tabindex="-1"><span>03 / 03</span> Como a Royal fala com você?</legend>
+      <div class="vz-fields">
+        <div class="vazamento-intake-form__field">
+          <label for="vazamento-nome">Nome <small>Obrigatório</small></label>
+          <input id="vazamento-nome" name="nome" type="text" minlength="2" maxlength="100" autocomplete="name" aria-describedby="vazamento-nome-error" required />
+          <p id="vazamento-nome-error" class="vazamento-intake-form__error" data-error-for="nome"></p>
+        </div>
+        <div class="vazamento-intake-form__field">
+          <label for="vazamento-telefone">Telefone / WhatsApp <small>Obrigatório</small></label>
+          <input id="vazamento-telefone" name="telefone" type="tel" placeholder="(21) 98765-4321" autocomplete="tel" aria-describedby="vazamento-telefone-error" required />
+          <p id="vazamento-telefone-error" class="vazamento-intake-form__error" data-error-for="telefone"></p>
+        </div>
+        <div class="vazamento-intake-form__field vz-wide">
+          <label for="vazamento-cidade">Cidade <small>Obrigatório</small></label>
+          <p id="vazamento-cidade-help">Município onde fica a piscina.</p>
+          <input id="vazamento-cidade" name="cidade" type="text" maxlength="120" autocomplete="address-level2" aria-describedby="vazamento-cidade-help vazamento-cidade-error" required />
+          <p id="vazamento-cidade-error" class="vazamento-intake-form__error" data-error-for="cidade"></p>
+        </div>
+        <div class="vazamento-intake-form__field vz-wide">
+          <label for="vazamento-necessidade">Quer contar algum detalhe? <small>Opcional</small></label>
+          <p id="vazamento-necessidade-help">Por exemplo: quanto o nível baixa por dia ou onde aparece a umidade.</p>
+          <textarea id="vazamento-necessidade" name="necessidade" maxlength="300" rows="3" aria-describedby="vazamento-necessidade-help vazamento-necessidade-count"></textarea>
+          <output id="vazamento-necessidade-count" for="vazamento-necessidade">0 / 300 caracteres</output>
+        </div>
+        <div class="vazamento-intake-form__field vz-wide">
+          <label for="vazamento-anexos">Fotos ou arquivos <small>Opcional</small></label>
+          <p id="vazamento-anexos-help">PDF, JPG, PNG ou WEBP. Até 10 arquivos, 50 MB cada, 200 MB no total.</p>
+          <input
+            id="vazamento-anexos"
+            name="anexos"
+            type="file"
+            multiple
+            accept=".pdf,.jpg,.jpeg,.png,.webp"
+            data-attachment-input
+            aria-describedby="vazamento-anexos-help vazamento-anexos-error"
+          />
+          <p data-attachment-list aria-live="polite"></p>
+          <p id="vazamento-anexos-error" class="vazamento-intake-form__error" data-attachment-error></p>
+        </div>
+      </div>
 
-  <!-- Sintomas/necessidade -->
-  <div class="vazamento-intake-form__field">
-    <label for="vazamento-necessidade">Sintomas ou contexto do vazamento <small>Opcional</small></label>
-    <p id="vazamento-necessidade-help">Descreva os sinais observados, como perda de água constante, poças ao redor ou aumento na conta de água.</p>
-    <textarea id="vazamento-necessidade" name="necessidade" maxlength="300" rows="4" aria-describedby="vazamento-necessidade-help vazamento-necessidade-count"></textarea>
-    <output id="vazamento-necessidade-count" for="vazamento-necessidade">0 / 300 caracteres</output>
-  </div>
+      <div class="vazamento-intake-form__consent">
+        <input id="vazamento-consentimento" name="consentimento" type="checkbox" aria-describedby="vazamento-consentimento-error" required />
+        <label for="vazamento-consentimento">
+          Autorizo o envio destas informações para a Royal Splash processar minha solicitação. Li a <a href="/politica-de-privacidade" target="_blank" rel="noopener noreferrer">Política de Privacidade</a>.
+        </label>
+        <p id="vazamento-consentimento-error" class="vazamento-intake-form__error" data-error-for="consentimento"></p>
+      </div>
 
-  <!-- Prazo -->
-  <div class="vazamento-intake-form__field">
-    <label for="vazamento-prazo">Urgência <small>Opcional</small></label>
-    <p id="vazamento-prazo-help">Qual é a urgência para resolver o vazamento?</p>
-    <select id="vazamento-prazo" name="prazo" aria-describedby="vazamento-prazo-help">
-      <option value="">Selecione se já souber</option>
-      <option value="urgente">Urgente (próximas semanas)</option>
-      <option value="proximos_meses">Próximos meses</option>
-      <option value="aberto">Aberto (sem prazo definido)</option>
-    </select>
-  </div>
-
-  <!-- Anexos -->
-  <div class="vazamento-intake-form__field">
-    <label for="vazamento-anexos">Fotos ou arquivos do projeto <small>Opcional</small></label>
-    <p id="vazamento-anexos-help">Envie fotos atuais, referências ou PDF. Até 10 arquivos.</p>
-    <input
-      id="vazamento-anexos"
-      name="anexos"
-      type="file"
-      multiple
-      accept=".pdf,.jpg,.jpeg,.png,.webp"
-      data-attachment-input
-      aria-describedby="vazamento-anexos-help vazamento-anexos-error"
-    />
-    <p data-attachment-list aria-live="polite"></p>
-    <p id="vazamento-anexos-error" class="vazamento-intake-form__error" data-attachment-error></p>
-  </div>
-
-  <!-- Consentimento -->
-  <div class="vazamento-intake-form__consent">
-    <input id="vazamento-consentimento" name="consentimento" type="checkbox" aria-describedby="vazamento-consentimento-error" required />
-    <label for="vazamento-consentimento">
-      Autorizo o envio destas informações para a Royal Splash processar minha solicitação. Li a <a href="/politica-de-privacidade" target="_blank" rel="noopener noreferrer">Política de Privacidade</a>.
-    </label>
-    <p id="vazamento-consentimento-error" class="vazamento-intake-form__error" data-error-for="consentimento"></p>
-  </div>
-
-  <button class="site-primitive-action site-primitive-action--primary" type="submit" data-submit-btn>Enviar solicitação</button>
+      <div class="vz-nav">
+        <button type="button" class="vz-back" data-step-back>Voltar</button>
+        <button class="site-primitive-action site-primitive-action--primary" type="submit" data-submit-btn>Enviar solicitação</button>
+      </div>
+    </fieldset>
   </fieldset>
 </form>
 
@@ -148,11 +189,46 @@
       telefone: form.elements.namedItem("telefone") as HTMLInputElement,
       cidade: form.elements.namedItem("cidade") as HTMLInputElement,
       necessidade: form.elements.namedItem("necessidade") as HTMLTextAreaElement,
-      prazo: form.elements.namedItem("prazo") as HTMLSelectElement,
       consentimento: form.elements.namedItem("consentimento") as HTMLInputElement,
+      prazo: form.elements.namedItem("prazo") as RadioNodeList,
     };
 
     const attachments = setupIntakeAttachmentField(form);
+
+    // --- Passos: uma pergunta por vez -------------------------------------
+    const chosen = (name: string) => form.querySelector<HTMLInputElement>(`input[name="${name}"]:checked`);
+    const steps = [...form.querySelectorAll<HTMLFieldSetElement>("[data-step]")];
+    const stepCurrent = form.querySelector<HTMLElement>("[data-step-current]");
+    const stepBar = form.querySelector<HTMLElement>("[data-step-bar]");
+    const stepStatus = form.querySelector<HTMLElement>("[data-step-status]");
+    const choiceOfStep: Record<number, string> = { 1: "sinal", 2: "prazo" };
+    let step = 1;
+
+    const showStep = (next: number, focus = true) => {
+      const previous = step;
+      step = Math.min(Math.max(next, 1), steps.length);
+      steps.forEach((fieldset, index) => fieldset.classList.toggle("is-current", index + 1 === step));
+      if (stepCurrent) stepCurrent.textContent = String(step).padStart(2, "0");
+      if (stepBar) stepBar.style.width = `${(step / steps.length) * 100}%`;
+      if (stepStatus) {
+        const answer = step > previous ? chosen(choiceOfStep[previous])?.dataset.label : undefined;
+        stepStatus.textContent = `${answer ? `Escolhido: ${answer}. ` : ""}Passo ${step} de ${steps.length}.`;
+      }
+      if (focus) {
+        steps[step - 1]?.querySelector<HTMLElement>("legend")?.focus({ preventScroll: true });
+        form.scrollIntoView({ block: "start", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+      }
+    };
+
+    const advance = () => {
+      const name = choiceOfStep[step];
+      if (name && !chosen(name)) {
+        setError(name, "Escolha uma opção para continuar.");
+        form.querySelector<HTMLInputElement>(`input[name="${name}"]`)?.focus();
+        return;
+      }
+      showStep(step + 1);
+    };
 
     const submitBtn = form.querySelector<HTMLButtonElement>("[data-submit-btn]");
     const successState = document.querySelector<HTMLElement>("[data-success-state]");
@@ -190,17 +266,23 @@
     const setError = (fieldName: string, message = "") => {
       const field = fields[fieldName as keyof typeof fields];
       const target = form.querySelector<HTMLElement>(`[data-error-for="${fieldName}"]`);
-      if (field) field.setAttribute("aria-invalid", message ? "true" : "false");
+      if (field instanceof HTMLElement) field.setAttribute("aria-invalid", message ? "true" : "false");
       if (target) target.textContent = message;
     };
 
     const clearErrors = () => {
-      Object.keys(fields).forEach(key => setError(key, ""));
+      [...Object.keys(fields), "sinal"].forEach(key => setError(key, ""));
       if (errorSummary) errorSummary.hidden = true;
     };
 
     const validate = (): boolean => {
       clearErrors();
+      for (const pending of [1, 2]) {
+        if (chosen(choiceOfStep[pending])) continue;
+        showStep(pending, false);
+        advance();
+        return false;
+      }
       const errors: Array<{ field: string; message: string }> = [];
 
       const nome = fields.nome.value.trim();
@@ -226,7 +308,7 @@
         errorSummary.textContent = errors.length ? `Revise ${errors.length === 1 ? "o campo indicado" : "os campos indicados"}.` : "";
       }
       if (errors.length && fields[errors[0].field as keyof typeof fields]) {
-        fields[errors[0].field as keyof typeof fields].focus();
+        (fields[errors[0].field as keyof typeof fields] as HTMLElement).focus();
       }
       return errors.length === 0;
     };
@@ -304,7 +386,11 @@
         // RS-01: attribution (UTM + click id) only with Marketing consent.
         const attribution = collectConsentedAttribution(window);
 
-        const prazo = fields.prazo.value.trim();
+        const prazo = fields.prazo.value;
+        const projectNeed = [
+          `Sinal observado: ${chosen("sinal")?.dataset.label ?? ""}`,
+          fields.necessidade.value.trim(),
+        ].filter(Boolean).join(". ");
         const prazoParts = [];
         if (prazo) {
           const prazolabels: Record<string, string> = {
@@ -321,7 +407,7 @@
           submissionRef: pendingSubmissionRef,
           consentCapturedAt,
           projectContext: "residencial",
-          projectNeed: fields.necessidade.value.trim() || undefined,
+          projectNeed,
           city: fields.cidade.value.trim(),
           name: fields.nome.value.trim(),
           phone: normalizePhone(fields.telefone.value),
@@ -420,8 +506,29 @@
 
     form.addEventListener("submit", async (e) => {
       e.preventDefault();
+      // Enter nos passos 01 e 02 avança; só o passo 03 envia.
+      if (step < steps.length) { advance(); return; }
       if (!validate() || !attachments.validate()) return;
       await submitIntake();
+    });
+
+    form.querySelectorAll<HTMLButtonElement>("[data-step-next]").forEach((button) => button.addEventListener("click", advance));
+    form.querySelectorAll<HTMLButtonElement>("[data-step-back]").forEach((button) => button.addEventListener("click", () => showStep(step - 1)));
+    form.addEventListener("change", (event) => {
+      const input = event.target as HTMLInputElement;
+      if (input.name === "sinal" || input.name === "prazo") setError(input.name, "");
+    });
+    // O erro do campo some assim que a pessoa corrige.
+    form.addEventListener("input", (event) => {
+      const name = (event.target as HTMLInputElement).name;
+      if (name in fields && name !== "prazo") setError(name, "");
+    });
+    // Clique (ponteiro) numa escolha avança; no teclado, a seta só seleciona.
+    form.addEventListener("click", (event) => {
+      const target = event.target as Element;
+      if (event.detail === 0 || target instanceof HTMLInputElement || !target.closest(".vz-choice")) return;
+      const from = step;
+      window.setTimeout(() => { if (step === from) advance(); }, 180);
     });
 
     retryBtn?.addEventListener("click", async () => {
@@ -463,6 +570,10 @@
         form.hidden = false;
         form.reset();
         attachments.reset();
+        clearErrors();
+        const count = document.getElementById("vazamento-necessidade-count");
+        if (count) count.textContent = `0 / ${fields.necessidade.maxLength} caracteres`;
+        showStep(1);
         pendingSubmissionRef = null;
         outcomeUncertain = false;
         lastReceipt = null;
@@ -479,152 +590,90 @@
 </script>
 
 <style>
+  /* Painel do briefing: mesma identidade de /inicie-seu-projeto. */
   .vazamento-intake-form {
-    width: min(100%, var(--site-layout-reading-max));
+    width: min(100%, 46rem);
     margin-inline: auto;
+    border-block-start: 3px solid #d9b746;
+    padding: clamp(1.25rem, 4vw, 2.75rem);
+    background: #12171c;
+    color: #fff;
+    scroll-margin-block-start: 1rem;
   }
 
-  .vazamento-intake-form__gate > button {
-    display: block;
-    margin-inline: auto;
-  }
+  .vazamento-intake-form__gate,
+  .vz-step { min-width: 0; margin: 0; border: 0; padding: 0; }
 
-  .vazamento-intake-form__gate {
-    min-width: 0;
-    margin: 0;
-    border: 0;
-    padding: 0;
-  }
-
-  .vazamento-intake-form__unavailable {
-    margin-block-end: var(--site-space-6);
-    border-inline-start: 3px solid var(--site-color-required-boundary);
-    padding: var(--site-space-4);
-    background: var(--site-color-surface-muted);
-  }
-
-  .vazamento-intake-form__unavailable p {
-    margin: 0;
-    line-height: 2;
-  }
-
-  .vazamento-intake-form__unavailable a {
-    padding-block: 0.7rem;
-    color: inherit;
-    font-weight: var(--site-font-weight-ui-strong);
-    text-underline-offset: 0.2em;
-  }
-
+  .vazamento-intake-form__unavailable { margin-block-end: var(--site-space-6); border-inline-start: 3px solid #d9b746; padding: var(--site-space-4); background: rgba(217, 183, 70, 0.12); }
+  .vazamento-intake-form__unavailable p { margin: 0; line-height: 2; }
+  .vazamento-intake-form__unavailable a { padding-block: 0.7rem; color: #f0d47c; font-weight: var(--site-font-weight-ui-strong); text-decoration: underline; text-underline-offset: 0.2em; }
   .vazamento-intake-form__unavailable[hidden],
-  .vazamento-intake-form__error-actions [hidden] {
-    display: none !important;
-  }
+  .vazamento-intake-form__error-actions [hidden] { display: none !important; }
+  .vazamento-intake-form__gate:disabled { opacity: 0.6; }
 
-  .vazamento-intake-form__error-actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--site-space-3);
-  }
+  .vz-head { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; }
+  .vz-head h3 { margin: 0; color: #d9b746; font: 600 0.75rem/1.3 var(--site-font-ui); letter-spacing: 0.14em; text-transform: uppercase; }
+  .vz-progress { margin: 0; color: rgba(255, 255, 255, 0.72); font: 600 0.8rem/1 var(--site-font-ui); letter-spacing: 0.08em; font-variant-numeric: tabular-nums; }
+  .vz-progress b { color: #f0d47c; font-size: 1.05rem; }
+  .vz-bar { display: block; height: 2px; margin: 0.9rem 0 clamp(1.5rem, 4vw, 2.25rem); background: rgba(255, 255, 255, 0.16); }
+  .vz-bar span { display: block; width: 33.333%; height: 100%; background: #d9b746; transition: width 0.45s cubic-bezier(0.16, 1, 0.3, 1); }
+  .vz-sr { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
-  .vazamento-intake-form__field {
-    margin-block-end: var(--site-space-6);
-  }
+  .vz-step:not(.is-current) { display: none; }
+  .vz-step legend { margin-block-end: 1.25rem; padding: 0; font: 500 clamp(1.9rem, 4vw, 2.75rem)/1.05 var(--site-font-display); outline: none; }
+  .vz-step legend span { display: block; margin-block-end: 0.6rem; color: #d9b746; font: 700 0.7rem/1 var(--site-font-ui); letter-spacing: 0.18em; }
 
-  .vazamento-intake-form__field label {
-    display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: var(--site-space-4);
-    font-weight: var(--site-font-weight-ui-strong);
-  }
+  .vz-choices { display: grid; gap: 0.75rem; }
+  .vz-choice { position: relative; display: grid; align-content: center; gap: 0.25rem; min-height: 3.5rem; border: 1px solid rgba(255, 255, 255, 0.5); padding: 1rem 2.25rem 1rem 1.15rem; cursor: pointer; transition: border-color 0.25s ease, background-color 0.25s ease; }
+  .vz-choice input { position: absolute; opacity: 0; pointer-events: none; }
+  .vz-choice__label { font: 500 1.35rem/1.15 var(--site-font-display); }
+  .vz-choice__hint { color: rgba(255, 255, 255, 0.72); font-size: 0.9rem; }
+  .vz-choice:hover { border-color: #d9b746; }
+  .vz-choice:has(input:checked) { border-color: #d9b746; background: rgba(217, 183, 70, 0.12); }
+  .vz-choice:has(input:checked)::after { content: ""; position: absolute; inset-block-start: 1.35rem; inset-inline-end: 1rem; width: 0.6rem; height: 0.6rem; border-radius: 50%; background: #d9b746; }
+  .vz-choice:has(input:focus-visible) { outline: 3px solid #f0d47c; outline-offset: 3px; }
 
-  .vazamento-intake-form__field label small {
-    color: var(--site-color-text-secondary);
-    font-weight: var(--site-font-weight-ui);
-  }
+  .vz-nav { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.25rem; margin-block-start: 1.5rem; }
+  .vz-next, .vz-back, .vz-nav button[type="submit"] { min-height: 3rem; border: 1px solid #d9b746; border-radius: 0; padding: 0.75rem 1.4rem; font: 600 0.95rem/1 var(--site-font-ui); cursor: pointer; }
+  .vz-next, .vazamento-intake-form .vz-nav button[type="submit"][data-submit-btn] { background: #d9b746; color: #12171c; }
+  .vz-back { border-color: rgba(255, 255, 255, 0.5); background: transparent; color: #fff; }
+  .vz-next:hover, .vazamento-intake-form .vz-nav button[type="submit"][data-submit-btn]:hover { background: #f0d47c; }
+  .vz-back:hover { border-color: #fff; }
 
-  .vazamento-intake-form__field > p:not(.vazamento-intake-form__error) {
-    margin: var(--site-space-2) 0 var(--site-space-3);
-    color: var(--site-color-text-secondary);
-  }
+  .vz-fields { display: grid; gap: 0 1.25rem; }
+  .vazamento-intake-form__field { margin-block-end: var(--site-space-4); }
+  .vazamento-intake-form__field label { display: flex; align-items: baseline; justify-content: space-between; gap: var(--site-space-4); margin-block-end: 0.35rem; font-weight: var(--site-font-weight-ui-strong); }
+  .vazamento-intake-form__field label small { color: rgba(255, 255, 255, 0.72); font-weight: var(--site-font-weight-ui); }
+  .vazamento-intake-form__field > p:not(.vazamento-intake-form__error) { margin: 0 0 0.5rem; color: rgba(255, 255, 255, 0.72); font-size: 0.92rem; }
 
   .vazamento-intake-form input[type="text"],
   .vazamento-intake-form input[type="tel"],
   .vazamento-intake-form input[type="file"],
-  .vazamento-intake-form select,
-  .vazamento-intake-form textarea {
-    width: 100%;
-    min-height: 3.25rem;
-    border: 1px solid var(--site-color-divider);
-    border-radius: 0;
-    padding: 0.8rem 1rem;
-    background: var(--site-color-surface);
-    color: var(--site-color-text-primary);
-    font: inherit;
+  .vazamento-intake-form textarea { width: 100%; min-height: 3.25rem; border: 1px solid rgba(255, 255, 255, 0.5); border-radius: 0; padding: 0.8rem 1rem; background: #fff; color: #12171c; font: inherit; }
+  .vazamento-intake-form textarea { min-height: 6rem; resize: vertical; }
+  .vazamento-intake-form output { display: block; margin-block-start: var(--site-space-2); color: rgba(255, 255, 255, 0.72); font-size: 0.8rem; text-align: right; }
+
+  /* Área de toque de 44 px com caixa visível de 24 px. */
+  .vazamento-intake-form__consent { display: grid; grid-template-columns: 2.75rem minmax(0, 1fr); gap: 0 0.25rem; align-items: start; margin-block-start: var(--site-space-4); }
+  .vazamento-intake-form__consent input { appearance: none; position: relative; width: 2.75rem; height: 2.75rem; margin: 0 0 0 -0.625rem; cursor: pointer; }
+  .vazamento-intake-form__consent input::before { content: ""; position: absolute; inset: 0.625rem; border: 2px solid rgba(255, 255, 255, 0.72); background: #fff; }
+  .vazamento-intake-form__consent input:checked::before { border-color: #d9b746; background: #d9b746; }
+  .vazamento-intake-form__consent input:checked::after { content: ""; position: absolute; inset-block-start: 0.85rem; inset-inline-start: 1.14rem; width: 0.45rem; height: 0.8rem; border: solid #12171c; border-width: 0 0.18rem 0.18rem 0; transform: rotate(45deg); }
+  .vazamento-intake-form__consent label { padding-block: 0.6rem; color: rgba(255, 255, 255, 0.86); line-height: 1.5; }
+  .vazamento-intake-form__consent a { padding-block: 0.7rem; color: #f0d47c; text-decoration: underline; text-underline-offset: 0.2em; }
+  .vazamento-intake-form__consent .vazamento-intake-form__error { grid-column: 2; }
+  @media (forced-colors: active) {
+    .vazamento-intake-form__consent input { appearance: auto; }
+    .vazamento-intake-form__consent input::before, .vazamento-intake-form__consent input::after { content: none; }
   }
 
-  .vazamento-intake-form textarea {
-    min-height: 7rem;
-    resize: vertical;
-  }
+  .vazamento-intake-form__error { min-height: 1.25rem; margin: var(--site-space-2) 0 0; color: #ffb4ab; font-weight: var(--site-font-weight-ui-strong); font-size: 0.92rem; }
+  .vazamento-intake-form__summary { margin-block-end: var(--site-space-5); border-inline-start: 3px solid #ff8a80; padding: var(--site-space-4); background: rgba(255, 138, 128, 0.12); color: #ffd9d4; }
+  .vazamento-intake-form :is(input, textarea, button, a, .vazamento-intake-form__summary):focus-visible { outline: 3px solid #f0d47c; outline-offset: 3px; }
+  .vazamento-intake-form :is(input:not([type="checkbox"]), textarea)[aria-invalid="true"] { border: 2px solid #ff8a80; }
+  .vazamento-intake-form__consent input[aria-invalid="true"]::before { border-color: #ff8a80; box-shadow: 0 0 0 2px #ff8a80; }
 
-  .vazamento-intake-form output {
-    display: block;
-    margin-block-start: var(--site-space-2);
-    color: var(--site-color-text-secondary);
-    font-size: 0.8rem;
-    text-align: right;
-  }
-
-  .vazamento-intake-form__consent {
-    display: grid;
-    grid-template-columns: 1.5rem minmax(0, 1fr);
-    gap: var(--site-space-3);
-    margin-block: var(--site-space-7) var(--site-space-6);
-  }
-
-  .vazamento-intake-form__consent input {
-    width: 1.35rem;
-    height: 1.35rem;
-    margin: 0.15rem 0 0;
-  }
-
-  .vazamento-intake-form__consent a {
-    color: inherit;
-    text-decoration: dotted underline;
-    text-decoration-color: var(--site-color-accent-on-dark);
-    text-decoration-thickness: 1px;
-    text-underline-offset: 0.2em;
-    transition: text-decoration-color 160ms ease;
-  }
-
-  .vazamento-intake-form__consent a:hover {
-    text-decoration-color: var(--site-color-accent-on-dark);
-    text-decoration-style: solid;
-  }
-
-  .vazamento-intake-form__consent a:focus-visible {
-    outline: 3px solid var(--site-color-required-boundary);
-    outline-offset: 3px;
-  }
-
-  .vazamento-intake-form__consent .vazamento-intake-form__error {
-    grid-column: 2;
-  }
-
-  .vazamento-intake-form__error {
-    min-height: 1.25rem;
-    margin: var(--site-space-2) 0 0;
-    color: var(--site-color-required-boundary);
-    font-weight: var(--site-font-weight-ui-strong);
-  }
-
-  .vazamento-intake-form__summary {
-    margin-block-end: var(--site-space-5);
-    border-inline-start: 3px solid var(--site-color-required-boundary);
-    padding: var(--site-space-4);
-    background: var(--site-color-surface-muted);
-  }
+  .vazamento-intake-form__error-actions { display: flex; flex-wrap: wrap; gap: var(--site-space-3); }
 
   .vazamento-intake-form__success,
   .vazamento-intake-form__error-state {
@@ -650,7 +699,7 @@
   .vazamento-intake-form__success-subtitle {
     margin-block: var(--site-space-3);
     font-weight: 500;
-    color: var(--site-color-text-secondary);
+    color: var(--site-color-text-primary);
   }
 
   .vazamento-intake-form__success-body,
@@ -670,27 +719,21 @@
     width: 100%;
   }
 
-  .vazamento-intake-form :is(input, select, textarea, button, a):focus-visible {
-    outline: 3px solid var(--site-color-required-boundary);
-    outline-offset: 3px;
+  @media (min-width: 40rem) {
+    .vz-choices, .vz-fields { grid-template-columns: 1fr 1fr; }
+    .vz-choices--3 { grid-template-columns: repeat(3, 1fr); }
+    .vz-choices:not(.vz-choices--3) .vz-choice:last-child:nth-child(odd), .vz-wide { grid-column: 1 / -1; }
   }
 
-  .vazamento-intake-form [aria-invalid="true"] {
-    border: 2px solid var(--site-color-required-boundary);
-  }
-
-  @media (max-width: 30rem) {
-    .vazamento-intake-form .site-primitive-action {
-      width: 100%;
-    }
-
+  @media (max-width: 35rem) {
+    .vz-nav { flex-direction: column-reverse; align-items: stretch; }
+    .vz-nav > * { width: 100%; }
     .vazamento-intake-form__success,
-    .vazamento-intake-form__error-state {
-      padding: var(--site-space-5);
-    }
+    .vazamento-intake-form__error-state { padding: var(--site-space-5); }
+    .vazamento-intake-form__error-actions > * { width: 100%; }
+  }
 
-    .vazamento-intake-form__success-actions {
-      flex-direction: column;
-    }
+  @media (prefers-reduced-motion: reduce) {
+    .vz-bar span, .vz-choice { transition: none; }
   }
 </style>

@@ -111,3 +111,14 @@ test("RS-02.8: Revisar dados só em 400 sem tentativa anterior incerta", () => {
   assert.equal((form.match(/showError\([^)]*, true\)/g) ?? []).length, 1);
   assert.match(form, /response\.status === 400\) \{\s*showError\("Dados inválidos\. Revise o formulário\.", true\)/);
 });
+
+test("RS-02.8: três passos no mesmo formulário, sinal no texto da necessidade e nenhum evento novo", () => {
+  assert.deepEqual([...form.matchAll(/data-step="(\d)"/g)].map((m) => m[1]), ["1", "2", "3"]);
+  assert.match(form, /`Sinal observado: \$\{chosen\("sinal"\)/);
+  // O contrato com o Atlas não ganha campo: o sinal não vai como chave própria.
+  const payload = form.slice(form.indexOf("submissionRef,"), form.indexOf('fetch("/api/site-lead"'));
+  assert.doesNotMatch(payload, /^\s*(sinal|signal|symptom)\b/m);
+  assert.doesNotMatch(form, /dataLayer|track\(|lp_whatsapp|site_brief/);
+  assert.match(form, /accept="\.pdf,\.jpg,\.jpeg,\.png,\.webp"/);
+  assert.doesNotMatch(form.match(/<input id="vazamento-consentimento"[^>]*>/)[0], /\bchecked\b/);
+});
