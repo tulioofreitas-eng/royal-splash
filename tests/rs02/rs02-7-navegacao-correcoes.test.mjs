@@ -79,10 +79,9 @@ test("LPs: only the audited defects were fixed", () => {
   assert.match(css, /\[class\*="-form__heading"\] > h2 \{ margin-block-end: var\(--site-space-3\); \}/);
   assert.match(css, /\.galeria-zoom-item:nth-child\(3\):last-child \{ grid-column: 1 \/ -1;/);
   assert.match(css, /\.corporativo-cta \.site-primitive-supporting \{ color: rgba\(255, 255, 255, 0\.8\); \}/);
-  for (const [lp, first] of [["piscinas-rj", "Construção de piscinas"], ["reforma-rj", "Reforma de piscinas"], ["fibra-rj", "Restauração de piscinas"]]) {
+  // RS-02.10: o título das três LPs RJ mudou com a cobertura e o visual aprovados.
+  for (const [lp, first] of [["piscinas-rj", "Construção de piscinas"], ["reforma-rj", "Reforma de piscinas"], ["fibra-rj", "Restauração de piscinas de fibra"]]) {
     const src = read(`src/pages/lp/${lp}.astro`);
-    assert.ok(src.includes(`${first}</span>{" "}`), lp);
-    assert.match(src, /em todo o estado do<\/span>\{" "\}/);
-    assert.match(src, /__line:not\(\.[a-z-]+__geo\) \{ display: inline; \}/);
+    assert.ok(src.includes(`<h1>${first} no <em>Rio de Janeiro</em> e Região Metropolitana</h1>`), lp);
   }
 });

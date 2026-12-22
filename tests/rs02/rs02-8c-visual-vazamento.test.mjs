@@ -9,10 +9,10 @@ const read = (f) => readFileSync(new URL(f, root), "utf8");
 const theme = read("src/styles/lp-escuro.css");
 const page = read("src/pages/lp/vazamento-rj.astro");
 
-test("RS-02.8-C: só a LP piloto liga o tema escuro", () => {
+test("RS-02.8-C/RS-02.10: só as LPs autorizadas ligam o tema escuro", () => {
   const lps = readdirSync(new URL("src/pages/lp/", root)).filter((f) => f.endsWith(".astro"));
   assert.equal(lps.length, 12);
-  assert.deepEqual(lps.filter((f) => /lp-escuro/.test(read(`src/pages/lp/${f}`))), ["vazamento-rj.astro"]);
+  assert.deepEqual(lps.filter((f) => /lp-escuro/.test(read(`src/pages/lp/${f}`))), ["fibra-rj.astro", "piscinas-rj.astro", "reforma-rj.astro", "vazamento-rj.astro"]);
   const rules = theme.replace(/\/\*[\s\S]*?\*\//g, "").replace(/@font-face \{[^}]*\}/g, "");
   for (const [, selector] of rules.matchAll(/(?:^|[{}])\s*([^{}@]+?)\s*\{/g)) assert.match(selector, /\.lp-escuro/, selector);
 });
