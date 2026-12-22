@@ -590,6 +590,14 @@ const prazos = [
     if (gate) gate.disabled = false;
     if (unavailable) unavailable.hidden = true;
     form.setAttribute("data-form-ready", "");
+
+    // No celular o WhatsApp flutuante sai enquanto o briefing está na tela, para não
+    // cobrir opções nem o envio, e volta quando o briefing sai. A regra está no estilo.
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(([entry]) => {
+        document.documentElement.toggleAttribute("data-briefing-na-tela", entry.isIntersecting);
+      }).observe(form.closest(".lpe-formulario") ?? form);
+    }
   }
 </script>
 
@@ -670,6 +678,10 @@ const prazos = [
   .lp-escuro .lpe-retorno .lpe-retorno__titulo { margin-block-end: 8px; color: var(--lpe-papel); font: 500 1.5rem/1.08 var(--site-font-display); }
   .lp-escuro .lpe-retorno .lpe-retorno__protocolo { color: var(--lpe-papel); font-size: 1.05rem; }
   .lp-escuro .lpe-retorno__acoes { display: flex; flex-wrap: wrap; gap: 10px; margin-block-start: 16px; }
+
+  @media (max-width: 820px) {
+    html[data-briefing-na-tela] body.lp-escuro .lp-whatsapp-fab { display: none; }
+  }
 
   @media (prefers-reduced-motion: reduce) {
     .lp-escuro .vz-bar span { transition: none; }
