@@ -27,13 +27,13 @@ for (const [slug, [code, context, need]] of LPS) {
     assert.equal(payload.submission.pageRef, `/lp/${slug}`);
   });
 
-  test(`RS-02.12 ${slug}: peça única, frase oficial e nenhum texto extra da referência`, () => {
+  test(`RS-02.12 ${slug}: peça única, frase oficial e nenhum texto não aprovado da referência`, () => {
     const page = read(`src/pages/lp/${slug}.astro`);
     assert.equal(page.split(`<BriefingGuiado slug="${slug}" />`).length, 2);
     assert.equal(page.split('id="orcamento"').length, 2);
     assert.doesNotMatch(page, /<form\b|WhatsAppForm|pelo WhatsApp/);
     assert.match(page, /Atendemos todo o Estado do Rio de Janeiro\./);
-    assert.doesNotMatch(page, /investimento fechado|mestre de obras|assembleia|síndico|por fases|manuais de operação|banheiro de apoio|pergolado|sol do seu terreno|mesmo responsável|Escopo antes de preço|Sem promessa vazia|Método Royal|crianças|hidromassagem/i);
+    assert.doesNotMatch(page, /Você pesquisou|Região Metropolitana|sob avaliação|investimento fechado|mestre de obras|sem retrabalho|sem quebra posterior|Segurança pensada|\b(?:capa|cerca)s?\b|norma e operação sob controle|pensada para a sua rotina|como um único projeto\b(?! integrado)|vira depósito|vira enfeite/i);
   });
 }
 

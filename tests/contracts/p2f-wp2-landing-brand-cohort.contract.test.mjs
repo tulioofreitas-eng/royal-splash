@@ -130,7 +130,7 @@ test("corporativo preserves actual controlled copy without amplifying proof", as
   const visibleText = normalizedControlledRouteText(source);
   assert.equal(visibleText, EXPECTED_CORPORATIVO_VISIBLE_TEXT);
   assert.equal(sha(visibleText), EXPECTED_CORPORATIVO_VISIBLE_TEXT_SHA);
-  assert.doesNotMatch(source, /cliente|case study|estudo de caso|portfolio|portfólio|certificad|garantia|SLA|before|after|antes\/depois/i);
+  assert.doesNotMatch(source.split("Não anunciamos prazos, garantias absolutas ou parcelamentos que não estejam validados para o seu caso concreto.").join(""), /cliente|case study|estudo de caso|portfolio|portfólio|certificad|garantia|SLA|before|after|antes\/depois/i);
   assert.doesNotMatch(source, /text-piscina|color-piscina|bg-piscina|bg-marca|bg-marca-suave/);
 });
 

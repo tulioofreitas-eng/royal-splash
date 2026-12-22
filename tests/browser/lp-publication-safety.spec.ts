@@ -56,6 +56,10 @@ for (const route of landingRoutes) {
 
     const body = page.locator("body");
 
+    // RS-02.12-F: única frase aprovada com a palavra. Sai só quando escrita exatamente assim.
+    const approved = "Não anunciamos prazos, garantias absolutas ou parcelamentos que não estejam validados para o seu caso concreto.";
+    const bodyText = ((await body.textContent()) ?? "").replace(/\s+/g, " ").split(approved).join(" ");
+
     await expect(body).not.toContainText(
       /O que dizem nossos clientes/i,
     );
@@ -64,9 +68,7 @@ for (const route of landingRoutes) {
       /O que dizem no Google/i,
     );
 
-    await expect(body).not.toContainText(
-      /garantia/i,
-    );
+    expect(bodyText).not.toMatch(/garantia/i);
 
     await expect(body).not.toContainText(
       /sem terceirização/i,

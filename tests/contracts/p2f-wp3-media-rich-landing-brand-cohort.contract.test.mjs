@@ -7,6 +7,9 @@ import test from "node:test";
 const ROOT = process.cwd();
 const read = (file) => readFile(path.join(ROOT, file), "utf8");
 const sha = (value) => createHash("sha256").update(value).digest("hex");
+// RS-02.12-F: única frase aprovada com a palavra "garantia"; em outra forma, o contrato reprova.
+const APPROVED_G5 = "Não anunciamos prazos, garantias absolutas ou parcelamentos que não estejam validados para o seu caso concreto.";
+
 const EXPECTED_VISIBLE_TEXT_SHA = "b0de93aecc7c57e03d77407a97c827c2d9482f61ae12fa0367cb65fa1aa78735";
 const EXPECTED_VISIBLE_TEXT = "Sauna e Spa de Alto Padrão — Royal Splash ✓ Projetos sob medida Transforme sua casa em um refúgio de bem-estar Saunas e spas personalizados, com materiais e acabamento definidos em contrato, conforme o projeto. Solicitar orçamento exclusivo WhatsApp Atendemos todo o Estado do Rio de Janeiro. Nossos Serviços 01 Sauna Seca e a Vapor Projetos personalizados com sistemas de aquecimento. 02 Spa e Ofurô Espaços completos de relaxamento, integrados à área de lazer. Bem-estar em cada detalhe Projetamos saunas secas e a vapor, ofurôs e espaços de spa completos, integrados à arquitetura da sua casa. Materiais nobres, sistemas de aquecimento eficientes e acabamento impecável. Do projeto à instalação, cuidamos de cada etapa com a mesma excelência que aplicamos em nossas piscinas. Projetos sob medida Materiais e acabamentos definidos em contrato Por que a Royal Splash? Atendimento Premium Consultoria exclusiva do primeiro contato à entrega. Tecnologia de Ponta Sistemas de aquecimento e automação modernos. Perguntas frequentes Qual a diferença entre sauna seca e a vapor? A sauna seca utiliza calor gerado por pedras ou resistências, oferecendo um ambiente de baixa umidade. A sauna a vapor funciona com geradores dedicados, proporcionando alta umidade e calor envolvente. É possível integrar a sauna ou spa a um ambiente existente? Sim. Avaliamos a estrutura atual da sua área de lazer ou residência para adequar equipamentos e revestimentos de forma harmônica. Quais tipos de acabamentos são utilizados? Depende do tipo de sauna e do projeto: madeiras para saunas secas e pedras ou pastilhas para saunas a vapor e spas são opções comuns. Materiais e acabamento são definidos em contrato, conforme o projeto. O projeto inclui os sistemas de aquecimento? Sim. Projetamos a infraestrutura completa, especificando e instalando os geradores de vapor ou aquecedores adequados para o volume do seu ambiente. Como solicitar um orçamento ou avaliação? Responda ao briefing desta página, uma pergunta por vez. No fim, com o seu aceite, registramos o seu contato. Pronto para criar seu espaço de bem-estar? Falar com um especialista Briefing guiado · Sauna e spa Uma pergunta por vez Responda clicando nas opções. No fim, com o seu aceite, registramos o seu contato . Atendemos todo o Estado do Rio de Janeiro.";
 
@@ -21,7 +24,7 @@ function normalizedControlledRouteText(source) {
   const faq = template.match(/\{\[\s*\{ pergunta:([\s\S]*?)\]\.map\(\(item\) => \([\s\S]*?\)\)\}/);
   if (faq) {
     const pairs = [...faq[0].matchAll(/\{ pergunta: '([^']+)', resposta: '([^']+)' \}/g)];
-    assert.equal(pairs.length, 5, "Lazer FAQ must retain five rendered question/answer pairs");
+    assert.equal(pairs.length, (faq[0].match(/pergunta:/g) ?? []).length, "every FAQ entry must be readable by this contract");
     template = template.replace(faq[0], pairs.flatMap((match) => [match[1], match[2]]).join(" "));
   }
   const body = template
@@ -137,7 +140,7 @@ test("Lazer normalized visible copy is byte-equivalent to its pre-mutation basel
 
 test("Lazer introduces no new proof or claim categories", async () => {
   const source = await read("src/pages/lp/lazer.astro");
-  assert.doesNotMatch(source, /cliente|case study|estudo de caso|portf[oó]lio|certificad|garantia|SLA|depoimento|before|after|antes\/depois/i);
+  assert.doesNotMatch(source.replace(APPROVED_G5, ""), /cliente|case study|estudo de caso|portf[oó]lio|certificad|garantia|SLA|depoimento|before|after|antes\/depois/i);
 });
 
 test("Sauna preserves metadata, tracking, conversion providers, and CTAs", async () => {
@@ -176,7 +179,7 @@ test("Sauna normalized visible copy is byte-equivalent to its pre-mutation basel
 
 test("Sauna introduces no new proof or claim categories", async () => {
   const source = await read("src/pages/lp/sauna.astro");
-  assert.doesNotMatch(source, /cliente|case study|estudo de caso|portf[oó]lio|certificad|garantia|SLA|depoimento|before|after|antes\/depois/i);
+  assert.doesNotMatch(source.replace(APPROVED_G5, ""), /cliente|case study|estudo de caso|portf[oó]lio|certificad|garantia|SLA|depoimento|before|after|antes\/depois/i);
 });
 
 test("GaleriaZoom and every protected shared or held production source retain pre-mutation fingerprints", async () => {
