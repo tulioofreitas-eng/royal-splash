@@ -11,12 +11,25 @@
  * Sem JS, as três etapas aparecem juntas (leitura). Com JS, uma por vez.
  * ?objetivo=construir|reformar|problema|corporativo (vindo da home) marca
  * a primeira escolha e abre direto a etapa 02.
+ *
+ * RS-02.6 — "Outros serviços relacionados": a mesma pergunta 01 ganha uma
+ * subescolha (sauna, spa/hidromassagem ou outro serviço) e uma descrição
+ * livre, obrigatória só para "Outro serviço". Esse clique não avança
+ * sozinho: o serviço é escolhido na mesma etapa e Continuar segue para 02.
+ * O Atlas recebe objetivo, serviço e prazo em projectNeed; o analytics
+ * recebe só o código do serviço, nunca o texto livre.
  */
 const objetivos = [
   { value: "construir", label: "Construir piscina", hint: "Projeto e obra do zero.", tipo: "residencial" },
   { value: "reformar", label: "Reformar", hint: "Piscina ou área de lazer existente.", tipo: "residencial" },
   { value: "problema", label: "Problema técnico", hint: "Vazamento, trinca ou equipamento.", tipo: "residencial" },
   { value: "corporativo", label: "Corporativo", hint: "Uso coletivo ou institucional.", tipo: "corporativo" },
+  { value: "outros", label: "Outros serviços relacionados", hint: "Sauna, spa/hidromassagem ou outro serviço.", tipo: "residencial" },
+] as const;
+const servicos = [
+  { value: "sauna", label: "Sauna" },
+  { value: "spa", label: "Spa / hidromassagem" },
+  { value: "outro", label: "Outro serviço" },
 ] as const;
 const prazos = [
   { value: "urgente", label: "Nas próximas semanas" },
@@ -47,6 +60,20 @@ const prazos = [
         ))}
       </div>
       <p id="project-type-error" class="project-start__error" data-error-for="tipo_projeto"></p>
+      <div class="pb-sub" data-brief-sub>
+        <p class="pb-sub__q" id="project-service-label">Qual serviço?</p>
+        <div class="pb-chips" role="radiogroup" aria-labelledby="project-service-label" aria-describedby="project-service-error">
+          {servicos.map((sv) => (
+            <label class="pb-chip">
+              <input type="radio" name="servico" value={sv.value} data-label={sv.label} />
+              <span>{sv.label}</span>
+            </label>
+          ))}
+        </div>
+        <label class="pb-sub__detail" for="project-service-detail">Descreva o serviço <small data-service-hint>Opcional para sauna e spa</small></label>
+        <input id="project-service-detail" name="servico_descricao" type="text" maxlength="120" aria-describedby="project-service-error" />
+        <p id="project-service-error" class="project-start__error" data-error-for="servico"></p>
+      </div>
       <div class="pb-nav" data-wa-avoid="mobile">
         <button type="button" class="pb-next" data-brief-next>Continuar</button>
       </div>
@@ -157,6 +184,7 @@ const prazos = [
       email: form.elements.namedItem("email") as HTMLInputElement,
       telefone: form.elements.namedItem("telefone") as HTMLInputElement,
       consentimento: form.elements.namedItem("consentimento") as HTMLInputElement,
+      servico_descricao: form.elements.namedItem("servico_descricao") as HTMLInputElement,
     };
     const checked = (name: string) => form.querySelector<HTMLInputElement>(`input[name="${name}"]:checked`);
     const firstChoice = (name: string) => form.querySelector<HTMLInputElement>(`input[name="${name}"]`);
@@ -189,18 +217,28 @@ const prazos = [
       const choice = checked("objetivo");
       fields.tipo.value = choice?.dataset.tipo ?? "";
     };
+    // RS-02.6: "Outros serviços relacionados" pede o serviço; "Outro serviço" pede a descrição.
+    const outros = () => checked("objetivo")?.value === "outros";
+    const serviceError = (): { message: string; focus: HTMLElement | null } | undefined => {
+      if (!outros()) return undefined;
+      const servico = checked("servico");
+      if (!servico) return { message: "Escolha o serviço para continuar: este campo é obrigatório.", focus: firstChoice("servico") };
+      if (servico.value === "outro" && fields.servico_descricao.value.trim().length < 3) return { message: "Descreva o serviço para continuar: este campo é obrigatório.", focus: fields.servico_descricao };
+      return undefined;
+    };
     const stepError = (n: number) => {
-      if (n === 1 && !checked("objetivo")) return { name: "tipo_projeto", group: "objetivo" };
-      if (n === 2 && !checked("prazo")) return { name: "prazo", group: "prazo" };
+      if (n === 1 && !checked("objetivo")) return { name: "tipo_projeto", message: "Escolha uma opção para continuar: este campo é obrigatório.", focus: firstChoice("objetivo") };
+      if (n === 1) { const e = serviceError(); if (e) return { name: "servico", ...e }; }
+      if (n === 2 && !checked("prazo")) return { name: "prazo", message: "Escolha uma opção para continuar: este campo é obrigatório.", focus: firstChoice("prazo") };
       return undefined;
     };
     const advance = () => {
       const error = stepError(step);
       if (error) {
         const target = form.querySelector<HTMLElement>(`[data-error-for="${error.name}"]`);
-        if (target) target.textContent = "Escolha uma opção para continuar: este campo é obrigatório.";
+        if (target) target.textContent = error.message;
         track("form_validation_error", { field: error.name, errorType: "required" });
-        firstChoice(error.group)?.focus();
+        error.focus?.focus();
         return;
       }
       show(step + 1);
@@ -211,16 +249,27 @@ const prazos = [
     form.addEventListener("change", (event) => {
       const input = event.target as HTMLInputElement;
       if (input.name === "objetivo") syncTipo();
-      if (input.name === "objetivo" || input.name === "prazo") {
-        const error = form.querySelector<HTMLElement>(`[data-error-for="${input.name === "objetivo" ? "tipo_projeto" : "prazo"}"]`);
+      if (input.name === "objetivo" || input.name === "prazo" || input.name === "servico") {
+        const error = form.querySelector<HTMLElement>(`[data-error-for="${input.name === "objetivo" ? "tipo_projeto" : input.name}"]`);
         if (error) error.textContent = "";
+        if (input.name === "objetivo") { const e = form.querySelector<HTMLElement>('[data-error-for="servico"]'); if (e) e.textContent = ""; }
         track("brief_choice", { field: input.name, value: input.value });
+      }
+      if (input.name === "servico") {
+        const hint = form.querySelector<HTMLElement>("[data-service-hint]");
+        if (hint) hint.textContent = input.value === "outro" ? "Obrigatório" : "Opcional para sauna e spa";
       }
     });
     // Clique (ponteiro) numa escolha avança; seta do teclado só seleciona.
     form.addEventListener("click", (event) => {
       const target = event.target as Element;
-      if (event.detail === 0 || target instanceof HTMLInputElement || !target.closest(".pb-choice")) return;
+      const choice = target.closest(".pb-choice");
+      if (event.detail === 0 || target instanceof HTMLInputElement || !choice) return;
+      // "Outros serviços relacionados" abre a subescolha na mesma etapa, sem avançar.
+      if (choice.querySelector<HTMLInputElement>('input[name="objetivo"]')?.value === "outros") {
+        window.setTimeout(() => firstChoice("servico")?.focus({ preventScroll: true }), 60);
+        return;
+      }
       window.setTimeout(advance, 180);
     });
     const preset = new URL(window.location.href).searchParams.get("objetivo");
@@ -228,7 +277,8 @@ const prazos = [
     if (presetInput) {
       presetInput.checked = true;
       syncTipo();
-      show(2, false);
+      // "outros" ainda precisa da subescolha: fica na etapa 01, já marcada.
+      show(presetInput.value === "outros" ? 1 : 2, false);
     } else {
       show(1, false);
     }
@@ -240,10 +290,11 @@ const prazos = [
       if (target) target.textContent = message;
       field?.setAttribute("aria-invalid", message ? "true" : "false");
     };
-    const stepOf = (name: string) => (name === "tipo_projeto" ? 1 : name === "prazo" ? 2 : 3);
+    const stepOf = (name: string) => (name === "tipo_projeto" || name === "servico" ? 1 : name === "prazo" ? 2 : 3);
     const validate = () => {
       Object.keys(fields).forEach((name) => setError(name));
       setError("prazo");
+      setError("servico");
       const errors: Array<{name: string; message: string; type: string}> = [];
       const nome = fields.nome.value.trim();
       const cidade = fields.cidade.value.trim();
@@ -251,6 +302,8 @@ const prazos = [
       const telefone = fields.telefone.value.trim();
 
       if (!fields.tipo.value) errors.push({ name: "tipo_projeto", message: "Escolha uma opção: este campo é obrigatório", type: "required" });
+      const service = serviceError();
+      if (fields.tipo.value && service) errors.push({ name: "servico", message: service.message.replace(" para continuar", ""), type: "required" });
       if (!checked("prazo")) errors.push({ name: "prazo", message: "Escolha uma opção: este campo é obrigatório", type: "required" });
 
       if (!nome) errors.push({ name: "nome", message: "Este campo é obrigatório", type: "required" });
@@ -277,6 +330,7 @@ const prazos = [
         const first = errors[0].name;
         if (stepOf(first) !== step) show(stepOf(first), false);
         if (first === "tipo_projeto") firstChoice("objetivo")?.focus();
+        else if (first === "servico") service?.focus?.focus();
         else if (first === "prazo") firstChoice("prazo")?.focus();
         else fields[first as keyof typeof fields]?.focus();
       }
@@ -299,8 +353,11 @@ const prazos = [
       if (summary) summary.hidden = true;
 
       const objetivo = checked("objetivo")?.dataset.label ?? "";
+      // RS-02.6: serviço (rótulo + descrição livre) só quando o objetivo é "Outros serviços relacionados".
+      const servicoDescricao = outros() ? fields.servico_descricao.value.trim() : "";
+      const servico = outros() ? [checked("servico")?.dataset.label ?? "", servicoDescricao].filter(Boolean).join(" — ") : "";
       const prazo = (checked("prazo")?.value ?? "") as ProjectContext["prazo"];
-      const context: ProjectContext = { nome: fields.nome.value, tipoProjeto: fields.tipo.value as ProjectContext["tipoProjeto"], objetivo, prazo, questao: fields.questao.value };
+      const context: ProjectContext = { nome: fields.nome.value, tipoProjeto: fields.tipo.value as ProjectContext["tipoProjeto"], objetivo, servico, prazo, questao: fields.questao.value };
       lastMessage = composeProjectMessage(context);
       const whatsappUrl = buildProjectWhatsAppUrl(context);
       const persistentWhatsApp = document.querySelector<HTMLAnchorElement>("[data-persistent-whatsapp]");
@@ -311,6 +368,7 @@ const prazos = [
 
       const projectNeedParts = [];
       if (objetivo) projectNeedParts.push(`Objetivo: ${objetivo}`);
+      if (servico) projectNeedParts.push(`Serviço: ${servico}`);
       if (prazo) projectNeedParts.push(`Prazo: ${prazo}`);
       if (fields.questao.value) projectNeedParts.push(`Questão: ${fields.questao.value}`);
       const projectNeed = projectNeedParts.join(". ") || "Não especificado";
@@ -458,6 +516,20 @@ const prazos = [
   .pb-choice:has(input:checked){border-color:#d9b746;background:rgba(217,183,70,.12)}
   .pb-choice:has(input:checked)::after{content:"";position:absolute;top:1rem;right:1rem;width:.6rem;height:.6rem;border-radius:50%;background:#d9b746}
   .pb-choice:has(input:focus-visible){outline:3px solid #f0d47c;outline-offset:3px}
+  /* RS-02.6: subescolha de "Outros serviços relacionados" (só aparece com essa opção marcada). */
+  .pb-choice:last-child:nth-child(odd){grid-column:1/-1}
+  .pb-sub{display:none;gap:.6rem;margin-top:1rem;padding:1.1rem 1.15rem 1.15rem;border-left:2px solid #d9b746;background:rgba(255,255,255,.04)}
+  .pb-step:has(input[name="objetivo"][value="outros"]:checked) .pb-sub{display:grid}
+  .pb-sub__q{margin:0;font:500 1.35rem/1.15 var(--site-font-display)}
+  .pb-chips{display:flex;flex-wrap:wrap;gap:.5rem}
+  .pb-chip{position:relative;display:inline-flex;align-items:center;min-height:2.75rem;padding:.55rem 1rem;border:1px solid rgba(255,255,255,.3);cursor:pointer;font:600 .9rem/1.2 var(--site-font-ui);transition:border-color .25s ease,background-color .25s ease}
+  .pb-chip input{position:absolute;opacity:0;pointer-events:none}
+  .pb-chip:hover{border-color:#d9b746}
+  .pb-chip:has(input:checked){border-color:#d9b746;background:#d9b746;color:#12171c}
+  .pb-chip:has(input:focus-visible){outline:3px solid #f0d47c;outline-offset:3px}
+  .pb-sub__detail{margin-top:.4rem;font:600 .92rem var(--site-font-ui)}
+  .pb-sub__detail small{margin-left:.4rem;color:rgba(255,255,255,.72);font-weight:400}
+  .pb-sub .project-start__error{margin-top:0}
   .pb-nav{display:flex;flex-wrap:wrap;align-items:center;gap:.75rem 1.25rem;margin-top:1.5rem}
   .pb-next,.pb-back{min-height:3rem;padding:.75rem 1.4rem;border:1px solid #d9b746;border-radius:0;font:600 .9rem/1 var(--site-font-ui);cursor:pointer}
   .pb-next{background:#d9b746;color:#12171c}
@@ -491,5 +563,5 @@ const prazos = [
   .project-start__fallback button{min-height:2.75rem;padding:.7rem 1rem;border:1px solid currentColor;background:transparent;font:600 .8rem var(--site-font-ui)}
   @media(min-width:40rem){.pb-choices{grid-template-columns:1fr 1fr}.pb-choices--3{grid-template-columns:repeat(3,1fr)}.pb-fields{grid-template-columns:1fr 1fr}}
   @media(max-width:35rem){.project-start__privacy{padding:1.35rem}.pb-nav{flex-direction:column-reverse;align-items:stretch}.pb-nav>*{width:100%}.project-start .site-primitive-action{width:100%;min-height:3.25rem}}
-  @media(prefers-reduced-motion:reduce){.pb-bar span,.pb-choice{transition:none}.is-guided .pb-step.is-current{animation:none}}
+  @media(prefers-reduced-motion:reduce){.pb-bar span,.pb-choice,.pb-chip{transition:none}.is-guided .pb-step.is-current{animation:none}}
 </style>

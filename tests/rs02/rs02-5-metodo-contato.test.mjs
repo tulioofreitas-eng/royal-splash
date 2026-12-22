@@ -64,7 +64,8 @@ test("briefing keeps the authorized submission flow: Atlas route, consent, attri
 test("home 'Inicie' answers step 01/03 with one click and continues on /inicie-seu-projeto", () => {
   const home = read(HOME);
   const choices = [...home.match(/const objetivos=\[(.*?)\] as const;/)[1].matchAll(/\["([a-z]+)","([^"]+)"/g)].map((m) => [m[1], m[2]]);
-  assert.deepEqual(choices, [["construir", "Construir piscina"], ["reformar", "Reformar"], ["problema", "Problema técnico"], ["corporativo", "Corporativo"]]);
+  // RS-02.6: quinta escolha "Outros serviços relacionados" (item 2 da ordem).
+  assert.deepEqual(choices, [["construir", "Construir piscina"], ["reformar", "Reformar"], ["problema", "Problema técnico"], ["corporativo", "Corporativo"], ["outros", "Outros serviços relacionados"]]);
   const form = read(FORM);
   for (const [value] of choices) assert.match(form, new RegExp(`value: "${value}"`));
   assert.match(home, /<span>01 \/ 03<\/span> O que você quer fazer\?/);

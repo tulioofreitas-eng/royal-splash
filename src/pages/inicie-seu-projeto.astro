@@ -1,20 +1,53 @@
 ---
 import SiteHeader from "../components/site/SiteHeader.astro";
 import ProjectStartForm from "../components/site/ProjectStartForm.astro";
+import PaginaInternaMotion from "../components/site/PaginaInternaMotion.astro";
 import SiteLayout from "../layouts/SiteLayout.astro";
 import "../styles/complete-experience.css";
+import "../styles/paginas-internas.css";
+// RS-02.6: hero escuro compacto, briefing logo abaixo (a etapa 01 continua na primeira tela)
+// e, ao lado, o que acontece depois do envio. O briefing e o envio são os mesmos.
+const depois = [
+  ["A Royal recebe o contexto", "Objetivo, prazo e contato chegam juntos; você não precisa repetir na conversa."],
+  ["Leitura antes da conversa", "O contexto orienta as primeiras perguntas técnicas sobre o projeto."],
+  ["Conversa pelo canal indicado", "Telefone, e-mail ou WhatsApp: o que você informar no passo 03."],
+];
 ---
 <SiteLayout title="Inicie seu projeto — Royal Splash" robots="noindex, nofollow" bodyClass="site-primitive-page experience-page" visualMode="brand">
   <SiteHeader slot="header" visualMode="brand" />
-  <section class="experience-entry" aria-labelledby="start-heading">
-    <p class="experience-kicker">Inicie seu projeto</p>
-    <h1 id="start-heading">Organize seu contexto para uma conversa mais útil.</h1>
-    <p class="experience-lead">Três perguntas rápidas: o que você quer fazer, para quando e como a Royal fala com você. Depois do envio, o WhatsApp fica opcional para agilizar a conversa.</p>
+  <section class="experience-entry ip-hero ip-hero--compact" aria-labelledby="start-heading">
+    <div class="ip-hero__inner start-hero">
+      <p class="experience-kicker">Inicie seu projeto</p>
+      <h1 id="start-heading">Organize seu contexto para uma conversa mais <em>útil.</em></h1>
+      <p class="experience-lead">Três perguntas rápidas: o que você quer fazer, para quando e como a Royal fala com você. Depois do envio, o WhatsApp fica opcional para agilizar a conversa.</p>
+    </div>
   </section>
-  <ProjectStartForm />
+  <div class="start-layout">
+    <ProjectStartForm />
+    <aside class="start-after" aria-labelledby="start-after-heading">
+      <p class="ip-kicker">Depois do envio</p>
+      <h2 id="start-after-heading">O que acontece a <em>seguir.</em></h2>
+      <ol>
+        {depois.map(([titulo, texto], i) => <li><span aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>{" "}<strong>{titulo}</strong>{" "}<p>{texto}</p></li>)}
+      </ol>
+    </aside>
+  </div>
+  <PaginaInternaMotion />
 </SiteLayout>
 <style>
-  /* RS-02.5: abertura mais curta, para a etapa 01 do briefing aparecer na primeira tela. */
-  section.experience-entry[aria-labelledby="start-heading"] { padding-bottom: clamp(1.75rem, 3.5vw, 2.5rem); }
-  #start-heading { max-width: 20ch; font-size: clamp(2.6rem, 5vw, 4.25rem); }
+  .start-hero { padding-bottom: clamp(4.5rem, 8vw, 6rem) !important; }
+  .start-layout { position: relative; width: min(100% - 2 * var(--site-layout-gutter), var(--site-layout-content-max)); margin: clamp(-3.5rem, -5vw, -2.5rem) auto 0; display: grid; gap: 2rem; padding-bottom: clamp(4rem, 9vw, 7rem); }
+  .start-layout > :global(.project-start) { width: auto; margin: 0; padding: 0; }
+  .start-after { align-self: start; padding: clamp(1.5rem, 3vw, 2rem) 0 0; border-top: 1px solid rgba(18, 23, 28, 0.16); }
+  .start-after h2 { margin: 0 0 1.5rem; font: 500 clamp(2rem, 3.4vw, 2.75rem) / 1 var(--site-font-display); }
+  .start-after h2 em { font-style: italic; color: #6f5500; }
+  .start-after ol { display: grid; gap: 1.25rem; margin: 0; padding: 0; list-style: none; }
+  .start-after li { display: grid; grid-template-columns: 2.25rem 1fr; gap: 0.25rem 0.5rem; }
+  .start-after li span { grid-row: 1 / span 2; padding-top: 0.2rem; color: #6f5500; font: 700 0.72rem / 1 var(--site-font-ui); letter-spacing: 0.12em; }
+  .start-after strong { font: 600 1rem / 1.3 var(--site-font-ui); }
+  .start-after p { margin: 0; color: #4a4234; font-size: 0.95rem; }
+  @media (min-width: 64rem) {
+    .start-layout { grid-template-columns: minmax(0, 46rem) minmax(0, 1fr); column-gap: clamp(2.5rem, 5vw, 5rem); }
+    .start-after { position: sticky; top: 7rem; margin-top: 5.5rem; padding-right: 3rem; }
+  }
 </style>

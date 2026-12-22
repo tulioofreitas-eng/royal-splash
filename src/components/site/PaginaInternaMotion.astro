@@ -1,0 +1,26 @@
+---
+/**
+ * RS-02.6 — movimento leve das páginas internas, sem GSAP (poucos bytes).
+ * [data-ip-reveal] entra com deslocamento; [data-ip-reveal="media"] com recorte.
+ * O que já está na primeira tela aparece parado (sem salto na carga). Nada se
+ * move com prefers-reduced-motion; sem JS ou sem IntersectionObserver, tudo
+ * fica visível como está.
+ */
+---
+<script>
+  const items = [...document.querySelectorAll<HTMLElement>("[data-ip-reveal]")];
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (items.length && !reduce && "IntersectionObserver" in window) {
+    const fold = window.innerHeight;
+    items.forEach((el) => { if (el.getBoundingClientRect().top < fold * 0.92) el.classList.add("is-in"); });
+    document.documentElement.classList.add("ip-motion");
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add("is-in");
+        io.unobserve(entry.target);
+      });
+    }, { rootMargin: "0px 0px -8% 0px" });
+    items.forEach((el) => { if (!el.classList.contains("is-in")) io.observe(el); });
+  }
+</script>

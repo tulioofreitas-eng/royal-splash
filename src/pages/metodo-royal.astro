@@ -2,11 +2,17 @@
 import { Image } from "astro:assets";
 import SiteHeader from "../components/site/SiteHeader.astro";
 import SiteLayout from "../layouts/SiteLayout.astro";
+import PaginaInternaMotion from "../components/site/PaginaInternaMotion.astro";
 import understanding from "../assets/metodo-process-entendimento.png";
 import scope from "../assets/metodo-process-escopo.png";
 import work from "../assets/metodo-process-obra-supervisionada.png";
 import delivery from "../assets/metodo-process-entrega.png";
 import "../styles/complete-experience.css";
+import "../styles/paginas-internas.css";
+
+// RS-02.6: hero com a régua das seis etapas (âncoras), capítulos com numeral grande e um
+// marcador lateral que acompanha a leitura no desktop (sem JS, é uma lista de âncoras).
+// Textos, etapas e imagens são os mesmos.
 
 // RS-02: Método Royal em seis etapas oficiais (Entender, Conceber, Integrar, Conduzir,
 // Executar, Entregar — Brand Book V1 + decisão de 2026-12-20). As quatro imagens
@@ -88,62 +94,143 @@ const steps = [
 <SiteLayout title="Método Royal — Royal Splash" robots="noindex, nofollow" bodyClass="site-primitive-page experience-page" visualMode="brand">
   <SiteHeader slot="header" visualMode="brand" />
 
-  <section class="experience-entry" aria-labelledby="method-heading">
-    <p class="experience-kicker">Método Royal</p>
-    <h1 id="method-heading">Como a conversa se organiza em execução.</h1>
-    <p class="experience-lead">Seis etapas legíveis, do primeiro contato até a entrega.</p>
-  </section>
-
-  <section class="experience-section" aria-labelledby="process-heading">
-    <div class="experience-section__intro method-process-intro">
-      <h2 id="process-heading">Entender → Conceber → Integrar → Conduzir → Executar → Entregar</h2>
-    </div>
-
-    <ol class="method-depth">
-      {steps.map(({ number, phase, heading, items, image, alt }: { number: string; phase: string; heading: string; items: string[]; image?: ImageMetadata; alt?: string }) => (
-        <li data-method-step={number} class:list={[!image && "method-depth__text-only"]}>
-          <div class="method-depth__copy">
-            <span>{number} / {phase}</span>
-            <h3>{heading}</h3>
-            <ul>{items.map((item) => <li>{item}</li>)}</ul>
-          </div>
-          {image && <Image src={image} widths={[480, 740]} sizes="(min-width: 48rem) 50vw, 100vw" alt={alt ?? ""} loading={number === "01" ? "eager" : "lazy"} decoding="async" />}
-        </li>
-      ))}
-    </ol>
-  </section>
-
-  <section class="experience-conversion" aria-labelledby="method-conversion">
-    <p class="experience-kicker">Primeira conversa</p>
-    <h2 id="method-conversion">Traga o contexto. A conversa organiza o próximo passo.</h2>
-    <div class="experience-links">
-      <a class="site-primitive-action site-primitive-action--primary" href="https://wa.me/5521982590643" target="_blank" rel="noopener noreferrer">Conversar no WhatsApp</a>
-      <a class="site-primitive-action site-primitive-action--tertiary" href="/inicie-seu-projeto">Iniciar projeto</a>
+  <section class="experience-entry ip-hero ip-hero--rule" aria-labelledby="method-heading">
+    <div class="ip-hero__inner">
+      <p class="experience-kicker">Método Royal</p>
+      <h1 id="method-heading">Como a conversa se organiza em <em>execução.</em></h1>
+      <p class="experience-lead">Seis etapas legíveis, do primeiro contato até a entrega.</p>
+      <nav aria-label="Etapas do método">
+        <ol class="ip-rule">
+          {steps.map(({ number, phase }) => <li><a href={`#etapa-${number}`}><b>{number}</b><strong>{phase}</strong></a></li>)}
+        </ol>
+      </nav>
     </div>
   </section>
+
+  <section class="ip-band ip-paper" aria-labelledby="process-heading">
+    <div class="ip-wrap">
+      <div class="experience-section__intro method-process-intro">
+        <p class="experience-kicker">O percurso</p>
+        <h2 id="process-heading">Entender → Conceber → Integrar → Conduzir → Executar → Entregar</h2>
+      </div>
+      <div class="mr-layout">
+        <nav class="mr-spy" aria-label="Etapa em leitura" data-method-spy>
+          <span class="mr-spy__bar" aria-hidden="true"><span data-spy-fill></span></span>
+          <ol>
+            {steps.map(({ number, phase }) => <li><a href={`#etapa-${number}`} data-spy={number}><b>{number}</b>{" "}{phase}</a></li>)}
+          </ol>
+        </nav>
+        <ol class="method-depth">
+          {steps.map(({ number, phase, heading, items, image, alt }: { number: string; phase: string; heading: string; items: string[]; image?: ImageMetadata; alt?: string }) => (
+            <li id={`etapa-${number}`} data-method-step={number} class:list={[!image && "method-depth__text-only"]}>
+              <div class="method-depth__copy" data-ip-reveal>
+                <p class="mr-num" aria-hidden="true">{number}</p>
+                <span>{number} / {phase}</span>
+                <h3>{heading}</h3>
+                <ul>{items.map((item) => <li>{item}</li>)}</ul>
+              </div>
+              {image && <figure class="ip-zoom" data-ip-reveal="media"><Image src={image} widths={[480, 740]} sizes="(min-width: 64rem) 30vw, (min-width: 48rem) 45vw, 100vw" alt={alt ?? ""} loading="lazy" decoding="async" /></figure>}
+            </li>
+          ))}
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="ip-band ip-dark" aria-labelledby="method-contexts">
+    <div class="ip-wrap">
+      <div class="ip-head ip-head--split" data-ip-reveal>
+        <p class="ip-kicker">Onde o método aparece</p>
+        <h2 id="method-contexts" class="ip-title">Mesmo método, dois <em>contextos.</em></h2>
+        <p>As seis etapas valem para a casa e para o espaço coletivo; muda a leitura técnica de cada um.</p>
+      </div>
+      <ul class="mr-ctx">
+        <li data-ip-reveal><a href="/servicos"><span>Residencial</span><strong>Água integrada ao projeto de habitar.</strong></a></li>
+        <li data-ip-reveal><a href="/corporativo"><span>Corporativo / Institucional</span><strong>Engenharia aquática para uso coletivo.</strong></a></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="experience-conversion ip-cta" aria-labelledby="method-conversion">
+    <div class="ip-wrap">
+      <p class="experience-kicker">Primeira conversa</p>
+      <h2 id="method-conversion" data-ip-reveal>Traga o contexto. A conversa organiza o próximo <em>passo.</em></h2>
+      <div class="ip-cta__side">
+        <div class="experience-links">
+          <a class="site-primitive-action site-primitive-action--primary" href="https://wa.me/5521982590643" target="_blank" rel="noopener noreferrer">Conversar no WhatsApp</a>
+          <a class="site-primitive-action site-primitive-action--tertiary" href="/inicie-seu-projeto">Iniciar projeto</a>
+        </div>
+      </div>
+    </div>
+  </section>
+  <PaginaInternaMotion />
 </SiteLayout>
 
+<script>
+  // Marcador lateral: destaca a etapa em leitura e enche a barra (só desktop; sem JS, âncoras).
+  const spy = document.querySelector<HTMLElement>("[data-method-spy]");
+  const chapters = [...document.querySelectorAll<HTMLElement>(".method-depth > li[id]")];
+  if (spy && chapters.length && "IntersectionObserver" in window) {
+    const links = [...spy.querySelectorAll<HTMLAnchorElement>("[data-spy]")];
+    const fill = spy.querySelector<HTMLElement>("[data-spy-fill]");
+    const mark = (index: number) => {
+      links.forEach((link, i) => { if (i === index) link.setAttribute("aria-current", "step"); else link.removeAttribute("aria-current"); });
+      if (fill) fill.style.height = `${((index + 1) / chapters.length) * 100}%`;
+    };
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => { if (entry.isIntersecting) mark(chapters.indexOf(entry.target as HTMLElement)); });
+    }, { rootMargin: "-40% 0px -55% 0px" });
+    chapters.forEach((chapter) => io.observe(chapter));
+    mark(0);
+  }
+</script>
+
 <style>
-  .method-process-intro { display: block; }
-  .method-process-intro h2 { max-width: none; text-wrap: balance; }
+  .method-process-intro.experience-section__intro { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.75rem; margin-bottom: clamp(2rem, 5vw, 3.5rem); }
+  .method-process-intro h2 { max-width: none; margin: 0; font: 500 clamp(1.7rem, 3.2vw, 2.7rem) / 1.1 var(--site-font-display); text-wrap: balance; }
+  .mr-spy { display: none; }
   .method-depth { margin: 0; padding: 0; list-style: none; }
-  .method-depth > li { display: grid; gap: 1.5rem; padding: clamp(2rem, 5vw, 4rem) 0; border-top: 1px solid var(--site-color-divider); }
-  .method-depth__copy > span { color: #6f5500; font: 600 0.75rem var(--site-font-ui); letter-spacing: 0.08em; }
-  .method-depth h3 { margin: 0.6rem 0 1.2rem; font: 500 clamp(2rem, 4vw, 3.5rem) / 1 var(--site-font-display); }
-  .method-depth ul { padding-left: 1.2rem; color: var(--site-color-text-secondary); }
-  .method-depth ul li { margin: 0.6rem 0; }
-  .method-depth img { display: block; width: 100%; height: auto; object-fit: contain; }
+  .method-depth > li { display: grid; gap: 1.5rem; padding: clamp(2.25rem, 5vw, 4rem) 0; border-top: 1px solid rgba(18, 23, 28, 0.14); scroll-margin-top: 5.5rem; }
+  .mr-num { margin: 0 0 0.25rem; color: #6f5500; font: 500 clamp(3.75rem, 8vw, 6.5rem) / 0.85 var(--site-font-display); letter-spacing: -0.03em; }
+  .method-depth__copy > span { color: #6f5500; font: 700 0.75rem var(--site-font-ui); letter-spacing: 0.12em; text-transform: uppercase; }
+  .method-depth h3 { margin: 0.6rem 0 1.1rem; font: 500 clamp(2rem, 3.8vw, 3.1rem) / 1 var(--site-font-display); }
+  .method-depth ul { margin: 0; padding: 0; list-style: none; color: #4a4234; }
+  .method-depth ul li { position: relative; margin: 0.55rem 0; padding-left: 1.4rem; }
+  .method-depth ul li::before { content: ""; position: absolute; left: 0; top: 0.72em; width: 0.7rem; height: 1px; background: #6f5500; }
+  .method-depth figure { margin: 0; aspect-ratio: 4 / 3; overflow: hidden; background: #e8e4da; }
+  .method-depth img { display: block; width: 100%; height: 100%; object-fit: cover; }
+
+  .mr-ctx { display: grid; gap: 1rem; margin: 0; padding: 0; list-style: none; }
+  .mr-ctx a { position: relative; display: grid; gap: 0.6rem; min-height: 100%; padding: clamp(1.5rem, 3vw, 2.25rem) 3.5rem clamp(1.5rem, 3vw, 2.25rem) clamp(1.25rem, 3vw, 2rem); border: 1px solid rgba(255, 255, 255, 0.2); color: #fff; text-decoration: none; transition: border-color 0.3s ease, background-color 0.3s ease; }
+  .mr-ctx a::after { content: "→"; position: absolute; right: 1.5rem; top: 50%; color: #d9b746; font-size: 1.4rem; transform: translateY(-50%); transition: transform 0.35s cubic-bezier(.16, 1, .3, 1); }
+  .mr-ctx a:hover { border-color: #d9b746; background: rgba(217, 183, 70, 0.08); }
+  .mr-ctx a:hover::after { transform: translate(0.35rem, -50%); }
+  .mr-ctx a:focus-visible { outline: 3px solid #d9b746; outline-offset: 4px; }
+  .mr-ctx span { color: #d9b746; font: 700 0.75rem / 1.2 var(--site-font-ui); letter-spacing: 0.12em; text-transform: uppercase; }
+  .mr-ctx strong { font: 500 clamp(1.6rem, 2.8vw, 2.3rem) / 1.05 var(--site-font-display); }
 
   @media (min-width: 48rem) {
-    .method-depth > li { grid-template-columns: 1fr 1fr; align-items: center; }
-    .method-depth > li:nth-child(even) img { grid-column: 1; grid-row: 1; }
-    .method-depth > li:nth-child(even) .method-depth__copy { grid-column: 2; }
-    /* Integrar / Conduzir: text only, one column. */
+    .method-depth > li { grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); align-items: center; column-gap: clamp(2rem, 4vw, 3.5rem); }
     .method-depth > li.method-depth__text-only { grid-template-columns: 1fr; }
-    .method-depth > li.method-depth__text-only .method-depth__copy { grid-column: 1; max-width: 40rem; }
+    .method-depth > li.method-depth__text-only .method-depth__copy { max-width: 40rem; }
+    .mr-ctx { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
 
   @media (min-width: 64rem) {
-    .method-process-intro h2 { font-size: clamp(2.4rem, 3.4vw, 3.2rem); }
+    .mr-layout { display: grid; grid-template-columns: 12rem minmax(0, 1fr); gap: clamp(2.5rem, 5vw, 5rem); align-items: start; }
+    .mr-spy { position: sticky; top: 7rem; display: grid; grid-template-columns: 2px 1fr; gap: 1.25rem; padding-top: clamp(2.25rem, 5vw, 4rem); }
+    .mr-spy__bar { position: relative; background: rgba(18, 23, 28, 0.14); }
+    .mr-spy__bar span { position: absolute; top: 0; left: 0; width: 100%; height: 16.6%; background: #6f5500; transition: height 0.5s cubic-bezier(.16, 1, .3, 1); }
+    .mr-spy ol { display: grid; gap: 0.35rem; margin: 0; padding: 0; list-style: none; }
+    .mr-spy a { display: block; padding: 0.45rem 0; color: #4a4234; font: 600 0.92rem / 1.2 var(--site-font-ui); text-decoration: none; transition: color 0.25s ease, transform 0.35s cubic-bezier(.16, 1, .3, 1); }
+    .mr-spy a b { margin-right: 0.5rem; color: #6f5500; font-size: 0.72rem; letter-spacing: 0.1em; }
+    .mr-spy a:hover { color: #12171c; }
+    .mr-spy a[aria-current] { color: #12171c; transform: translateX(0.35rem); }
+    .mr-spy a:focus-visible { outline: 3px solid #6f5500; outline-offset: 2px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .mr-spy__bar span, .mr-spy a, .mr-ctx a, .mr-ctx a::after { transition: none; }
+    .mr-spy a[aria-current] { transform: none; }
   }
 </style>

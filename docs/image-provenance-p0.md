@@ -77,14 +77,14 @@ Gerado em 2026-12-17 a partir dos arquivos do repositório (metadados XMP/EXIF l
 | `src/assets/sauna-interior.jpg` | 1840 | IPTC trainedAlgorithmicMedia | atual mantida (ilustrativa) | src/pages/lp/sauna.astro |
 | `src/assets/sauna-spa.jpg` | 2111 | IPTC trainedAlgorithmicMedia | atual mantida (ilustrativa) | src/pages/lp/sauna.astro |
 | `src/assets/servico-fibra.jpg` | 10553 | IPTC trainedAlgorithmicMedia | fora de uso | — — não referenciada já em produção |
-| `src/assets/servico-lazer.jpg` | 8019 | IPTC trainedAlgorithmicMedia | atual mantida (ilustrativa) | src/pages/lp/lazer.astro |
+| `src/assets/servico-lazer.jpg` | 8019 | IPTC trainedAlgorithmicMedia | atual mantida (ilustrativa) | src/components/site/SegmentContextPage.astro, src/pages/lp/lazer.astro |
 | `src/assets/servico-piscina.jpg` | 7437 | IPTC trainedAlgorithmicMedia | fora de uso | — — não referenciada já em produção |
-| `src/assets/servico-reforma.jpg` | 7649 | IPTC trainedAlgorithmicMedia | atual mantida (ilustrativa) | src/pages/lp/reforma-rj.astro, src/pages/lp/reforma.astro |
+| `src/assets/servico-reforma.jpg` | 7649 | IPTC trainedAlgorithmicMedia | atual mantida (ilustrativa) | src/components/site/SegmentContextPage.astro, src/pages/lp/reforma-rj.astro, src/pages/lp/reforma.astro |
 | `src/assets/servico-sauna.jpg` | 7043 | IPTC trainedAlgorithmicMedia | atual mantida (ilustrativa) | src/pages/lp/sauna.astro |
 | `src/assets/servico-vazamento.jpg` | 8487 | IPTC trainedAlgorithmicMedia | fora de uso | — — não referenciada já em produção |
 | `src/assets/sobre-equipe.jpg` | 7892 | IPTC trainedAlgorithmicMedia | retirada | — — cena gerada de equipe apresentada como fotografia de projetos |
 | `src/assets/vazamento-hero-panoramico.png` | 6933 | IPTC trainedAlgorithmicMedia | atual mantida (ilustrativa) | src/pages/lp/vazamento-rj.astro, src/pages/lp/vazamento.astro |
-| `src/assets/vazamento-inspecao-localizada.png` | 1905 | IPTC trainedAlgorithmicMedia | atual mantida (ilustrativa) | src/pages/lp/vazamento-rj.astro, src/pages/lp/vazamento.astro |
+| `src/assets/vazamento-inspecao-localizada.png` | 1905 | IPTC trainedAlgorithmicMedia | atual mantida (ilustrativa) | src/components/site/SegmentContextPage.astro, src/pages/lp/vazamento-rj.astro, src/pages/lp/vazamento.astro |
 | `src/assets/vazamento-investigacao-original.png` | 482 | sem marcador | atual mantida (ilustrativa) | src/pages/lp/vazamento-rj.astro, src/pages/lp/vazamento.astro |
 | `src/assets/vazamento-reparo-localizado.png` | 1970 | IPTC trainedAlgorithmicMedia | atual mantida (ilustrativa) | src/pages/lp/vazamento-rj.astro, src/pages/lp/vazamento.astro |
 | `src/assets/vazamento-reparo-original.png` | 246 | sem marcador | atual mantida (ilustrativa) | src/pages/lp/vazamento-rj.astro, src/pages/lp/vazamento.astro |
@@ -136,3 +136,9 @@ Origem: `preview-royal-splash (1).html` (Muse, Downloads, 21/12 09:50), sha256 `
 | `src/assets/home/corporativo-uso-coletivo.webp` | `399c44263ed94e14dae8bdd0ede1f8312f58c5cacfb73585f3489c5c70c2f940` | sem marcador | Corporativo / Institucional — piscina coberta de uso coletivo | sem alteração |
 | `src/assets/home/quem-projeta.webp` | `946e2419ea40b7fd91b6294cec201987fa3b147cecd3a4b9c07d6a52a1c05534` | C2PA digitalSourceType trainedAlgorithmicMedia | A Royal (Quem projeta) — dois profissionais com EPI e planta; camisa com marca de onda. Mantida nesta ordem por decisão de Marco/Muse; personagens a refazer por especialista de imagem | sem alteração |
 | `src/assets/home/passagem-entardecer.jpg` | `a2996cbf28d9b0de0049e87e34281bda8ae89ef276fd5353840bc34b5bb9e7ba` | sem marcador (Google no contêiner) | **retirada no RS-02.5** (repetia a cena da etapa 05 do Role); antes: passagem Quem projeta → Inicie, faixa baixa | sem alteração |
+
+## RS-02.6 — pendência registrada (imagem da impermeabilização)
+
+A substituição da imagem da impermeabilização foi **adiada por ordem** (RS-02.6, item 3): nada foi substituído nem gerado nesta etapa. Vale para a etapa 03 do Role na home (`src/assets/transformacao/royal-transformacao-03-impermeabilizacao.webp`) e para a foto de execução em `/corporativo` (`src/assets/processo-impermeabilizacao.jpg`). A troca fica para uma etapa posterior, depois do aceite visual do restante do site.
+
+RS-02.6: `servico-lazer.jpg`, `servico-reforma.jpg` e `vazamento-inspecao-localizada.png` passam a ser usadas também em /servicos (SegmentContextPage), na mesma categoria das imagens que a página já usava (ilustrativas, sem valor de prova).

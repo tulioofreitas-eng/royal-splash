@@ -365,7 +365,7 @@
       "src/pages/lp/piscinas.astro"
     ],
     "category": "atual mantida (ilustrativa)",
-    "note": "",
+    "note": "RS-02.6: pendência registrada — substituição da imagem da impermeabilização ADIADA por ordem; não substituir nem gerar antes do aceite visual do restante do site.",
     "authorizedProof": false
   },
   {
@@ -542,6 +542,7 @@
     "marker": "IPTC trainedAlgorithmicMedia",
     "cameraExif": false,
     "usedIn": [
+      "src/components/site/SegmentContextPage.astro",
       "src/pages/lp/lazer.astro"
     ],
     "category": "atual mantida (ilustrativa)",
@@ -564,6 +565,7 @@
     "marker": "IPTC trainedAlgorithmicMedia",
     "cameraExif": false,
     "usedIn": [
+      "src/components/site/SegmentContextPage.astro",
       "src/pages/lp/reforma-rj.astro",
       "src/pages/lp/reforma.astro"
     ],
@@ -622,6 +624,7 @@
     "marker": "IPTC trainedAlgorithmicMedia",
     "cameraExif": false,
     "usedIn": [
+      "src/components/site/SegmentContextPage.astro",
       "src/pages/lp/vazamento-rj.astro",
       "src/pages/lp/vazamento.astro"
     ],
@@ -818,7 +821,7 @@
       "file": "etapa-03-impermeabilizacao.webp",
       "sha256": "31e238a39d17dd26f27a861d91cf2e4189b941420c82d394bbaf9f54438410e8"
     },
-    "note": "RS-02 \"Role. A piscina nasce.\": recorte controlado 1600×893 → 1599×879 (x 0–1598, y 6–884), sem reamostragem; WebP q86. Sem pessoas, texto ou selo. Nunca apresentar como obra executada, cliente ou prova.",
+    "note": "RS-02 \"Role. A piscina nasce.\": recorte controlado 1600×893 → 1599×879 (x 0–1598, y 6–884), sem reamostragem; WebP q86. Sem pessoas, texto ou selo. Nunca apresentar como obra executada, cliente ou prova. RS-02.6: pendência registrada — substituição da imagem da impermeabilização ADIADA por ordem; não substituir nem gerar antes do aceite visual do restante do site.",
     "authorizedProof": false
   },
   {
