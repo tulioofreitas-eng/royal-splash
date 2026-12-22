@@ -953,18 +953,14 @@ test.describe("Fibra RJ — Form Behavior", () => {
     await page.fill('input[name="cidade"]', "Niterói");
     await page.check('input[name="consentimento"]');
 
-    const submitBtn = page.locator('button[type="submit"]:has-text("Enviar solicitação")');
-    // Use evaluate to trigger rapid clicks from JavaScript side while request is in flight
-    await Promise.all([
-      submitBtn.click(),
-      page.evaluate(() => {
-        const btn = document.querySelector('[data-submit-btn]') as HTMLButtonElement;
-        if (btn) {
-          setTimeout(() => btn.click(), 50);
-          setTimeout(() => btn.click(), 100);
-        }
-      })
-    ]);
+    // Três cliques seguidos com o envio em curso. Todos partem da página: um clique do
+    // Playwright pode chegar com o botão já desativado e esperar até o limite do teste.
+    await page.evaluate(() => {
+      const btn = document.querySelector('[data-submit-btn]') as HTMLButtonElement;
+      btn.click();
+      setTimeout(() => btn.click(), 50);
+      setTimeout(() => btn.click(), 100);
+    });
 
     const successState = page.locator("[data-success-state]");
     await expect(successState).toBeVisible({ timeout: 15000 });
