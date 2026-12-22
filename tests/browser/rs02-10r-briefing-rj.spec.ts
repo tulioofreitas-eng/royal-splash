@@ -18,7 +18,7 @@ const TODAS: { path: string; form: string; ref: RegExp; need: string; intent: st
   { path: "/lp/lazer", form: "[data-lazer-intake-form]", ref: /^RS-lazer-/, need: "Área de lazer", intent: "LEISURE_AREA", exp: "LP-GERAL-LEISURE-AREA",
     options: [["completo", "Projeto completo"], ["gourmet", "Área gourmet"], ["deck", "Deck"], ["cobertura_pergolado", "Cobertura e pergolado"], ["paisagismo_iluminacao", "Paisagismo e iluminação"], ["reforma_area", "Reforma de toda a área de lazer"], ["nao_sei", "Ainda não sei"]] },
   { path: "/lp/sauna", form: "[data-sauna-intake-form]", ref: /^RS-sauna-/, need: "Sauna ou spa", intent: "SAUNA_SPA", exp: "LP-GERAL-SAUNA-SPA",
-    options: [["seca", "Sauna seca"], ["vapor", "Sauna a vapor"], ["spa_ofuro", "Spa ou ofurô"], ["nao_sei", "Ainda não sei"]] },
+    options: [["seca", "Sauna seca"], ["vapor", "Sauna a vapor"], ["spa_ofuro", "Spa ou ofurô"], ["spa_independente", "Spa independente da piscina"], ["nao_sei", "Ainda não sei"]] },
 ];
 // Uma LP só entra quando usa a peça única: reverter uma LP não derruba os testes das outras.
 const LPS = TODAS.filter(({ path }) => path.slice(4) in BRIEFINGS);

@@ -24,7 +24,7 @@ for (const viewport of viewports) {
     await expect(body).toHaveCSS("font-family", /Hanken Grotesk/);
     await expect(page.locator("main#main-content")).toHaveCount(1);
 
-    const h1 = page.getByRole("heading", { level: 1, name: "Transforme sua casa em um refúgio de bem-estar" });
+    const h1 = page.getByRole("heading", { level: 1, name: "Sauna e spa projetados para o seu espaço e a sua rotina" });
     await expect(h1).toHaveCSS("font-family", /Cormorant Garamond/);
     await expect(page.getByRole("heading", { level: 2, name: "Bem-estar em cada detalhe" })).toHaveCSS("font-family", /Cormorant Garamond/);
     const headings = await page.locator("main :is(h1, h2, h3)").evaluateAll((nodes) => nodes.map((node) => Number(node.tagName.slice(1))));

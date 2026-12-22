@@ -180,6 +180,7 @@ export const BRIEFINGS = {
       { value: "seca", label: "Sauna seca" },
       { value: "vapor", label: "Sauna a vapor" },
       { value: "spa_ofuro", label: "Spa ou ofurô" },
+      { value: "spa_independente", label: "Spa independente da piscina" },
       { value: "nao_sei", label: "Ainda não sei" },
     ],
     cidadeAjuda: "Município onde fica o projeto.",
