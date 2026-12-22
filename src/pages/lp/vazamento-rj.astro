@@ -7,7 +7,7 @@ import GTMHead from '../../components/GTMHead.astro';
 import GTMBody from '../../components/GTMBody.astro';
 import LPHeader from '../../components/LPHeader.astro';
 import TituloDourado from '../../components/lp/TituloDourado.astro';
-import LPFooterEscuro from '../../components/lp/LPFooterEscuro.astro';
+import LPFooter from '../../components/LPFooter.astro';
 import BotaoWhatsapp from '../../components/BotaoWhatsapp.astro';
 import VazamentoRJStructuredIntakeForm from '../../components/lp/VazamentoRJStructuredIntakeForm.astro';
 import GrowthAttribution from '../../components/runtime/GrowthAttribution.astro';
@@ -180,15 +180,16 @@ const perguntas = [
     </div>
   </section>
 
-  <section id="avaliacao" class="site-primitive-section vazamento-rj-form">
-    <div class="site-primitive-reading vazamento-rj-form__heading">
-      <h2 class="site-primitive-section-title">Solicite o diagnóstico</h2>
-      <p class="site-primitive-body site-primitive-supporting">Conte o que você observou. A equipe retorna para combinar o diagnóstico. Atendemos o Rio de Janeiro e a Região Metropolitana; demais localidades, sob avaliação.</p>
+  <section id="avaliacao" class="lpe-secao lpe-area">
+    <div class="lpe-formulario">
+      <p class="lpe-sobrelinha">Briefing guiado · Vazamento em piscinas no RJ</p>
+      <h2 class="lpe-titulo">Uma pergunta por vez</h2>
+      <p class="lpe-formulario__apoio">Responda clicando nas opções. No fim, com o seu aceite, <strong>registramos o seu contato</strong>.</p>
+      <VazamentoRJStructuredIntakeForm />
     </div>
-    <VazamentoRJStructuredIntakeForm />
   </section>
 
-  <LPFooterEscuro slot="footer" />
+  <LPFooter slot="footer" visualMode="escuro" />
   <BotaoWhatsapp serviceIntent="POOL_LEAK_DETECTION" rotulo="Falar no WhatsApp" slot="body-end" />
 </LandingLayout>
 
@@ -214,10 +215,6 @@ const perguntas = [
 <style>
   /* Enquadramento da foto do hero desta LP. */
   .vazamento-rj-hero__image { object-position: 70% center; }
-  .vazamento-rj-form { padding-block-end: calc(var(--site-space-8) + 4.5rem); }
-  .vazamento-rj-form__heading { margin: 0 auto var(--site-space-7); text-align: center; }
-  .vazamento-rj-form__heading p { margin-block-end: 0; }
-  .vazamento-rj-form h2 { margin-block-start: 0; }
 
   @media (max-width: 52rem) {
     .vazamento-rj-hero__image { object-position: 60% 40%; }

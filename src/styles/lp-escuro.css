@@ -89,6 +89,7 @@ body.lp-escuro .lp-brand-signature { width: 9.25rem; }
 .lp-escuro .lpe-botao--ouro:hover { background: #e8ca60; }
 .lp-escuro .lpe-botao--contorno { border-color: var(--lpe-linha); background: transparent; color: var(--lpe-papel); }
 .lp-escuro .lpe-botao--contorno:hover { border-color: var(--lpe-ouro); color: var(--lpe-ouro); }
+.lp-escuro .lpe-botao:disabled { opacity: 0.55; cursor: not-allowed; }
 .lp-escuro :is(.lpe-botao, summary, .lpe-rodape a):focus-visible { outline: 3px solid #f0d47c; outline-offset: 3px; }
 
 /* Hero: cartão com moldura, foto ao fundo e véu em degradê. */
@@ -160,6 +161,13 @@ body.lp-escuro .galeria-zoom-fechar:focus-visible { outline: 3px solid #fff; out
 .lp-escuro .lpe-chamada h2 { max-width: 22ch; margin: 0; font-size: clamp(1.6rem, 3vw, 2.2rem); }
 .lp-escuro .lpe-chamada p { max-width: 56ch; margin-block-start: 6px; color: var(--lpe-suave); }
 
+/* Moldura do briefing */
+.lp-escuro .lpe-formulario { margin-block-start: 8px; border: 1px solid var(--lpe-linha-ouro); border-radius: 18px; padding: 30px; background: linear-gradient(180deg, var(--lpe-ink3), var(--lpe-ink2)); }
+.lp-escuro .lpe-formulario h2 { margin: 0; font-size: 1.9rem; }
+.lp-escuro .lpe-formulario .lpe-sobrelinha { margin-block-end: 14px; color: var(--lpe-ouro); font-size: 0.72rem; font-weight: 600; letter-spacing: 0.26em; text-transform: uppercase; }
+.lp-escuro .lpe-formulario .lpe-formulario__apoio { max-width: 66ch; margin-block-start: 8px; color: var(--lpe-suave); font-size: 0.96rem; }
+.lp-escuro .lpe-formulario__apoio strong { color: var(--lpe-papel); }
+
 /* Botão flutuante e janela do WhatsApp: só a aparência. */
 body.lp-escuro .lp-whatsapp-fab {
   right: 16px;
@@ -210,6 +218,7 @@ body.lp-escuro .lpe-rodape { margin-block-start: 56px; border-block-start: 1px s
   .lp-escuro .lpe-etapas li { border-inline-end: 0; border-block-end: 1px solid var(--lpe-linha); }
   .lp-escuro .lpe-etapas li:last-child { border-block-end: 0; }
   .lp-escuro .lpe-chamada { padding: 24px 20px; }
+  .lp-escuro .lpe-formulario { padding: 22px 18px; }
 }
 
 @media (max-width: 640px) {

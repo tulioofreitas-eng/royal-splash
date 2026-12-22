@@ -45,16 +45,12 @@ const prazos = [
     })();
   </script>
   <fieldset class="vazamento-intake-form__gate" data-form-gate disabled>
-  <div class="vz-head">
-      <h3>Briefing em três passos</h3>
-      <p class="vz-progress" aria-hidden="true"><b data-step-current>01</b> / 03</p>
-    </div>
     <span class="vz-bar" aria-hidden="true"><span data-step-bar></span></span>
     <p class="vz-sr" data-step-status role="status"></p>
     <div class="vazamento-intake-form__summary" data-error-summary role="alert" tabindex="-1" hidden></div>
 
     <fieldset class="vz-step is-current" data-step="1">
-      <legend tabindex="-1"><span>01 / 03</span> O que está acontecendo?</legend>
+      <legend tabindex="-1"><span class="vz-sr">01 / 03</span> O que está acontecendo?</legend>
       <div class="vz-choices">
         {sinais.map((sinal) => (
           <label class="vz-choice">
@@ -65,13 +61,13 @@ const prazos = [
       </div>
       <p id="vazamento-sinal-error" class="vazamento-intake-form__error" data-error-for="sinal"></p>
       <div class="vz-nav">
-        <button type="button" class="vz-next" data-step-next>Continuar</button>
+        <button type="button" class="lpe-botao lpe-botao--ouro" data-step-next>Continuar</button>
       </div>
     </fieldset>
 
     <fieldset class="vz-step" data-step="2">
-      <legend tabindex="-1"><span>02 / 03</span> Para quando?</legend>
-      <div class="vz-choices vz-choices--3">
+      <legend tabindex="-1"><span class="vz-sr">02 / 03</span> Para quando?</legend>
+      <div class="vz-choices">
         {prazos.map((prazo) => (
           <label class="vz-choice">
             <input type="radio" name="prazo" value={prazo.value} data-label={prazo.label} aria-describedby="vazamento-prazo-error" />
@@ -83,12 +79,12 @@ const prazos = [
       <p id="vazamento-prazo-error" class="vazamento-intake-form__error" data-error-for="prazo"></p>
       <div class="vz-nav">
         <button type="button" class="vz-back" data-step-back>Voltar</button>
-        <button type="button" class="vz-next" data-step-next>Continuar</button>
+        <button type="button" class="lpe-botao lpe-botao--ouro" data-step-next>Continuar</button>
       </div>
     </fieldset>
 
     <fieldset class="vz-step" data-step="3">
-      <legend tabindex="-1"><span>03 / 03</span> Como a Royal fala com você?</legend>
+      <legend tabindex="-1"><span class="vz-sr">03 / 03</span> Como a Royal fala com você?</legend>
       <div class="vz-fields">
         <div class="vazamento-intake-form__field">
           <label for="vazamento-nome">Nome <small>Obrigatório</small></label>
@@ -139,7 +135,7 @@ const prazos = [
 
       <div class="vz-nav">
         <button type="button" class="vz-back" data-step-back>Voltar</button>
-        <button class="site-primitive-action site-primitive-action--primary" type="submit" data-submit-btn>Enviar solicitação</button>
+        <button class="lpe-botao lpe-botao--ouro" type="submit" data-submit-btn>Enviar solicitação</button>
       </div>
     </fieldset>
   </fieldset>
@@ -154,8 +150,8 @@ const prazos = [
     <p class="vazamento-intake-form__success-body" data-attachment-status hidden></p>
 
     <div class="vazamento-intake-form__success-actions">
-      <button type="button" class="site-primitive-action site-primitive-action--primary" data-whatsapp-continue>Continuar pelo WhatsApp</button>
-      <button type="button" class="site-primitive-action site-primitive-action--tertiary" data-close-success>Prefiro aguardar o contato</button>
+      <button type="button" class="lpe-botao lpe-botao--ouro" data-whatsapp-continue>Continuar pelo WhatsApp</button>
+      <button type="button" class="lpe-botao lpe-botao--contorno" data-close-success>Prefiro aguardar o contato</button>
     </div>
   </div>
 </div>
@@ -166,8 +162,8 @@ const prazos = [
     <p class="vazamento-intake-form__error-title">Não foi possível enviar a solicitação</p>
     <p class="vazamento-intake-form__error-body" data-error-message>Tente novamente mais tarde.</p>
     <div class="vazamento-intake-form__error-actions">
-      <button type="button" class="site-primitive-action site-primitive-action--primary" data-review-btn hidden>Revisar dados</button>
-      <button type="button" class="site-primitive-action site-primitive-action--secondary" data-retry-btn>Tentar novamente</button>
+      <button type="button" class="lpe-botao lpe-botao--ouro" data-review-btn hidden>Revisar dados</button>
+      <button type="button" class="lpe-botao lpe-botao--contorno" data-retry-btn>Tentar novamente</button>
     </div>
   </div>
 </div>
@@ -590,150 +586,92 @@ const prazos = [
 </script>
 
 <style>
-  /* Painel do briefing: mesma identidade de /inicie-seu-projeto. */
-  .vazamento-intake-form {
-    width: min(100%, 46rem);
-    margin-inline: auto;
-    border-block-start: 3px solid #d9b746;
-    padding: clamp(1.25rem, 4vw, 2.75rem);
-    background: #12171c;
-    color: #fff;
-    scroll-margin-block-start: 1rem;
-  }
-
+  /* Aparência do briefing da referência (RS-02.8-C). Cores e botões vêm de
+     src/styles/lp-escuro.css; a moldura em volta fica na página. */
   .vazamento-intake-form__gate,
   .vz-step { min-width: 0; margin: 0; border: 0; padding: 0; }
-
-  .vazamento-intake-form__unavailable { margin-block-end: var(--site-space-6); border-inline-start: 3px solid #d9b746; padding: var(--site-space-4); background: rgba(217, 183, 70, 0.12); }
-  .vazamento-intake-form__unavailable p { margin: 0; line-height: 2; }
-  .vazamento-intake-form__unavailable a { padding-block: 0.7rem; color: #f0d47c; font-weight: var(--site-font-weight-ui-strong); text-decoration: underline; text-underline-offset: 0.2em; }
-  .vazamento-intake-form__unavailable[hidden],
-  .vazamento-intake-form__error-actions [hidden] { display: none !important; }
   .vazamento-intake-form__gate:disabled { opacity: 0.6; }
 
-  .vz-head { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; }
-  .vz-head h3 { margin: 0; color: #d9b746; font: 600 0.75rem/1.3 var(--site-font-ui); letter-spacing: 0.14em; text-transform: uppercase; }
-  .vz-progress { margin: 0; color: rgba(255, 255, 255, 0.72); font: 600 0.8rem/1 var(--site-font-ui); letter-spacing: 0.08em; font-variant-numeric: tabular-nums; }
-  .vz-progress b { color: #f0d47c; font-size: 1.05rem; }
-  .vz-bar { display: block; height: 2px; margin: 0.9rem 0 clamp(1.5rem, 4vw, 2.25rem); background: rgba(255, 255, 255, 0.16); }
-  .vz-bar span { display: block; width: 33.333%; height: 100%; background: #d9b746; transition: width 0.45s cubic-bezier(0.16, 1, 0.3, 1); }
+  .vazamento-intake-form__unavailable { max-width: 680px; margin-block: 20px; border: 1px dashed var(--lpe-linha-ouro); border-radius: 10px; padding: 14px 18px; color: var(--lpe-suave); }
+  .vazamento-intake-form__unavailable p { margin: 0; line-height: 2; }
+  .vazamento-intake-form__unavailable a { padding-block: 0.7rem; color: var(--lpe-ouro); text-decoration: underline; text-underline-offset: 0.2em; }
+  .vazamento-intake-form__unavailable[hidden],
+  .vazamento-intake-form__error-actions [hidden] { display: none !important; }
+
+  /* Três barras separadas por 6 px, sobre a mesma linha de progresso. */
+  .vz-bar { --vz-passo: calc((100% - 12px) / 3); display: block; height: 3px; margin: 16px 0 20px; background: var(--lpe-linha); overflow: hidden;
+    mask-image: linear-gradient(90deg, #000 0 var(--vz-passo), transparent 0 calc(var(--vz-passo) + 6px), #000 0 calc(2 * var(--vz-passo) + 6px), transparent 0 calc(2 * var(--vz-passo) + 12px), #000 0); }
+  .vz-bar span { display: block; width: 33.333%; height: 100%; background: var(--lpe-ouro); transition: width 0.45s cubic-bezier(0.16, 1, 0.3, 1); }
   .vz-sr { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
   .vz-step:not(.is-current) { display: none; }
-  .vz-step legend { margin-block-end: 1.25rem; padding: 0; font: 500 clamp(1.9rem, 4vw, 2.75rem)/1.05 var(--site-font-display); outline: none; }
-  .vz-step legend span { display: block; margin-block-end: 0.6rem; color: #d9b746; font: 700 0.7rem/1 var(--site-font-ui); letter-spacing: 0.18em; }
+  .vz-step legend { margin-block-end: 14px; padding: 0; font: 400 1.55rem/1.55 var(--site-font-display); outline: none; }
 
-  .vz-choices { display: grid; gap: 0.75rem; }
-  .vz-choice { position: relative; display: grid; align-content: center; gap: 0.25rem; min-height: 3.5rem; border: 1px solid rgba(255, 255, 255, 0.5); padding: 1rem 2.25rem 1rem 1.15rem; cursor: pointer; transition: border-color 0.25s ease, background-color 0.25s ease; }
+  .vz-choices { display: flex; flex-wrap: wrap; gap: 10px; }
+  .vz-choice { position: relative; display: inline-flex; flex-wrap: wrap; align-items: baseline; gap: 0 8px; min-height: 2.9rem; border: 1px solid var(--lpe-linha); border-radius: 999px; padding: 10px 18px; background: var(--lpe-ink); font-size: 0.95rem; cursor: pointer; }
   .vz-choice input { position: absolute; opacity: 0; pointer-events: none; }
-  .vz-choice__label { font: 500 1.35rem/1.15 var(--site-font-display); }
-  .vz-choice__hint { color: rgba(255, 255, 255, 0.72); font-size: 0.9rem; }
-  .vz-choice:hover { border-color: #d9b746; }
-  .vz-choice:has(input:checked) { border-color: #d9b746; background: rgba(217, 183, 70, 0.12); }
-  .vz-choice:has(input:checked)::after { content: ""; position: absolute; inset-block-start: 1.35rem; inset-inline-end: 1rem; width: 0.6rem; height: 0.6rem; border-radius: 50%; background: #d9b746; }
+  .vz-choice__hint { color: var(--lpe-suave); font-size: 0.85rem; }
+  .vz-choice:hover { border-color: var(--lpe-ouro); }
+  .vz-choice:has(input:checked) { border-color: var(--lpe-ouro); background: var(--lpe-ouro); color: #14100a; font-weight: 700; }
+  .vz-choice:has(input:checked) .vz-choice__hint { color: #14100a; font-weight: 400; }
   .vz-choice:has(input:focus-visible) { outline: 3px solid #f0d47c; outline-offset: 3px; }
 
-  .vz-nav { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.25rem; margin-block-start: 1.5rem; }
-  .vz-next, .vz-back, .vz-nav button[type="submit"] { min-height: 3rem; border: 1px solid #d9b746; border-radius: 0; padding: 0.75rem 1.4rem; font: 600 0.95rem/1 var(--site-font-ui); cursor: pointer; }
-  .vz-next, .vazamento-intake-form .vz-nav button[type="submit"][data-submit-btn] { background: #d9b746; color: #12171c; }
-  .vz-back { border-color: rgba(255, 255, 255, 0.5); background: transparent; color: #fff; }
-  .vz-next:hover, .vazamento-intake-form .vz-nav button[type="submit"][data-submit-btn]:hover { background: #f0d47c; }
-  .vz-back:hover { border-color: #fff; }
+  .vz-nav { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-block-start: 22px; }
+  .vz-back { min-height: 3rem; border: 0; padding: 12px 6px; background: none; color: var(--lpe-suave); font: 400 0.92rem/1.2 var(--site-font-ui); cursor: pointer; }
+  .vz-back::before { content: "← " / ""; }
+  .vz-back:hover { color: var(--lpe-ouro); }
 
-  .vz-fields { display: grid; gap: 0 1.25rem; }
-  .vazamento-intake-form__field { margin-block-end: var(--site-space-4); }
-  .vazamento-intake-form__field label { display: flex; align-items: baseline; justify-content: space-between; gap: var(--site-space-4); margin-block-end: 0.35rem; font-weight: var(--site-font-weight-ui-strong); }
-  .vazamento-intake-form__field label small { color: rgba(255, 255, 255, 0.72); font-weight: var(--site-font-weight-ui); }
-  .vazamento-intake-form__field > p:not(.vazamento-intake-form__error) { margin: 0 0 0.5rem; color: rgba(255, 255, 255, 0.72); font-size: 0.92rem; }
+  .vazamento-intake-form__field { max-width: 520px; margin-block-end: 16px; }
+  .vazamento-intake-form__field label { display: block; margin-block-end: 6px; font-weight: 600; font-size: 0.92rem; }
+  .vazamento-intake-form__field label small { margin-inline-start: 4px; color: var(--lpe-suave2); font-size: 0.8rem; font-weight: 400; }
+  .vazamento-intake-form__field > p:not(.vazamento-intake-form__error) { margin: 0 0 8px; color: var(--lpe-suave2); font-size: 0.85rem; }
 
+  /* Borda a 42%: 3:1 sobre o cartão. Na referência são 13%, abaixo do mínimo. */
   .vazamento-intake-form input[type="text"],
   .vazamento-intake-form input[type="tel"],
   .vazamento-intake-form input[type="file"],
-  .vazamento-intake-form textarea { width: 100%; min-height: 3.25rem; border: 1px solid rgba(255, 255, 255, 0.5); border-radius: 0; padding: 0.8rem 1rem; background: #fff; color: #12171c; font: inherit; }
-  .vazamento-intake-form textarea { min-height: 6rem; resize: vertical; }
-  .vazamento-intake-form output { display: block; margin-block-start: var(--site-space-2); color: rgba(255, 255, 255, 0.72); font-size: 0.8rem; text-align: right; }
+  .vazamento-intake-form textarea { display: block; width: 100%; min-height: 3rem; border: 1px solid rgba(242, 238, 227, 0.42); border-radius: 10px; padding: 12px 14px; background: var(--lpe-ink); color: var(--lpe-papel); font: inherit; font-size: 1rem; }
+  .vazamento-intake-form textarea { min-height: 84px; resize: vertical; }
+  .vazamento-intake-form input[type="file"] { border-style: dashed; border-color: rgba(217, 183, 70, 0.6); padding: 14px; color: var(--lpe-suave); font-size: 0.92rem; }
+  .vazamento-intake-form input[type="file"]::file-selector-button { margin-inline-end: 12px; border: 1px solid var(--lpe-linha-ouro); border-radius: 999px; padding: 6px 14px; background: transparent; color: var(--lpe-ouro); font: 600 0.85rem/1.2 var(--site-font-ui); cursor: pointer; }
+  .vazamento-intake-form ::placeholder { color: var(--lpe-suave2); opacity: 1; }
+  .vazamento-intake-form output { display: block; margin-block-start: 6px; color: var(--lpe-suave2); font-size: 0.8rem; }
 
   /* Área de toque de 44 px com caixa visível de 24 px. */
-  .vazamento-intake-form__consent { display: grid; grid-template-columns: 2.75rem minmax(0, 1fr); gap: 0 0.25rem; align-items: start; margin-block-start: var(--site-space-4); }
-  .vazamento-intake-form__consent input { appearance: none; position: relative; width: 2.75rem; height: 2.75rem; margin: 0 0 0 -0.625rem; cursor: pointer; }
-  .vazamento-intake-form__consent input::before { content: ""; position: absolute; inset: 0.625rem; border: 2px solid rgba(255, 255, 255, 0.72); background: #fff; }
-  .vazamento-intake-form__consent input:checked::before { border-color: #d9b746; background: #d9b746; }
-  .vazamento-intake-form__consent input:checked::after { content: ""; position: absolute; inset-block-start: 0.85rem; inset-inline-start: 1.14rem; width: 0.45rem; height: 0.8rem; border: solid #12171c; border-width: 0 0.18rem 0.18rem 0; transform: rotate(45deg); }
-  .vazamento-intake-form__consent label { padding-block: 0.6rem; color: rgba(255, 255, 255, 0.86); line-height: 1.5; }
-  .vazamento-intake-form__consent a { padding-block: 0.7rem; color: #f0d47c; text-decoration: underline; text-underline-offset: 0.2em; }
+  .vazamento-intake-form__consent { display: grid; grid-template-columns: 2.75rem minmax(0, 1fr); gap: 0 4px; align-items: start; max-width: 640px; border: 1px solid var(--lpe-linha); border-radius: 12px; padding: 8px 18px 8px 10px; background: var(--lpe-ink); }
+  .vazamento-intake-form__consent input { appearance: none; position: relative; width: 2.75rem; height: 2.75rem; margin: 0; cursor: pointer; }
+  .vazamento-intake-form__consent input::before { content: ""; position: absolute; inset: 0.625rem; border: 2px solid rgba(242, 238, 227, 0.72); border-radius: 4px; }
+  .vazamento-intake-form__consent input:checked::before { border-color: var(--lpe-ouro); background: var(--lpe-ouro); }
+  .vazamento-intake-form__consent input:checked::after { content: ""; position: absolute; inset-block-start: 0.85rem; inset-inline-start: 1.14rem; width: 0.45rem; height: 0.8rem; border: solid #14100a; border-width: 0 0.18rem 0.18rem 0; transform: rotate(45deg); }
+  .vazamento-intake-form__consent label { padding-block: 0.6rem; font-size: 0.94rem; line-height: 1.5; }
+  .vazamento-intake-form__consent a { padding-block: 0.7rem; color: var(--lpe-ouro); text-decoration: underline; text-underline-offset: 0.2em; }
   .vazamento-intake-form__consent .vazamento-intake-form__error { grid-column: 2; }
   @media (forced-colors: active) {
     .vazamento-intake-form__consent input { appearance: auto; }
     .vazamento-intake-form__consent input::before, .vazamento-intake-form__consent input::after { content: none; }
   }
 
-  .vazamento-intake-form__error { min-height: 1.25rem; margin: var(--site-space-2) 0 0; color: #ffb4ab; font-weight: var(--site-font-weight-ui-strong); font-size: 0.92rem; }
-  .vazamento-intake-form__summary { margin-block-end: var(--site-space-5); border-inline-start: 3px solid #ff8a80; padding: var(--site-space-4); background: rgba(255, 138, 128, 0.12); color: #ffd9d4; }
-  .vazamento-intake-form :is(input, textarea, button, a, .vazamento-intake-form__summary):focus-visible { outline: 3px solid #f0d47c; outline-offset: 3px; }
-  .vazamento-intake-form :is(input:not([type="checkbox"]), textarea)[aria-invalid="true"] { border: 2px solid #ff8a80; }
-  .vazamento-intake-form__consent input[aria-invalid="true"]::before { border-color: #ff8a80; box-shadow: 0 0 0 2px #ff8a80; }
-
-  .vazamento-intake-form__error-actions { display: flex; flex-wrap: wrap; gap: var(--site-space-3); }
+  .vazamento-intake-form__error { margin: 10px 0 0; color: #f0a08c; font-size: 0.86rem; }
+  .vazamento-intake-form__error:empty { display: none; }
+  .vazamento-intake-form__summary { max-width: 680px; margin-block-end: 18px; border: 1px solid #e07a5f; border-radius: 14px; padding: 14px 18px; background: rgba(224, 122, 95, 0.1); }
+  .vazamento-intake-form :is(input, textarea, button, a, .vazamento-intake-form__summary):focus-visible,
+  .vazamento-intake-form__success:focus-visible,
+  .vazamento-intake-form__error-state:focus-visible { outline: 3px solid #f0d47c; outline-offset: 3px; }
+  .vazamento-intake-form :is(input:not([type="checkbox"]), textarea)[aria-invalid="true"] { border: 2px solid #e07a5f; }
+  .vazamento-intake-form__consent input[aria-invalid="true"]::before { border-color: #e07a5f; box-shadow: 0 0 0 2px #e07a5f; }
 
   .vazamento-intake-form__success,
-  .vazamento-intake-form__error-state {
-    width: min(100%, var(--site-layout-reading-max));
-    margin-inline: auto;
-    margin-block-start: var(--site-space-7);
-    border-block-start: 3px solid var(--site-color-accent-on-dark);
-    padding: var(--site-space-6);
-    background: var(--site-color-surface-muted);
-  }
-
-  .vazamento-intake-form__error-state {
-    border-block-start-color: var(--site-color-required-boundary);
-  }
-
-  .vazamento-intake-form__success-title,
-  .vazamento-intake-form__error-title {
-    margin-block-start: 0;
-    font-weight: 600;
-    font-size: 1.1rem;
-  }
-
-  .vazamento-intake-form__success-subtitle {
-    margin-block: var(--site-space-3);
-    font-weight: 500;
-    color: var(--site-color-text-primary);
-  }
-
-  .vazamento-intake-form__success-body,
-  .vazamento-intake-form__error-body {
-    margin-block-end: var(--site-space-4);
-    color: var(--site-color-text-primary);
-  }
-
-  .vazamento-intake-form__success-actions {
-    display: flex;
-    flex-direction: column;
-    gap: var(--site-space-3);
-    margin-block-start: var(--site-space-6);
-  }
-
-  .vazamento-intake-form__success-actions button {
-    width: 100%;
-  }
-
-  @media (min-width: 40rem) {
-    .vz-choices, .vz-fields { grid-template-columns: 1fr 1fr; }
-    .vz-choices--3 { grid-template-columns: repeat(3, 1fr); }
-    .vz-choices:not(.vz-choices--3) .vz-choice:last-child:nth-child(odd), .vz-wide { grid-column: 1 / -1; }
-  }
-
-  @media (max-width: 35rem) {
-    .vz-nav { flex-direction: column-reverse; align-items: stretch; }
-    .vz-nav > * { width: 100%; }
-    .vazamento-intake-form__success,
-    .vazamento-intake-form__error-state { padding: var(--site-space-5); }
-    .vazamento-intake-form__error-actions > * { width: 100%; }
-  }
+  .vazamento-intake-form__error-state { max-width: 680px; margin-block-start: 20px; border: 1px solid var(--lpe-linha-ouro); border-radius: 14px; padding: 22px 24px; background: rgba(217, 183, 70, 0.1); scroll-margin-block-start: 1rem; }
+  .vazamento-intake-form__error-state { border-color: #e07a5f; background: rgba(224, 122, 95, 0.1); }
+  .vazamento-intake-form__success p,
+  .vazamento-intake-form__error-state p { margin: 0 0 10px; color: var(--lpe-suave); }
+  .vazamento-intake-form__success .vazamento-intake-form__success-title,
+  .vazamento-intake-form__error-state .vazamento-intake-form__error-title { margin-block-end: 8px; color: var(--lpe-papel); font: 500 1.5rem/1.08 var(--site-font-display); }
+  .vazamento-intake-form__success .vazamento-intake-form__success-subtitle { color: var(--lpe-papel); font-size: 1.05rem; }
+  .vazamento-intake-form__success-actions,
+  .vazamento-intake-form__error-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-block-start: 16px; }
 
   @media (prefers-reduced-motion: reduce) {
-    .vz-bar span, .vz-choice { transition: none; }
+    .vz-bar span { transition: none; }
   }
 </style>

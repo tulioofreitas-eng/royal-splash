@@ -24,7 +24,7 @@ test("RS-02.8: âncoras na ordem e no bloco prometido", () => {
     ["estrutura-tubulacao", "Estrutura ou tubulação? Testes por setor"],
     ["reparo", "Reparo e reteste"],
     ["pagamento", "Condições de pagamento"],
-    ["avaliacao", "Solicite o diagnóstico"],
+    ["avaliacao", "Uma pergunta por vez"],
   ];
   let last = -1;
   for (const [id, title] of blocks) {
