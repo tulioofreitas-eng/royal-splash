@@ -150,6 +150,8 @@ export function normalizeSiteLeadRequest(
     "/lp/lazer": "lazer_completo",
     "/lp/fibra": "revitalizacao_fibra",
     "/lp/vazamento": "vazamento",
+    // Sem código próprio no Atlas: "Áreas externas, saunas e spas" é a descrição deste.
+    "/lp/sauna": "lazer_completo",
   };
 
   const serviceRef = serviceRefByPage[body.pageRef as string];

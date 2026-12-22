@@ -64,11 +64,16 @@ async function prepare(page: Page, marketing: boolean | undefined) {
 }
 
 async function submitSauna(page: Page) {
+  // RS-02.12: briefing por cliques no lugar do formulário que abria o WhatsApp.
+  await expect(page.locator("[data-sauna-intake-form]")).toHaveAttribute("data-form-ready", "");
+  await page.locator('[data-step="1"] .vz-choice').first().click();
+  await page.locator('.vz-choice:has(input[value="aberto"])').click();
   await page.fill("#sauna-nome", "Pessoa Sintética RS01");
   await page.fill("#sauna-telefone", "(21) 90000-0000");
+  await page.fill("#sauna-cidade", "Petrópolis");
   await page.check("#sauna-consentimento");
   const response = page.waitForResponse((r) => new URL(r.url()).pathname === "/api/site-lead");
-  await page.click('form[data-sauna-whatsapp-form] button[type="submit"]');
+  await page.click("[data-sauna-intake-form] [data-submit-btn]");
   return response;
 }
 

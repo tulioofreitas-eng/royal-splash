@@ -164,6 +164,27 @@ export const BRIEFINGS = {
     assunto: "avaliação de piscina de fibra",
     prazoNaMensagem: true,
   },
+  // O Atlas registra sauna e área de lazer com o mesmo código. O que separa as duas é
+  // o rótulo abaixo, no começo da necessidade, e a página de origem.
+  "sauna": {
+    id: "sauna",
+    campo: "tipo",
+    rotulo: "Sauna ou spa",
+    pergunta: "O que você procura?",
+    opcoes: [
+      { value: "seca", label: "Sauna seca" },
+      { value: "vapor", label: "Sauna a vapor" },
+      { value: "spa_ofuro", label: "Spa ou ofurô" },
+      { value: "nao_sei", label: "Ainda não sei" },
+    ],
+    cidadeAjuda: "Município onde fica o projeto.",
+    detalheAjuda: "Por exemplo: espaço disponível ou o ambiente onde vai ficar.",
+    detalheMax: 200,
+    serviceIntent: "SAUNA_SPA",
+    experimentId: "LP-GERAL-SAUNA-SPA",
+    assunto: "avaliação para sauna ou spa",
+    prazoNaMensagem: false,
+  },
 } as const satisfies Record<string, BriefingServico>;
 
 export type BriefingSlug = keyof typeof BRIEFINGS;
