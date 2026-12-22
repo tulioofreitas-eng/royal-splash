@@ -82,6 +82,15 @@ for (const { path, ids, photos } of LPS) {
       expect(axe.violations.map((v) => v.id)).toEqual([]);
     });
 
+    test("alto contraste do sistema: o consentimento usa a caixa nativa, sem desenho por cima", async ({ page }) => {
+      await page.emulateMedia({ forcedColors: "active" });
+      await page.goto(path);
+      const box = page.locator('[name="consentimento"]');
+      await expect(box).toHaveCSS("appearance", "auto");
+      await box.check();
+      expect(await box.evaluate((el) => ["::before", "::after"].map((p) => getComputedStyle(el, p).content))).toEqual(["none", "none"]);
+    });
+
     test("conteúdo visível sem JavaScript", async ({ browser, baseURL }) => {
       const context = await browser.newContext({ javaScriptEnabled: false, baseURL });
       const page = await context.newPage();
