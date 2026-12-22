@@ -59,8 +59,10 @@ for (const { path, ids, photos } of LPS) {
     });
 
     test("alto contraste do sistema: o consentimento usa a caixa nativa, sem desenho por cima", async ({ page }) => {
-      await page.emulateMedia({ forcedColors: "active" });
+      // Sem rolagem suave: um clique dado enquanto a página rola pode cair fora da opção (RS-02.12-F).
+      await page.emulateMedia({ forcedColors: "active", reducedMotion: "reduce" });
       await page.goto(path);
+      await expect(page.locator("[data-briefing]")).toHaveAttribute("data-form-ready", "");
       await page.locator(".vz-choice").first().click();
       await page.locator('.vz-choice:has(input[value="aberto"])').click();
       const box = page.locator('[name="consentimento"]');
