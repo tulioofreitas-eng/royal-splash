@@ -53,9 +53,9 @@ test("Piscinas is the explicit WP4 Landing Brand consumer", async () => {
   for (const pattern of [
     /import LandingLayout from '\.\.\/\.\.\/layouts\/LandingLayout\.astro'/,
     /visualMode="brand"/,
-    /bodyClass="site-brand-lp-piscinas site-primitive-page"/,
+    /bodyClass="site-brand-lp-piscinas site-primitive-page lp-escuro"/,
     /<LPHeader slot="header" visualMode="brand"/,
-    /<LPFooter slot="footer" visualMode="brand"/,
+    /<LPFooter slot="footer" visualMode="escuro"/,
   ]) assert.match(source, pattern);
   assert.doesNotMatch(source, /<main\b|\b(?:text|bg|color)-(?:piscina|marca|marca-suave|ouro)\b|--color-|Poppins|#[0-9a-f]{3,8}\b|gradient|glow|metallic/i);
 });
@@ -66,17 +66,18 @@ test("Piscinas contains exactly the Founder-approved FAQ copy", async () => {
   assert.ok(faq);
   const pairs = [...faq[0].matchAll(/\{ pergunta: '([^']+)', resposta: '([^']+)' \}/g)].map((match) => [match[1], match[2]]);
   assert.deepEqual(pairs, EXPECTED_FAQ);
-  assert.doesNotMatch(source, /Falar no WhatsApp|abrir-whatsapp-modal|<a\b[^>]*wa\.me/i);
+  assert.doesNotMatch(source, /<a\b[^>]*(?:wa\.me|WhatsApp)/i);
 });
 
-test("Piscinas uses a first-party WhatsApp handoff without legacy lead egress", async () => {
+// RS-02.12: a página usa o briefing por cliques; o formulário antigo fica no código até a limpeza.
+test("Piscinas records through the guided briefing without legacy lead egress", async () => {
   const [source, form, composer] = await Promise.all([
     read("src/pages/lp/piscinas.astro"),
     read("src/components/lp/PiscinasWhatsAppForm.astro"),
     read("src/utils/whatsapp-composer.ts"),
   ]);
-  assert.match(source, /import PiscinasWhatsAppForm/);
-  assert.match(source, /<PiscinasWhatsAppForm \/>/);
+  assert.match(source, /<BriefingGuiado slug="piscinas" \/>/);
+  assert.doesNotMatch(source, /PiscinasWhatsAppForm/);
   assert.doesNotMatch(source, /FormularioGHL|StarterFunnels|starterfunnels|getCurrentEnvironmentContract/);
   assert.match(form, /data-piscinas-whatsapp-form/);
   assert.match(form, /name="nome"[^>]*required/);
@@ -101,19 +102,18 @@ test("Piscinas preserves metadata, conversion, integrations, and hero delivery",
     /<link slot="head" rel="icon" type="image\/x-icon" href="\/favicon\.ico"/,
     /<GTMHead slot="head"/,
     /<GTMBody slot="body-start"/,
-    /<PiscinasWhatsAppForm \/>/,
-    /<BotaoWhatsapp slot="body-end"/,
+    /<BriefingGuiado slug="piscinas" \/>/,
+    /<BotaoWhatsapp rotulo="Falar no WhatsApp" slot="body-end"/,
+    // RS-02.12: "WhatsApp" abre conversa; os links pedem solicitação e levam ao briefing.
+    /<button type="button" class="[^"]*\babrir-whatsapp-modal\b">WhatsApp<\/button>/,
     /<section id="orcamento"/,
     /href="#orcamento"[^>]*>Solicitar orçamento exclusivo<\/a>/,
     /href="#orcamento"[^>]*>Falar com um especialista<\/a>/,
     // P0 visual curation: obra-2 retired; hero is an illustrative render.
     /import obra2 from '\.\.\/\.\.\/assets\/obra-7\.jpg'/,
-    /src=\{obra2\} alt="Piscina com borda infinita em residência" widths=\{\[390, 640, 768, 1024, 1280, 1536, 1792, 2400\]\} sizes="100vw" priority/,
+    /src=\{obra2\} alt="Piscina com borda infinita em residência" widths=\{\[390, 640, 768, 1024, 1280, 1536, 1792, 2400\]\} sizes="\(min-width: 821px\) 900px, 120vw" priority/,
   ]) assert.match(source, pattern);
   assert.equal((source.match(/href="#orcamento"/g) ?? []).length, 2);
-  assert.match(source, /\.piscinas-cta \.site-primitive-section \{ display: block; \}/);
-  assert.match(source, /\.piscinas-cta \.site-primitive-actions \{ margin-block-start: var\(--site-space-6\); \}/);
-  assert.match(source, /\.piscinas-faq__layout \{[^}]*align-items: center;/);
 });
 
 test("WP4 changes no shared production capability", async () => {
