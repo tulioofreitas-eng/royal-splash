@@ -26,6 +26,27 @@ export interface BriefingServico {
 
 /** A chave é o slug da LP: dá o pageRef (/lp/<slug>) e a referência (RS-<slug>-…). */
 export const BRIEFINGS = {
+  "corporativo": {
+    id: "corporativo",
+    campo: "tipo",
+    rotulo: "Necessidade da empresa",
+    pergunta: "O que a sua empresa precisa?",
+    opcoes: [
+      { value: "piscina_complexo", label: "Piscina ou complexo aquático" },
+      { value: "lazer_hotel", label: "Área de lazer para hotel ou resort" },
+      { value: "revestimento_submerso", label: "Troca de revestimento com a piscina cheia" },
+      { value: "manutencao_expressa", label: "Manutenção expressa" },
+      { value: "nao_sei", label: "Ainda não sei" },
+    ],
+    cidadeAjuda: "Município onde fica o empreendimento.",
+    detalheAjuda: "Por exemplo: nome da empresa, tipo de local ou o que precisa ser feito.",
+    detalheMax: 200,
+    serviceIntent: "COMMERCIAL_POOL",
+    experimentId: "LP-GERAL-COMMERCIAL-POOL",
+    assunto: "avaliação para piscina corporativa",
+    prazoNaMensagem: false,
+    contexto: "corporativo_institucional",
+  },
   "vazamento-rj": {
     id: "vazamento",
     campo: "sinal",

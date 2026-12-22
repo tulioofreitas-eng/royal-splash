@@ -144,6 +144,7 @@ export function normalizeSiteLeadRequest(
     "/lp/fibra-rj": "revitalizacao_fibra",
     "/lp/vazamento-rj": "vazamento",
     // P0: general LPs now record leads too; reuse the same canonical codes.
+    "/lp/corporativo": "piscinas_comerciais",
     "/lp/piscinas": "construcao",
     "/lp/reforma": "reforma_alvenaria",
     "/lp/fibra": "revitalizacao_fibra",
