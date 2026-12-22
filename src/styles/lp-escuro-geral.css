@@ -51,3 +51,15 @@
   .lp-escuro .lpe-hero--foto .lpe-hero__foto::after { content: ""; }
   .lp-escuro .lpe-hero--foto .lpe-hero__texto { padding: 14px 14px 18px; }
 }
+
+/* Os dois botões não cabem lado a lado nestas larguras. Empilhar por regra, e não por
+   quebra automática, evita que a página salte quando a fonte do site carrega. */
+@media (max-width: 422px), (min-width: 821px) and (max-width: 1036px) {
+  .lp-escuro .lpe-hero--lado .lpe-hero__botoes { flex-direction: column; align-items: flex-start; }
+}
+@media (min-width: 821px) and (max-width: 1106px) {
+  .lp-escuro .lpe-hero--lado-maior .lpe-hero__botoes { flex-direction: column; align-items: flex-start; }
+}
+@media (max-width: 343px) {
+  .lp-escuro .lpe-hero--faixa .lpe-hero__botoes { flex-direction: column; align-items: flex-start; }
+}
