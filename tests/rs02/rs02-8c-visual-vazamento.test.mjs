@@ -15,7 +15,7 @@ test("RS-02.8-C/RS-02.10: só as LPs autorizadas ligam o tema escuro", () => {
   assert.equal(lps.length, 12);
   // RS-02.12: o tema e o briefing por cliques andam juntos; nenhuma LP fica com um só.
   const themed = lps.filter((f) => /lp-escuro/.test(read(`src/pages/lp/${f}`)));
-  const allowed = ["vazamento-rj", "piscinas-rj", "reforma-rj", "fibra-rj", "piscinas", "corporativo", "lazer", "sauna"];
+  const allowed = ["vazamento-rj", "piscinas-rj", "reforma-rj", "fibra-rj", "piscinas", "corporativo", "lazer", "sauna", "reforma", "fibra", "vazamento", "reparo-subaquatico"];
   for (const f of themed) assert.ok(allowed.includes(f.slice(0, -".astro".length)), f);
   assert.deepEqual([...themed].sort(), Object.keys(BRIEFINGS).map((slug) => `${slug}.astro`).sort());
   const rules = theme.replace(/\/\*[\s\S]*?\*\//g, "").replace(/@font-face \{[^}]*\}/g, "");

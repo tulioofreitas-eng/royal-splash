@@ -19,6 +19,15 @@ const TODAS: { path: string; form: string; ref: RegExp; need: string; intent: st
     options: [["completo", "Projeto completo"], ["gourmet", "Área gourmet"], ["deck", "Deck"], ["cobertura_pergolado", "Cobertura e pergolado"], ["paisagismo_iluminacao", "Paisagismo e iluminação"], ["reforma_area", "Reforma de toda a área de lazer"], ["nao_sei", "Ainda não sei"]] },
   { path: "/lp/sauna", form: "[data-sauna-intake-form]", ref: /^RS-sauna-/, need: "Sauna ou spa", intent: "SAUNA_SPA", exp: "LP-GERAL-SAUNA-SPA",
     options: [["seca", "Sauna seca"], ["vapor", "Sauna a vapor"], ["spa_ofuro", "Spa ou ofurô"], ["spa_independente", "Spa independente da piscina"], ["nao_sei", "Ainda não sei"]] },
+  // RS-02.13 — lote 3.
+  { path: "/lp/reforma", form: "[data-reforma-intake-form]", ref: /^RS-reforma-[0-9a-f]{8}-/, need: "Reforma desejada", intent: "MAJOR_RENOVATION", exp: "LP-GERAL-MAJOR-RENOVATION",
+    options: [["revestimento", "Revestimento ou acabamento"], ["iluminacao_aquecimento", "Iluminação ou aquecimento"], ["automacao", "Automação"], ["completa", "Reforma completa"], ["nao_sei", "Não sei dizer"]] },
+  { path: "/lp/fibra", form: "[data-fibra-intake-form]", ref: /^RS-fibra-[0-9a-f]{8}-/, need: "Tipo de serviço", intent: "FIBERGLASS_POOL_RESTORATION", exp: "LP-GERAL-FIBERGLASS-RESTORATION", message: "Prazo: Urgente (próximas semanas)",
+    options: [["restauracao", "Restauração"], ["reforma", "Reforma"], ["instalacao", "Instalação"], ["nao_sei", "Não sei dizer"]] },
+  { path: "/lp/vazamento", form: "[data-vazamento-intake-form]", ref: /^RS-vazamento-[0-9a-f]{8}-/, need: "Sinal observado", intent: "POOL_LEAK_DETECTION", exp: "LP-GERAL-POOL-LEAK-DETECTION", message: "Prazo: Urgente (próximas semanas)",
+    options: [["nivel_baixando", "Nível baixando"], ["suspeita_tubulacao", "Suspeita na tubulação"], ["umidade_entorno", "Umidade no entorno"], ["ja_reparei", "Já reparei e voltou"], ["nao_sei", "Não sei dizer"]] },
+  { path: "/lp/reparo-subaquatico", form: "[data-reparo-subaquatico-intake-form]", ref: /^RS-reparo-subaquatico-/, need: "Reparo subaquático", intent: "UNDERWATER_REPAIR", exp: "LP-GERAL-UNDERWATER-REPAIR",
+    options: [["revestimento_solto", "Revestimento ou azulejo solto"], ["revestimento_danificado", "Revestimento ou azulejo danificado"], ["rejunte", "Rejunte"], ["ralos_componentes", "Ralos ou outros componentes"], ["nao_sei", "Não sei dizer"]] },
 ];
 // Uma LP só entra quando usa a peça única: reverter uma LP não derruba os testes das outras.
 const LPS = TODAS.filter(({ path }) => path.slice(4) in BRIEFINGS);

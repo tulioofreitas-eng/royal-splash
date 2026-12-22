@@ -79,7 +79,7 @@ test("Sauna and Lazer are the explicit authorized WP3 media-rich Brand consumers
     /visualMode="brand"/,
     /bodyClass="[^"]*site-primitive-page[^"]*"/,
     /<LPHeader slot="header" visualMode="brand"/,
-    /<LPFooter slot="footer" visualMode="brand"/,
+    /<LPFooter slot="footer" visualMode="(?:brand|escuro)"/,
   ]) assert.match(reparoSubaquatico, pattern);
   assert.doesNotMatch(reparoSubaquatico, /<main\b/);
   assert.doesNotMatch(reparoSubaquatico, /\b(?:text|bg|color)-(?:piscina|marca|marca-suave|ouro)\b|--color-|Poppins|#[0-9a-f]{3,8}\b|gradient|glow|metallic/i);

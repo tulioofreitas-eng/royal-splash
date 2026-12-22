@@ -8,6 +8,11 @@ const TODAS = [
   { path: "/lp/fibra-rj", ids: ["restauracao", "trincas-acabamento", "pu-gelcoat", "pagamento", "avaliacao"], photos: 3 },
   // RS-02.12 — lote 2.
   ...["piscinas", "corporativo", "lazer", "sauna"].map((slug) => ({ path: `/lp/${slug}`, ids: ["orcamento"], photos: 4 })),
+  // RS-02.13 — lote 3. O Reparo tem uma foto só, sem galeria.
+  { path: "/lp/reforma", ids: ["orcamento", "revestimentos", "iluminacao-aquecimento", "automacao", "financiamento", "avaliacao"], photos: 4 },
+  { path: "/lp/fibra", ids: ["orcamento", "restauracao", "trincas-acabamento", "pu-gelcoat", "pagamento", "avaliacao"], photos: 3 },
+  { path: "/lp/vazamento", ids: ["orcamento", "diagnostico", "estrutura-tubulacao", "reparo", "pagamento", "avaliacao"], photos: 4 },
+  { path: "/lp/reparo-subaquatico", ids: ["orcamento"], photos: 0 },
 ];
 const LPS = TODAS.filter(({ path }) => path.slice(4) in BRIEFINGS);
 
@@ -36,6 +41,7 @@ for (const { path, ids, photos } of LPS) {
     });
 
     test("galeria pelo teclado: abre com legenda, fecha com Esc e devolve o foco", async ({ page }) => {
+      test.skip(photos === 0, "LP sem galeria");
       await page.goto(path);
       const items = page.locator(".galeria-zoom-item");
       await expect(items).toHaveCount(photos);

@@ -1,0 +1,22 @@
+---
+// Chamada final do tema escuro com a foto que a LP já tinha ao lado (RS-02.13).
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+
+interface Props { foto: ImageMetadata; alt: string }
+const { foto, alt } = Astro.props;
+---
+<div class="lpe-chamada chamada-foto">
+  <div class="chamada-foto__texto"><slot /></div>
+  <Image src={foto} alt={alt} widths={[400, 640, 800, 1200]} sizes="(min-width: 1180px) 480px, (min-width: 821px) 42vw, calc(100vw - 84px)" class="chamada-foto__imagem" />
+</div>
+
+<style>
+  :global(.lp-escuro) .chamada-foto { display: grid; grid-template-columns: 1fr minmax(0, 480px); }
+  .chamada-foto__texto { display: flex; flex-direction: column; align-items: flex-start; gap: 18px; }
+  .chamada-foto__imagem { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: 14px; object-fit: cover; }
+
+  @media (max-width: 820px) {
+    :global(.lp-escuro) .chamada-foto { grid-template-columns: 1fr; }
+  }
+</style>

@@ -22,6 +22,9 @@ export interface BriefingServico {
   prazoNaMensagem: boolean;
   /** Contexto do pedido no Atlas. Sem ele, residencial. */
   contexto?: "corporativo_institucional";
+  /** RS-02.13: a próxima pergunta entra no lugar sem rolagem animada, que fazia perder
+      cliques rápidos. Vale só nas LPs do lote 3; nas outras oito nada muda. */
+  trocaDireta?: true;
 }
 
 /** A chave é o slug da LP: dá o pageRef (/lp/<slug>) e a referência (RS-<slug>-…). */

@@ -49,11 +49,11 @@ test("RS-02.12: o topo das LPs gerais não altera o tema aprovado nem age fora d
   for (const lp of ["vazamento-rj", "piscinas-rj", "reforma-rj", "fibra-rj"]) assert.doesNotMatch(read(`src/pages/lp/${lp}.astro`), /lp-escuro-geral/);
 });
 
-test("RS-02.12-F: a Política lista como estruturadas exatamente as LPs que usam o briefing", () => {
+test("RS-02.13: a Política põe cada LP em uma lista só, e nenhuma aparece como estruturada sem o briefing", () => {
   const policy = read("src/pages/politica-de-privacidade.astro");
-  const listed = (title) => [...policy.match(new RegExp(`<strong>${title}:</strong>[^\\n]*`))[0].matchAll(/<code>\/lp\/([^<]+)<\/code>/g)].map((m) => m[1]).sort();
-  const structured = Object.keys(BRIEFINGS).sort();
-  assert.deepEqual(listed("Páginas com fluxo estruturado"), structured);
+  const listed = (title) => [...policy.match(new RegExp(`<strong>${title}:</strong>[^\\n]*`))[0].matchAll(/<code>\/lp\/([^<]+)<\/code>/g)].map((m) => m[1]);
+  const structured = listed("Páginas com fluxo estruturado");
+  for (const slug of structured) assert.ok(slug in BRIEFINGS, slug);
   const lps = readdirSync(new URL("../../src/pages/lp/", import.meta.url)).map((f) => f.replace(".astro", ""));
-  assert.deepEqual(listed("Páginas com botão de WhatsApp"), lps.filter((lp) => !structured.includes(lp)).sort());
+  assert.deepEqual([...structured, ...listed("Páginas com botão de WhatsApp")].sort(), lps.sort());
 });

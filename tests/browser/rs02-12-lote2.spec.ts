@@ -8,6 +8,11 @@ const LPS = [
   { slug: "corporativo", cta: "Solicitar orçamento", topo: "faixa" },
   { slug: "lazer", cta: "Solicitar orçamento exclusivo", topo: "lado" },
   { slug: "sauna", cta: "Solicitar orçamento exclusivo", topo: "lado" },
+  // RS-02.13 — lote 3. "cartao": foto atrás do texto, como nas LPs RJ correspondentes.
+  { slug: "reforma", cta: "Solicitar avaliação", topo: "cartao" },
+  { slug: "fibra", cta: "Solicitar avaliação", topo: "cartao" },
+  { slug: "vazamento", cta: "Solicitar orçamento exclusivo", topo: "cartao" },
+  { slug: "reparo-subaquatico", cta: "Solicitar avaliação técnica", topo: "faixa" },
 ].filter(({ slug }) => slug in BRIEFINGS);
 
 async function open(page: Page, slug: string, marketing?: boolean) {
@@ -73,6 +78,15 @@ for (const lp of LPS) {
         return [(await page.locator(".lpe-hero__foto").boundingBox())!, (await page.locator(".lpe-hero__texto").boundingBox())!];
       };
       const [photo, text] = await boxes(1440, 900);
+      if (lp.topo === "cartao") {
+        for (const [behind, front] of [[photo, text], await boxes(390, 844), await boxes(320, 568)]) {
+          expect(behind.y).toBeLessThanOrEqual(front.y + 1);
+          expect(behind.y + behind.height).toBeGreaterThanOrEqual(front.y + front.height - 1);
+          const inner = await page.locator(".lpe-hero__botoes > *").evaluateAll((els) => Math.max(...els.map((el) => el.getBoundingClientRect().right)));
+          expect(inner).toBeLessThanOrEqual((await page.locator(".lpe-hero").boundingBox())!.x + (await page.locator(".lpe-hero").boundingBox())!.width - 12);
+        }
+        return;
+      }
       if (lp.topo === "lado") {
         expect(photo.x).toBeGreaterThanOrEqual(text.x + text.width - 1);
         expect(photo.height).toBeGreaterThanOrEqual(439);
