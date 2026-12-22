@@ -91,7 +91,7 @@ const toc = residential
       <nav aria-label="Nesta página"><ol class="ip-toc">{toc.map(([id, name], i) => <li><a href={`#${id}`}><span>{pad(i + 1)}</span>{name}</a></li>)}</ol></nav>
     </div>
     <div class="experience-media ip-hero__media">
-      <Image src={residential ? residentialMedia : corporateMedia} widths={[480, 768, 1152, 1600]} sizes={residential ? "(min-width: 64rem) 50vw, 100vw" : "100vw"} alt={residential ? "Área de lazer com piscina integrada à residência" : "Piscina em espaço de uso coletivo"} loading="eager" fetchpriority="high" />
+      <Image src={residential ? residentialMedia : corporateMedia} widths={[480, 768, 1152, 1600]} sizes={residential ? "(min-width: 64rem) 50vw, 100vw" : "100vw"} quality={residential ? undefined : 58} alt={residential ? "Área de lazer com piscina integrada à residência" : "Piscina em espaço de uso coletivo"} loading="eager" fetchpriority="high" />
     </div>
   </section>
 
