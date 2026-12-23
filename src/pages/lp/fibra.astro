@@ -35,7 +35,7 @@ import fibraAplicacao from '../../assets/fibra-aplicacao.jpg';
     <div class="lpe-hero__texto">
       <p class="lpe-selo"><span aria-hidden="true">✓</span> Avaliação individual</p>
       <h1>Restauração de <em>piscinas de fibra</em></h1>
-      <p class="lpe-hero__apoio">Recuperação de aparência, estrutura e acabamento, com avaliação de trincas, rachaduras, desbotamento e desgaste.</p>
+      <p class="lpe-hero__apoio">Fibra desbotada, manchada ou com bolhas pode ter restauração.</p>
       <div class="lpe-hero__botoes">
         <a href="#orcamento" class="lpe-botao lpe-botao--ouro">Solicitar avaliação</a>
         <button type="button" class="lpe-botao lpe-botao--contorno abrir-whatsapp-modal">WhatsApp</button>
@@ -46,11 +46,30 @@ import fibraAplicacao from '../../assets/fibra-aplicacao.jpg';
 
   <section id="restauracao" class="lpe-secao lpe-area">
     <TituloDourado texto="Etapas da restauração" destaque="restauração" />
+    <p class="lpe-apoio">Manchas, bolhas e microfissuras podem indicar necessidade de restauração. A avaliação técnica identifica as condições da superfície e as alternativas de tratamento e acabamento.</p>
     <p class="lpe-apoio">Restauração de piscinas de fibra, com avaliação do desgaste e dos sinais de envelhecimento. O sistema de acabamento é indicado só depois da avaliação técnica e registrado na proposta.</p>
     <ul class="lpe-lista" role="list">
       <li>Recuperação de cor e textura</li>
       <li>Resistência a raios UV e química da água</li>
     </ul>
+    <ol class="lpe-etapas" role="list">
+      <li>
+        <b aria-hidden="true">01</b>
+        <h3>Fotos e avaliação inicial</h3>
+      </li>
+      <li>
+        <b aria-hidden="true">02</b>
+        <h3>Visita de confirmação</h3>
+      </li>
+      <li>
+        <b aria-hidden="true">03</b>
+        <h3>Restauração executada</h3>
+      </li>
+      <li>
+        <b aria-hidden="true">04</b>
+        <h3>Enchimento e conferência</h3>
+      </li>
+    </ol>
     <GaleriaZoom colunas="lpe-galeria" sizes="(min-width: 1180px) 371px, (min-width: 900px) 31vw, (min-width: 520px) 45vw, calc(100vw - 42px)" imagens={[
       { src: fibraAntes, alt: 'Etapa típica de recuperação de fibra: piscina com desgaste', legenda: 'Etapa típica: piscina com desgaste' },
       { src: fibraAplicacao, alt: 'Etapa típica de recuperação de fibra: aplicação de acabamento', legenda: 'Etapa típica: aplicação de acabamento' },
@@ -59,7 +78,35 @@ import fibraAplicacao from '../../assets/fibra-aplicacao.jpg';
   </section>
 
   <section class="lpe-secao lpe-area">
+    <TituloDourado texto="O que está incluído" destaque="incluído" />
+    <p class="lpe-apoio">Você sabe o que a Royal faz, o que é avaliado no local e o que só é definido depois do diagnóstico.</p>
+    <ol class="lpe-grade" role="list">
+      <li class="lpe-item">
+        <span aria-hidden="true">01</span>
+        <h3>Avaliação da fibra</h3>
+        <p>Inspeção de bolhas, fissuras, delaminação e manchas para definir se o caso é restauração, reparo localizado ou reforma mais ampla.</p>
+      </li>
+      <li class="lpe-item">
+        <span aria-hidden="true">02</span>
+        <h3>Preparação profunda</h3>
+        <p>Esvaziamento, limpeza, lixamento e tratamento das áreas comprometidas, conforme a solução tecnicamente indicada.</p>
+      </li>
+      <li class="lpe-item">
+        <span aria-hidden="true">03</span>
+        <h3>Reparo e novo acabamento</h3>
+        <p>Correção de bolhas e fissuras e acabamento apropriado para fibra, como Gel Coat ou PU, onde tecnicamente indicado.</p>
+      </li>
+      <li class="lpe-item">
+        <span aria-hidden="true">04</span>
+        <h3>Revisão de borda e dispositivos</h3>
+        <p>Conferência de borda, skimmer, retornos e iluminação.</p>
+      </li>
+    </ol>
+  </section>
+
+  <section class="lpe-secao lpe-area">
     <TituloDourado texto="Nossos Serviços" destaque="Serviços" />
+    <p class="lpe-apoio">Recuperação de aparência, estrutura e acabamento, com avaliação de trincas, rachaduras, desbotamento e desgaste.</p>
     <ol class="lpe-grade" role="list">
       <li id="trincas-acabamento" class="lpe-item">
         <span aria-hidden="true">01</span>
@@ -88,6 +135,20 @@ import fibraAplicacao from '../../assets/fibra-aplicacao.jpg';
     <TituloDourado texto="Por que a Royal Splash?" destaque="Royal Splash" />
     <div class="lpe-cartoes lpe-cartoes--apos">
       <div>
+        <h3>Quem projeta, executa</h3>
+        <p>Acompanhamento pelo mesmo responsável técnico do projeto à entrega, observadas as atribuições profissionais e o escopo contratado.</p>
+      </div>
+      <div>
+        <h3>Escopo antes de preço</h3>
+        <p>Você recebe o que está incluído, o que depende de diagnóstico e o investimento, antes de decidir.</p>
+      </div>
+      <div>
+        <h3>Sem promessa vazia</h3>
+        <p>Não anunciamos prazos, garantias absolutas ou parcelamentos que não estejam validados para o seu caso concreto.</p>
+      </div>
+    </div>
+    <div class="lpe-cartoes lpe-cartoes--apos">
+      <div>
         <h3>Atendimento Premium</h3>
         <p>Consultoria exclusiva do primeiro contato à entrega.</p>
       </div>
@@ -111,6 +172,9 @@ import fibraAplicacao from '../../assets/fibra-aplicacao.jpg';
   <section class="lpe-secao lpe-area">
     <TituloDourado texto="Perguntas frequentes" destaque="frequentes" />
     {[
+      { pergunta: 'Restaurar é o mesmo que pintar?', resposta: 'Pintura simples cobre; restauração trata bolhas, fissuras e a base antes do acabamento.' },
+      { pergunta: 'Bolha na fibra tem conserto?', resposta: 'Depende da origem, da extensão e das condições da fibra. A avaliação técnica identifica se há possibilidade de reparo localizado, restauração ou necessidade de outra intervenção.' },
+      { pergunta: 'E se a fibra não tiver mais restauração?', resposta: 'A alternativa avaliada é a substituição por uma piscina de alvenaria, mediante avaliação técnica do terreno e da estrutura atual.' },
       { pergunta: 'Quais sinais indicam que uma piscina de fibra deve ser avaliada?', resposta: 'Trincas, desbotamento e outros sinais de desgaste podem justificar uma avaliação da condição existente antes de definir a recuperação necessária.' },
       { pergunta: 'Vocês recuperam piscinas de fibra com trincas?', resposta: 'A Royal Splash realiza reparo de trincas em piscinas de fibra. A condição existente precisa ser avaliada para definir o escopo adequado.' },
       { pergunta: 'É possível revitalizar uma piscina de fibra desbotada?', resposta: 'O desbotamento está entre os sinais considerados nos serviços de reforma e revitalização. A avaliação da piscina orienta o que pode ser realizado.' },
@@ -147,6 +211,9 @@ import fibraAplicacao from '../../assets/fibra-aplicacao.jpg';
 <LPMovimento />
 
 <style>
+  /* Etapas e fotos na mesma seção: respiro entre o quadro e a galeria. */
+  :global(.lp-escuro) #restauracao .lpe-etapas { margin-block-end: 22px; }
+
   /* Enquadramento da foto do topo desta LP. */
   .fibra-hero__image { object-position: center 60%; }
 
