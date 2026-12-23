@@ -1,6 +1,7 @@
 ---
 import '../../styles/global.css';
 import '../../styles/lp-escuro-rj.css';
+import '../../styles/lp-tres.css';
 import fonteItalica from '../../assets/fonts/CormorantGaramond-MediumItalic-latin.woff2?url';
 import LandingLayout from '../../layouts/LandingLayout.astro';
 import GTMHead from '../../components/GTMHead.astro';
@@ -44,7 +45,7 @@ const mobileHero = await getImage({ src: imgInvestigacao, format: 'webp', width:
     <div class="lpe-hero__texto">
       <p class="lpe-selo"><span aria-hidden="true">✓</span> Investigação e Diagnóstico</p>
       <h1>Sua piscina está <em>perdendo água?</em></h1>
-      <p class="lpe-hero__apoio">Investigação completa para encontrar o vazamento e resolver com segurança e sem quebra desnecessária.</p>
+      <p class="lpe-hero__apoio">Nível baixando além da evaporação, conta de água subindo e a dúvida: é estrutura, revestimento ou tubulação?</p>
       <div class="lpe-hero__botoes">
         <a href="#orcamento" class="lpe-botao lpe-botao--ouro">Solicitar orçamento exclusivo</a>
         <button type="button" class="lpe-botao lpe-botao--contorno abrir-whatsapp-modal">WhatsApp</button>
@@ -69,7 +70,30 @@ const mobileHero = await getImage({ src: imgInvestigacao, format: 'webp', width:
   </section>
 
   <section class="lpe-secao lpe-area">
+    <TituloDourado texto="O que está incluído" destaque="incluído" />
+    <p class="lpe-apoio">Você sabe o que a Royal faz, o que é avaliado no local e o que só é definido depois do diagnóstico.</p>
+    <ol class="lpe-grade lpe-grade--tres" role="list">
+      <li class="lpe-item">
+        <span aria-hidden="true">01</span>
+        <h3>Evaporação ou perda real</h3>
+        <p>O primeiro passo é separar a evaporação normal da perda de água. Quando aplicável, orientamos verificações preliminares.</p>
+      </li>
+      <li class="lpe-item">
+        <span aria-hidden="true">02</span>
+        <h3>Conferência da piscina</h3>
+        <p>Estrutura, revestimento, ralos, retornos, skimmer, iluminação e casa de máquinas.</p>
+      </li>
+      <li class="lpe-item">
+        <span aria-hidden="true">03</span>
+        <h3>Sinais do entorno</h3>
+        <p>Umidade, manchas, piso ou deck cedendo e áreas sempre molhadas.</p>
+      </li>
+    </ol>
+  </section>
+
+  <section class="lpe-secao lpe-area">
     <TituloDourado texto="Nossos Serviços" destaque="Serviços" />
+    <p class="lpe-apoio">Investigação completa para encontrar o vazamento e resolver com segurança e sem quebra desnecessária.</p>
     <ol class="lpe-grade" role="list">
       <li class="lpe-item">
         <span aria-hidden="true">01</span>
@@ -96,6 +120,7 @@ const mobileHero = await getImage({ src: imgInvestigacao, format: 'webp', width:
 
   <section id="estrutura-tubulacao" class="lpe-secao lpe-area">
     <TituloDourado texto="Estrutura ou tubulação? Testes por setor" destaque="Testes por setor" />
+    <p class="lpe-apoio">A Royal testa por exclusão, setor por setor, para reduzir a intervenção ao trecho indicado pelos testes, e só então propõe o reparo.</p>
     <p class="lpe-apoio">Cada setor é avaliado separadamente, para que a intervenção, se houver, já comece direcionada.</p>
     <ol class="lpe-grade" role="list">
       <li class="lpe-item">
@@ -152,6 +177,16 @@ const mobileHero = await getImage({ src: imgInvestigacao, format: 'webp', width:
     <TituloDourado texto="Por que a Royal Splash?" destaque="Royal Splash" />
     <div class="lpe-cartoes lpe-cartoes--apos">
       <div>
+        <h3>Escopo antes de preço</h3>
+        <p>Você recebe o que está incluído, o que depende de diagnóstico e o investimento, antes de decidir.</p>
+      </div>
+      <div>
+        <h3>Sem promessa vazia</h3>
+        <p>Não anunciamos prazos, garantias absolutas ou parcelamentos que não estejam validados para o seu caso concreto.</p>
+      </div>
+    </div>
+    <div class="lpe-cartoes lpe-cartoes--apos">
+      <div>
         <h3>Avaliação Cuidadosa</h3>
         <p>Análise criteriosa para definir a intervenção mais adequada para a sua piscina.</p>
       </div>
@@ -183,9 +218,12 @@ const mobileHero = await getImage({ src: imgInvestigacao, format: 'webp', width:
   <section class="lpe-secao lpe-area">
     <TituloDourado texto="Perguntas frequentes" destaque="frequentes" />
     {[
+      { pergunta: 'Como sei se é vazamento ou só evaporação?', resposta: 'Alguns milímetros por dia podem ser evaporação, conforme sol e vento. Perda maior, constante ou que muda com a bomba ligada pode indicar vazamento. Quando aplicável, orientamos verificações preliminares.' },
+      { pergunta: 'O diagnóstico encontra o ponto exato?', resposta: 'Nem sempre. Os testes reduzem a área a um setor e, quando possível, a um trecho. Em alguns casos é preciso uma abertura exploratória limitada, combinada antes com você.' },
+      { pergunta: 'Precisa esvaziar a piscina?', resposta: 'Nem sempre. Muitos testes são feitos com ela cheia; o esvaziamento só entra quando necessário e é combinado antes.' },
+      { pergunta: 'Vai ser preciso quebrar o deck ou o revestimento?', resposta: 'Pode ser. A proposta é abrir o mínimo, no trecho indicado pelos testes. Se o acesso exigir uma abertura maior, isso consta da proposta.' },
+      { pergunta: 'E se for na tubulação enterrada?', resposta: 'O teste de pressão ajuda a isolar o ramal. O trecho externo é refeito fora da caixa da piscina, com material compatível com a instalação existente, definido na proposta.' },
       { pergunta: 'Quais são os sinais de que minha piscina pode ter um vazamento?', resposta: 'Perda constante e anormal do nível de água, poças persistentes ao redor da piscina ou um aumento inexplicável na conta de água são os principais indícios.' },
-      { pergunta: 'A avaliação consegue localizar exatamente onde está o problema?', resposta: 'Nossa investigação técnica busca identificar indícios e delimitar a área do problema. A precisão depende do tipo de estrutura, tubulação e acabamento.' },
-      { pergunta: 'É sempre necessário quebrar o revestimento?', resposta: 'Depende do diagnóstico. Alguns reparos em tubulações externas ou equipamentos são mais simples, enquanto vazamentos estruturais profundos podem exigir intervenções no revestimento ou piso.' },
       { pergunta: 'A Royal Splash também faz o reparo?', resposta: 'Sim, realizamos tanto a investigação inicial quanto a intervenção corretiva, oferecendo uma solução integrada para a sua piscina.' },
       { pergunta: 'Como solicitar uma avaliação técnica?', resposta: 'Responda ao briefing desta página, uma pergunta por vez. No fim, com o seu aceite, registramos o seu contato.' },
     ].map((item) => (
