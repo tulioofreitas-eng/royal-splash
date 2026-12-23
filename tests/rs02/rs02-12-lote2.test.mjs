@@ -56,6 +56,8 @@ test("RS-02.13: a Política lista como estruturadas exatamente as LPs que usam o
   const lps = readdirSync(new URL("../../src/pages/lp/", import.meta.url)).map((f) => f.replace(".astro", "")).sort();
   assert.deepEqual(listed("Páginas com fluxo estruturado"), Object.keys(BRIEFINGS).sort());
   assert.deepEqual(Object.keys(BRIEFINGS).sort(), lps);
+  // RS-02.13-F: o local da piscina é citado se, e só se, alguma LP perguntar.
+  assert.equal(/residência particular ou em clube, hotel, condomínio ou empresa\./.test(paragraph("Páginas com fluxo estruturado")), Object.values(BRIEFINGS).some((b) => "local" in b));
   const before = "Versão anterior, com botão de WhatsApp";
   const legacy = { fibra: "Fibra", reforma: "Reforma", "reparo-subaquatico": "ReparoSubaquatico", vazamento: "Vazamento" };
   assert.deepEqual(listed(before), Object.keys(legacy));
