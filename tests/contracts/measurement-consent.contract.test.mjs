@@ -147,7 +147,7 @@ test("loaded GTM receives a category update when the visitor revokes every optio
   );
 });
 
-test("legacy thank-you page does not load Google measurement before consuming query-string lead data", async () => {
+test("thank-you page neither loads Google measurement nor reads contact data from the URL", async () => {
   const source = await read(
     "../../src/pages/obrigado.astro",
   );
@@ -155,9 +155,11 @@ test("legacy thank-you page does not load Google measurement before consuming qu
   assert.doesNotMatch(
     source,
     /GTMHead|GTMBody|googletagmanager/i,
-    "legacy /obrigado must not boot Google measurement while its URL can contain lead contact fields",
+    "legacy /obrigado must not boot Google measurement while old links can still carry contact fields",
   );
-  assert.match(source, /params\.get\('nome'\)/);
-  assert.match(source, /params\.get\('telefone'\)/);
-  assert.match(source, /params\.get\('email'\)/);
+  assert.doesNotMatch(
+    source,
+    /URLSearchParams|params\.get|\/api\/lead|fetch\(|sendBeacon/,
+    "RS-02.14-M1: /obrigado must never capture a contact from its URL",
+  );
 });

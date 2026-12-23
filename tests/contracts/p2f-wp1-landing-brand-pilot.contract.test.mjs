@@ -29,7 +29,7 @@ const parity = {
   "src/components/BotaoWhatsapp.astro": "b17f5fadb21f5c3bdc6665fb34b9db7fb67693e01784189d1a34d1f80ecc7d2b",
   "src/styles/global.css": "25a3bef8e20689038a0881fe3946a124e5e71cd7eed113ac0a3832bae4b0f3b7",
   "src/components/site/StructuredIntake.astro": "f4fa2c93a28bdb307530374885c17078eb56a1f08850d6410938067b5e2b4ce1",
-  "src/pages/api/lead.ts": "e319eb440bf41ff668e3836a321d0535844ce8cbb20cf0df8db1d18137852230",
+  "src/pages/api/lead.ts": "3b84c0dd77c1c620bdb6c0be229429aebd6762c9e624a4b8d3da221547ac0a7f",
   "src/pages/api/site-lead-preview.ts": "84d272e897b11ab262218f267db4a72941df7941e00c019e64033d10e2daa1d9",
   "tests/browser/structured-intake.spec.ts": "f0e327e2c73e0b3ec2180bb4b71dc13a4ac3f58fcc31f8d3e3fc88263566bd92",
   "tests/contracts/lead-ingress.contract.test.mjs": "63e588dbbd8e4aac891ce3d4266a543f9c992810932aafa64b77b5dc36e585ee",

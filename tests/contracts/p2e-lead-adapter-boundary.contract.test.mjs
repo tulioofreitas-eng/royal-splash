@@ -116,19 +116,11 @@ test("Preview constructs normalized ingress without initializing a provider", ()
   );
 });
 
-test("legacy /api/lead remains direct persistence, not a SiteLeadIngressPort adapter", () => {
+test("legacy /api/lead is retired: no persistence, no imports, no request reading", () => {
   const legacy = executableSource(sources.legacy);
-  const imports = importedSpecifiers(legacy);
 
-  assert.match(legacy, /let\s+campos:\s*Record<string,\s*string>\s*=\s*{/);
-  assert.match(legacy, /resolveLeadProvider\s*\(/);
-  assert.match(
-    legacy,
-    /await\s+import\(["']\.\.\/\.\.\/safety\/production-supabase\.ts["']\)/,
-  );
-  assert.match(legacy, /supabase\.from\(["']leads["']\)\.insert\s*\(/);
-
-  assert.ok(!imports.some((specifier) => /domains\/leads|integrations\/leads\/in-memory/.test(specifier)));
+  assert.match(legacy, /status:\s*410/);
+  assert.doesNotMatch(legacy, /supabase|\.insert\s*\(|await\s+import\(|request|console\./i);
   assert.doesNotMatch(
     legacy,
     /SiteLeadIngress(?:Port)?|InMemoryLeadIngressAdapter/,
