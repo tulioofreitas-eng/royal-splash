@@ -39,6 +39,7 @@ const conversions = async (page: Page) => (await events(page)).filter((name: str
 
 for (const lp of LPS) {
   test.describe(lp.path, () => {
+    const campo = BRIEFINGS[lp.path.slice(4) as keyof typeof BRIEFINGS].campo; // em Vazamento, "sinal"
     const open = async (page: Page) => { await page.goto(lp.path); await expect(page.locator(lp.form)).toHaveAttribute("data-form-ready", ""); };
     const fill = async (page: Page, phone = "(21) 98765-4321", option = lp.options[0][0]) => {
       await choice(page, option).click();
@@ -60,12 +61,12 @@ for (const lp of LPS) {
       expect(await step(page, 1).locator(".vz-choice__label").allTextContents()).toEqual(lp.options.map(([, label]) => label));
       expect(await page.locator(`${lp.form} input:checked`).count()).toBe(0);
       await step(page, 1).locator("[data-step-next]").click();
-      await expect(page.locator('[data-error-for="tipo"]')).toHaveText("Escolha uma opção para continuar.");
+      await expect(page.locator(`[data-error-for="${campo}"]`)).toHaveText("Escolha uma opção para continuar.");
       await expect(step(page, 1).locator("input").first()).toBeFocused();
       await choice(page, lp.options[1][0]).click();
       await expect(step(page, 2).locator("legend")).toBeFocused();
       await expect(page.locator("[data-step-status]")).toHaveText(`Escolhido: ${lp.options[1][1]}. Passo 2 de 3.`);
-      await expect(page.locator('[data-error-for="tipo"]')).toHaveText("");
+      await expect(page.locator(`[data-error-for="${campo}"]`)).toHaveText("");
     });
 
     test("só com o teclado: um envio, um POST, um intake_created e o contrato de sempre", async ({ page }) => {
