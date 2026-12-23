@@ -21,7 +21,7 @@ const TODAS: { path: string; form: string; ref: RegExp; need: string; intent: st
     options: [["seca", "Sauna seca"], ["vapor", "Sauna a vapor"], ["spa_ofuro", "Spa ou ofurô"], ["spa_independente", "Spa independente da piscina"], ["nao_sei", "Ainda não sei"]] },
   // RS-02.13 — lote 3.
   { path: "/lp/reforma", form: "[data-reforma-intake-form]", ref: /^RS-reforma-[0-9a-f]{8}-/, need: "Reforma desejada", intent: "MAJOR_RENOVATION", exp: "LP-GERAL-MAJOR-RENOVATION",
-    options: [["revestimento", "Revestimento ou acabamento"], ["iluminacao_aquecimento", "Iluminação ou aquecimento"], ["automacao", "Automação"], ["completa", "Reforma completa"], ["nao_sei", "Não sei dizer"]] },
+    options: [["revestimento", "Revestimento ou acabamento"], ["iluminacao_aquecimento", "Iluminação ou aquecimento"], ["automacao", "Automação"], ["formato_praia", "Alterar formato, profundidade ou criar praia, escada ou spa"], ["problemas_recorrentes", "Corrigir problemas recorrentes"], ["completa", "Reforma completa"], ["nao_sei", "Não sei dizer"]] },
   { path: "/lp/fibra", form: "[data-fibra-intake-form]", ref: /^RS-fibra-[0-9a-f]{8}-/, need: "Tipo de serviço", intent: "FIBERGLASS_POOL_RESTORATION", exp: "LP-GERAL-FIBERGLASS-RESTORATION", message: "Prazo: Urgente (próximas semanas)",
     options: [["restauracao", "Restauração"], ["reforma", "Reforma"], ["instalacao", "Instalação"], ["nao_sei", "Não sei dizer"]] },
   { path: "/lp/vazamento", form: "[data-vazamento-intake-form]", ref: /^RS-vazamento-[0-9a-f]{8}-/, need: "Sinal observado", intent: "POOL_LEAK_DETECTION", exp: "LP-GERAL-POOL-LEAK-DETECTION", message: "Prazo: Urgente (próximas semanas)",

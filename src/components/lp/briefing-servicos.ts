@@ -161,6 +161,8 @@ export const BRIEFINGS = {
       { value: "revestimento", label: "Revestimento ou acabamento" },
       { value: "iluminacao_aquecimento", label: "Iluminação ou aquecimento" },
       { value: "automacao", label: "Automação" },
+      { value: "formato_praia", label: "Alterar formato, profundidade ou criar praia, escada ou spa" },
+      { value: "problemas_recorrentes", label: "Corrigir problemas recorrentes" },
       { value: "completa", label: "Reforma completa" },
       { value: "nao_sei", label: "Não sei dizer" },
     ],
