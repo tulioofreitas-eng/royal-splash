@@ -71,13 +71,13 @@ test("RS-02.8: cobertura, garantia e promessas dentro do que foi confirmado", ()
 
 test("RS-02.8: fotos atuais da LP e foto de impermeabilização intocadas", () => {
   const hashes = {
-    "processo-impermeabilizacao.jpg": "c3fe98eed77d68a5b445f6df977b6ef533d2149d3cf54bc83325a8527088c3ae",
+    "processo-impermeabilizacao.jpg": "1b112269698cdb4b715b53460588896361adee7b5d89ab77eaad5133498e8388",
     "transformacao/royal-transformacao-03-impermeabilizacao.webp": "349e409fa3da4d939310e4036d82669c753f4bb72fbe773572991cf952736f58",
-    "vazamento-hero-panoramico.png": "d12b4dfaa27b14558f501f5319cec51cc911a4bbd2dadcf4b3db2f9b745c13ee",
-    "vazamento-inspecao-localizada.png": "e4f8baa4afc0d2be7f7fe1c55694b8f84ef8c1967df58794ca5e73dc840f0fb1",
+    "vazamento-hero-panoramico.png": "5e41816ca374b23c453b8f6ea278adc99b646f5c929b65fa7ec7504871930549",
+    "vazamento-inspecao-localizada.png": "1bf547ef1dd48dc27fe04a85069d544a941f9f513cb83076347208a6658d694b",
     "vazamento-investigacao-original.png": "7bc0ffb6cba86aa48f9fa2d92047c9c8c041f7735faef7885629ec8fa27b61f7",
-    "vazamento-reparo-localizado.png": "ad2b4c0b9330a4aae566bdfe3407affef7fff20764ea636f9c2d1968558fc1b8",
-    "vazamento-teste-pressao.png": "e951703e92943b94032aa2525ea5e9a6e116f560641a28e03179613fc5d4c754",
+    "vazamento-reparo-localizado.png": "d2d782323edaa2263a9cfad6408872b29ea9b009608c9be8863793c48ad5b7c2",
+    "vazamento-teste-pressao.png": "55d9021fd17eaa200f70e57398502d9b01ea74765132cf9372e37840c9ef900d",
   };
   for (const [file, hash] of Object.entries(hashes)) {
     assert.equal(createHash("sha256").update(readFileSync(new URL(`src/assets/${file}`, root))).digest("hex"), hash, file);

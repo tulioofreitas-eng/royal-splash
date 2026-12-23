@@ -1,0 +1,676 @@
+{
+  "ordem": "RS-02.14-C4 (2026-12-23)",
+  "descricao": "Metadados removidos dos arquivos, sem recomprimir. \"pixels\" é o SHA-256 da imagem decodificada, igual antes e depois. O registro de procedência (image-provenance-p0) guarda os SHA-256 anteriores.",
+  "arquivos": [
+    {
+      "arquivo": "src/assets/corp-hotel.jpg",
+      "antes": "9d99a4044ad16b3a80eca9216c87771b929368cb6ec33c42a9154be08f0b683c",
+      "depois": "d3602eca2fbd04acc25dea0a498dabef9192dc0cae314c486cd23df717f81a30",
+      "marcadores": [
+        "IPTC trainedAlgorithmicMedia",
+        "C2PA",
+        "Made with Google AI",
+        "Adobe Firefly"
+      ],
+      "blocos": [
+        "caBX",
+        "iTXt",
+        "zTXt"
+      ],
+      "bytesRemovidos": 510553,
+      "dimensoes": "1792x2400",
+      "pixels": "8fd826e89e5193d347e5c6e429d965b3464741a9603509f0ff2a843a57754f0f"
+    },
+    {
+      "arquivo": "src/assets/corp-manutencao.jpg",
+      "antes": "96565c840597bad3a3cb5f5bff77cac2284d8ee475763f7b947f0e01bc2851d7",
+      "depois": "d3e54fabe0f34fcc24fac5178e87270b5b9f73dd45e86ffd66f196613ff5876b",
+      "marcadores": [
+        "IPTC trainedAlgorithmicMedia",
+        "C2PA",
+        "Made with Google AI",
+        "Adobe Firefly"
+      ],
+      "blocos": [
+        "caBX",
+        "iTXt",
+        "zTXt"
+      ],
+      "bytesRemovidos": 435826,
+      "dimensoes": "1792x2400",
+      "pixels": "c28e1a7650563f69b587cc9cef2bfaeaabf3b12d0d523824ad8c8dd9d0304a8a"
+    },
+    {
+      "arquivo": "src/assets/corp-olimpica.jpg",
+      "antes": "b6e59e99cb3edc773f9450cd7fcb52fbeb61ebba42d38b70de2fea30309fd144",
+      "depois": "4e5f3d4135d224c6bcfdfeb79053cbadc8456748f12e93e52ee65082b8aa3bef",
+      "marcadores": [
+        "IPTC trainedAlgorithmicMedia",
+        "C2PA",
+        "Made with Google AI",
+        "Adobe Firefly"
+      ],
+      "blocos": [
+        "caBX",
+        "iTXt",
+        "zTXt"
+      ],
+      "bytesRemovidos": 522820,
+      "dimensoes": "1792x2400",
+      "pixels": "c4ac2219a1ab74aabe5bfb478b1e7717923a18ab3c3dbadff2647804c004ab2e"
+    },
+    {
+      "arquivo": "src/assets/corp-piscina-condominio.jpg",
+      "antes": "824bc00223db253c3505ad00d2d9b0a2aba191944c82ac17c066869a3e7e0d02",
+      "depois": "fb68d5468ae5f1944de599be1d0dac6e137f0c6c6860f92c40c6ee7765eaca4c",
+      "marcadores": [
+        "IPTC trainedAlgorithmicMedia"
+      ],
+      "blocos": [
+        "APP1"
+      ],
+      "bytesRemovidos": 691,
+      "dimensoes": "1248x832",
+      "pixels": "902df164fe7bd54870a627fca2d1e38f40eba908e72158ffc42b2bb05d4761c8"
+    },
+    {
+      "arquivo": "src/assets/corp-revestimento.jpg",
+      "antes": "11878e0cc6828026fa667ceb3dcc14a7d181af8d01632b0d5a8fe0706aac70a2",
+      "depois": "596003fd90e83d60fa89ec7f07a9b512ed02cd049d2d403f7f99fbc58789bbed",
+      "marcadores": [
+        "IPTC trainedAlgorithmicMedia",
+        "C2PA",
+        "Made with Google AI",
+        "Adobe Firefly"
+      ],
+      "blocos": [
+        "caBX",
+        "iTXt",
+        "zTXt"
+      ],
+      "bytesRemovidos": 2722745,
+      "dimensoes": "1792x2400",
+      "pixels": "c6e45472afa4ab2ade58176b7a7b4094fbf93ddac9554a1ff442e0df7f1a5937"
+    },
+    {
+      "arquivo": "src/assets/fibra-antes.jpg",
+      "antes": "29a2cfb50e77562cd216d2e125b935573ad7e44f3211ae62464a8da6863db690",
+      "depois": "b3464e2465fd7509d4dacb7d9293fd04682ce68ded48172fa58ca4914911445f",
+      "marcadores": [
+        "IPTC trainedAlgorithmicMedia",
+        "C2PA",
+        "Made with Google AI",
+        "Adobe Firefly"
+      ],
+      "blocos": [
+        "caBX",
+        "iTXt",
+        "zTXt"
+      ],
+      "bytesRemovidos": 28364,
+      "dimensoes": "1376x768",
+      "pixels": "f8ab3827492aaf440f000b701e955b879d7587d9460fe78ce70456738d9dcb65"
+    },
+    {
+      "arquivo": "src/assets/fibra-aplicacao.jpg",
+      "antes": "a2f510d75ef168c006b9c5a5af56e3df0f5e5a4e831672ab04f1a596a07684a5",
+      "depois": "582d359c166b95b33e0929db4772cda0069bef6cb069e801078cd2275d6954a8",
+      "marcadores": [
+        "IPTC trainedAlgorithmicMedia",
+        "C2PA",
+        "Made with Google AI",
+        "Adobe Firefly"
+      ],
+      "blocos": [
+        "caBX",
+        "iTXt",
+        "zTXt"
+      ],
+      "bytesRemovidos": 141874,
+      "dimensoes": "1376x768",
+      "pixels": "79c2e850d278d1a62496b3ee146c6ec51960a2f783fa6049206205f7ce7ed5de"
+    },
+    {
+      "arquivo": "src/assets/fibra-depois.jpg",
+      "antes": "ed42fff8d2dddd22b3f4de5beeb14d07a8de4f92f31f963da4d2a7ce789d8936",
+      "depois": "01946c75e725e41547ddbafc68374b098e1524cdd4cdac3dc5e7aef085c83c1c",
+      "marcadores": [
+        "IPTC trainedAlgorithmicMedia",
+        "C2PA",
+        "Made with Google AI",
+        "Adobe Firefly"
+      ],
+      "blocos": [
+        "caBX",
+        "iTXt",
+        "zTXt"
+      ],
+      "bytesRemovidos": 141874,
+      "dimensoes": "1376x768",
+      "pixels": "5a7c7f1cca7c421fecd328cdf2dea581a774d6fa721c7d0b89d352c40717d3d6"
+    },
+    {
+      "arquivo": "src/assets/home/quem-projeta.webp",
+      "antes": "8b390cab726a7ca5801e7f24b4ee485ca26166298b6ebb6ba3bbdbd61e934c62",
+      "depois": "2a673bdbe192252e90e9c9f6c2da60257d1ee1c61cb59ae5806b3ca46a37191c",
+      "marcadores": [
+        "IPTC trainedAlgorithmicMedia",
+        "Meta (publisher)"
+      ],
+      "blocos": [
+        "XMP"
+      ],
+      "bytesRemovidos": 524,
+      "dimensoes": "1600x1280",
+      "pixels": "9b3c4ab468dec384398e5ddf260da5836017c3540acb6c06de8398f2431e8c33"
+    },
+    {
+      "arquivo": "src/assets/lazer-deck.jpg",
+      "antes": "2eab20f99299e1a0d9f07db83fa82e85d9b257665ab37019af6fa8ddabc69396",
+      "depois": "9dcc854fff6e3cda30702f313b743bf27ecb00e83341a68c325bca6826ee2fcc",
+      "marcadores": [
+        "IPTC trainedAlgorithmicMedia",
+        "C2PA",
+        "Made with Google AI",
+        "Adobe Firefly"
+      ],
+      "blocos": [
+        "caBX",
+        "iTXt",
+        "zTXt"
+      ],
+      "bytesRemovidos": 28364,
+      "dimensoes": "1376x768",
+      "pixels": "9fb8803dd012086544d020a85385453e7bb8f73dad177a829552c9870f1c7f8d"
+    },
+    {
+      "arquivo": "src/assets/lazer-geral.jpg",
+      "antes": "e65922f4d3a0be03a67b1e18add101b3d92bd710640b25f2b54e75fb5e09bf9c",
+      "depois": "d66cd792158aa6596eea1fa93494ef5a6baae4d7aab221867a07be6678182afc",
+      "marcadores": [
+        "IPTC trainedAlgorithmicMedia",
+        "C2PA",
+        "Made with Google AI",
+        "Adobe Firefly"
+      ],
+      "blocos": [
+        "caBX",
+        "iTXt",
+        "zTXt"
+      ],
+      "bytesRemovidos": 28364,
+      "dimensoes": "1376x768",
+      "pixels": "bd83ba93bb14cb319256738aaf8b3103a68878b3bd601e11dfd52cc003f8fb4a"
+    },
+    {
+      "arquivo": "src/assets/lazer-gourmet.jpg",
+      "antes": "1b7f46dc0d7423e2e7ead5514aff74af09f927c25b9c606696045a494d9f5e33",
+      "depois": "5f3870680d51656f62dbb69a5babc4635d99b035962109d8fed66b67ceb4d056",
+      "marcadores": [
+        "IPTC trainedAlgorithmicMedia",
+        "C2PA",
+        "Made with Google AI",
+        "Adobe Firefly"
+      ],
+      "blocos": [
+        "caBX",
+        "iTXt",
+        "zTXt"
+      ],
+      "bytesRemovidos": 28364,
+      "dimensoes": "1376x768",
+      "pixels": "be482c39ca5011261841a4ce367dfabaa9ed7885b4ecefab9e6b816cbd271690"
+    },
+    {
+      "arquivo": "src/assets/lazer-noturno.jpg",
+      "antes": "d9a5991c552a504d570af50a7f2c423844356a4b3522284624e7489df24284e4",
+      "depois": "0a6700b24aec7cd4fabc1b9cf5182c3dd29a2afe571c7592f8b7a6f763fb6da6",
+      "marcadores": [
+        "IPTC trainedAlgorithmicMedia",
+        "C2PA",
+        "Made with Google AI",
+        "Adobe Firefly"
+      ],
+      "blocos": [
+        "caBX",
+        "iTXt",
+        "zTXt"
+      ],
+      "bytesRemovidos": 28361,
+      "dimensoes": "1376x768",
+      "pixels": "66288905de62c784a9eefbca26e631200568471365cd81ed45789b64a3481f07"
+    },
+    {
+      "arquivo": "src/assets/metodo-process-conducao.webp",
+      "antes": "547308e9271f2917e7bfe6cd75401bb703455f94012f5c4060c1d14c09226287",
+      "depois": "1307cd5ef6e1e6910f4ebae63406feccab92f5024d9fc132098aafb78df0c469",
+      "marcadores": [
+        "IPTC trainedAlgorithmicMedia",
+        "C2PA",
+        "Meta (publisher)",
+        "compositeSynthetic"
+      ],
+      "blocos": [
+        "C2PA",
+        "XMP"
+      ],
+      "bytesRemovidos": 83044,
+      "dimensoes": "1792x1344",
+      "pixels": "5772878b7c5ef8e84e69359dd76cb2fbd1acaaadf6f14407ae00d423ce7ac44c"
+    },
+    {
+      "arquivo": "src/assets/metodo-process-integracao.webp",
+      "antes": "ceb762b82b87be1fbd13c00bf40dcfd1753a1917bccbacb916d4a0e2c660bb11",
+      "depois": "6e0e8888d71d5852f977af737b1a308b1682fe5f77d5995bdd5e4a6d0c88a8ad",
+      "marcadores": [
+        "IPTC trainedAlgorithmicMedia",
+        "C2PA",
+        "Meta (publisher)",
+        "compositeSynthetic"
+      ],
+      "blocos": [
+        "C2PA",
+        "XMP"
+      ],
+      "bytesRemovidos": 104938,
+      "dimensoes": "1792x1344",
+      "pixels": "3a4bf9980d25b8e53d4de9b9025aee2f77c91173f8e4be84ddcded89330bc52d"
+    },
+    {
+      "arquivo": "src/assets/obra-3.jpg",
+      "antes": "62a80f534d2bfc1612aadff1ac915b81fc378ee84e398d40110619c9da517953",
+      "depois": "70d5087bf3101c5df9aa8987bf5dd91283ceab81852dc2d8cd3d2eea174159eb",
+      "marcadores": [
+        "IPTC trainedAlgorithmicMedia",
+        "C2PA",
+        "Made with Google AI",
+        "Adobe Firefly"
+      ],
+      "blocos": [
+        "caBX",
+        "iTXt",
+        "zTXt"
+      ],
+      "bytesRemovidos": 702181,
+      "dimensoes": "2400x1792",
+      "pixels": "89e5a9176e23d087e431776445f817bcbd00bc4ea08344454948d6b58511eddf"
+    },
+    {
+      "arquivo": "src/assets/obra-7.jpg",
+      "antes": "6d64f3cb39b8face00cae5d1da9bbc7d43758942c17dc91511dfc17ff623f6e8",
+      "depois": "d0019fad6b6309a045856dd4051ce5dfc1cdae6bf203b0dcbca73ea29bdbe305",
+      "marcadores": [
+        "IPTC trainedAlgorithmicMedia",
+        "C2PA",
+        "Made with Google AI",
+        "Adobe Firefly"
+      ],
+      "blocos": [
+        "caBX",
+        "iTXt",
+        "zTXt"
+      ],
+      "bytesRemovidos": 28364,
+      "dimensoes": "2752x1536",
+      "pixels": "18eb84198a5fb6724e712b221c586eab1c1fc78ddc727e30f5ccea844a3b11e2"
+    },
+    {
+      "arquivo": "src/assets/processo-estrutura.jpg",
+      "antes": "3a695a30432910b56d95f1b3f14c7bbbef8fbd3b69ac23c70b50a06cef705a6e",
+      "depois": "e2b88e060d95685f5fa6ea27ed183fd6837d7c304706ac21a7285b7002b3faf4",
+      "marcadores": [
+        "IPTC trainedAlgorithmicMedia",
+        "C2PA",
+        "Made with Google AI",
+        "Adobe Firefly"
+      ],
+      "blocos": [
+        "caBX",
+        "iTXt",
+        "zTXt"
+      ],
+      "bytesRemovidos": 873925,
+      "dimensoes": "1792x2400",
+      "pixels": "e9a25c1a26a3b7e1ae951053a32d9f6dbc8ef535b7c64d8bdb5c222124b6fbb1"
+    },
+    {
+      "arquivo": "src/assets/processo-impermeabilizacao.jpg",
+      "antes": "c3fe98eed77d68a5b445f6df977b6ef533d2149d3cf54bc83325a8527088c3ae",
+      "depois": "1b112269698cdb4b715b53460588896361adee7b5d89ab77eaad5133498e8388",
+      "marcadores": [
+        "IPTC trainedAlgorithmicMedia",
+        "C2PA",
+        "Made with Google AI",
+        "Adobe Firefly"
+      ],
+      "blocos": [
+        "caBX",
+        "iTXt",
+        "zTXt"
+      ],
+      "bytesRemovidos": 572704,
+      "dimensoes": "768x1376",
+      "pixels": "26d686ed49273ee5dd0c0df063cb6e9bbd7541d008fc32f0990f99a693203d54"
+    },
+    {
+      "arquivo": "src/assets/reforma-antes.jpg",
+      "antes": "ff3f2f11a2b6f466822e619b507f1a6292e5cf0a921e742b34c712c33bc07874",
+      "depois": "220494e2909e0f9679619fc643ab80a3eaa21e38e735e4746f56cb00d22c4bc2",
+      "marcadores": [
+        "IPTC trainedAlgorithmicMedia",
+        "C2PA",
+        "Made with Google AI",
+        "Adobe Firefly"
+      ],
+      "blocos": [
+        "caBX",
+        "iTXt",
+        "zTXt"
+      ],
+      "bytesRemovidos": 28364,
+      "dimensoes": "1376x768",
+      "pixels": "50bf55c055208ec81c11e42c395675053e82e4be3799cccf7e4a3f764a706dc8"
+    },
+    {
+      "arquivo": "src/assets/reforma-aplicacao.jpg",
+      "antes": "1f2449a5ebdd332e707755ee0702855a8bcb49ffc0de1d72acdb15af0c8d1327",
+      "depois": "870f188e4ed356211c981453d1108b5bc55ae1ec0343335c7bb741baedda5e7f",
+      "marcadores": [
+        "IPTC trainedAlgorithmicMedia",
+        "C2PA",
+        "Made with Google AI",
+        "Adobe Firefly"
+      ],
+      "blocos": [
+        "caBX",
+        "iTXt",
+        "zTXt"
+      ],
+      "bytesRemovidos": 198630,
+      "dimensoes": "1376x768",
+      "pixels": "7ecdd871c236ad69657034b0f3c80498445765869aefe3fe35962d3decc18abc"
+    },
+    {
+      "arquivo": "src/assets/reforma-depois.jpg",
+      "antes": "cbb90e978f1756625da396a9b1174f120df0fdb640989691cdecdf0aadcdd446",
+      "depois": "98b7a9e274bd4740f501f4a55b3cf8daf30a843d9df241ec1026fee4185082ee",
+      "marcadores": [
+        "IPTC trainedAlgorithmicMedia",
+        "C2PA",
+        "Made with Google AI",
+        "Adobe Firefly"
+      ],
+      "blocos": [
+        "caBX",
+        "iTXt",
+        "zTXt"
+      ],
+      "bytesRemovidos": 227008,
+      "dimensoes": "1376x768",
+      "pixels": "58e5a8af36270f3618b84e357e5090b75a21eaef469d52b87324ee963ada7705"
+    },
+    {
+      "arquivo": "src/assets/reforma-remocao.jpg",
+      "antes": "d5fb43e6e1bd07eca96907b566319e8d8ad36829eb6d7160eb0fb54bd292af5a",
+      "depois": "f3479711c8a85d4c453eb76dd670c5477e16b13cea4fa39b2c887651b7376fd1",
+      "marcadores": [
+        "IPTC trainedAlgorithmicMedia",
+        "C2PA",
+        "Made with Google AI",
+        "Adobe Firefly"
+      ],
+      "blocos": [
+        "caBX",
+        "iTXt",
+        "zTXt"
+      ],
+      "bytesRemovidos": 141874,
+      "dimensoes": "1376x768",
+      "pixels": "0bce132be347c9782681d58fbb0b605aa4fe9e48949d5266ef8f57dd0b51e88b"
+    },
+    {
+      "arquivo": "src/assets/reparo-subaquatico-hero.png",
+      "antes": "8d81de95e3cf60a116e6b3e5054df426410ce1d42a4754d383d7c8d209365bf1",
+      "depois": "670506ea8690ccc43031a722430b13e78549db629eedf174483356c85446147e",
+      "marcadores": [
+        "IPTC trainedAlgorithmicMedia",
+        "C2PA",
+        "OpenAI"
+      ],
+      "blocos": [
+        "caBX"
+      ],
+      "bytesRemovidos": 23629,
+      "dimensoes": "1672x941",
+      "pixels": "d0789891fb2ff742f74b1e87504a47e476fbe321a7bd7e1a4ac318acaece0803"
+    },
+    {
+      "arquivo": "src/assets/sauna-aquecedor.jpg",
+      "antes": "af7230c535806cd997bdd1f13e71408b4760c0ea70fed16684b7d9539f52f3ed",
+      "depois": "92df5cc400d40217fa959e24bc9aa467771f0c941afe2e48df840b5fab42d7bb",
+      "marcadores": [
+        "IPTC trainedAlgorithmicMedia",
+        "C2PA",
+        "Made with Google AI",
+        "Adobe Firefly"
+      ],
+      "blocos": [
+        "caBX",
+        "iTXt",
+        "zTXt"
+      ],
+      "bytesRemovidos": 28364,
+      "dimensoes": "1376x768",
+      "pixels": "765ea0868ce7ac42ec98f91a9e3b282ed7a8b6d5ea8cecfedbf5c49c87800b9c"
+    },
+    {
+      "arquivo": "src/assets/sauna-espaco-integrado.jpg",
+      "antes": "1550d539d803d7d15bde31081dc5e8fc178612412c8e94f80f73bb4733d1ef33",
+      "depois": "fc4619bb5aaf630894e75d386d2278dbd431e417e8736d7df266a2fb2e6e5650",
+      "marcadores": [
+        "IPTC trainedAlgorithmicMedia",
+        "C2PA",
+        "Made with Google AI",
+        "Adobe Firefly"
+      ],
+      "blocos": [
+        "caBX",
+        "iTXt",
+        "zTXt"
+      ],
+      "bytesRemovidos": 28364,
+      "dimensoes": "1376x768",
+      "pixels": "3b316c0dcaceb89d52f29fc57c80167ddae7a9a72e6cd7523665bfa950fb092f"
+    },
+    {
+      "arquivo": "src/assets/sauna-interior.jpg",
+      "antes": "99aed4a764b07e567ed5e5a4218252e41d4ecc0b52a911798c7a4da56293772e",
+      "depois": "83d8f8fcf9ec9b7abd279215f3c391b3f5852ff8d0b65984ed9e0d4ec27f62ec",
+      "marcadores": [
+        "IPTC trainedAlgorithmicMedia",
+        "C2PA",
+        "Made with Google AI",
+        "Adobe Firefly"
+      ],
+      "blocos": [
+        "caBX",
+        "iTXt",
+        "zTXt"
+      ],
+      "bytesRemovidos": 28364,
+      "dimensoes": "1376x768",
+      "pixels": "ff10cce8a89bae2efb6fbfd278783d43562663b1e59b4dfdbdcc27cec1847054"
+    },
+    {
+      "arquivo": "src/assets/sauna-spa.jpg",
+      "antes": "efe5168c543be8c9d52d7e0fb0317ea4a6871ddcf83574e5595f0d0780f83ad8",
+      "depois": "8aa817c812d9d211459e69883fd066b7df228ca3100b0291a974ef01b028bd04",
+      "marcadores": [
+        "IPTC trainedAlgorithmicMedia",
+        "C2PA",
+        "Made with Google AI",
+        "Adobe Firefly"
+      ],
+      "blocos": [
+        "caBX",
+        "iTXt",
+        "zTXt"
+      ],
+      "bytesRemovidos": 28364,
+      "dimensoes": "1376x768",
+      "pixels": "c711fe594417c63b2172360cab60b62fe4b4c5c1528ddf2dd26e064218435d80"
+    },
+    {
+      "arquivo": "src/assets/servico-lazer.jpg",
+      "antes": "72a6ca63bd3d4154881032ad8f3ea296662a1749640dea08339877e599618086",
+      "depois": "8aaa2cb66322dc014353e3e56629faba1c93752f99b760b7a197a63e2f7653a4",
+      "marcadores": [
+        "IPTC trainedAlgorithmicMedia",
+        "C2PA",
+        "Made with Google AI",
+        "Adobe Firefly"
+      ],
+      "blocos": [
+        "caBX",
+        "iTXt",
+        "zTXt"
+      ],
+      "bytesRemovidos": 596155,
+      "dimensoes": "1792x2400",
+      "pixels": "77a671a65b50549021dcff299f201883fe80ff18775c7ea65ff1be1408d83be7"
+    },
+    {
+      "arquivo": "src/assets/servico-reforma.jpg",
+      "antes": "cd9d1bbf7093bedc328ad719eb7cdb4802aadc2d66135349bccf7cd5b7989dc9",
+      "depois": "0aaa34acbcaa8a9ebd070cb4e31f187c17de96af5e6a3b82578dbff6d6860eb9",
+      "marcadores": [
+        "IPTC trainedAlgorithmicMedia",
+        "C2PA",
+        "Made with Google AI",
+        "Adobe Firefly"
+      ],
+      "blocos": [
+        "caBX",
+        "iTXt",
+        "zTXt"
+      ],
+      "bytesRemovidos": 518953,
+      "dimensoes": "1792x2400",
+      "pixels": "4dbd313c59fdd8388db4f8a83ab00b5b6fc029b8df6f95b4a1fbe8eab6bd86ca"
+    },
+    {
+      "arquivo": "src/assets/servico-sauna.jpg",
+      "antes": "43501410e449359c24d45125eb2e56419557a86be6ee5ad85420ffdaadca5dd9",
+      "depois": "c048159a7cfd7af24228a065a082f97be9294e112331f8775534bc153ed4c2fb",
+      "marcadores": [
+        "IPTC trainedAlgorithmicMedia",
+        "C2PA",
+        "Made with Google AI",
+        "Adobe Firefly"
+      ],
+      "blocos": [
+        "caBX",
+        "iTXt",
+        "zTXt"
+      ],
+      "bytesRemovidos": 435043,
+      "dimensoes": "1792x2400",
+      "pixels": "4380aee73b4da16244923173bf1e0d7038e0297655a4dec50f8787ebd506251c"
+    },
+    {
+      "arquivo": "src/assets/sobre-equipe.jpg",
+      "antes": "6ba9f9d3c90572c9ee3fd759ff84473f4292200b5d8596da66224b69c3a5dc54",
+      "depois": "8cbfee06b0c5e7f07b17b1c349b1c4b635752d0edf6778abb432966c3b1c8958",
+      "marcadores": [
+        "IPTC trainedAlgorithmicMedia",
+        "C2PA",
+        "Made with Google AI",
+        "Adobe Firefly"
+      ],
+      "blocos": [
+        "caBX",
+        "iTXt",
+        "zTXt"
+      ],
+      "bytesRemovidos": 1585223,
+      "dimensoes": "1792x2400",
+      "pixels": "9b468e4eaaf548c0e9698625754b9be55e2c0558ccca0451d8d9a0a6397b4b3e"
+    },
+    {
+      "arquivo": "src/assets/vazamento-hero-panoramico.png",
+      "antes": "d12b4dfaa27b14558f501f5319cec51cc911a4bbd2dadcf4b3db2f9b745c13ee",
+      "depois": "5e41816ca374b23c453b8f6ea278adc99b646f5c929b65fa7ec7504871930549",
+      "marcadores": [
+        "IPTC trainedAlgorithmicMedia",
+        "C2PA",
+        "Made with Google AI",
+        "Google"
+      ],
+      "blocos": [
+        "caBX",
+        "iTXt",
+        "zTXt"
+      ],
+      "bytesRemovidos": 8858,
+      "dimensoes": "4128x1024",
+      "pixels": "57ebab3baa17a2bce2e469a49bba50962a071bde699e0bf31bdbe926c53ec78b"
+    },
+    {
+      "arquivo": "src/assets/vazamento-inspecao-localizada.png",
+      "antes": "e4f8baa4afc0d2be7f7fe1c55694b8f84ef8c1967df58794ca5e73dc840f0fb1",
+      "depois": "1bf547ef1dd48dc27fe04a85069d544a941f9f513cb83076347208a6658d694b",
+      "marcadores": [
+        "IPTC trainedAlgorithmicMedia",
+        "C2PA",
+        "Made with Google AI",
+        "Google"
+      ],
+      "blocos": [
+        "caBX",
+        "iTXt",
+        "zTXt"
+      ],
+      "bytesRemovidos": 8538,
+      "dimensoes": "1200x896",
+      "pixels": "f4f6267febc8f8a968e6b23507f7a79b1306897bc3344be3620a35c621262b27"
+    },
+    {
+      "arquivo": "src/assets/vazamento-reparo-localizado.png",
+      "antes": "ad2b4c0b9330a4aae566bdfe3407affef7fff20764ea636f9c2d1968558fc1b8",
+      "depois": "d2d782323edaa2263a9cfad6408872b29ea9b009608c9be8863793c48ad5b7c2",
+      "marcadores": [
+        "IPTC trainedAlgorithmicMedia",
+        "C2PA",
+        "Made with Google AI",
+        "Google"
+      ],
+      "blocos": [
+        "caBX",
+        "iTXt",
+        "zTXt"
+      ],
+      "bytesRemovidos": 8858,
+      "dimensoes": "1200x896",
+      "pixels": "2aace47b3e445ab9f284cc3d00cb56d4242ac7ec9bf848530e8455434a26348c"
+    },
+    {
+      "arquivo": "src/assets/vazamento-teste-pressao.png",
+      "antes": "e951703e92943b94032aa2525ea5e9a6e116f560641a28e03179613fc5d4c754",
+      "depois": "55d9021fd17eaa200f70e57398502d9b01ea74765132cf9372e37840c9ef900d",
+      "marcadores": [
+        "IPTC trainedAlgorithmicMedia",
+        "C2PA",
+        "Made with Google AI",
+        "Google"
+      ],
+      "blocos": [
+        "caBX",
+        "iTXt",
+        "zTXt"
+      ],
+      "bytesRemovidos": 8538,
+      "dimensoes": "1200x896",
+      "pixels": "c159d881e8d6e37c631b72979dfed9315d3fd64c524e7bf26f1803cba6d32963"
+    }
+  ]
+}

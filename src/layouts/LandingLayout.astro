@@ -2,6 +2,7 @@
 import GrowthAttribution from "../components/runtime/GrowthAttribution.astro";
 import MainContent from "../components/runtime/MainContent.astro";
 import OpenAIAdsPixel from "../components/runtime/OpenAIAdsPixel.astro";
+import ProtecaoImagens from "../components/runtime/ProtecaoImagens.astro";
 import SkipLink from "../components/runtime/SkipLink.astro";
 import WhatsAppClickAnalytics from "../components/runtime/WhatsAppClickAnalytics.astro";
 import { getCurrentSeoRobots } from "../seo/runtime.ts";
@@ -44,6 +45,7 @@ const canonicalUrl = getRoyalCanonicalUrl(Astro.url.pathname);
     {effectiveRobots && <meta name="robots" content={effectiveRobots} />}
     {canonicalUrl && <link rel="canonical" href={canonicalUrl} />}
     <OpenAIAdsPixel />
+    <ProtecaoImagens />
     <slot name="head" />
   </head>
   <body

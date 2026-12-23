@@ -58,7 +58,7 @@ test("RS-02.10 fibra: três serviços, alvenaria sob avaliação e regra interna
 });
 
 test("RS-02.10 construção: a imagem de impermeabilização continua a mesma", () => {
-  assert.equal(createHash("sha256").update(readFileSync(new URL("../../src/assets/processo-impermeabilizacao.jpg", import.meta.url))).digest("hex"), "c3fe98eed77d68a5b445f6df977b6ef533d2149d3cf54bc83325a8527088c3ae");
+  assert.equal(createHash("sha256").update(readFileSync(new URL("../../src/assets/processo-impermeabilizacao.jpg", import.meta.url))).digest("hex"), "1b112269698cdb4b715b53460588896361adee7b5d89ab77eaad5133498e8388");
   assert.match(page("piscinas-rj"), /processo-impermeabilizacao\.jpg/);
 });
 

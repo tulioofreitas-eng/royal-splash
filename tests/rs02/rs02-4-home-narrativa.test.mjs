@@ -112,7 +112,7 @@ test("Método Royal is horizontal and connected: six official stages, progress l
 test("Quem projeta keeps the photo accepted in RS-02.14-C1 (pinned) and leads into Inicie", () => {
   const src = read(COMPONENTS[5]);
   assert.match(src, /import equipe from "\.\.\/\.\.\/assets\/home\/quem-projeta\.webp";/);
-  assert.equal(sha("src/assets/home/quem-projeta.webp"), "8b390cab726a7ca5801e7f24b4ee485ca26166298b6ebb6ba3bbdbd61e934c62");
+  assert.equal(sha("src/assets/home/quem-projeta.webp"), "2a673bdbe192252e90e9c9f6c2da60257d1ee1c61cb59ae5806b3ca46a37191c");
   assert.match(src, /Quem projeta também <em>executa\.<\/em>/);
   assert.match(src, /\["01", "Projeto", /);
   assert.match(src, /<a class="hn-pass__label hn-pass__next" href="#inicie">/);
@@ -140,11 +140,15 @@ test("new copy has no AI/illustration wording, proof claims or fixed instalment 
 test("the new home media are in the internal provenance register, never as proof", () => {
   const json = JSON.parse(read("docs/image-provenance-p0.json"));
   const md = read("docs/image-provenance-p0.md");
+  const limpeza = JSON.parse(read("docs/image-metadados-limpeza.json")).arquivos;
   const files = ["src/assets/home-hero-r3.mp4", "src/assets/home-hero-r3-poster.jpg", ...["residencial-manha.webp", "residencial-tarde.jpg", "residencial-noite.jpg", "ponte-escala.jpg", "corporativo-uso-coletivo.webp", "quem-projeta.webp", "passagem-entardecer.jpg"].map((f) => `src/assets/home/${f}`)];
   for (const file of files) {
     const entry = json.find((e) => e.file === file);
     assert.ok(entry, `${file} registered`);
-    assert.equal(entry.sha256, sha(file), file);
+    // RS-02.14-C4: the register keeps the original hash; the cleanup list links it to the file without metadata.
+    const limpo = limpeza.find((e) => e.arquivo === file);
+    assert.equal(entry.sha256, limpo ? limpo.antes : sha(file), file);
+    if (limpo) assert.equal(limpo.depois, sha(file), file);
     assert.equal(entry.authorizedProof, false);
     assert.ok(md.includes(entry.sha256), `${file} in md register`);
   }

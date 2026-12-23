@@ -3,13 +3,13 @@ import SiteHeader from "../components/site/SiteHeader.astro";
 import SiteLayout from "../layouts/SiteLayout.astro";
 import PaginaInternaMotion from "../components/site/PaginaInternaMotion.astro";
 import { Image } from "astro:assets";
-// sobre-equipe.jpg retired (P0 visual curation): generated scene with a fabricated
-// brand wall and staged "team"; it implied real people and offices.
-import media from "../assets/sobre-borda-piscina.jpg";
+// RS-02.14-C4: foto original da reunião restaurada por decisão de Marco (retirada na
+// curadoria P0). O alt descreve a cena sem apresentá-la como equipe ou escritório reais.
+import media from "../assets/sobre-equipe.jpg";
 import "../styles/complete-experience.css";
 import "../styles/paginas-internas.css";
 
-// RS-02.6: hero claro com foto panorâmica, contextos como dois caminhos (Residencial e
+// RS-02.6: hero claro (RS-02.14-C4: foto reduzida, ao lado do título), contextos como dois caminhos (Residencial e
 // Corporativo), princípios da prática em índice numerado e uma faixa de identidade.
 // Os textos e os três princípios são os mesmos.
 
@@ -23,14 +23,14 @@ const practice = [
 <SiteLayout title="A Royal — Royal Splash" robots="noindex, nofollow" bodyClass="site-primitive-page experience-page" visualMode="brand">
   <SiteHeader slot="header" visualMode="brand" />
 
-  <section class="experience-entry ip-hero ip-hero--paper" aria-labelledby="about-heading" data-about-block="entry">
+  <section class="experience-entry ip-hero ip-hero--paper about-hero" aria-labelledby="about-heading" data-about-block="entry">
     <div class="ip-hero__inner">
       <p class="experience-kicker">A Royal</p>
       <h1 id="about-heading">Engenharia de água para espaços que <em>permanecem.</em></h1>
       <p class="experience-lead">Piscinas, lazer, sauna, proteção estrutural e acabamentos coordenados como parte da arquitetura residencial, corporativa e institucional.</p>
     </div>
     <div class="experience-media ip-hero__pano" data-ip-reveal="media">
-      <Image src={media} widths={[480, 768, 1152, 1600]} sizes="(min-width: 80rem) 76rem, 100vw" alt="Borda de piscina em acabamento, com ferramentas apoiadas ao lado" loading="eager" fetchpriority="high" />
+      <Image src={media} widths={[480, 768, 1152]} sizes="(min-width: 64rem) 25rem, (min-width: 48rem) 17rem, 100vw" alt="Reunião de projeto: quatro pessoas de costas analisam a imagem de uma piscina em uma tela" loading="eager" fetchpriority="high" />
     </div>
   </section>
 
@@ -100,6 +100,9 @@ const practice = [
 
 <style>
   .ip-hero--paper { padding-bottom: clamp(3rem, 7vw, 5rem); }
+  /* Foto vertical (3:4): no celular, faixa 3:2 com as pessoas e a tela. */
+  .about-hero .ip-hero__pano { height: auto; aspect-ratio: 3 / 2; }
+  .about-hero .ip-hero__pano img { object-position: center 58%; }
   .about-editorial-pair.experience-section__intro { grid-template-columns: minmax(0, 1fr); margin-bottom: clamp(2.5rem, 5vw, 4rem); }
   .about-paths { display: grid; gap: 1rem; margin: 0; padding: 0; list-style: none; }
   .about-paths li { display: grid; }
@@ -119,10 +122,16 @@ const practice = [
   .about-identity__support > .about-signature { margin-top: 1.75rem; font-size: 0.8rem; letter-spacing: 0.02em; }
 
   @media (min-width: 48rem) {
+    .about-hero.experience-entry { display: grid; grid-template-columns: minmax(0, 1fr) 17rem; column-gap: clamp(2rem, 5vw, 5rem); align-items: center; padding: clamp(3rem, 6vw, 5rem) max(var(--site-layout-gutter), calc((100vw - var(--site-layout-content-max)) / 2)); }
+    .about-hero .ip-hero__inner { display: block; width: auto; margin: 0; padding: 0; }
+    .about-hero .ip-hero__inner > .experience-lead { margin-top: 1.5rem; }
+    .about-hero .ip-hero__pano { width: auto; aspect-ratio: 4 / 5; }
+    .about-hero .ip-hero__pano img { object-position: center; }
     .about-paths { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
 
   @media (min-width: 64rem) {
+    .about-hero.experience-entry { grid-template-columns: minmax(0, 1fr) 25rem; }
     /* Três princípios lado a lado, como colunas editoriais (sem caixas). */
     .about-practice-grid.ip-index { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: clamp(2rem, 4vw, 3.5rem); }
     .about-practice-grid.ip-index > li { grid-template-columns: minmax(0, 1fr); align-content: start; gap: 0.9rem; padding: 2rem 0 0; border-bottom: 0; }

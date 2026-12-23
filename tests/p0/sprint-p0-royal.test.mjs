@@ -94,6 +94,7 @@ test("no proof labels over generated images; no image-label disclosure (RS-01.2)
 });
 
 test("retired AI-look images are no longer imported by public pages", async () => {
+  // RS-02.14-C4: sobre-equipe.jpg was restored on /sobre by the owner; it stays out of every other page.
   const retired = ["sobre-equipe.jpg", "corp-revestimento.jpg", "obra-1.jpg", "obra-2.jpg", "obra-4.jpg", "residential-process-understanding.png"];
   async function walk(dir) {
     const out = [];
@@ -105,7 +106,7 @@ test("retired AI-look images are no longer imported by public pages", async () =
   }
   for (const f of [...await walk("src/pages"), ...await walk("src/components")]) {
     const src = await readFile(f, "utf8");
-    for (const r of retired) assert.doesNotMatch(src, new RegExp(`import [^;]*assets/${r.replace(".", "\\.")}`), `${f} imports ${r}`);
+    for (const r of retired.filter((r) => !(r === "sobre-equipe.jpg" && f === "src/pages/sobre.astro"))) assert.doesNotMatch(src, new RegExp(`import [^;]*assets/${r.replace(".", "\\.")}`), `${f} imports ${r}`);
   }
 });
 
@@ -175,6 +176,9 @@ test("P0.1: new illustrative images are registered with generated provenance", a
   }
   const sobre = await readFile("src/pages/sobre.astro", "utf8");
   assert.doesNotMatch(sobre, /Ilustraç|ilustrativ/);
+  // RS-02.14-C4: the restored meeting scene is generated; its alt never presents it as the real team or office.
+  const alt = sobre.match(/<Image src=\{media\}[^>]* alt="([^"]+)"/)[1];
+  assert.doesNotMatch(alt, /equipe|Royal|noss[ao]|escritório/i);
 });
 
 test("P0.1: lead ingestion tolerates a visitor clock a few minutes ahead, but not hours", () => {
