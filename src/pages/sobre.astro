@@ -122,7 +122,9 @@ const practice = [
   .about-identity__support > .about-signature { margin-top: 1.75rem; font-size: 0.8rem; letter-spacing: 0.02em; }
 
   @media (min-width: 48rem) {
-    .about-hero.experience-entry { display: grid; grid-template-columns: minmax(0, 1fr) 17rem; column-gap: clamp(2rem, 5vw, 5rem); align-items: center; padding: clamp(3rem, 6vw, 5rem) max(var(--site-layout-gutter), calc((100vw - var(--site-layout-content-max)) / 2)); }
+    /* RS-02.14-C5: as colunas somam a largura máxima do conteúdo e ficam centradas na área útil, como as
+       seções abaixo. O recuo em 100vw contava a barra de rolagem e deslocava o topo meia barra (7,5 px). */
+    .about-hero.experience-entry { --about-foto: 17rem; --about-vao: clamp(2rem, 5vw, 5rem); display: grid; grid-template-columns: minmax(0, calc(var(--site-layout-content-max) - var(--about-vao) - var(--about-foto))) var(--about-foto); column-gap: var(--about-vao); justify-content: center; align-items: center; padding: clamp(3rem, 6vw, 5rem) var(--site-layout-gutter); }
     .about-hero .ip-hero__inner { display: block; width: auto; margin: 0; padding: 0; }
     .about-hero .ip-hero__inner > .experience-lead { margin-top: 1.5rem; }
     .about-hero .ip-hero__pano { width: auto; aspect-ratio: 4 / 5; }
@@ -131,7 +133,7 @@ const practice = [
   }
 
   @media (min-width: 64rem) {
-    .about-hero.experience-entry { grid-template-columns: minmax(0, 1fr) 25rem; }
+    .about-hero.experience-entry { --about-foto: 25rem; }
     /* Três princípios lado a lado, como colunas editoriais (sem caixas). */
     .about-practice-grid.ip-index { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: clamp(2rem, 4vw, 3.5rem); }
     .about-practice-grid.ip-index > li { grid-template-columns: minmax(0, 1fr); align-content: start; gap: 0.9rem; padding: 2rem 0 0; border-bottom: 0; }

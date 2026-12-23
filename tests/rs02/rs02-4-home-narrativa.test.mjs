@@ -140,15 +140,11 @@ test("new copy has no AI/illustration wording, proof claims or fixed instalment 
 test("the new home media are in the internal provenance register, never as proof", () => {
   const json = JSON.parse(read("docs/image-provenance-p0.json"));
   const md = read("docs/image-provenance-p0.md");
-  const limpeza = JSON.parse(read("docs/image-metadados-limpeza.json")).arquivos;
   const files = ["src/assets/home-hero-r3.mp4", "src/assets/home-hero-r3-poster.jpg", ...["residencial-manha.webp", "residencial-tarde.jpg", "residencial-noite.jpg", "ponte-escala.jpg", "corporativo-uso-coletivo.webp", "quem-projeta.webp", "passagem-entardecer.jpg"].map((f) => `src/assets/home/${f}`)];
   for (const file of files) {
     const entry = json.find((e) => e.file === file);
     assert.ok(entry, `${file} registered`);
-    // RS-02.14-C4: the register keeps the original hash; the cleanup list links it to the file without metadata.
-    const limpo = limpeza.find((e) => e.arquivo === file);
-    assert.equal(entry.sha256, limpo ? limpo.antes : sha(file), file);
-    if (limpo) assert.equal(limpo.depois, sha(file), file);
+    assert.equal(entry.sha256, sha(file), file);
     assert.equal(entry.authorizedProof, false);
     assert.ok(md.includes(entry.sha256), `${file} in md register`);
   }

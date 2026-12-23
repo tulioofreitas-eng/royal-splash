@@ -35,3 +35,20 @@ test("every page shell deters image download and no link points to an image file
     assert.doesNotMatch(text(file), /<a\b[^>]*(\sdownload\b|href="[^"]+\.(png|jpe?g|webp|avif))/i, file);
   }
 });
+
+test("RS-02.14-C5: the provenance register has every current hash and keeps the previous ones", () => {
+  const register = JSON.parse(text("docs/image-provenance-p0.json"));
+  const md = text("docs/image-provenance-p0.md");
+  for (const { file, sha256 } of register) {
+    assert.equal(createHash("sha256").update(bytes(file)).digest("hex"), sha256, file);
+    assert.ok(md.includes(sha256), `${file} in md register`);
+  }
+  for (const { arquivo, antes } of JSON.parse(text("docs/image-metadados-limpeza.json")).arquivos) {
+    const previous = register.find((e) => e.file === arquivo).history.find((h) => h.sha256 === antes);
+    assert.ok(previous?.reason && previous.commit, arquivo);
+    assert.ok(md.includes(antes), `${arquivo} previous hash in md register`);
+  }
+  const meeting = register.find((e) => e.file === "src/assets/sobre-equipe.jpg");
+  assert.deepEqual(meeting.usedIn, ["src/pages/sobre.astro"]);
+  assert.match(meeting.note, /gerada por IA; não retrata funcionários, obras ou clientes reais/);
+});
