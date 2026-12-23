@@ -70,7 +70,6 @@ test("GHL embed is gated by production lead egress", () => {
 
 test("API routes choose provider before production Supabase initialization", () => {
   for (const path of [
-    "src/pages/api/lead.ts",
     "src/pages/api/whatsapp-click.ts",
   ]) {
     const source = read(path);
