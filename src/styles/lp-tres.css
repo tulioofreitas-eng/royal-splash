@@ -1,0 +1,15 @@
+/* RS-02.13-F — três itens reais em composição equilibrada, sem quarto cartão.
+   Computador: três colunas, com títulos e textos começando na mesma altura.
+   Tablet: um item por linha, título à esquerda e texto à direita (antes sobrava um buraco).
+   Celular: a pilha do tema, sem mudança. */
+@media (min-width: 641px) {
+  .lp-escuro .lpe-grade.lpe-grade--tres { grid-template-columns: 1fr; }
+  .lp-escuro .lpe-grade--tres li { display: grid; grid-template-columns: 2.4rem minmax(0, 5fr) minmax(0, 7fr); column-gap: 16px; align-items: baseline; }
+  .lp-escuro .lpe-grade--tres h3 { margin-block: 0; }
+}
+
+@media (min-width: 880px) {
+  .lp-escuro .lpe-grade.lpe-grade--tres { grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 28px; row-gap: 0; }
+  .lp-escuro .lpe-grade--tres li { grid-row: span 3; grid-template-rows: subgrid; grid-template-columns: minmax(0, 1fr); row-gap: 0; align-items: start; }
+  .lp-escuro .lpe-grade--tres h3 { margin-block: 6px; }
+}

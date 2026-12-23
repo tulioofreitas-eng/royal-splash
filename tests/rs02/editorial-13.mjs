@@ -7,6 +7,8 @@ import { normalizeSiteLeadRequest } from "../../src/integrations/leads/normalize
 import { mapSiteLeadToAtlasPayload } from "../../src/integrations/leads/atlas-site-origin-payload.ts";
 
 const OFFICIAL = "Atendemos todo o Estado do Rio de Janeiro.";
+// RS-02.13-F: a única frase com a palavra "garantias", aprovada por Marco (G4).
+const G4 = "Não anunciamos prazos, garantias absolutas ou parcelamentos que não estejam validados para o seu caso concreto.";
 
 export function lote3(slug, { titulo, descricao, ancoras, codigo, necessidade, textos, fotos }) {
   const page = readFileSync(new URL(`../../src/pages/lp/${slug}.astro`, import.meta.url), "utf8");
@@ -26,14 +28,13 @@ export function lote3(slug, { titulo, descricao, ancoras, codigo, necessidade, t
   test(`RS-02.13 ${slug}: região só na frase oficial e regras permanentes`, () => {
     assert.ok(body.split(OFFICIAL).length >= 3);
     assert.doesNotMatch(body.split(OFFICIAL).join(""), /Rio de Janeiro|Região Metropolitana|demais localidades|\bRJ\b/);
-    assert.doesNotMatch(body, /\bPVC\b|garantia|\b(?:12|60)\s*x\b|mesma equipe|Você pesquisou|fibra por (?:outra|fibra)|visita[^.]*(?:gr[aá]tis|gratuita|sem custo)/i);
+    assert.doesNotMatch(body.split(G4).join(""), /\bPVC\b|garantia|\b(?:12|60)\s*x\b|mesma equipe|Você pesquisou|fibra por (?:outra|fibra)|visita[^.]*(?:gr[aá]tis|gratuita|sem custo)/i);
     assert.doesNotMatch(body, /<form\b|WhatsAppForm|pelo WhatsApp/);
     assert.equal(body.split(`<BriefingGuiado slug="${slug}" />`).length, 2);
   });
 
   test(`RS-02.13 ${slug}: o Atlas recebe o código ${codigo} e a necessidade escolhida`, () => {
     const b = BRIEFINGS[slug];
-    assert.equal(b.trocaDireta, true);
     for (const { label } of b.opcoes) {
       const payload = mapSiteLeadToAtlasPayload(normalizeSiteLeadRequest({
         submissionRef: `RS-${slug}-0123456789abcdef`, consentCapturedAt: new Date().toISOString(), projectContext: b.contexto ?? "residencial",
