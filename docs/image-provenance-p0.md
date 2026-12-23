@@ -146,3 +146,12 @@ RS-02.6: `servico-lazer.jpg`, `servico-reforma.jpg` e `vazamento-inspecao-locali
 ## RS-02.7 — poster vertical do hero no celular
 
 `src/assets/home-hero-r3-poster-mobile.jpg` (`918d65ca5c880368105ec85a3713f43f17edf693b477311bfe6d9d797453c94b`): quadro aos 9 s do próprio `src/assets/home-hero-r3.mp4`, recorte 560×720, servido em WebP. Nenhuma imagem nova foi gerada; mesma categoria do clipe (sem valor de prova).
+
+## RS-02.14-C3 — etapas 03 e 04 do Método Royal (2026-12-23)
+
+Aceitas por Marco em 2026-12-23. Arquivos copiados sem conversão nem edição: o SHA-256 é o mesmo do original.
+
+| Arquivo | sha256 | Metadado de origem | Uso | Procedência |
+|---|---|---|---|---|
+| `src/assets/metodo-process-integracao.webp` | `5ae7a7d5f69ca38b6b18cb03a00e380976b12374e040cfc4f20d14b996ac5f48` | IPTC trainedAlgorithmicMedia (Meta) | Método Royal, etapa 03 (Integrar): instalação da bomba e da tubulação em casa de máquinas; em `/metodo-royal` e `/servicos` | Imagem ilustrativa, gerada por IA, utilizando a identidade visual e os uniformes da marca Royal Splash; não retrata funcionários, obras ou clientes reais. |
+| `src/assets/metodo-process-conducao.webp` | `547308e9271f2917e7bfe6cd75401bb703455f94012f5c4060c1d14c09226287` | IPTC trainedAlgorithmicMedia (Meta) | Método Royal, etapa 04 (Conduzir): conferência do projeto junto à piscina em construção; em `/metodo-royal` e `/servicos` | Imagem ilustrativa, gerada por IA, utilizando a identidade visual e os uniformes da marca Royal Splash; não retrata funcionários, obras ou clientes reais. |

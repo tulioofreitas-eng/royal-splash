@@ -14,15 +14,15 @@ async function expectNoHorizontalOverflow(page: Page): Promise<void> {
 
 test.describe("Método Royal page closure R1", () => {
   // RS-02: six official stages (Entender, Conceber, Integrar, Conduzir, Executar, Entregar).
-  // The four existing images stay on the stages they illustrate; Integrar and Conduzir are text only.
+  // RS-02.14-C3: every stage has its image.
   test("maps the six official method stages in sequence", async ({ page }) => {
     await page.goto("/metodo-royal");
 
     const expected = [
       ["01", "Entender antes de propor", /Conversa de entendimento do projeto/],
       ["02", "Conceber uma solução para cada contexto", /planta, materiais, régua de medição e calculadora/],
-      ["03", "Integrar antes de fragmentar", null],
-      ["04", "Conduzir com clareza", null],
+      ["03", "Integrar antes de fragmentar", /Técnico instala a bomba com pré-filtro/],
+      ["04", "Conduzir com clareza", /Coordenador confere o projeto com um colega/],
       ["05", "Executar com responsabilidade", /Construção de piscina com acompanhamento técnico, capacete e tablet/],
       ["06", "Entregar o que foi prometido", /Inspeção final de piscina concluída/],
     ] as const;
@@ -30,8 +30,7 @@ test.describe("Método Royal page closure R1", () => {
     for (const [number, heading, alt] of expected) {
       const step = page.locator(`[data-method-step="${number}"]`);
       await expect(step.getByRole("heading", { level: 3, name: heading })).toBeVisible();
-      if (alt) await expect(step.getByRole("img", { name: alt })).toBeVisible();
-      else await expect(step.locator("img")).toHaveCount(0);
+      await expect(step.getByRole("img", { name: alt })).toBeVisible();
     }
   });
 

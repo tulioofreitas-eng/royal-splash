@@ -175,8 +175,10 @@ test("/servicos follows the same six official stages, without the old four phase
   assert.match(src, /href="\/metodo-royal">Conhecer o método</);
   assert.doesNotMatch(src, /"Escopo e proposta"|"Obra"|Do entendimento à entrega<\/h2>/);
   assert.doesNotMatch(src, /transformacao/);
-  // Integrar and Conduzir are text only; text-only rows leave the zigzag.
-  assert.equal((block.match(/, null, ""\]/g) || []).length, 2);
+  // RS-02.14-C3: every stage has its image, Integrar and Conduzir included; text-only rows still leave the zigzag.
+  assert.doesNotMatch(block, /, null, ""\]/);
+  assert.match(block, /"Integrar", .*residentialIntegration, "Técnico instala a bomba com pré-filtro/);
+  assert.match(block, /"Conduzir", .*residentialConduction, "Coordenador confere o projeto com um colega/);
   assert.match(src, /\.segment-process li\.segment-process__text-only>div\{grid-column:1\}/);
   // Same Conceber phrase on the home and on /metodo-royal.
   assert.match(read("src/components/site/HomeMetodo.astro"), /\["Conceber","uma solução para cada contexto\."\]/);

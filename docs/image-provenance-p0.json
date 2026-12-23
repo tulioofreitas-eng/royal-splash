@@ -1027,5 +1027,41 @@
     },
     "note": "RS-02.4: passagem Quem projeta → Inicie, faixa baixa. RS-02.5: retirada (repetia a cena da etapa 05 do Role); a passagem ficou só tipográfica. Tratamento: sem alteração. Gerada; nunca apresentar como obra executada, cliente ou prova.",
     "authorizedProof": false
+  },
+  {
+    "file": "src/assets/metodo-process-integracao.webp",
+    "kb": 915,
+    "marker": "IPTC trainedAlgorithmicMedia (Meta)",
+    "cameraExif": false,
+    "usedIn": [
+      "src/components/site/SegmentContextPage.astro",
+      "src/pages/metodo-royal.astro"
+    ],
+    "category": "RS-02.14-C3 (foto aceita por Marco em 2026-12-23)",
+    "sha256": "5ae7a7d5f69ca38b6b18cb03a00e380976b12374e040cfc4f20d14b996ac5f48",
+    "source": {
+      "file": "metodo-03-integrar.webp",
+      "sha256": "5ae7a7d5f69ca38b6b18cb03a00e380976b12374e040cfc4f20d14b996ac5f48"
+    },
+    "note": "Método Royal, etapa 03 (Integrar): instalação da bomba e da tubulação em casa de máquinas. Imagem ilustrativa, gerada por IA, utilizando a identidade visual e os uniformes da marca Royal Splash; não retrata funcionários, obras ou clientes reais. Nunca apresentar como prova.",
+    "authorizedProof": false
+  },
+  {
+    "file": "src/assets/metodo-process-conducao.webp",
+    "kb": 764,
+    "marker": "IPTC trainedAlgorithmicMedia (Meta)",
+    "cameraExif": false,
+    "usedIn": [
+      "src/components/site/SegmentContextPage.astro",
+      "src/pages/metodo-royal.astro"
+    ],
+    "category": "RS-02.14-C3 (foto aceita por Marco em 2026-12-23)",
+    "sha256": "547308e9271f2917e7bfe6cd75401bb703455f94012f5c4060c1d14c09226287",
+    "source": {
+      "file": "metodo-04-conduzir.webp",
+      "sha256": "547308e9271f2917e7bfe6cd75401bb703455f94012f5c4060c1d14c09226287"
+    },
+    "note": "Método Royal, etapa 04 (Conduzir): conferência do projeto junto à piscina em construção. Imagem ilustrativa, gerada por IA, utilizando a identidade visual e os uniformes da marca Royal Splash; não retrata funcionários, obras ou clientes reais. Nunca apresentar como prova.",
+    "authorizedProof": false
   }
 ]
