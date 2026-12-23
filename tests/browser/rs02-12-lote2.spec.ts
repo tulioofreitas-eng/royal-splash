@@ -56,6 +56,7 @@ for (const lp of LPS) {
         await page.locator('[name="nome"]').fill("Teste Local");
         await page.locator('[name="telefone"]').fill("(21) 98765-4321");
         await page.locator('[name="cidade"]').fill("Petrópolis");
+        if ("local" in BRIEFINGS[lp.slug as keyof typeof BRIEFINGS]) await page.locator('.vz-choice:has([name="local"])').first().click();
         await page.locator('[name="consentimento"]').check();
         await page.locator("[data-submit-btn]").evaluate((button: HTMLButtonElement) => { button.click(); button.click(); });
         await expect(page.locator("[data-success-state]")).toBeVisible();

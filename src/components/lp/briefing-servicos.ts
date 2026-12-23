@@ -11,6 +11,12 @@ export interface BriefingServico {
   rotulo: string;
   pergunta: string;
   opcoes: readonly { value: string; label: string }[];
+  /** RS-02.13-F: pergunta obrigatória do passo 03 quando a LP atende casa e empresa. A
+      resposta é o contexto do pedido no Atlas; sem resposta não há envio. */
+  local?: {
+    pergunta: string;
+    opcoes: readonly { value: "residencial" | "corporativo_institucional"; label: string }[];
+  };
   cidadeAjuda: string;
   detalheAjuda: string;
   detalheMax: number;
@@ -264,8 +270,15 @@ export const BRIEFINGS = {
       { value: "ralos_componentes", label: "Ralos ou outros componentes" },
       { value: "nao_sei", label: "Não sei dizer" },
     ],
+    local: {
+      pergunta: "Onde fica a piscina?",
+      opcoes: [
+        { value: "residencial", label: "Residência particular" },
+        { value: "corporativo_institucional", label: "Clube, hotel, condomínio ou empresa" },
+      ],
+    },
     cidadeAjuda: "Município onde fica a piscina.",
-    detalheAjuda: "Por exemplo: tipo de local (clube, hotel, condomínio ou residência) e o tamanho da área.",
+    detalheAjuda: "Por exemplo: o tamanho da área.",
     detalheMax: 200,
     serviceIntent: "UNDERWATER_REPAIR",
     experimentId: "LP-GERAL-UNDERWATER-REPAIR",

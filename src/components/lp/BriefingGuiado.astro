@@ -14,10 +14,11 @@ import { BRIEFINGS, type BriefingServico, type BriefingSlug } from "./briefing-s
 interface Props { slug: BriefingSlug }
 const { slug } = Astro.props;
 const servico: BriefingServico = BRIEFINGS[slug];
-const { id, campo, opcoes, detalheMax } = servico;
+const { id, campo, opcoes, local, detalheMax } = servico;
 const envio = {
   slug,
   campo,
+  local: local ? true : undefined,
   rotulo: servico.rotulo,
   serviceIntent: servico.serviceIntent,
   experimentId: servico.experimentId,
@@ -109,6 +110,20 @@ const prazos = [
           <input id={`${id}-cidade`} name="cidade" type="text" maxlength="120" autocomplete="address-level2" aria-describedby={`${id}-cidade-help ${id}-cidade-error`} required />
           <p id={`${id}-cidade-error`} class="lpe-erro" data-error-for="cidade"></p>
         </div>
+        {local && (
+          <div class="lpe-campo vz-wide" role="radiogroup" aria-labelledby={`${id}-local-titulo`} aria-required="true">
+            <p id={`${id}-local-titulo`} class="vz-pergunta">{local.pergunta} <small>Obrigatório</small></p>
+            <div class="vz-choices">
+              {local.opcoes.map((opcao) => (
+                <label class="vz-choice">
+                  <input type="radio" name="local" value={opcao.value} data-label={opcao.label} aria-describedby={`${id}-local-error`} />
+                  <span class="vz-choice__label">{opcao.label}</span>
+                </label>
+              ))}
+            </div>
+            <p id={`${id}-local-error`} class="lpe-erro" data-error-for="local"></p>
+          </div>
+        )}
         <div class="lpe-campo vz-wide">
           <label for={`${id}-necessidade`}>Quer contar algum detalhe? <small>Opcional</small></label>
           <p id={`${id}-necessidade-help`}>{servico.detalheAjuda}</p>
@@ -278,7 +293,7 @@ const prazos = [
     };
 
     const clearErrors = () => {
-      [...Object.keys(fields), servico.campo].forEach(key => setError(key, ""));
+      [...Object.keys(fields), servico.campo, "local"].forEach(key => setError(key, ""));
       if (errorSummary) errorSummary.hidden = true;
     };
 
@@ -305,6 +320,8 @@ const prazos = [
       const cidade = fields.cidade.value.trim();
       if (!cidade) errors.push({ field: "cidade", message: "Informe a cidade." });
 
+      if (servico.local && !chosen("local")) errors.push({ field: "local", message: "Escolha onde fica a piscina." });
+
       if (!fields.consentimento.checked) {
         errors.push({ field: "consentimento", message: "Confirme o consentimento antes de continuar." });
       }
@@ -314,9 +331,7 @@ const prazos = [
         errorSummary.hidden = errors.length === 0;
         errorSummary.textContent = errors.length ? `Revise ${errors.length === 1 ? "o campo indicado" : "os campos indicados"}.` : "";
       }
-      if (errors.length && fields[errors[0].field as keyof typeof fields]) {
-        (fields[errors[0].field as keyof typeof fields] as HTMLElement).focus();
-      }
+      if (errors.length) form.querySelector<HTMLElement>(`[name="${errors[0].field}"]`)?.focus();
       return errors.length === 0;
     };
 
@@ -413,7 +428,8 @@ const prazos = [
         const payload: any = {
           submissionRef: pendingSubmissionRef,
           consentCapturedAt,
-          projectContext: servico.contexto ?? "residencial",
+          // Onde a LP pergunta o local, só a resposta vale: nunca se presume residencial.
+          projectContext: servico.local ? chosen("local")?.value : servico.contexto ?? "residencial",
           projectNeed,
           city: fields.cidade.value.trim(),
           name: fields.nome.value.trim(),
@@ -538,7 +554,7 @@ const prazos = [
     form.querySelectorAll<HTMLButtonElement>("[data-step-back]").forEach((button) => button.addEventListener("click", () => showStep(step - 1)));
     form.addEventListener("change", (event) => {
       const input = event.target as HTMLInputElement;
-      if (input.name === servico.campo || input.name === "prazo") setError(input.name, "");
+      if (input.name === servico.campo || input.name === "prazo" || input.name === "local") setError(input.name, "");
     });
     // O erro do campo some assim que a pessoa corrige.
     form.addEventListener("input", (event) => {
@@ -548,7 +564,7 @@ const prazos = [
     // Clique (ponteiro) numa escolha avança; no teclado, a seta só seleciona.
     form.addEventListener("click", (event) => {
       const target = event.target as Element;
-      if (event.detail === 0 || target instanceof HTMLInputElement || !target.closest(".vz-choice")) return;
+      if (step === steps.length || event.detail === 0 || target instanceof HTMLInputElement || !target.closest(".vz-choice")) return;
       const from = step;
       window.setTimeout(() => { if (step === from) advance(); }, 180);
     });
@@ -655,7 +671,11 @@ const prazos = [
 
   .lp-escuro .lpe-campo { max-width: 520px; margin-block-end: 16px; }
   .lp-escuro .lpe-campo label { display: block; margin-block-end: 6px; font-weight: 600; font-size: 0.92rem; }
-  .lp-escuro .lpe-campo label small { margin-inline-start: 4px; color: var(--lpe-suave2); font-size: 0.8rem; font-weight: 400; }
+  .lp-escuro .lpe-campo > .vz-pergunta:not(.lpe-erro) { margin-block-end: 8px; color: var(--lpe-papel); font-weight: 600; font-size: 0.92rem; }
+  .lp-escuro .lpe-campo .vz-choice { display: inline-flex; margin: 0; font-weight: 400; font-size: 0.95rem; }
+  .lp-escuro .lpe-campo .vz-choice:has(input:checked) { font-weight: 700; }
+  .lp-escuro .lpe-campo .vz-choice input { width: auto; min-height: 0; }
+  .lp-escuro .lpe-campo :is(label, .vz-pergunta) small { margin-inline-start: 4px; color: var(--lpe-suave2); font-size: 0.8rem; font-weight: 400; }
   .lp-escuro .lpe-campo > p:not(.lpe-erro) { margin: 0 0 8px; color: var(--lpe-suave2); font-size: 0.85rem; }
   .lp-escuro .lpe-campo > p:not(.lpe-erro):empty { margin: 0; }
 

@@ -40,6 +40,7 @@ const conversions = async (page: Page) => (await events(page)).filter((name: str
 for (const lp of LPS) {
   test.describe(lp.path, () => {
     const campo = BRIEFINGS[lp.path.slice(4) as keyof typeof BRIEFINGS].campo; // em Vazamento, "sinal"
+    const perguntaLocal = "local" in BRIEFINGS[lp.path.slice(4) as keyof typeof BRIEFINGS]; // Reparo Subaquático
     const open = async (page: Page) => { await page.goto(lp.path); await expect(page.locator(lp.form)).toHaveAttribute("data-form-ready", ""); };
     const fill = async (page: Page, phone = "(21) 98765-4321", option = lp.options[0][0]) => {
       await choice(page, option).click();
@@ -49,6 +50,7 @@ for (const lp of LPS) {
       await page.locator('[name="nome"]').fill("Teste Local");
       await page.locator('[name="telefone"]').fill(phone);
       await page.locator('[name="cidade"]').fill("Petrópolis");
+      if (perguntaLocal) await choice(page, "residencial").click();
       await page.locator('[name="consentimento"]').check();
     };
     const submit = (page: Page) => page.locator("[data-submit-btn]").click();
@@ -85,6 +87,7 @@ for (const lp of LPS) {
       await page.keyboard.press("Tab"); await page.keyboard.type("Teste Teclado");
       await page.keyboard.press("Tab"); await page.keyboard.type("+55 21 98765-4321");
       await page.keyboard.press("Tab"); await page.keyboard.type("Petrópolis");
+      if (perguntaLocal) { await page.keyboard.press("Tab"); await page.keyboard.press("Space"); }
       await page.keyboard.press("Tab"); await page.keyboard.type("Detalhe do teste");
       await page.locator('[name="consentimento"]').focus();
       await page.keyboard.press("Space");

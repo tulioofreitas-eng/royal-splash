@@ -35,13 +35,16 @@ export function lote3(slug, { titulo, descricao, ancoras, codigo, necessidade, t
 
   test(`RS-02.13 ${slug}: o Atlas recebe o código ${codigo} e a necessidade escolhida`, () => {
     const b = BRIEFINGS[slug];
-    for (const { label } of b.opcoes) {
+    // Onde a LP pergunta o local, os dois contextos do contrato são possíveis; nas outras, residencial.
+    const contextos = b.local ? b.local.opcoes.map((o) => o.value) : ["residencial"];
+    assert.deepEqual(contextos, slug === "reparo-subaquatico" ? ["residencial", "corporativo_institucional"] : ["residencial"]);
+    for (const contexto of contextos) for (const { label } of b.opcoes) {
       const payload = mapSiteLeadToAtlasPayload(normalizeSiteLeadRequest({
-        submissionRef: `RS-${slug}-0123456789abcdef`, consentCapturedAt: new Date().toISOString(), projectContext: b.contexto ?? "residencial",
+        submissionRef: `RS-${slug}-0123456789abcdef`, consentCapturedAt: new Date().toISOString(), projectContext: contexto,
         projectNeed: `${b.rotulo}: ${label}`, city: "Petrópolis", name: "Teste Local", phone: "(21) 98765-4321", consent: true, source: "site", pageRef: `/lp/${slug}`, timeline: "aberto",
       }));
       assert.deepEqual(payload.request.serviceRefs, [codigo]);
-      assert.equal(payload.request.description, `Contexto: Residencial. Necessidade: ${necessidade}: ${label}`);
+      assert.equal(payload.request.description, `Contexto: ${contexto === "residencial" ? "Residencial" : "Corporativo / Institucional"}. Necessidade: ${necessidade}: ${label}`);
       assert.equal(payload.submission.pageRef, `/lp/${slug}`);
     }
   });
