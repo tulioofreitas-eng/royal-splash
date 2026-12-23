@@ -3,7 +3,8 @@ import { BRIEFINGS } from "../../src/components/lp/briefing-servicos";
 
 // RS-02.13 — clicar logo depois da resposta anterior nunca se perde, e um clique duplo nunca
 // responde a pergunta seguinte. A pessoa mira onde a opção está e o clique chega 100 ms depois.
-const LPS = Object.entries(BRIEFINGS).filter(([, b]) => "trocaDireta" in b).map(([slug]) => slug);
+// RS-02.13-F (T1): vale para as 12 LPs.
+const LPS = Object.keys(BRIEFINGS);
 const centre = async (page: Page, step: number, i: number) => {
   const box = (await page.locator(`[data-step="${step}"] .vz-choice`).nth(i).boundingBox())!;
   return [box.x + box.width / 2, box.y + box.height / 2] as const;
@@ -70,7 +71,23 @@ for (const slug of LPS) {
   });
 }
 
-test("as outras oito LPs continuam com a rolagem de antes", () => {
-  expect(Object.entries(BRIEFINGS).filter(([, b]) => !("trocaDireta" in b)).map(([slug]) => slug).sort())
-    .toEqual(["corporativo", "fibra-rj", "lazer", "piscinas", "piscinas-rj", "reforma-rj", "sauna", "vazamento-rj"]);
-});
+for (const slug of LPS) {
+  test(`/lp/${slug}: clique duplo em Continuar ou Voltar anda um passo só, e as respostas ficam`, async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    const double = async (step: number, button: string) => { await page.waitForTimeout(450); await page.locator(`[data-step="${step}"] ${button}`).dblclick({ delay: 20 }); await page.waitForTimeout(450); };
+    await open(page, slug, true);
+    await page.locator('[data-step="1"] .vz-choice').nth(1).click();
+    await expect(page.locator('[data-step="2"]')).toHaveClass(/is-current/);
+    await page.waitForTimeout(450);
+    await page.locator('[data-step="2"] .vz-choice').nth(2).click();
+    await expect(page.locator('[data-step="3"]')).toHaveClass(/is-current/);
+    await double(3, "[data-step-back]");
+    expect(await state(page)).toEqual({ step: "2", first: 1, second: 2 });
+    await double(2, "[data-step-back]");
+    expect(await state(page)).toEqual({ step: "1", first: 1, second: 2 });
+    await double(1, "[data-step-next]");
+    expect(await state(page)).toEqual({ step: "2", first: 1, second: 2 });
+    await double(2, "[data-step-next]");
+    expect(await state(page)).toEqual({ step: "3", first: 1, second: 2 });
+  });
+}

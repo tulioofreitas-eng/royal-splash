@@ -22,9 +22,6 @@ export interface BriefingServico {
   prazoNaMensagem: boolean;
   /** Contexto do pedido no Atlas. Sem ele, residencial. */
   contexto?: "corporativo_institucional";
-  /** RS-02.13: a próxima pergunta entra no lugar sem rolagem animada, que fazia perder
-      cliques rápidos. Vale só nas LPs do lote 3; nas outras oito nada muda. */
-  trocaDireta?: true;
 }
 
 /** A chave é o slug da LP: dá o pageRef (/lp/<slug>) e a referência (RS-<slug>-…). */
@@ -92,7 +89,6 @@ export const BRIEFINGS = {
     experimentId: "LP-GERAL-POOL-LEAK-DETECTION",
     assunto: "avaliação de vazamento em piscina",
     prazoNaMensagem: true,
-    trocaDireta: true,
   },
   "piscinas-rj": {
     id: "piscinas-rj",
@@ -173,7 +169,6 @@ export const BRIEFINGS = {
     experimentId: "LP-GERAL-MAJOR-RENOVATION",
     assunto: "avaliação para reforma de piscina",
     prazoNaMensagem: false,
-    trocaDireta: true,
   },
   "lazer": {
     id: "lazer",
@@ -234,7 +229,6 @@ export const BRIEFINGS = {
     experimentId: "LP-GERAL-FIBERGLASS-RESTORATION",
     assunto: "avaliação de piscina de fibra",
     prazoNaMensagem: true,
-    trocaDireta: true,
   },
   // O Atlas registra sauna e área de lazer com o mesmo código. O que separa as duas é
   // o rótulo abaixo, no começo da necessidade, e a página de origem.
@@ -277,7 +271,6 @@ export const BRIEFINGS = {
     experimentId: "LP-GERAL-UNDERWATER-REPAIR",
     assunto: "avaliação para reparo subaquático",
     prazoNaMensagem: false,
-    trocaDireta: true,
   },
 } as const satisfies Record<string, BriefingServico>;
 
