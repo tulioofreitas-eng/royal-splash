@@ -18,15 +18,6 @@ const { visualMode = "functional" } = Astro.props;
   </a>
 </header>
 
-<script>
-  const matchLp = window.location.pathname.match(/\/lp\/([^/?#]+)/);
-  if (matchLp) {
-    try {
-      document.cookie = `mtm_campanha=lp-${matchLp[1]}; path=/; max-age=300; SameSite=Lax`;
-    } catch {}
-  }
-</script>
-
 <style>
   [data-lp-header-visual="brand"] {
     background: var(--site-color-surface-dark);
