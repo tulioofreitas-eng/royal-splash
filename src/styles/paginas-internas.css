@@ -194,7 +194,7 @@
   .ip-hero--split .ip-hero__inner {
     width: auto;
     margin: 0;
-    padding-inline: max(var(--site-layout-gutter), calc((100vw - var(--site-layout-content-max)) / 2)) clamp(2rem, 4vw, 4rem);
+    padding-inline: max(var(--site-layout-gutter), calc(100% - var(--site-layout-content-max) / 2)) clamp(2rem, 4vw, 4rem);
     align-self: center;
   }
 

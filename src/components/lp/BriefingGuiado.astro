@@ -192,6 +192,7 @@ const prazos = [
 
 <script>
   import { collectConsentedAttribution } from "../../growth/attribution.ts";
+  import { normalizeBrPhone } from "../../growth/br-phone.ts";
   import { setupIntakeAttachmentField } from "../../growth/intake-attachments.ts";
   import { emitIntakeCreatedOnce } from "../../growth/emitIntakeCreatedOnce.ts";
   import { getMeasurementRequestHeaders } from "../../privacy/measurement-request.ts";
@@ -275,16 +276,6 @@ const prazos = [
 
     const FETCH_TIMEOUT_MS = 10000;
 
-    // +55 / 0055 / 55 + DDD + número → (DD) número. Demais formatos ficam como digitados.
-    const normalizePhone = (value: string): string => {
-      const typed = value.trim();
-      if (!/^[+\d\s().-]+$/.test(typed)) return typed;
-      const digits = typed.replace(/\D/g, "").replace(/^00/, "");
-      if (!/^55\d{10,11}$/.test(digits)) return typed;
-      const national = digits.slice(2);
-      return `(${national.slice(0, 2)}) ${national.slice(2, -4)}-${national.slice(-4)}`;
-    };
-
     const setError = (fieldName: string, message = "") => {
       const field = fields[fieldName as keyof typeof fields];
       const target = form.querySelector<HTMLElement>(`[data-error-for="${fieldName}"]`);
@@ -311,9 +302,8 @@ const prazos = [
       if (!nome) errors.push({ field: "nome", message: "Informe seu nome." });
       else if (nome.length < 2) errors.push({ field: "nome", message: "O nome deve ter pelo menos 2 caracteres." });
 
-      const telefone = normalizePhone(fields.telefone.value);
-      if (!telefone) errors.push({ field: "telefone", message: "Informe seu telefone." });
-      else if (!/^\(?\d{2}\)?\s*9?\d{4}-?\d{4}$/.test(telefone.replace(/\s/g, ""))) {
+      if (!fields.telefone.value.trim()) errors.push({ field: "telefone", message: "Informe seu telefone." });
+      else if (!normalizeBrPhone(fields.telefone.value)) {
         errors.push({ field: "telefone", message: "Formato de telefone inválido." });
       }
 
@@ -433,7 +423,7 @@ const prazos = [
           projectNeed,
           city: fields.cidade.value.trim(),
           name: fields.nome.value.trim(),
-          phone: normalizePhone(fields.telefone.value),
+          phone: normalizeBrPhone(fields.telefone.value),
           consent: true,
           source: "site",
           pageRef,

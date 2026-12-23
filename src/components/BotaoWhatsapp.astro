@@ -102,6 +102,7 @@ const { serviceIntent, ctaSurface = "floating_button", rotulo = "WhatsApp" } = A
     type VazamentoProjectContext,
   } from "../utils/whatsapp-composer.ts";
   import { collectConsentedAttribution } from "../growth/attribution.ts";
+  import { normalizeBrPhone } from "../growth/br-phone.ts";
   import { lpLeadIdentityKey } from "../growth/lp-lead-capture.ts";
   import { emitIntakeCreatedOnce } from "../growth/emitIntakeCreatedOnce.ts";
   import { getMeasurementRequestHeaders } from "../privacy/measurement-request.ts";
@@ -317,17 +318,33 @@ const { serviceIntent, ctaSurface = "floating_button", rotulo = "WhatsApp" } = A
       });
   }
 
+  function limparErroTelefone() {
+    const campo = document.getElementById('wa-telefone');
+    campo?.removeAttribute('aria-invalid');
+    campo?.removeAttribute('aria-describedby');
+  }
+
   btnEnviar.addEventListener('click', () => {
     const nome = (document.getElementById('wa-nome') as HTMLInputElement).value.trim();
-    const telefone = (document.getElementById('wa-telefone') as HTMLInputElement).value.trim();
+    const campoTelefone = document.getElementById('wa-telefone') as HTMLInputElement;
+    // RS-02.14-M3: só segue com telefone válido, sempre no formato (DD) número.
+    const telefone = normalizeBrPhone(campoTelefone.value);
     const consentimento = (document.getElementById('wa-consentimento') as HTMLInputElement).checked;
 
     const erro = document.getElementById('wa-erro');
     const showError = (message: string) => {
       if (erro) { erro.textContent = message; erro.hidden = false; }
     };
-    if (!nome || !telefone) {
+    limparErroTelefone();
+    if (!nome || !campoTelefone.value.trim()) {
       showError('Preencha nome e telefone com DDD.');
+      return;
+    }
+    if (!telefone) {
+      showError('Confira o telefone com DDD. Exemplo: (21) 98765-4321.');
+      campoTelefone.setAttribute('aria-invalid', 'true');
+      campoTelefone.setAttribute('aria-describedby', 'wa-erro');
+      campoTelefone.focus();
       return;
     }
     if (!consentimento) {
