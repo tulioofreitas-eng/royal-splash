@@ -109,10 +109,10 @@ test("Método Royal is horizontal and connected: six official stages, progress l
   assert.match(src, /\.hn-choice:focus-visible \+ \.hn-met__node \.hn-met__dot/);
 });
 
-test("Quem projeta keeps the Muse photo (pinned in this order) and leads into Inicie", () => {
+test("Quem projeta keeps the photo accepted in RS-02.14-C1 (pinned) and leads into Inicie", () => {
   const src = read(COMPONENTS[5]);
   assert.match(src, /import equipe from "\.\.\/\.\.\/assets\/home\/quem-projeta\.webp";/);
-  assert.equal(sha("src/assets/home/quem-projeta.webp"), "946e2419ea40b7fd91b6294cec201987fa3b147cecd3a4b9c07d6a52a1c05534");
+  assert.equal(sha("src/assets/home/quem-projeta.webp"), "8b390cab726a7ca5801e7f24b4ee485ca26166298b6ebb6ba3bbdbd61e934c62");
   assert.match(src, /Quem projeta também <em>executa\.<\/em>/);
   assert.match(src, /\["01", "Projeto", /);
   assert.match(src, /<a class="hn-pass__label hn-pass__next" href="#inicie">/);

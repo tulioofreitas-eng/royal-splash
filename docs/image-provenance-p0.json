@@ -998,19 +998,19 @@
   },
   {
     "file": "src/assets/home/quem-projeta.webp",
-    "kb": 609,
-    "marker": "C2PA digitalSourceType trainedAlgorithmicMedia",
+    "kb": 368,
+    "marker": "IPTC trainedAlgorithmicMedia (Meta)",
     "cameraExif": false,
     "usedIn": [
       "src/components/site/HomeQuemProjeta.astro"
     ],
-    "category": "Muse RS-02.4 (referência preview-royal-splash)",
-    "sha256": "946e2419ea40b7fd91b6294cec201987fa3b147cecd3a4b9c07d6a52a1c05534",
+    "category": "RS-02.14-C1 (foto aceita por Marco em 2026-12-23)",
+    "sha256": "8b390cab726a7ca5801e7f24b4ee485ca26166298b6ebb6ba3bbdbd61e934c62",
     "source": {
-      "file": "preview-royal-splash (1).html (dados embutidos)",
-      "sha256": "67f337c4cf0534ba388d26af28b352826d441fa6929a38fedcb4b0b3fb417049"
+      "file": "media-generation-edit-the-first-image-with-two-0-3749a2bd-a408-4d35-b0a2-031746258704.webp",
+      "sha256": "a5ce259fdf155d917a5b056a37dce096520567d04aab63288d8178614c9f80c9"
     },
-    "note": "RS-02.4: A Royal (Quem projeta) — dois profissionais com EPI e planta; camisa com marca de onda. Mantida nesta ordem por decisão de Marco/Muse; personagens a refazer por especialista de imagem. Tratamento: sem alteração. Gerada; nunca apresentar como obra executada, cliente ou prova.",
+    "note": "RS-02.14-C1: A Royal (Quem projeta) — conferência da impermeabilização, capacetes azul e branco, polos com o logo Royal Splash. Exceção aceita: nome parcialmente encoberto na polo de quem está ajoelhado. Substitui a foto do RS-02.4 (SHA-256 946e2419ea40b7fd91b6294cec201987fa3b147cecd3a4b9c07d6a52a1c05534). Tratamento: recorte central 1600×1280 e WebP q88. Gerada; nunca apresentar como obra executada, cliente ou prova.",
     "authorizedProof": false
   },
   {
