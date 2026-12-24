@@ -1,0 +1,29 @@
+/*
+ * ROYAL SPLASH — TEMA ESCURO, COMPLEMENTO DAS LPs RJ (RS-02.10)
+ *
+ * SITE_SPECIFIC: usa o tema aprovado em Vazamento RJ sem alterá-lo e acrescenta
+ * só o que Construção, Reforma e Fibra pedem: grade automática, quadro de itens e
+ * lista curta. O briefing traz a própria aparência (BriefingGuiado.astro).
+ *
+ * Nenhum seletor age fora de `.lp-escuro`.
+ */
+@import "./lp-escuro.css";
+
+/* Hero: "Rio de Janeiro" sempre na mesma linha; botões do celular no tamanho que a
+   referência usa nestas três LPs (até 380 px vale o menor, do tema). */
+/* Linha própria: o título ocupa as mesmas linhas com a fonte provisória e com a definitiva. */
+.lp-escuro .lpe-hero h1 em { display: block; white-space: nowrap; }
+@media (min-width: 381px) and (max-width: 820px) {
+  .lp-escuro .lpe-hero__botoes .lpe-botao { flex: 1 1 0; padding: 12px 15px; font-size: 0.88rem; }
+}
+
+/* Escopo: quantas colunas couberem, a partir de 250 px. */
+.lp-escuro .lpe-grade.lpe-grade--auto { grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); }
+
+/* Itens sem ordem no mesmo quadro das etapas: marca no lugar do número. */
+.lp-escuro .lpe-etapas .lpe-etapas__item { margin: 0; padding-block-start: 10px; color: var(--lpe-papel); font-size: 0.95rem; }
+
+.lp-escuro .lpe-lista { display: flex; flex-wrap: wrap; gap: 8px 26px; margin: -8px 0 22px; padding: 0; color: var(--lpe-papel); font-size: 0.95rem; list-style: none; }
+.lp-escuro .lpe-lista li::before { content: "✓ " / ""; color: var(--lpe-ouro); }
+
+.lp-escuro .lpe-secao .lpe-ressalva { margin-block-start: 14px; color: var(--lpe-suave2); font-size: 0.85rem; }

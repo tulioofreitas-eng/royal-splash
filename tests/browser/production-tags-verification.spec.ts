@@ -63,7 +63,7 @@ test.describe("Production Tags Verification", () => {
 
     // Fill and submit form
     await page.fill("input[name='nome']", "TESTE TAGS — NÃO CONTATAR");
-    await page.fill("input[name='telefone']", "(21) 6666-6666");
+    await page.fill("input[name='telefone']", "(21) 96543-2109");
     await page.fill("input[name='cidade']", "Rio de Janeiro");
     await page.fill(
       "textarea[name='necessidade']",

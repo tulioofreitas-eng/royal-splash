@@ -1,110 +1,170 @@
+---
+/**
+ * RS-02.5 — Briefing guiado por cliques: uma pergunta por vez, progresso
+ * 01/03, Voltar/Continuar e, por último, o contato. O envio é o fluxo real
+ * já autorizado (POST /api/site-lead → Atlas; no Preview, preview-mock):
+ * consentimento, atribuição só com consentimento de Marketing, uma
+ * referência lógica por envio (dedup), recibo estrito e o evento
+ * site:lead-submitted só depois do caseId confirmado. Nada disso mudou;
+ * mudou só a forma de perguntar.
+ *
+ * Sem JS, as três etapas aparecem juntas (leitura). Com JS, uma por vez.
+ * ?objetivo=construir|reformar|problema|corporativo (vindo da home) marca
+ * a primeira escolha e abre direto a etapa 02.
+ *
+ * RS-02.6 — "Outros serviços relacionados": a mesma pergunta 01 ganha uma
+ * subescolha (sauna, spa/hidromassagem ou outro serviço) e uma descrição
+ * livre, obrigatória só para "Outro serviço". Esse clique não avança
+ * sozinho: o serviço é escolhido na mesma etapa e Continuar segue para 02.
+ * O Atlas recebe objetivo, serviço e prazo em projectNeed; o analytics
+ * recebe só o código do serviço, nunca o texto livre.
+ */
+const objetivos = [
+  { value: "construir", label: "Construir piscina", hint: "Projeto e obra do zero.", tipo: "residencial" },
+  { value: "reformar", label: "Reformar", hint: "Piscina ou área de lazer existente.", tipo: "residencial" },
+  { value: "problema", label: "Problema técnico", hint: "Vazamento, trinca ou equipamento.", tipo: "residencial" },
+  { value: "corporativo", label: "Corporativo", hint: "Uso coletivo ou institucional.", tipo: "corporativo" },
+  { value: "outros", label: "Outros serviços relacionados", hint: "Sauna, spa/hidromassagem ou outro serviço.", tipo: "residencial" },
+] as const;
+const servicos = [
+  { value: "sauna", label: "Sauna" },
+  { value: "spa", label: "Spa / hidromassagem" },
+  { value: "outro", label: "Outro serviço" },
+] as const;
+const prazos = [
+  { value: "urgente", label: "Nas próximas semanas" },
+  { value: "proximos_meses", label: "Nos próximos meses" },
+  { value: "aberto", label: "Ainda sem data" },
+] as const;
+---
 <section class="project-start" aria-labelledby="project-form-heading">
   <form data-project-start-form novalidate>
-    <fieldset>
-      <legend id="project-form-heading">Forme o contexto da conversa</legend>
-      <p class="project-start__required"><span aria-hidden="true">*</span> Campos obrigatórios</p>
-      <div class="project-start__summary" data-error-summary role="alert" tabindex="-1" hidden></div>
+    <div class="pb-head">
+      <h2 id="project-form-heading">Briefing em três passos</h2>
+      <p class="pb-progress" aria-hidden="true"><b data-brief-current>01</b> / 03</p>
+    </div>
+    <span class="pb-bar" aria-hidden="true"><span data-brief-bar></span></span>
+    <p class="pb-sr" data-brief-status aria-live="polite"></p>
+    <div class="project-start__summary" data-error-summary role="alert" tabindex="-1" hidden></div>
 
-      <div class="project-start__field">
-        <label for="project-name"><span>01</span> Nome <b aria-hidden="true">*</b></label>
-        <p id="project-name-help">Como você prefere ser chamado?</p>
-        <input id="project-name" name="nome" type="text" minlength="2" maxlength="100" autocomplete="name" placeholder="ex: João" aria-describedby="project-name-help project-name-error" required />
-        <p id="project-name-error" class="project-start__error" data-error-for="nome"></p>
+    <fieldset class="pb-step" data-brief-step="1">
+      <legend tabindex="-1"><span>01 / 03</span> O que você quer fazer?</legend>
+      <input type="hidden" id="project-type" name="tipo_projeto" value="" />
+      <div class="pb-choices" role="radiogroup" aria-describedby="project-type-error">
+        {objetivos.map((o) => (
+          <label class="pb-choice">
+            <input type="radio" name="objetivo" value={o.value} data-tipo={o.tipo} data-label={o.label} />
+            <span class="pb-choice__label">{o.label}</span>{" "}
+            <span class="pb-choice__hint">{o.hint}</span>
+          </label>
+        ))}
       </div>
-
-      <div class="project-start__field">
-        <label for="project-type"><span>02</span> Tipo de projeto <b aria-hidden="true">*</b></label>
-        <p id="project-type-help">Residencial ou corporativo / institucional?</p>
-        <select id="project-type" name="tipo_projeto" aria-describedby="project-type-help project-type-error" required>
-          <option value="">Selecione</option>
-          <option value="residencial">Residencial (piscina, sauna, lazer, reforma)</option>
-          <option value="corporativo">Corporativo / Institucional</option>
-        </select>
-        <p id="project-type-error" class="project-start__error" data-error-for="tipo_projeto"></p>
+      <p id="project-type-error" class="project-start__error" data-error-for="tipo_projeto"></p>
+      <div class="pb-sub" data-brief-sub>
+        <p class="pb-sub__q" id="project-service-label">Qual serviço?</p>
+        <div class="pb-chips" role="radiogroup" aria-labelledby="project-service-label" aria-describedby="project-service-error">
+          {servicos.map((sv) => (
+            <label class="pb-chip">
+              <input type="radio" name="servico" value={sv.value} data-label={sv.label} />
+              <span>{sv.label}</span>
+            </label>
+          ))}
+        </div>
+        <label class="pb-sub__detail" for="project-service-detail">Descreva o serviço <small data-service-hint>Opcional para sauna e spa</small></label>
+        <input id="project-service-detail" name="servico_descricao" type="text" maxlength="120" aria-describedby="project-service-error" />
+        <p id="project-service-error" class="project-start__error" data-error-for="servico"></p>
       </div>
-
-            <div class="project-start__field">
-        <label for="project-city"><span>03</span> Cidade / Localização <b aria-hidden="true">*</b></label>
-        <p id="project-city-help">Onde o projeto será realizado?</p>
-        <input id="project-city" name="cidade" type="text" minlength="2" maxlength="100" autocomplete="address-level2" placeholder="ex: Rio de Janeiro" aria-describedby="project-city-help project-city-error" required />
-        <p id="project-city-error" class="project-start__error" data-error-for="cidade"></p>
+      <div class="pb-nav" data-wa-avoid="mobile">
+        <button type="button" class="pb-next" data-brief-next>Continuar</button>
       </div>
+    </fieldset>
 
-      <div class="project-start__field">
-        <label for="project-scale"><span>04</span> Escala aproximada <small>Opcional</small></label>
-        <p id="project-scale-help">O que seu projeto envolve? Qual o tamanho aproximado?</p>
-        <textarea id="project-scale" name="escala" maxlength="200" rows="4" placeholder="ex: Piscina 5x10m + deck + sauna" aria-describedby="project-scale-help project-scale-count project-scale-error"></textarea>
-        <p id="project-scale-error" class="project-start__error" data-error-for="escala"></p>
-        <output id="project-scale-count" for="project-scale">0 / 200 caracteres</output>
+    <fieldset class="pb-step" data-brief-step="2">
+      <legend tabindex="-1"><span>02 / 03</span> Para quando?</legend>
+      <div class="pb-choices pb-choices--3" role="radiogroup" aria-describedby="project-timeline-error">
+        {prazos.map((p) => (
+          <label class="pb-choice">
+            <input type="radio" name="prazo" value={p.value} data-label={p.label} />
+            <span class="pb-choice__label">{p.label}</span>
+          </label>
+        ))}
       </div>
-
-      <div class="project-start__field">
-        <label for="project-timeline"><span>05</span> Prazo <small>Opcional</small></label>
-        <p id="project-timeline-help">Quando espera começar?</p>
-        <select id="project-timeline" name="prazo" aria-describedby="project-timeline-help">
-          <option value="">Selecione se já souber</option>
-          <option value="urgente">Urgente (próximas semanas)</option>
-          <option value="proximos_meses">Próximos meses</option>
-          <option value="aberto">Aberto (sem pressa definida)</option>
-        </select>
+      <p id="project-timeline-error" class="project-start__error" data-error-for="prazo"></p>
+      <div class="pb-nav" data-wa-avoid="mobile">
+        <button type="button" class="pb-back" data-brief-back>Voltar</button>
+        <button type="button" class="pb-next" data-brief-next>Continuar</button>
       </div>
+    </fieldset>
 
-      <div class="project-start__field">
-        <label for="project-question"><span>06</span> Questão específica <small>Opcional</small></label>
-        <p id="project-question-help">Há algo crítico ou algum desafio que precisa resolver?</p>
-        <textarea id="project-question" name="questao" maxlength="300" rows="4" placeholder="ex: Vazamento em piscina existente" aria-describedby="project-question-help project-question-count project-question-error"></textarea>
+    <fieldset class="pb-step" data-brief-step="3">
+      <legend tabindex="-1"><span>03 / 03</span> Como a Royal fala com você?</legend>
+      <p class="project-start__required"><span aria-hidden="true">*</span> Obrigatório. Informe telefone ou e-mail.</p>
+      <div class="pb-fields">
+        <div class="project-start__field">
+          <label for="project-name">Nome <b aria-hidden="true">*</b></label>
+          <input id="project-name" name="nome" type="text" minlength="2" maxlength="100" autocomplete="name" aria-describedby="project-name-error" required />
+          <p id="project-name-error" class="project-start__error" data-error-for="nome"></p>
+        </div>
+        <div class="project-start__field">
+          <label for="project-city">Cidade <b aria-hidden="true">*</b></label>
+          <input id="project-city" name="cidade" type="text" minlength="2" maxlength="100" autocomplete="address-level2" aria-describedby="project-city-error" required />
+          <p id="project-city-error" class="project-start__error" data-error-for="cidade"></p>
+        </div>
+        <div class="project-start__field">
+          <label for="project-phone">Telefone / WhatsApp</label>
+          <input id="project-phone" name="telefone" type="tel" autocomplete="tel" inputmode="tel" aria-describedby="project-phone-error" />
+          <p id="project-phone-error" class="project-start__error" data-error-for="telefone"></p>
+        </div>
+        <div class="project-start__field">
+          <label for="project-email">E-mail</label>
+          <input id="project-email" name="email" type="email" autocomplete="email" aria-describedby="project-email-error" />
+          <p id="project-email-error" class="project-start__error" data-error-for="email"></p>
+        </div>
+      </div>
+      <details class="pb-more">
+        <summary>Quer adiantar algum detalhe? <small>Opcional</small></summary>
+        <label class="pb-sr" for="project-question">Detalhe do projeto</label>
+        <textarea id="project-question" name="questao" maxlength="300" rows="3" aria-describedby="project-question-error"></textarea>
         <p id="project-question-error" class="project-start__error" data-error-for="questao"></p>
-        <output id="project-question-count" for="project-question">0 / 300 caracteres</output>
-      </div>
-
-            <div class="project-start__field">
-        <label for="project-email"><span>07</span> E-mail</label>
-        <p id="project-email-help">Obrigatório se não fornecer telefone.</p>
-        <input id="project-email" name="email" type="email" autocomplete="email" placeholder="ex: seu@email.com" aria-describedby="project-email-help project-email-error" />
-        <p id="project-email-error" class="project-start__error" data-error-for="email"></p>
-      </div>
-
-      <div class="project-start__field">
-        <label for="project-phone"><span>08</span> Telefone / WhatsApp</label>
-        <p id="project-phone-help">Obrigatório se não fornecer e-mail.</p>
-        <input id="project-phone" name="telefone" type="tel" autocomplete="tel" placeholder="ex: 21 99999-9999" aria-describedby="project-phone-help project-phone-error" />
-        <p id="project-phone-error" class="project-start__error" data-error-for="telefone"></p>
-      </div>
-
+      </details>
       <div class="project-start__consent">
         <input id="project-consent" name="consentimento" type="checkbox" aria-describedby="project-consent-error" required />
-                <label for="project-consent">Li e concordo com a <a href="/politica-de-privacidade" target="_blank" rel="noopener noreferrer">Política de Privacidade</a> e autorizo o uso dos meus dados para análise e atendimento da minha solicitação.</label>
+        <label for="project-consent">Li a <a href="/politica-de-privacidade" target="_blank" rel="noopener noreferrer">Política de Privacidade</a> e quero que a Royal Splash entre em contato sobre este pedido.</label>
         <p id="project-consent-error" class="project-start__error" data-error-for="consentimento"></p>
       </div>
-
-      <button class="site-primitive-action site-primitive-action--primary" type="submit">Enviar contexto do projeto</button>
+      <div class="pb-nav" data-wa-avoid="mobile">
+        <button type="button" class="pb-back" data-brief-back>Voltar</button>
+        <button class="site-primitive-action site-primitive-action--primary" type="submit">Enviar contexto do projeto</button>
+      </div>
       <a class="project-start__back" href="/contato">Prefiro outro canal</a>
     </fieldset>
   </form>
 
-    <div class="project-start__privacy" aria-labelledby="privacy-heading">
+  <div class="project-start__privacy" aria-labelledby="privacy-heading">
     <p class="experience-kicker">Privacidade</p>
     <h2 id="privacy-heading">Transparência no contato.</h2>
     <p>Suas informações são enviadas de forma segura para a Royal Splash. O envio pelo WhatsApp após a submissão é opcional e serve para agilizar o atendimento.</p>
     <a href="/politica-de-privacidade">Leia a Política de Privacidade</a>
   </div>
 
-    <div class="project-start__fallback" data-whatsapp-fallback role="status" tabindex="-1" hidden>
+  <div class="project-start__fallback" data-whatsapp-fallback role="status" tabindex="-1" hidden>
     <h2>Informações recebidas com sucesso.</h2>
     <p>Sua solicitação foi registrada. Se desejar agilizar o atendimento, você pode continuar a conversa pelo WhatsApp agora mesmo.</p>
     <button type="button" class="site-primitive-action site-primitive-action--primary" data-open-whatsapp style="margin-bottom: 1rem;">Continuar pelo WhatsApp</button>
     <p data-copy-status></p>
     <button type="button" data-copy-context>Copiar contexto</button>
-    <p style="margin-top: 1rem;">Ou fale por <a href="mailto:contato@royalsplash.com.br">e-mail</a>, <a href="tel:+5521982590643">telefone</a> ou <a href="https://instagram.com/royalsplashoficial" target="_blank" rel="noopener noreferrer">Instagram</a>.</p>
+    <p style="margin-top: 1rem;">Ou fale por <a href="mailto:contato@royalsplash.com.br">e-mail</a>, <a href="tel:+5521982590643">telefone</a> ou <a href="https://instagram.com/royalsplash.br" target="_blank" rel="noopener noreferrer">Instagram</a>.</p>
   </div>
 </section>
 
 <script>
   import {
-    composeGrowthAttribution,
+    collectConsentedAttribution,
     getBrowserGrowthAttributionRuntime,
-    observeSubmissionTouch,
   } from "../../growth/attribution.ts";
+  import { normalizeBrPhone } from "../../growth/br-phone.ts";
+  import { getMeasurementRequestHeaders } from "../../privacy/measurement-request.ts";
+  import { POLICY_CHANGED_MESSAGE, PRIVACY_POLICY } from "../../privacy/policy.ts";
   import { buildProjectWhatsAppUrl, composeProjectMessage, type ProjectContext } from "../../utils/whatsapp-composer.ts";
 
   interface FormAnalyticsWindow extends Window { __projectFormAnalyticsEvents?: Array<Record<string, unknown>> }
@@ -120,92 +180,200 @@
   if (form) {
     const fields = {
       nome: form.elements.namedItem("nome") as HTMLInputElement,
-      tipo: form.elements.namedItem("tipo_projeto") as HTMLSelectElement,
+      tipo: form.elements.namedItem("tipo_projeto") as HTMLInputElement,
       cidade: form.elements.namedItem("cidade") as HTMLInputElement,
-      escala: form.elements.namedItem("escala") as HTMLTextAreaElement,
-      prazo: form.elements.namedItem("prazo") as HTMLSelectElement,
       questao: form.elements.namedItem("questao") as HTMLTextAreaElement,
       email: form.elements.namedItem("email") as HTMLInputElement,
       telefone: form.elements.namedItem("telefone") as HTMLInputElement,
       consentimento: form.elements.namedItem("consentimento") as HTMLInputElement,
+      servico_descricao: form.elements.namedItem("servico_descricao") as HTMLInputElement,
     };
+    const checked = (name: string) => form.querySelector<HTMLInputElement>(`input[name="${name}"]:checked`);
+    const firstChoice = (name: string) => form.querySelector<HTMLInputElement>(`input[name="${name}"]`);
     let started = false;
     let lastMessage = "";
     let composedSubmission:
       | { fingerprint: string; payload: Record<string, unknown> }
       | undefined;
 
+    // --- Briefing: uma etapa por vez -------------------------------------
+    const steps = [...form.querySelectorAll<HTMLFieldSetElement>("[data-brief-step]")];
+    const current = form.querySelector<HTMLElement>("[data-brief-current]");
+    const bar = form.querySelector<HTMLElement>("[data-brief-bar]");
+    const status = form.querySelector<HTMLElement>("[data-brief-status]");
+    let step = 1;
+    const show = (next: number, focus = true) => {
+      step = Math.min(Math.max(next, 1), steps.length);
+      steps.forEach((fieldset, i) => {
+        const on = i + 1 === step;
+        fieldset.classList.toggle("is-current", on);
+      });
+      if (current) current.textContent = String(step).padStart(2, "0");
+      if (bar) bar.style.width = `${(step / steps.length) * 100}%`;
+      if (status) status.textContent = `Passo ${step} de ${steps.length}`;
+      if (focus) steps[step - 1]?.querySelector<HTMLElement>("legend")?.focus({ preventScroll: true });
+      if (focus) form.scrollIntoView({ block: "start", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+      track("brief_step_view", { step });
+    };
+    const syncTipo = () => {
+      const choice = checked("objetivo");
+      fields.tipo.value = choice?.dataset.tipo ?? "";
+    };
+    // RS-02.6: "Outros serviços relacionados" pede o serviço; "Outro serviço" pede a descrição.
+    const outros = () => checked("objetivo")?.value === "outros";
+    const serviceError = (): { message: string; focus: HTMLElement | null } | undefined => {
+      if (!outros()) return undefined;
+      const servico = checked("servico");
+      if (!servico) return { message: "Escolha o serviço para continuar: este campo é obrigatório.", focus: firstChoice("servico") };
+      if (servico.value === "outro" && fields.servico_descricao.value.trim().length < 3) return { message: "Descreva o serviço para continuar: este campo é obrigatório.", focus: fields.servico_descricao };
+      return undefined;
+    };
+    const stepError = (n: number) => {
+      if (n === 1 && !checked("objetivo")) return { name: "tipo_projeto", message: "Escolha uma opção para continuar: este campo é obrigatório.", focus: firstChoice("objetivo") };
+      if (n === 1) { const e = serviceError(); if (e) return { name: "servico", ...e }; }
+      if (n === 2 && !checked("prazo")) return { name: "prazo", message: "Escolha uma opção para continuar: este campo é obrigatório.", focus: firstChoice("prazo") };
+      return undefined;
+    };
+    const advance = () => {
+      const error = stepError(step);
+      if (error) {
+        const target = form.querySelector<HTMLElement>(`[data-error-for="${error.name}"]`);
+        if (target) target.textContent = error.message;
+        track("form_validation_error", { field: error.name, errorType: "required" });
+        error.focus?.focus();
+        return;
+      }
+      show(step + 1);
+    };
+    form.classList.add("is-guided");
+    form.querySelectorAll<HTMLButtonElement>("[data-brief-next]").forEach((b) => b.addEventListener("click", advance));
+    form.querySelectorAll<HTMLButtonElement>("[data-brief-back]").forEach((b) => b.addEventListener("click", () => show(step - 1)));
+    form.addEventListener("change", (event) => {
+      const input = event.target as HTMLInputElement;
+      if (input.name === "objetivo") syncTipo();
+      if (input.name === "objetivo" || input.name === "prazo" || input.name === "servico") {
+        const error = form.querySelector<HTMLElement>(`[data-error-for="${input.name === "objetivo" ? "tipo_projeto" : input.name}"]`);
+        if (error) error.textContent = "";
+        if (input.name === "objetivo") { const e = form.querySelector<HTMLElement>('[data-error-for="servico"]'); if (e) e.textContent = ""; }
+        track("brief_choice", { field: input.name, value: input.value });
+      }
+      if (input.name === "servico") {
+        const hint = form.querySelector<HTMLElement>("[data-service-hint]");
+        if (hint) hint.textContent = input.value === "outro" ? "Obrigatório" : "Opcional para sauna e spa";
+      }
+    });
+    // Clique (ponteiro) numa escolha avança; seta do teclado só seleciona.
+    form.addEventListener("click", (event) => {
+      const target = event.target as Element;
+      const choice = target.closest(".pb-choice");
+      if (event.detail === 0 || target instanceof HTMLInputElement || !choice) return;
+      // "Outros serviços relacionados" abre a subescolha na mesma etapa, sem avançar.
+      if (choice.querySelector<HTMLInputElement>('input[name="objetivo"]')?.value === "outros") {
+        window.setTimeout(() => firstChoice("servico")?.focus({ preventScroll: true }), 60);
+        return;
+      }
+      window.setTimeout(advance, 180);
+    });
+    const preset = new URL(window.location.href).searchParams.get("objetivo");
+    const presetInput = preset ? form.querySelector<HTMLInputElement>(`input[name="objetivo"][value="${CSS.escape(preset)}"]`) : null;
+    if (presetInput) {
+      presetInput.checked = true;
+      syncTipo();
+      // "outros" ainda precisa da subescolha: fica na etapa 01, já marcada.
+      show(presetInput.value === "outros" ? 1 : 2, false);
+    } else {
+      show(1, false);
+    }
+
+    // --- Validação e envio (fluxo autorizado, inalterado) ----------------
     const setError = (name: string, message = "") => {
       const field = fields[name as keyof typeof fields];
       const target = form.querySelector<HTMLElement>(`[data-error-for="${name}"]`);
       if (target) target.textContent = message;
       field?.setAttribute("aria-invalid", message ? "true" : "false");
     };
+    const PHONE_ERROR = "Confira o telefone com DDD. Exemplo: (21) 98765-4321. Se preferir, deixe em branco e informe o e-mail.";
+    const stepOf = (name: string) => (name === "tipo_projeto" || name === "servico" ? 1 : name === "prazo" ? 2 : 3);
     const validate = () => {
       Object.keys(fields).forEach((name) => setError(name));
+      setError("prazo");
+      setError("servico");
       const errors: Array<{name: string; message: string; type: string}> = [];
       const nome = fields.nome.value.trim();
       const cidade = fields.cidade.value.trim();
       const email = fields.email.value.trim();
       const telefone = fields.telefone.value.trim();
-      
+
+      if (!fields.tipo.value) errors.push({ name: "tipo_projeto", message: "Escolha uma opção: este campo é obrigatório", type: "required" });
+      const service = serviceError();
+      if (fields.tipo.value && service) errors.push({ name: "servico", message: service.message.replace(" para continuar", ""), type: "required" });
+      if (!checked("prazo")) errors.push({ name: "prazo", message: "Escolha uma opção: este campo é obrigatório", type: "required" });
+
       if (!nome) errors.push({ name: "nome", message: "Este campo é obrigatório", type: "required" });
       else if (nome.length < 2) errors.push({ name: "nome", message: "Nome deve ter pelo menos 2 caracteres", type: "min_length" });
-      
-      if (!fields.tipo.value) errors.push({ name: "tipo_projeto", message: "Este campo é obrigatório", type: "required" });
+
       if (!cidade) errors.push({ name: "cidade", message: "Este campo é obrigatório", type: "required" });
-      
+
       if (!email && !telefone) {
-        errors.push({ name: "email", message: "Informe e-mail ou telefone", type: "required" });
-        errors.push({ name: "telefone", message: "Informe e-mail ou telefone", type: "required" });
-      } else if (email && (!email.includes("@") || !email.includes("."))) {
-        errors.push({ name: "email", message: "E-mail inválido", type: "format" });
+        errors.push({ name: "telefone", message: "Informe telefone ou e-mail", type: "required" });
+        errors.push({ name: "email", message: "Informe telefone ou e-mail", type: "required" });
       }
-      
+      // RS-02.14-M3.1: mesma regra das LPs e do servidor.
+      if (telefone && !normalizeBrPhone(telefone)) errors.push({ name: "telefone", message: PHONE_ERROR, type: "format" });
+      if (email && (!email.includes("@") || !email.includes("."))) errors.push({ name: "email", message: "E-mail inválido", type: "format" });
+
       if (!fields.consentimento.checked) errors.push({ name: "consentimento", message: "Você deve aceitar antes de continuar", type: "required" });
-      
+
       errors.forEach((error) => { setError(error.name, error.message); track("form_validation_error", { field: error.name, errorType: error.type }); });
       const summary = form.querySelector<HTMLElement>("[data-error-summary]");
       if (summary) {
         summary.hidden = errors.length === 0;
         summary.textContent = errors.length ? `Revise ${errors.length === 1 ? "o campo indicado" : "os campos indicados"}.` : "";
       }
-      if (errors.length) fields[errors[0].name as keyof typeof fields]?.focus();
+      if (errors.length) {
+        const first = errors[0].name;
+        if (stepOf(first) !== step) show(stepOf(first), false);
+        if (first === "tipo_projeto") firstChoice("objetivo")?.focus();
+        else if (first === "servico") service?.focus?.focus();
+        else if (first === "prazo") firstChoice("prazo")?.focus();
+        else fields[first as keyof typeof fields]?.focus();
+      }
       return errors.length === 0;
-    };
-    const updateCount = (field: HTMLTextAreaElement, outputId: string) => {
-      const output = document.getElementById(outputId);
-      if (output) output.textContent = `${field.value.length} / ${field.maxLength} caracteres`;
     };
 
     form.addEventListener("focusin", (event) => {
-      const target = event.target as HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement;
+      const target = event.target as HTMLInputElement | HTMLTextAreaElement;
       if (!started) { started = true; track("form_start"); }
       if (target.name && target.name !== "consentimento") track("form_field_focus", { field: target.name });
     });
-    fields.escala.addEventListener("input", () => updateCount(fields.escala, "project-scale-count"));
-    fields.questao.addEventListener("input", () => updateCount(fields.questao, "project-question-count"));
     fields.nome.addEventListener("blur", () => { const value = fields.nome.value.trim(); setError("nome", value && value.length < 2 ? "Nome deve ter pelo menos 2 caracteres" : ""); });
-    
+
     form.addEventListener("submit", async (event) => {
       event.preventDefault();
+      syncTipo();
       if (!validate()) return;
-      
+
       const summary = form.querySelector<HTMLElement>("[data-error-summary]");
       if (summary) summary.hidden = true;
 
-      const context: ProjectContext = { nome: fields.nome.value, tipoProjeto: fields.tipo.value as ProjectContext["tipoProjeto"], escala: fields.escala.value, prazo: fields.prazo.value as ProjectContext["prazo"], questao: fields.questao.value };
+      const objetivo = checked("objetivo")?.dataset.label ?? "";
+      // RS-02.6: serviço (rótulo + descrição livre) só quando o objetivo é "Outros serviços relacionados".
+      const servicoDescricao = outros() ? fields.servico_descricao.value.trim() : "";
+      const servico = outros() ? [checked("servico")?.dataset.label ?? "", servicoDescricao].filter(Boolean).join(" — ") : "";
+      const prazo = (checked("prazo")?.value ?? "") as ProjectContext["prazo"];
+      const context: ProjectContext = { nome: fields.nome.value, tipoProjeto: fields.tipo.value as ProjectContext["tipoProjeto"], objetivo, servico, prazo, questao: fields.questao.value };
       lastMessage = composeProjectMessage(context);
       const whatsappUrl = buildProjectWhatsAppUrl(context);
       const persistentWhatsApp = document.querySelector<HTMLAnchorElement>("[data-persistent-whatsapp]");
       if (persistentWhatsApp) persistentWhatsApp.href = whatsappUrl;
-      
+
       let mappedContext = fields.tipo.value;
       if (mappedContext === "corporativo") mappedContext = "corporativo_institucional";
-      
+
       const projectNeedParts = [];
-      if (fields.escala.value) projectNeedParts.push(`Escala: ${fields.escala.value}`);
-      if (fields.prazo.value) projectNeedParts.push(`Prazo: ${fields.prazo.value}`);
+      if (objetivo) projectNeedParts.push(`Objetivo: ${objetivo}`);
+      if (servico) projectNeedParts.push(`Serviço: ${servico}`);
+      if (prazo) projectNeedParts.push(`Prazo: ${prazo}`);
       if (fields.questao.value) projectNeedParts.push(`Questão: ${fields.questao.value}`);
       const projectNeed = projectNeedParts.join(". ") || "Não especificado";
 
@@ -217,20 +385,17 @@
         referrer: document.referrer,
         now,
       });
-      const firstTouch = growthRuntime.persistAfterConsent(now);
-      const submissionTouch = observeSubmissionTouch(currentUrl);
-      const attribution = composeGrowthAttribution(
-        firstTouch,
-        submissionTouch,
-      );
+      // RS-01: attribution (UTM + click id) only with Marketing consent.
+      const attribution = collectConsentedAttribution(window, now);
       const logicalSubmission = {
         projectContext: mappedContext,
         projectNeed: projectNeed,
         city: fields.cidade.value,
         name: fields.nome.value,
         email: fields.email.value || undefined,
-        phone: fields.telefone.value || undefined,
+        phone: normalizeBrPhone(fields.telefone.value) ?? undefined,
         consent: fields.consentimento.checked,
+        policyRef: PRIVACY_POLICY.ref,
         pageRef: currentUrl.pathname,
         ...(attribution ? { attribution } : {}),
       };
@@ -257,7 +422,10 @@
       try {
         const response = await fetch("/api/site-lead", {
           method: "POST",
-          headers: { "content-type": "application/json" },
+          headers: {
+            "content-type": "application/json",
+            ...getMeasurementRequestHeaders(window),
+          },
           body: JSON.stringify(payload),
           signal: controller.signal,
         });
@@ -274,6 +442,24 @@
           "replay" in receipt
             ? receipt.replay
             : undefined;
+
+        if (response.status === 400 && receipt?.error === "invalid_phone") {
+          setError("telefone", PHONE_ERROR);
+          track("form_validation_error", { field: "telefone", errorType: "format" });
+          if (summary) {
+            summary.hidden = false;
+            summary.textContent = "Revise o campo indicado.";
+          }
+          fields.telefone.focus();
+          return;
+        }
+        if (response.status === 400 && receipt?.error === "invalid_policy") {
+          if (summary) {
+            summary.hidden = false;
+            summary.textContent = POLICY_CHANGED_MESSAGE;
+          }
+          return;
+        }
 
         if (
           !response.ok ||
@@ -297,12 +483,13 @@
         );
 
         const fallback = document.querySelector<HTMLElement>("[data-whatsapp-fallback]");
-        if (fallback) { 
-          fallback.hidden = false; 
-          fallback.focus(); 
+        if (fallback) {
+          fallback.hidden = false;
+          fallback.focus();
           const waBtn = fallback.querySelector("[data-open-whatsapp]");
           if (waBtn) {
             waBtn.addEventListener("click", () => {
+              track("form_whatsapp_continue");
               window.open(whatsappUrl, "_blank", "noopener,noreferrer");
             });
           }
@@ -326,5 +513,78 @@
 </script>
 
 <style>
-  .project-start{width:min(100% - 2 * var(--site-layout-gutter),var(--site-layout-content-max));margin:0 auto;padding:0 0 clamp(5rem,10vw,8rem)}.project-start__privacy{max-width:44rem;margin-bottom:3rem;padding:2rem;border-left:3px solid #d9b746;background:#f0eee8}.project-start__privacy h2{margin:.2rem 0 1rem;font:500 clamp(2rem,4vw,3.2rem)/1 var(--site-font-display)}.project-start__privacy a,.project-start__back,.project-start__fallback a{color:inherit;text-underline-offset:.2em}form{max-width:42rem}fieldset{min-width:0;margin:0;padding:0;border:0}legend{margin-bottom:.5rem;font:500 clamp(2.5rem,5vw,4rem)/.98 var(--site-font-display)}.project-start__required{margin-bottom:2rem;color:var(--site-color-text-secondary)}.project-start__field{margin-bottom:2rem}.project-start__field label{display:flex;align-items:baseline;gap:.7rem;margin-bottom:.35rem;font:600 1rem var(--site-font-ui)}.project-start__field label span{color:#6f5500;font-size:.72rem}.project-start__field label small{margin-left:auto;color:var(--site-color-text-secondary);font-weight:400}.project-start__field>p:not(.project-start__error){margin:.2rem 0 .75rem;color:var(--site-color-text-secondary)}input[type="text"],input[type="email"],input[type="tel"],select,textarea{width:100%;min-height:3.25rem;padding:.8rem 1rem;border:1px solid #77736c;border-radius:0;background:#fff;color:#12171c;font:inherit}textarea{min-height:6.5rem;resize:vertical}input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible,.project-start__back:focus-visible,.project-start__fallback a:focus-visible{outline:3px solid #8a6800;outline-offset:3px}[aria-invalid="true"]{border:2px solid #a11d16}.project-start__error{min-height:1.25rem;margin:.35rem 0 0;color:#8b1712;font-weight:600}.project-start__field output{display:block;text-align:right;color:var(--site-color-text-secondary);font-size:.8rem}.project-start__consent{display:grid;grid-template-columns:1.5rem 1fr;gap:.75rem;margin:2.5rem 0}.project-start__consent input{width:1.35rem;height:1.35rem;margin:.2rem 0}.project-start__consent .project-start__error{grid-column:2}.project-start__summary{margin-bottom:1.5rem;padding:1rem;border-left:3px solid #a11d16;background:#fff1ef;color:#72120e}.project-start__back{display:inline-block;margin-left:1.25rem}.project-start__fallback{max-width:42rem;margin-top:2rem;padding:1.5rem;border:1px solid var(--site-color-divider)}.project-start__fallback h2{margin-top:0}.project-start__fallback button{min-height:2.75rem;padding:.7rem 1rem;border:1px solid currentColor;background:transparent;font:600 .8rem var(--site-font-ui)}@media(max-width:35rem){.project-start__privacy{padding:1.35rem}.project-start__back{display:block;margin:1.25rem 0 0}.project-start .site-primitive-action{width:100%;min-height:3.25rem}textarea{max-height:9.5rem}}
+  .project-start{width:min(100% - 2 * var(--site-layout-gutter),var(--site-layout-content-max));margin:0 auto;padding:0 0 clamp(5rem,10vw,8rem)}
+  form{max-width:46rem;margin-bottom:3rem;padding:clamp(1.5rem,4vw,2.75rem);border-top:3px solid #d9b746;background:#12171c;color:#fff;scroll-margin-top:5.5rem}
+  .pb-head{display:flex;align-items:baseline;justify-content:space-between;gap:1rem}
+  .pb-head h2{margin:0;color:#d9b746;font:600 .75rem/1.3 var(--site-font-ui);letter-spacing:.14em;text-transform:uppercase}
+  .pb-progress{margin:0;color:rgba(255,255,255,.72);font:600 .8rem/1 var(--site-font-ui);letter-spacing:.08em;font-variant-numeric:tabular-nums}
+  .pb-progress b{color:#f0d47c;font-size:1.05rem}
+  .pb-bar{display:block;height:2px;margin:.9rem 0 clamp(1.5rem,4vw,2.25rem);background:rgba(255,255,255,.16)}
+  .pb-bar span{display:block;width:33.333%;height:100%;background:#d9b746;transition:width .45s cubic-bezier(.16,1,.3,1)}
+  .pb-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  fieldset{min-width:0;margin:0;padding:0;border:0}
+  .pb-step + .pb-step{margin-top:2.5rem;padding-top:2rem;border-top:1px solid rgba(255,255,255,.14)}
+  .is-guided .pb-step{display:none}
+  .is-guided .pb-step.is-current{display:block;margin-top:0;padding-top:0;border-top:0;animation:pb-in .35s ease both}
+  /* Só deslocamento (sem opacidade): o texto nunca passa por contraste baixo durante a entrada. */
+  @keyframes pb-in{from{transform:translateY(8px)}to{transform:none}}
+  legend{margin-bottom:1.25rem;padding:0;font:500 clamp(1.9rem,4vw,2.75rem)/1.02 var(--site-font-display);outline:none}
+  legend span{display:block;margin-bottom:.6rem;color:#d9b746;font:700 .7rem/1 var(--site-font-ui);letter-spacing:.18em}
+  .pb-choices{display:grid;gap:.75rem}
+  .pb-choice{position:relative;display:grid;gap:.25rem;padding:1rem 1.15rem;border:1px solid rgba(255,255,255,.24);cursor:pointer;transition:border-color .25s ease,background-color .25s ease}
+  .pb-choice input{position:absolute;opacity:0;pointer-events:none}
+  .pb-choice__label{font:500 1.35rem/1.15 var(--site-font-display)}
+  .pb-choice__hint{color:rgba(255,255,255,.72);font-size:.9rem}
+  .pb-choice:hover{border-color:#d9b746}
+  .pb-choice:has(input:checked){border-color:#d9b746;background:rgba(217,183,70,.12)}
+  .pb-choice:has(input:checked)::after{content:"";position:absolute;top:1rem;right:1rem;width:.6rem;height:.6rem;border-radius:50%;background:#d9b746}
+  .pb-choice:has(input:focus-visible){outline:3px solid #f0d47c;outline-offset:3px}
+  /* RS-02.6: subescolha de "Outros serviços relacionados" (só aparece com essa opção marcada). */
+  .pb-choice:last-child:nth-child(odd){grid-column:1/-1}
+  .pb-sub{display:none;gap:.6rem;margin-top:1rem;padding:1.1rem 1.15rem 1.15rem;border-left:2px solid #d9b746;background:rgba(255,255,255,.04)}
+  .pb-step:has(input[name="objetivo"][value="outros"]:checked) .pb-sub{display:grid}
+  .pb-sub__q{margin:0;font:500 1.35rem/1.15 var(--site-font-display)}
+  .pb-chips{display:flex;flex-wrap:wrap;gap:.5rem}
+  .pb-chip{position:relative;display:inline-flex;align-items:center;min-height:2.75rem;padding:.55rem 1rem;border:1px solid rgba(255,255,255,.3);cursor:pointer;font:600 .9rem/1.2 var(--site-font-ui);transition:border-color .25s ease,background-color .25s ease}
+  .pb-chip input{position:absolute;opacity:0;pointer-events:none}
+  .pb-chip:hover{border-color:#d9b746}
+  .pb-chip:has(input:checked){border-color:#d9b746;background:#d9b746;color:#12171c}
+  .pb-chip:has(input:focus-visible){outline:3px solid #f0d47c;outline-offset:3px}
+  .pb-sub__detail{margin-top:.4rem;font:600 .92rem var(--site-font-ui)}
+  .pb-sub__detail small{margin-left:.4rem;color:rgba(255,255,255,.72);font-weight:400}
+  .pb-sub .project-start__error{margin-top:0}
+  .pb-nav{display:flex;flex-wrap:wrap;align-items:center;gap:.75rem 1.25rem;margin-top:1.5rem}
+  .pb-next,.pb-back{min-height:3rem;padding:.75rem 1.4rem;border:1px solid #d9b746;border-radius:0;font:600 .9rem/1 var(--site-font-ui);cursor:pointer}
+  .pb-next{background:#d9b746;color:#12171c}
+  .pb-back{background:transparent;color:#fff;border-color:rgba(255,255,255,.4)}
+  .pb-nav button[type="submit"]{min-height:3rem;padding:.75rem 1.4rem;border:1px solid #d9b746;background:#d9b746;color:#12171c}
+  .pb-next:hover,.pb-nav button[type="submit"]:hover{background:#f0d47c}.pb-back:hover{border-color:#fff}
+  .project-start__required{margin:-.5rem 0 1.25rem;color:rgba(255,255,255,.72);font-size:.9rem}
+  .pb-fields{display:grid;gap:0 1.25rem}
+  .project-start__field{margin-bottom:1rem}
+  .project-start__field label{display:block;margin-bottom:.35rem;font:600 .95rem var(--site-font-ui)}
+  .project-start__field label b{color:#f0d47c}
+  input[type="text"],input[type="email"],input[type="tel"],textarea{width:100%;min-height:3.1rem;padding:.75rem .95rem;border:1px solid rgba(255,255,255,.4);border-radius:0;background:#fff;color:#12171c;font:inherit}
+  textarea{min-height:5rem;resize:vertical;margin-top:.75rem}
+  input:focus-visible,textarea:focus-visible,button:focus-visible,summary:focus-visible,.project-start__back:focus-visible,form a:focus-visible{outline:3px solid #f0d47c;outline-offset:3px}
+  [aria-invalid="true"]{border:2px solid #ff8a80}
+  .project-start__error{min-height:1.1rem;margin:.35rem 0 0;color:#ffb4ab;font-weight:600;font-size:.88rem}
+  .pb-more{margin:.25rem 0 0;color:rgba(255,255,255,.86)}
+  .pb-more summary{cursor:pointer;font:600 .92rem var(--site-font-ui);text-decoration:underline;text-underline-offset:.25em}
+  .pb-more small{margin-left:.4rem;color:rgba(255,255,255,.62);font-weight:400}
+  .project-start__consent{display:grid;grid-template-columns:1.5rem 1fr;gap:.75rem;margin:1.5rem 0 0;font-size:.92rem;color:rgba(255,255,255,.86)}
+  .project-start__consent input{width:1.3rem;height:1.3rem;margin:.15rem 0;accent-color:#d9b746}
+  .project-start__consent .project-start__error{grid-column:2}
+  form a{color:#f0d47c;text-underline-offset:.2em}
+  .project-start__summary{margin-bottom:1.25rem;padding:1rem;border-left:3px solid #ff8a80;background:rgba(255,138,128,.12);color:#ffd9d4}
+  .project-start__back{display:inline-block;margin-top:1.25rem;color:rgba(255,255,255,.86)!important;font-size:.92rem}
+  .project-start__privacy{max-width:46rem;margin-bottom:3rem;padding:2rem;border-left:3px solid #d9b746;background:#f0eee8}
+  .project-start__privacy h2{margin:.2rem 0 1rem;font:500 clamp(2rem,4vw,3.2rem)/1 var(--site-font-display)}
+  .project-start__privacy a,.project-start__fallback a{color:inherit;text-underline-offset:.2em}
+  .project-start__fallback{max-width:46rem;margin-top:2rem;padding:1.5rem;border:1px solid var(--site-color-divider)}
+  .project-start__fallback h2{margin-top:0}
+  .project-start__fallback button{min-height:2.75rem;padding:.7rem 1rem;border:1px solid currentColor;background:transparent;font:600 .8rem var(--site-font-ui)}
+  @media(min-width:40rem){.pb-choices{grid-template-columns:1fr 1fr}.pb-choices--3{grid-template-columns:repeat(3,1fr)}.pb-fields{grid-template-columns:1fr 1fr}}
+  @media(max-width:35rem){.project-start__privacy{padding:1.35rem}.pb-nav{flex-direction:column-reverse;align-items:stretch}.pb-nav>*{width:100%}.project-start .site-primitive-action{width:100%;min-height:3.25rem}}
+  @media(prefers-reduced-motion:reduce){.pb-bar span,.pb-choice,.pb-chip{transition:none}.is-guided .pb-step.is-current{animation:none}}
 </style>

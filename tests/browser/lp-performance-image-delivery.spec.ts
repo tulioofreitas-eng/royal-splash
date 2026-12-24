@@ -6,7 +6,7 @@ import {
 const cases = [
   {
     route: "/lp/corporativo",
-    alt: "Áreas de lazer corporativas",
+    alt: "Área de lazer corporativa",
   },
   {
     route: "/lp/fibra",
@@ -14,7 +14,7 @@ const cases = [
   },
   {
     route: "/lp/lazer",
-    alt: "Área de lazer de alto padrão",
+    alt: "Área de lazer residencial",
   },
   {
     route: "/lp/piscinas",
@@ -22,15 +22,15 @@ const cases = [
   },
   {
     route: "/lp/reforma",
-    alt: "Reforma de piscina de alto padrão",
+    alt: "Piscina residencial reformada",
   },
   {
     route: "/lp/sauna",
-    alt: "Sauna e spa de alto padrão",
+    alt: "Sauna e spa residenciais",
   },
   {
     route: "/lp/vazamento",
-    alt: "Detecção de vazamento em piscina",
+    alt: "Inspeção de vazamento em piscina",
   },
 ];
 
@@ -50,6 +50,9 @@ for (
         height: 844,
       });
 
+      // A aproximação de 5 s da foto mudaria a largura medida.
+      await page.emulateMedia({ reducedMotion: "reduce" });
+
       const response =
         await page.goto(route);
 
@@ -63,9 +66,13 @@ for (
 
       await expect(hero).toHaveCount(1);
 
+      // RS-02.12: no tema escuro a foto ocupa o cartão do topo, não a tela inteira.
+      const card = page.locator("body.lp-escuro .lpe-hero");
+      const dark = (await card.count()) > 0;
+
       await expect(hero).toHaveAttribute(
         "sizes",
-        "100vw",
+        dark ? /^\(min-width: \d+px\) \d+px, .*(?:100|120)vw$/ : "100vw",
       );
 
       await expect(hero).toHaveAttribute(
@@ -136,7 +143,9 @@ for (
       expect(
         Math.abs(
           geometry.renderedWidth
-          - geometry.viewportWidth,
+          - (dark
+            ? await card.evaluate((element) => element.clientWidth)
+            : geometry.viewportWidth),
         ),
       ).toBeLessThanOrEqual(1);
 

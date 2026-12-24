@@ -1,0 +1,1462 @@
+[
+  {
+    "file": "src/assets/corp-hotel.jpg",
+    "kb": 6972,
+    "marker": "IPTC trainedAlgorithmicMedia",
+    "cameraExif": false,
+    "usedIn": [
+      "src/components/site/SegmentContextPage.astro",
+      "src/pages/lp/corporativo.astro"
+    ],
+    "category": "atual mantida (ilustrativa)",
+    "note": "RS-02.4: saiu da home.",
+    "authorizedProof": false,
+    "sha256": "d3602eca2fbd04acc25dea0a498dabef9192dc0cae314c486cd23df717f81a30",
+    "history": [
+      {
+        "sha256": "9d99a4044ad16b3a80eca9216c87771b929368cb6ec33c42a9154be08f0b683c",
+        "kb": 7471,
+        "reason": "limpeza de metadados RS-02.14-C4, sem alteração de pixels",
+        "commit": "c32654d"
+      }
+    ]
+  },
+  {
+    "file": "src/assets/corp-manutencao.jpg",
+    "kb": 7050,
+    "marker": "IPTC trainedAlgorithmicMedia",
+    "cameraExif": false,
+    "usedIn": [
+      "src/components/site/SegmentContextPage.astro",
+      "src/pages/lp/corporativo.astro"
+    ],
+    "category": "atual mantida (ilustrativa)",
+    "note": "",
+    "authorizedProof": false,
+    "sha256": "d3e54fabe0f34fcc24fac5178e87270b5b9f73dd45e86ffd66f196613ff5876b",
+    "history": [
+      {
+        "sha256": "96565c840597bad3a3cb5f5bff77cac2284d8ee475763f7b947f0e01bc2851d7",
+        "kb": 7476,
+        "reason": "limpeza de metadados RS-02.14-C4, sem alteração de pixels",
+        "commit": "c32654d"
+      }
+    ]
+  },
+  {
+    "file": "src/assets/corp-olimpica.jpg",
+    "kb": 7017,
+    "marker": "IPTC trainedAlgorithmicMedia",
+    "cameraExif": false,
+    "usedIn": [
+      "src/components/site/SegmentContextPage.astro",
+      "src/pages/lp/corporativo.astro"
+    ],
+    "category": "atual mantida (ilustrativa)",
+    "note": "RS-02.4: saiu da home.",
+    "authorizedProof": false,
+    "sha256": "4e5f3d4135d224c6bcfdfeb79053cbadc8456748f12e93e52ee65082b8aa3bef",
+    "history": [
+      {
+        "sha256": "b6e59e99cb3edc773f9450cd7fcb52fbeb61ebba42d38b70de2fea30309fd144",
+        "kb": 7528,
+        "reason": "limpeza de metadados RS-02.14-C4, sem alteração de pixels",
+        "commit": "c32654d"
+      }
+    ]
+  },
+  {
+    "file": "src/assets/corp-revestimento.jpg",
+    "kb": 6104,
+    "marker": "IPTC trainedAlgorithmicMedia",
+    "cameraExif": false,
+    "usedIn": [],
+    "category": "retirada",
+    "note": "mergulhador assentando revestimento sem luvas (implausível)",
+    "authorizedProof": false,
+    "sha256": "596003fd90e83d60fa89ec7f07a9b512ed02cd049d2d403f7f99fbc58789bbed",
+    "history": [
+      {
+        "sha256": "11878e0cc6828026fa667ceb3dcc14a7d181af8d01632b0d5a8fe0706aac70a2",
+        "kb": 8763,
+        "reason": "limpeza de metadados RS-02.14-C4, sem alteração de pixels",
+        "commit": "c32654d"
+      }
+    ]
+  },
+  {
+    "file": "src/assets/fibra-antes.jpg",
+    "kb": 2062,
+    "marker": "IPTC trainedAlgorithmicMedia",
+    "cameraExif": false,
+    "usedIn": [
+      "src/pages/lp/fibra-rj.astro",
+      "src/pages/lp/fibra.astro"
+    ],
+    "category": "atual mantida (ilustrativa)",
+    "note": "",
+    "authorizedProof": false,
+    "sha256": "b3464e2465fd7509d4dacb7d9293fd04682ce68ded48172fa58ca4914911445f",
+    "history": [
+      {
+        "sha256": "29a2cfb50e77562cd216d2e125b935573ad7e44f3211ae62464a8da6863db690",
+        "kb": 2090,
+        "reason": "limpeza de metadados RS-02.14-C4, sem alteração de pixels",
+        "commit": "c32654d"
+      }
+    ]
+  },
+  {
+    "file": "src/assets/fibra-aplicacao.jpg",
+    "kb": 1605,
+    "marker": "IPTC trainedAlgorithmicMedia",
+    "cameraExif": false,
+    "usedIn": [
+      "src/pages/lp/fibra-rj.astro",
+      "src/pages/lp/fibra.astro"
+    ],
+    "category": "atual mantida (ilustrativa)",
+    "note": "RS-02.4: saiu da home.",
+    "authorizedProof": false,
+    "sha256": "582d359c166b95b33e0929db4772cda0069bef6cb069e801078cd2275d6954a8",
+    "history": [
+      {
+        "sha256": "a2f510d75ef168c006b9c5a5af56e3df0f5e5a4e831672ab04f1a596a07684a5",
+        "kb": 1743,
+        "reason": "limpeza de metadados RS-02.14-C4, sem alteração de pixels",
+        "commit": "c32654d"
+      }
+    ]
+  },
+  {
+    "file": "src/assets/fibra-depois.jpg",
+    "kb": 2055,
+    "marker": "IPTC trainedAlgorithmicMedia",
+    "cameraExif": false,
+    "usedIn": [
+      "src/pages/lp/fibra-rj.astro",
+      "src/pages/lp/fibra.astro"
+    ],
+    "category": "atual mantida (ilustrativa)",
+    "note": "",
+    "authorizedProof": false,
+    "sha256": "01946c75e725e41547ddbafc68374b098e1524cdd4cdac3dc5e7aef085c83c1c",
+    "history": [
+      {
+        "sha256": "ed42fff8d2dddd22b3f4de5beeb14d07a8de4f92f31f963da4d2a7ce789d8936",
+        "kb": 2194,
+        "reason": "limpeza de metadados RS-02.14-C4, sem alteração de pixels",
+        "commit": "c32654d"
+      }
+    ]
+  },
+  {
+    "file": "src/assets/fibra-detalhe.jpg",
+    "kb": 2155,
+    "marker": "IPTC trainedAlgorithmicMedia",
+    "cameraExif": false,
+    "usedIn": [],
+    "category": "retirada",
+    "note": "duplicada da galeria de fibra",
+    "authorizedProof": false,
+    "sha256": "616269b3b45695503ac35141d234d276318c68e43924be2e0eda7511b6f6ef10"
+  },
+  {
+    "file": "src/assets/home-hero-r2-poster.jpg",
+    "kb": 105,
+    "marker": "sem marcador",
+    "cameraExif": false,
+    "usedIn": [],
+    "category": "retirada",
+    "note": "RS-02.4: saiu da home (substituído pelo poster r3).",
+    "authorizedProof": false,
+    "sha256": "987204fe058db49007f15038e78bc7fe894d2cd20e13cd63013eef5732aaa9e3"
+  },
+  {
+    "file": "src/assets/home-hero-r2.mp4",
+    "kb": 3282,
+    "marker": "n/a",
+    "cameraExif": false,
+    "usedIn": [],
+    "category": "retirada",
+    "note": "RS-02.4: saiu da home.",
+    "authorizedProof": false,
+    "sha256": "a02f4c85534eb3a2faa4ec0224ce2bdd086baceabb4dbf7fb3536af077f924b9"
+  },
+  {
+    "file": "src/assets/lazer-deck.jpg",
+    "kb": 2178,
+    "marker": "IPTC trainedAlgorithmicMedia",
+    "cameraExif": false,
+    "usedIn": [
+      "src/pages/lp/lazer.astro"
+    ],
+    "category": "atual mantida (ilustrativa)",
+    "note": "",
+    "authorizedProof": false,
+    "sha256": "9dcc854fff6e3cda30702f313b743bf27ecb00e83341a68c325bca6826ee2fcc",
+    "history": [
+      {
+        "sha256": "2eab20f99299e1a0d9f07db83fa82e85d9b257665ab37019af6fa8ddabc69396",
+        "kb": 2205,
+        "reason": "limpeza de metadados RS-02.14-C4, sem alteração de pixels",
+        "commit": "c32654d"
+      }
+    ]
+  },
+  {
+    "file": "src/assets/lazer-geral.jpg",
+    "kb": 1942,
+    "marker": "IPTC trainedAlgorithmicMedia",
+    "cameraExif": false,
+    "usedIn": [
+      "src/components/site/SegmentContextPage.astro",
+      "src/pages/lp/lazer.astro"
+    ],
+    "category": "atual mantida (ilustrativa)",
+    "note": "RS-02.4: saiu da home.",
+    "authorizedProof": false,
+    "sha256": "d66cd792158aa6596eea1fa93494ef5a6baae4d7aab221867a07be6678182afc",
+    "history": [
+      {
+        "sha256": "e65922f4d3a0be03a67b1e18add101b3d92bd710640b25f2b54e75fb5e09bf9c",
+        "kb": 1970,
+        "reason": "limpeza de metadados RS-02.14-C4, sem alteração de pixels",
+        "commit": "c32654d"
+      }
+    ]
+  },
+  {
+    "file": "src/assets/lazer-gourmet.jpg",
+    "kb": 2060,
+    "marker": "IPTC trainedAlgorithmicMedia",
+    "cameraExif": false,
+    "usedIn": [
+      "src/pages/lp/lazer.astro"
+    ],
+    "category": "atual mantida (ilustrativa)",
+    "note": "",
+    "authorizedProof": false,
+    "sha256": "5f3870680d51656f62dbb69a5babc4635d99b035962109d8fed66b67ceb4d056",
+    "history": [
+      {
+        "sha256": "1b7f46dc0d7423e2e7ead5514aff74af09f927c25b9c606696045a494d9f5e33",
+        "kb": 2087,
+        "reason": "limpeza de metadados RS-02.14-C4, sem alteração de pixels",
+        "commit": "c32654d"
+      }
+    ]
+  },
+  {
+    "file": "src/assets/lazer-noturno.jpg",
+    "kb": 1934,
+    "marker": "IPTC trainedAlgorithmicMedia",
+    "cameraExif": false,
+    "usedIn": [
+      "src/pages/lp/lazer.astro"
+    ],
+    "category": "atual mantida (ilustrativa)",
+    "note": "",
+    "authorizedProof": false,
+    "sha256": "0a6700b24aec7cd4fabc1b9cf5182c3dd29a2afe571c7592f8b7a6f763fb6da6",
+    "history": [
+      {
+        "sha256": "d9a5991c552a504d570af50a7f2c423844356a4b3522284624e7489df24284e4",
+        "kb": 1962,
+        "reason": "limpeza de metadados RS-02.14-C4, sem alteração de pixels",
+        "commit": "c32654d"
+      }
+    ]
+  },
+  {
+    "file": "src/assets/metodo-process-entendimento.png",
+    "kb": 443,
+    "marker": "sem marcador",
+    "cameraExif": false,
+    "usedIn": [
+      "src/components/site/SegmentContextPage.astro",
+      "src/pages/metodo-royal.astro"
+    ],
+    "category": "atual mantida (ilustrativa)",
+    "note": "",
+    "authorizedProof": false,
+    "sha256": "68e74dec953d4a1c2081d11934c7cc6b3770c1f21e8a5e16a0b661996ffede9d"
+  },
+  {
+    "file": "src/assets/metodo-process-entrega.png",
+    "kb": 362,
+    "marker": "sem marcador",
+    "cameraExif": false,
+    "usedIn": [
+      "src/pages/metodo-royal.astro"
+    ],
+    "category": "atual mantida (ilustrativa)",
+    "note": "",
+    "authorizedProof": false,
+    "sha256": "b259f6ed82ce472e8140289b961ce4fddff9697ecc7b2ecad194bc5c98ccbc2f"
+  },
+  {
+    "file": "src/assets/metodo-process-escopo.png",
+    "kb": 343,
+    "marker": "sem marcador",
+    "cameraExif": false,
+    "usedIn": [
+      "src/pages/metodo-royal.astro"
+    ],
+    "category": "atual mantida (ilustrativa)",
+    "note": "",
+    "authorizedProof": false,
+    "sha256": "d9a3127491fe1fa524779935747af07d8bf388446f8a95f6f017959ed5f09769"
+  },
+  {
+    "file": "src/assets/metodo-process-obra-supervisionada.png",
+    "kb": 423,
+    "marker": "sem marcador",
+    "cameraExif": false,
+    "usedIn": [
+      "src/pages/metodo-royal.astro"
+    ],
+    "category": "atual mantida (ilustrativa)",
+    "note": "",
+    "authorizedProof": false,
+    "sha256": "acfac8bb3f2049ad861c69e1821b9bc72b050c48c8eb2c8e12128193bdb9711d"
+  },
+  {
+    "file": "src/assets/obra-1.jpg",
+    "kb": 6769,
+    "marker": "IPTC trainedAlgorithmicMedia",
+    "cameraExif": false,
+    "usedIn": [],
+    "category": "retirada",
+    "note": "gerada, era usada como prova de obra em /lp/piscinas",
+    "authorizedProof": false,
+    "sha256": "623cca5e06bb5f5914904014c22b59c7afafecc9d877989ca45855d4e638e88b"
+  },
+  {
+    "file": "src/assets/obra-2.jpg",
+    "kb": 6570,
+    "marker": "IPTC trainedAlgorithmicMedia",
+    "cameraExif": false,
+    "usedIn": [],
+    "category": "retirada",
+    "note": "gerada; deixou de ser poster do vídeo (6,5 MB) — poster agora é frame do próprio vídeo",
+    "authorizedProof": false,
+    "sha256": "303ad89eb59d005b4e7b42b2c9e0a6d497500577eeb3ef451e83bbc3af629299"
+  },
+  {
+    "file": "src/assets/obra-3.jpg",
+    "kb": 8253,
+    "marker": "IPTC trainedAlgorithmicMedia",
+    "cameraExif": false,
+    "usedIn": [
+      "src/pages/lp/piscinas-rj.astro",
+      "src/pages/lp/piscinas.astro"
+    ],
+    "category": "atual mantida (ilustrativa)",
+    "note": "RS-02.4: saiu da home.",
+    "authorizedProof": false,
+    "sha256": "70d5087bf3101c5df9aa8987bf5dd91283ceab81852dc2d8cd3d2eea174159eb",
+    "history": [
+      {
+        "sha256": "62a80f534d2bfc1612aadff1ac915b81fc378ee84e398d40110619c9da517953",
+        "kb": 8938,
+        "reason": "limpeza de metadados RS-02.14-C4, sem alteração de pixels",
+        "commit": "c32654d"
+      }
+    ]
+  },
+  {
+    "file": "src/assets/obra-4.jpg",
+    "kb": 9267,
+    "marker": "IPTC trainedAlgorithmicMedia",
+    "cameraExif": false,
+    "usedIn": [],
+    "category": "retirada",
+    "note": "gerada, era usada como prova de obra em /lp/piscinas",
+    "authorizedProof": false,
+    "sha256": "4291f7028f35b4521fdd7610a525900928b8db3fa0e835e676a437a472b3cf9d"
+  },
+  {
+    "file": "src/assets/obra-5.jpg",
+    "kb": 7309,
+    "marker": "IPTC trainedAlgorithmicMedia",
+    "cameraExif": false,
+    "usedIn": [],
+    "category": "fora de uso",
+    "note": "não referenciada já em produção",
+    "authorizedProof": false,
+    "sha256": "4a633e90b589b6647a57556e81aac3b61654cfd4aed899d4c71406e07970bff6"
+  },
+  {
+    "file": "src/assets/obra-6.jpg",
+    "kb": 8773,
+    "marker": "IPTC trainedAlgorithmicMedia",
+    "cameraExif": false,
+    "usedIn": [],
+    "category": "fora de uso",
+    "note": "não referenciada já em produção",
+    "authorizedProof": false,
+    "sha256": "b0868ac75935e0437d79a45ff900aff63869de7ae98ae14e8d4b75022ff4599e"
+  },
+  {
+    "file": "src/assets/obra-7.jpg",
+    "kb": 6950,
+    "marker": "IPTC trainedAlgorithmicMedia",
+    "cameraExif": false,
+    "usedIn": [
+      "src/pages/lp/piscinas-rj.astro",
+      "src/pages/lp/piscinas.astro"
+    ],
+    "category": "atual mantida (ilustrativa)",
+    "note": "",
+    "authorizedProof": false,
+    "sha256": "d0019fad6b6309a045856dd4051ce5dfc1cdae6bf203b0dcbca73ea29bdbe305",
+    "history": [
+      {
+        "sha256": "6d64f3cb39b8face00cae5d1da9bbc7d43758942c17dc91511dfc17ff623f6e8",
+        "kb": 6977,
+        "reason": "limpeza de metadados RS-02.14-C4, sem alteração de pixels",
+        "commit": "c32654d"
+      }
+    ]
+  },
+  {
+    "file": "src/assets/obra-8.jpg",
+    "kb": 6195,
+    "marker": "IPTC trainedAlgorithmicMedia",
+    "cameraExif": false,
+    "usedIn": [],
+    "category": "fora de uso",
+    "note": "não referenciada já em produção",
+    "authorizedProof": false,
+    "sha256": "ba3d236821b9ae323a70da4ad412d0ae7664a4257634163bc9400f153a8e778d"
+  },
+  {
+    "file": "src/assets/processo-acabamento.jpg",
+    "kb": 1677,
+    "marker": "IPTC trainedAlgorithmicMedia",
+    "cameraExif": false,
+    "usedIn": [],
+    "category": "fora de uso",
+    "note": "substituída por imagem ilustrativa nova (P0.1)",
+    "authorizedProof": false,
+    "sha256": "8b3fb450f3cacde524bfa8e48007cc80a018fdc901742e686fea75007a8a2b62"
+  },
+  {
+    "file": "src/assets/processo-concretagem.jpg",
+    "kb": 9425,
+    "marker": "IPTC trainedAlgorithmicMedia",
+    "cameraExif": false,
+    "usedIn": [],
+    "category": "fora de uso",
+    "note": "não referenciada já em produção",
+    "authorizedProof": false,
+    "sha256": "52f217a85577756f155115d78228b2222dac1317217c8bfb0f33193d5369d060"
+  },
+  {
+    "file": "src/assets/processo-escavacao.jpg",
+    "kb": 9183,
+    "marker": "IPTC trainedAlgorithmicMedia",
+    "cameraExif": false,
+    "usedIn": [],
+    "category": "fora de uso",
+    "note": "não referenciada já em produção",
+    "authorizedProof": false,
+    "sha256": "57122ecd43b4f4f439c2e0d9dc3f589bd0557ce74595b3c8f60a8feba7a87420"
+  },
+  {
+    "file": "src/assets/processo-estrutura.jpg",
+    "kb": 9256,
+    "marker": "IPTC trainedAlgorithmicMedia",
+    "cameraExif": false,
+    "usedIn": [
+      "src/pages/lp/piscinas-rj.astro",
+      "src/pages/lp/piscinas.astro"
+    ],
+    "category": "atual mantida (ilustrativa)",
+    "note": "RS-02.4: saiu da home.",
+    "authorizedProof": false,
+    "sha256": "e2b88e060d95685f5fa6ea27ed183fd6837d7c304706ac21a7285b7002b3faf4",
+    "history": [
+      {
+        "sha256": "3a695a30432910b56d95f1b3f14c7bbbef8fbd3b69ac23c70b50a06cef705a6e",
+        "kb": 10109,
+        "reason": "limpeza de metadados RS-02.14-C4, sem alteração de pixels",
+        "commit": "c32654d"
+      }
+    ]
+  },
+  {
+    "file": "src/assets/processo-gourmet.jpg",
+    "kb": 5199,
+    "marker": "IPTC trainedAlgorithmicMedia",
+    "cameraExif": false,
+    "usedIn": [],
+    "category": "fora de uso",
+    "note": "não referenciada já em produção",
+    "authorizedProof": false,
+    "sha256": "1a723c6fc48d04d0b21246808ae77e47e95053308247f434a5c55c7f11204887"
+  },
+  {
+    "file": "src/assets/processo-impermeabilizacao.jpg",
+    "kb": 2288,
+    "marker": "IPTC trainedAlgorithmicMedia",
+    "cameraExif": false,
+    "usedIn": [
+      "src/components/site/SegmentContextPage.astro",
+      "src/pages/lp/piscinas-rj.astro",
+      "src/pages/lp/piscinas.astro"
+    ],
+    "category": "atual mantida (ilustrativa)",
+    "note": "RS-02.6: pendência registrada — substituição da imagem da impermeabilização ADIADA por ordem; não substituir nem gerar antes do aceite visual do restante do site.",
+    "authorizedProof": false,
+    "sha256": "1b112269698cdb4b715b53460588896361adee7b5d89ab77eaad5133498e8388",
+    "history": [
+      {
+        "sha256": "c3fe98eed77d68a5b445f6df977b6ef533d2149d3cf54bc83325a8527088c3ae",
+        "kb": 2847,
+        "reason": "limpeza de metadados RS-02.14-C4, sem alteração de pixels",
+        "commit": "c32654d"
+      }
+    ]
+  },
+  {
+    "file": "src/assets/reforma-antes.jpg",
+    "kb": 2236,
+    "marker": "IPTC trainedAlgorithmicMedia",
+    "cameraExif": false,
+    "usedIn": [
+      "src/pages/lp/reforma-rj.astro",
+      "src/pages/lp/reforma.astro"
+    ],
+    "category": "atual mantida (ilustrativa)",
+    "note": "",
+    "authorizedProof": false,
+    "sha256": "220494e2909e0f9679619fc643ab80a3eaa21e38e735e4746f56cb00d22c4bc2",
+    "history": [
+      {
+        "sha256": "ff3f2f11a2b6f466822e619b507f1a6292e5cf0a921e742b34c712c33bc07874",
+        "kb": 2264,
+        "reason": "limpeza de metadados RS-02.14-C4, sem alteração de pixels",
+        "commit": "c32654d"
+      }
+    ]
+  },
+  {
+    "file": "src/assets/reforma-aplicacao.jpg",
+    "kb": 1791,
+    "marker": "IPTC trainedAlgorithmicMedia",
+    "cameraExif": false,
+    "usedIn": [
+      "src/pages/lp/reforma-rj.astro",
+      "src/pages/lp/reforma.astro"
+    ],
+    "category": "atual mantida (ilustrativa)",
+    "note": "",
+    "authorizedProof": false,
+    "sha256": "870f188e4ed356211c981453d1108b5bc55ae1ec0343335c7bb741baedda5e7f",
+    "history": [
+      {
+        "sha256": "1f2449a5ebdd332e707755ee0702855a8bcb49ffc0de1d72acdb15af0c8d1327",
+        "kb": 1985,
+        "reason": "limpeza de metadados RS-02.14-C4, sem alteração de pixels",
+        "commit": "c32654d"
+      }
+    ]
+  },
+  {
+    "file": "src/assets/reforma-depois.jpg",
+    "kb": 1886,
+    "marker": "IPTC trainedAlgorithmicMedia",
+    "cameraExif": false,
+    "usedIn": [
+      "src/pages/lp/reforma-rj.astro",
+      "src/pages/lp/reforma.astro"
+    ],
+    "category": "atual mantida (ilustrativa)",
+    "note": "",
+    "authorizedProof": false,
+    "sha256": "98b7a9e274bd4740f501f4a55b3cf8daf30a843d9df241ec1026fee4185082ee",
+    "history": [
+      {
+        "sha256": "cbb90e978f1756625da396a9b1174f120df0fdb640989691cdecdf0aadcdd446",
+        "kb": 2108,
+        "reason": "limpeza de metadados RS-02.14-C4, sem alteração de pixels",
+        "commit": "c32654d"
+      }
+    ]
+  },
+  {
+    "file": "src/assets/reforma-remocao.jpg",
+    "kb": 1996,
+    "marker": "IPTC trainedAlgorithmicMedia",
+    "cameraExif": false,
+    "usedIn": [
+      "src/pages/lp/reforma-rj.astro",
+      "src/pages/lp/reforma.astro"
+    ],
+    "category": "atual mantida (ilustrativa)",
+    "note": "",
+    "authorizedProof": false,
+    "sha256": "f3479711c8a85d4c453eb76dd670c5477e16b13cea4fa39b2c887651b7376fd1",
+    "history": [
+      {
+        "sha256": "d5fb43e6e1bd07eca96907b566319e8d8ad36829eb6d7160eb0fb54bd292af5a",
+        "kb": 2134,
+        "reason": "limpeza de metadados RS-02.14-C4, sem alteração de pixels",
+        "commit": "c32654d"
+      }
+    ]
+  },
+  {
+    "file": "src/assets/reparo-subaquatico-hero.png",
+    "kb": 2098,
+    "marker": "sem marcador",
+    "cameraExif": false,
+    "usedIn": [
+      "src/pages/lp/reparo-subaquatico.astro"
+    ],
+    "category": "atual mantida (ilustrativa)",
+    "note": "",
+    "authorizedProof": false,
+    "sha256": "670506ea8690ccc43031a722430b13e78549db629eedf174483356c85446147e",
+    "history": [
+      {
+        "sha256": "8d81de95e3cf60a116e6b3e5054df426410ce1d42a4754d383d7c8d209365bf1",
+        "kb": 2121,
+        "reason": "limpeza de metadados RS-02.14-C4, sem alteração de pixels",
+        "commit": "c32654d"
+      }
+    ]
+  },
+  {
+    "file": "src/assets/residential-process-delivery.png",
+    "kb": 379,
+    "marker": "sem marcador",
+    "cameraExif": false,
+    "usedIn": [
+      "src/components/site/SegmentContextPage.astro"
+    ],
+    "category": "atual mantida (ilustrativa)",
+    "note": "",
+    "authorizedProof": false,
+    "sha256": "263d1c641c2d01ba895853694526f9826ecfa10a09e94e231876c7f4a6e0aea2"
+  },
+  {
+    "file": "src/assets/residential-process-scope.png",
+    "kb": 386,
+    "marker": "sem marcador",
+    "cameraExif": false,
+    "usedIn": [
+      "src/components/site/SegmentContextPage.astro"
+    ],
+    "category": "atual mantida (ilustrativa)",
+    "note": "",
+    "authorizedProof": false,
+    "sha256": "826ba9670cba962455813c59f24f9b3bea1de05672270190bfdf66eaa1fee446"
+  },
+  {
+    "file": "src/assets/residential-process-understanding.png",
+    "kb": 518,
+    "marker": "sem marcador",
+    "cameraExif": false,
+    "usedIn": [],
+    "category": "retirada",
+    "note": "reunião encenada de quatro pessoas",
+    "authorizedProof": false,
+    "sha256": "2dd34a418ce1f8690194b5960a77bc93871b925927a4ccabb841034e341a3aba"
+  },
+  {
+    "file": "src/assets/residential-process-work.png",
+    "kb": 1419,
+    "marker": "sem marcador",
+    "cameraExif": false,
+    "usedIn": [
+      "src/components/site/SegmentContextPage.astro"
+    ],
+    "category": "atual mantida (ilustrativa)",
+    "note": "",
+    "authorizedProof": false,
+    "sha256": "957b3a4406eb96bb8eff1b521329c2ace5778564ca1c37823e18a6b701dccc47"
+  },
+  {
+    "file": "src/assets/sauna-aquecedor.jpg",
+    "kb": 1682,
+    "marker": "IPTC trainedAlgorithmicMedia",
+    "cameraExif": false,
+    "usedIn": [
+      "src/pages/lp/sauna.astro"
+    ],
+    "category": "atual mantida (ilustrativa)",
+    "note": "",
+    "authorizedProof": false,
+    "sha256": "92df5cc400d40217fa959e24bc9aa467771f0c941afe2e48df840b5fab42d7bb",
+    "history": [
+      {
+        "sha256": "af7230c535806cd997bdd1f13e71408b4760c0ea70fed16684b7d9539f52f3ed",
+        "kb": 1709,
+        "reason": "limpeza de metadados RS-02.14-C4, sem alteração de pixels",
+        "commit": "c32654d"
+      }
+    ]
+  },
+  {
+    "file": "src/assets/sauna-espaco-integrado.jpg",
+    "kb": 2038,
+    "marker": "IPTC trainedAlgorithmicMedia",
+    "cameraExif": false,
+    "usedIn": [
+      "src/pages/lp/sauna.astro"
+    ],
+    "category": "atual mantida (ilustrativa)",
+    "note": "",
+    "authorizedProof": false,
+    "sha256": "fc4619bb5aaf630894e75d386d2278dbd431e417e8736d7df266a2fb2e6e5650",
+    "history": [
+      {
+        "sha256": "1550d539d803d7d15bde31081dc5e8fc178612412c8e94f80f73bb4733d1ef33",
+        "kb": 2066,
+        "reason": "limpeza de metadados RS-02.14-C4, sem alteração de pixels",
+        "commit": "c32654d"
+      }
+    ]
+  },
+  {
+    "file": "src/assets/sauna-interior.jpg",
+    "kb": 1812,
+    "marker": "IPTC trainedAlgorithmicMedia",
+    "cameraExif": false,
+    "usedIn": [
+      "src/pages/lp/sauna.astro"
+    ],
+    "category": "atual mantida (ilustrativa)",
+    "note": "",
+    "authorizedProof": false,
+    "sha256": "83d8f8fcf9ec9b7abd279215f3c391b3f5852ff8d0b65984ed9e0d4ec27f62ec",
+    "history": [
+      {
+        "sha256": "99aed4a764b07e567ed5e5a4218252e41d4ecc0b52a911798c7a4da56293772e",
+        "kb": 1840,
+        "reason": "limpeza de metadados RS-02.14-C4, sem alteração de pixels",
+        "commit": "c32654d"
+      }
+    ]
+  },
+  {
+    "file": "src/assets/sauna-spa.jpg",
+    "kb": 2084,
+    "marker": "IPTC trainedAlgorithmicMedia",
+    "cameraExif": false,
+    "usedIn": [
+      "src/pages/lp/sauna.astro"
+    ],
+    "category": "atual mantida (ilustrativa)",
+    "note": "",
+    "authorizedProof": false,
+    "sha256": "8aa817c812d9d211459e69883fd066b7df228ca3100b0291a974ef01b028bd04",
+    "history": [
+      {
+        "sha256": "efe5168c543be8c9d52d7e0fb0317ea4a6871ddcf83574e5595f0d0780f83ad8",
+        "kb": 2111,
+        "reason": "limpeza de metadados RS-02.14-C4, sem alteração de pixels",
+        "commit": "c32654d"
+      }
+    ]
+  },
+  {
+    "file": "src/assets/servico-fibra.jpg",
+    "kb": 10553,
+    "marker": "IPTC trainedAlgorithmicMedia",
+    "cameraExif": false,
+    "usedIn": [],
+    "category": "fora de uso",
+    "note": "não referenciada já em produção",
+    "authorizedProof": false,
+    "sha256": "7d1beb61aba9af3d4a2ce1cd24d38422ad360d48aaedb2b7a107aae406059186"
+  },
+  {
+    "file": "src/assets/servico-lazer.jpg",
+    "kb": 7437,
+    "marker": "IPTC trainedAlgorithmicMedia",
+    "cameraExif": false,
+    "usedIn": [
+      "src/components/site/SegmentContextPage.astro",
+      "src/pages/lp/lazer.astro"
+    ],
+    "category": "atual mantida (ilustrativa)",
+    "note": "",
+    "authorizedProof": false,
+    "sha256": "8aaa2cb66322dc014353e3e56629faba1c93752f99b760b7a197a63e2f7653a4",
+    "history": [
+      {
+        "sha256": "72a6ca63bd3d4154881032ad8f3ea296662a1749640dea08339877e599618086",
+        "kb": 8019,
+        "reason": "limpeza de metadados RS-02.14-C4, sem alteração de pixels",
+        "commit": "c32654d"
+      }
+    ]
+  },
+  {
+    "file": "src/assets/servico-piscina.jpg",
+    "kb": 7437,
+    "marker": "IPTC trainedAlgorithmicMedia",
+    "cameraExif": false,
+    "usedIn": [],
+    "category": "fora de uso",
+    "note": "não referenciada já em produção",
+    "authorizedProof": false,
+    "sha256": "58f03707b9fd4c48268b29b0d09ea53f5a83c7fc40c7b6860ce8aea0463c6e06"
+  },
+  {
+    "file": "src/assets/servico-reforma.jpg",
+    "kb": 7143,
+    "marker": "IPTC trainedAlgorithmicMedia",
+    "cameraExif": false,
+    "usedIn": [
+      "src/components/site/SegmentContextPage.astro",
+      "src/pages/lp/reforma-rj.astro",
+      "src/pages/lp/reforma.astro"
+    ],
+    "category": "atual mantida (ilustrativa)",
+    "note": "",
+    "authorizedProof": false,
+    "sha256": "0aaa34acbcaa8a9ebd070cb4e31f187c17de96af5e6a3b82578dbff6d6860eb9",
+    "history": [
+      {
+        "sha256": "cd9d1bbf7093bedc328ad719eb7cdb4802aadc2d66135349bccf7cd5b7989dc9",
+        "kb": 7649,
+        "reason": "limpeza de metadados RS-02.14-C4, sem alteração de pixels",
+        "commit": "c32654d"
+      }
+    ]
+  },
+  {
+    "file": "src/assets/servico-sauna.jpg",
+    "kb": 6618,
+    "marker": "IPTC trainedAlgorithmicMedia",
+    "cameraExif": false,
+    "usedIn": [
+      "src/pages/lp/sauna.astro"
+    ],
+    "category": "atual mantida (ilustrativa)",
+    "note": "",
+    "authorizedProof": false,
+    "sha256": "c048159a7cfd7af24228a065a082f97be9294e112331f8775534bc153ed4c2fb",
+    "history": [
+      {
+        "sha256": "43501410e449359c24d45125eb2e56419557a86be6ee5ad85420ffdaadca5dd9",
+        "kb": 7043,
+        "reason": "limpeza de metadados RS-02.14-C4, sem alteração de pixels",
+        "commit": "c32654d"
+      }
+    ]
+  },
+  {
+    "file": "src/assets/servico-vazamento.jpg",
+    "kb": 8487,
+    "marker": "IPTC trainedAlgorithmicMedia",
+    "cameraExif": false,
+    "usedIn": [],
+    "category": "fora de uso",
+    "note": "não referenciada já em produção",
+    "authorizedProof": false,
+    "sha256": "a03b78e904580f36502dcc7f6c2591e1819e134d30eb18d9f77deaa4be948b52"
+  },
+  {
+    "file": "src/assets/sobre-equipe.jpg",
+    "kb": 6344,
+    "marker": "IPTC trainedAlgorithmicMedia",
+    "cameraExif": false,
+    "usedIn": [
+      "src/pages/sobre.astro"
+    ],
+    "category": "restaurada (em uso)",
+    "note": "Imagem ilustrativa, gerada por IA; não retrata funcionários, obras ou clientes reais. Restaurada e em uso em /sobre por decisão de Marco (2026-12-23). Nunca apresentar como prova.",
+    "authorizedProof": false,
+    "sha256": "8cbfee06b0c5e7f07b17b1c349b1c4b635752d0edf6778abb432966c3b1c8958",
+    "history": [
+      {
+        "sha256": "6ba9f9d3c90572c9ee3fd759ff84473f4292200b5d8596da66224b69c3a5dc54",
+        "kb": 7892,
+        "reason": "limpeza de metadados RS-02.14-C4, sem alteração de pixels",
+        "commit": "c32654d"
+      },
+      {
+        "category": "retirada",
+        "usedIn": [],
+        "note": "cena gerada de equipe apresentada como fotografia de projetos",
+        "reason": "restaurada em /sobre por decisão de Marco (RS-02.14-C4, confirmada em 2026-12-23)",
+        "commit": "c32654d"
+      }
+    ]
+  },
+  {
+    "file": "src/assets/vazamento-hero-panoramico.png",
+    "kb": 6924,
+    "marker": "IPTC trainedAlgorithmicMedia",
+    "cameraExif": false,
+    "usedIn": [
+      "src/pages/lp/vazamento-rj.astro",
+      "src/pages/lp/vazamento.astro"
+    ],
+    "category": "atual mantida (ilustrativa)",
+    "note": "",
+    "authorizedProof": false,
+    "sha256": "5e41816ca374b23c453b8f6ea278adc99b646f5c929b65fa7ec7504871930549",
+    "history": [
+      {
+        "sha256": "d12b4dfaa27b14558f501f5319cec51cc911a4bbd2dadcf4b3db2f9b745c13ee",
+        "kb": 6933,
+        "reason": "limpeza de metadados RS-02.14-C4, sem alteração de pixels",
+        "commit": "c32654d"
+      }
+    ]
+  },
+  {
+    "file": "src/assets/vazamento-inspecao-localizada.png",
+    "kb": 1896,
+    "marker": "IPTC trainedAlgorithmicMedia",
+    "cameraExif": false,
+    "usedIn": [
+      "src/components/site/SegmentContextPage.astro",
+      "src/pages/lp/vazamento-rj.astro",
+      "src/pages/lp/vazamento.astro"
+    ],
+    "category": "atual mantida (ilustrativa)",
+    "note": "",
+    "authorizedProof": false,
+    "sha256": "1bf547ef1dd48dc27fe04a85069d544a941f9f513cb83076347208a6658d694b",
+    "history": [
+      {
+        "sha256": "e4f8baa4afc0d2be7f7fe1c55694b8f84ef8c1967df58794ca5e73dc840f0fb1",
+        "kb": 1905,
+        "reason": "limpeza de metadados RS-02.14-C4, sem alteração de pixels",
+        "commit": "c32654d"
+      }
+    ]
+  },
+  {
+    "file": "src/assets/vazamento-investigacao-original.png",
+    "kb": 482,
+    "marker": "sem marcador",
+    "cameraExif": false,
+    "usedIn": [
+      "src/pages/lp/vazamento-rj.astro",
+      "src/pages/lp/vazamento.astro"
+    ],
+    "category": "atual mantida (ilustrativa)",
+    "note": "",
+    "authorizedProof": false,
+    "sha256": "7bc0ffb6cba86aa48f9fa2d92047c9c8c041f7735faef7885629ec8fa27b61f7"
+  },
+  {
+    "file": "src/assets/vazamento-reparo-localizado.png",
+    "kb": 1961,
+    "marker": "IPTC trainedAlgorithmicMedia",
+    "cameraExif": false,
+    "usedIn": [
+      "src/pages/lp/vazamento-rj.astro",
+      "src/pages/lp/vazamento.astro"
+    ],
+    "category": "atual mantida (ilustrativa)",
+    "note": "",
+    "authorizedProof": false,
+    "sha256": "d2d782323edaa2263a9cfad6408872b29ea9b009608c9be8863793c48ad5b7c2",
+    "history": [
+      {
+        "sha256": "ad2b4c0b9330a4aae566bdfe3407affef7fff20764ea636f9c2d1968558fc1b8",
+        "kb": 1970,
+        "reason": "limpeza de metadados RS-02.14-C4, sem alteração de pixels",
+        "commit": "c32654d"
+      }
+    ]
+  },
+  {
+    "file": "src/assets/vazamento-reparo-original.png",
+    "kb": 246,
+    "marker": "sem marcador",
+    "cameraExif": false,
+    "usedIn": [
+      "src/pages/lp/vazamento-rj.astro",
+      "src/pages/lp/vazamento.astro"
+    ],
+    "category": "atual mantida (ilustrativa)",
+    "note": "",
+    "authorizedProof": false,
+    "sha256": "b127dfa39fa22c4578cfdfb06730de530e1bdfad12469eb0538284b785c35a70"
+  },
+  {
+    "file": "src/assets/vazamento-reparo.jpg",
+    "kb": 2181,
+    "marker": "IPTC trainedAlgorithmicMedia",
+    "cameraExif": false,
+    "usedIn": [],
+    "category": "fora de uso",
+    "note": "não referenciada já em produção",
+    "authorizedProof": false,
+    "sha256": "a4764b330c9ad925e9af98c460f9b599e9140f661a3804a2f5791f18d2561713",
+    "history": [
+      {
+        "category": "fora de uso",
+        "usedIn": [
+          "src/pages/lp/vazamento-rj.astro",
+          "src/pages/lp/vazamento.astro"
+        ],
+        "note": "não referenciada já em produção",
+        "reason": "correção do registro (RS-02.14-C5): nenhuma página cita o arquivo, nem citava quando o registro foi criado",
+        "commit": "b51a5b3"
+      }
+    ]
+  },
+  {
+    "file": "src/assets/vazamento-teste-pressao.png",
+    "kb": 1653,
+    "marker": "IPTC trainedAlgorithmicMedia",
+    "cameraExif": false,
+    "usedIn": [
+      "src/pages/lp/vazamento-rj.astro",
+      "src/pages/lp/vazamento.astro"
+    ],
+    "category": "atual mantida (ilustrativa)",
+    "note": "",
+    "authorizedProof": false,
+    "sha256": "55d9021fd17eaa200f70e57398502d9b01ea74765132cf9372e37840c9ef900d",
+    "history": [
+      {
+        "sha256": "e951703e92943b94032aa2525ea5e9a6e116f560641a28e03179613fc5d4c754",
+        "kb": 1661,
+        "reason": "limpeza de metadados RS-02.14-C4, sem alteração de pixels",
+        "commit": "c32654d"
+      }
+    ]
+  },
+  {
+    "file": "public/apple-touch-icon.png",
+    "kb": 23,
+    "marker": "sem marcador",
+    "cameraExif": false,
+    "usedIn": [
+      "src/pages/obrigado.astro"
+    ],
+    "category": "atual mantida (marca)",
+    "note": "",
+    "authorizedProof": false,
+    "sha256": "baff05f3c782e7d3817e6da19b3b8699418aa949e3f4991d8f1ade1aeb92a566"
+  },
+  {
+    "file": "public/logo.png",
+    "kb": 124,
+    "marker": "sem marcador",
+    "cameraExif": false,
+    "usedIn": [
+      "src/components/Header.astro",
+      "src/components/LPHeader.astro"
+    ],
+    "category": "atual mantida (marca)",
+    "note": "",
+    "authorizedProof": false,
+    "sha256": "a778d5fa9a718d834a1eaef6b473d7771616aa5fa50150edddca8c572ebbfaf8"
+  },
+  {
+    "file": "public/web-app-manifest-192x192.png",
+    "kb": 26,
+    "marker": "sem marcador",
+    "cameraExif": false,
+    "usedIn": [],
+    "category": "fora de uso",
+    "note": "não referenciada já em produção",
+    "authorizedProof": false,
+    "sha256": "8b9b81213c3d17699b96f3725266d050a4765098f8ccb8b2749185a7760ff675"
+  },
+  {
+    "file": "public/web-app-manifest-512x512.png",
+    "kb": 138,
+    "marker": "sem marcador",
+    "cameraExif": false,
+    "usedIn": [],
+    "category": "fora de uso",
+    "note": "não referenciada já em produção",
+    "authorizedProof": false,
+    "sha256": "f28cfb656a1bb830350ad7ae78fc53de8b52b1893a1962d76acc1f46fd312700"
+  },
+  {
+    "file": "src/assets/corp-piscina-condominio.jpg",
+    "previousFile": "src/assets/corp-piscina-condominio-ilustrativa.jpg",
+    "renamedIn": "RS-01.2 (2026-12-20): conteúdo idêntico (sha256), nome neutro",
+    "kb": 220,
+    "marker": "IPTC trainedAlgorithmicMedia",
+    "cameraExif": false,
+    "usedIn": [
+      "src/pages/lp/corporativo.astro"
+    ],
+    "category": "gerada ilustrativa (nova)",
+    "note": "Piscina de condomínio esvaziada, com manutenção de rejunte e fita de isolamento. Gerada, ilustrativa; substitui processo-impermeabilizacao em /lp/corporativo.",
+    "authorizedProof": false,
+    "sha256": "fb68d5468ae5f1944de599be1d0dac6e137f0c6c6860f92c40c6ee7765eaca4c",
+    "history": [
+      {
+        "sha256": "824bc00223db253c3505ad00d2d9b0a2aba191944c82ac17c066869a3e7e0d02",
+        "kb": 221,
+        "reason": "limpeza de metadados RS-02.14-C4, sem alteração de pixels",
+        "commit": "c32654d"
+      }
+    ]
+  },
+  {
+    "file": "src/assets/sobre-borda-piscina.jpg",
+    "previousFile": "src/assets/sobre-borda-piscina-ilustrativa.jpg",
+    "renamedIn": "RS-01.2 (2026-12-20): conteúdo idêntico (sha256), nome neutro",
+    "kb": 188,
+    "marker": "IPTC trainedAlgorithmicMedia",
+    "cameraExif": false,
+    "usedIn": [],
+    "category": "retirada",
+    "note": "Borda de piscina residencial com ferramentas de acabamento. Gerada, ilustrativa; substitui processo-acabamento em /sobre. Saiu de /sobre na RS-02.14-C4, com a volta da foto da reunião; arquivo preservado, sem uso.",
+    "authorizedProof": false,
+    "sha256": "1cc6587de857665227ecb9eacbb45071b87330f3ac36e6825eb590449e31e41e",
+    "history": [
+      {
+        "category": "gerada ilustrativa (nova)",
+        "usedIn": [
+          "src/pages/sobre.astro"
+        ],
+        "note": "Borda de piscina residencial com ferramentas de acabamento. Gerada, ilustrativa; substitui processo-acabamento em /sobre.",
+        "reason": "saiu de /sobre com a restauração da foto da reunião (RS-02.14-C4)",
+        "commit": "c32654d"
+      }
+    ]
+  },
+  {
+    "file": "src/assets/transformacao/royal-transformacao-01-escavacao.webp",
+    "kb": 373,
+    "marker": "sem marcador (sem EXIF/XMP/IPTC/ICC)",
+    "cameraExif": false,
+    "usedIn": [
+      "src/components/site/PiscinaNasce.astro"
+    ],
+    "category": "Muse RS-02 (sequência de câmera fixa)",
+    "sha256": "b26d0a3f41adebdc87bc35ca0a4489ed89f0735d940ccbfafcf72d3a9f3f00a9",
+    "source": {
+      "zip": "royal-scroll-transformacao-imagens.zip (sha256 36ec3105d50615ca4d1f977f36ec1f5056345d8bcaba83e1fa05b4bbede2b71a)",
+      "file": "etapa-01-escavacao.webp",
+      "sha256": "e64954c359fc499c75567d84bbdb0a1a7328cf40681df6918ca491f33de63b15"
+    },
+    "note": "RS-02 \"Role. A piscina nasce.\": recorte controlado 1600×893 → 1599×879 (x 0–1598, y 6–884), sem reamostragem; WebP q86. Sem pessoas, texto ou selo. Nunca apresentar como obra executada, cliente ou prova.",
+    "authorizedProof": false
+  },
+  {
+    "file": "src/assets/transformacao/royal-transformacao-02-estrutura.webp",
+    "kb": 372,
+    "marker": "sem marcador (sem EXIF/XMP/IPTC/ICC)",
+    "cameraExif": false,
+    "usedIn": [
+      "src/components/site/PiscinaNasce.astro"
+    ],
+    "category": "Muse RS-02 (sequência de câmera fixa)",
+    "sha256": "f58c1e01e3a8795ecc6fc1a5716601b1f30a65f7b470f79f5d0fc8fd70cbc4d8",
+    "source": {
+      "zip": "royal-scroll-transformacao-imagens.zip (sha256 36ec3105d50615ca4d1f977f36ec1f5056345d8bcaba83e1fa05b4bbede2b71a)",
+      "file": "etapa-02-estrutura.webp",
+      "sha256": "f58c1e01e3a8795ecc6fc1a5716601b1f30a65f7b470f79f5d0fc8fd70cbc4d8"
+    },
+    "note": "RS-02 \"Role. A piscina nasce.\": sem alteração (bytes idênticos ao zip); define o quadro comum 1599×879. PVC marrom só na vala externa, nenhuma tubulação dentro da piscina (conferido em resolução original). Sem pessoas, texto ou selo. Nunca apresentar como obra executada, cliente ou prova.",
+    "authorizedProof": false
+  },
+  {
+    "file": "src/assets/transformacao/royal-transformacao-03-impermeabilizacao.webp",
+    "kb": 293,
+    "marker": "sem marcador (sem EXIF/XMP/IPTC/ICC)",
+    "cameraExif": false,
+    "usedIn": [
+      "src/components/site/PiscinaNasce.astro"
+    ],
+    "category": "Muse RS-02 (sequência de câmera fixa)",
+    "sha256": "349e409fa3da4d939310e4036d82669c753f4bb72fbe773572991cf952736f58",
+    "source": {
+      "zip": "royal-scroll-transformacao-imagens.zip (sha256 36ec3105d50615ca4d1f977f36ec1f5056345d8bcaba83e1fa05b4bbede2b71a)",
+      "file": "etapa-03-impermeabilizacao.webp",
+      "sha256": "31e238a39d17dd26f27a861d91cf2e4189b941420c82d394bbaf9f54438410e8"
+    },
+    "note": "RS-02 \"Role. A piscina nasce.\": recorte controlado 1600×893 → 1599×879 (x 0–1598, y 6–884), sem reamostragem; WebP q86. Sem pessoas, texto ou selo. Nunca apresentar como obra executada, cliente ou prova. RS-02.6: pendência registrada — substituição da imagem da impermeabilização ADIADA por ordem; não substituir nem gerar antes do aceite visual do restante do site.",
+    "authorizedProof": false
+  },
+  {
+    "file": "src/assets/transformacao/royal-transformacao-04-revestimento-borda.webp",
+    "kb": 332,
+    "marker": "sem marcador (sem EXIF/XMP/IPTC/ICC)",
+    "cameraExif": false,
+    "usedIn": [
+      "src/components/site/PiscinaNasce.astro"
+    ],
+    "category": "Muse RS-02 (sequência de câmera fixa)",
+    "sha256": "07ccc80705942d63ad64759509b38451b6ca5b94423b03f99c386991ef47bb60",
+    "source": {
+      "zip": "royal-scroll-transformacao-imagens.zip (sha256 36ec3105d50615ca4d1f977f36ec1f5056345d8bcaba83e1fa05b4bbede2b71a)",
+      "file": "etapa-04-revestimento-borda.webp",
+      "sha256": "cc7a63576497e6da1012e56810e8069a4cd2bb2c97eb4750d9a184bb252cde07"
+    },
+    "note": "RS-02 \"Role. A piscina nasce.\": recorte controlado 1600×893 → 1599×879 (x 0–1598, y 6–884), sem reamostragem; WebP q86. Sem pessoas, texto ou selo. Nunca apresentar como obra executada, cliente ou prova.",
+    "authorizedProof": false
+  },
+  {
+    "file": "src/assets/transformacao/royal-transformacao-05-agua-ambiente-pronto.webp",
+    "kb": 232,
+    "marker": "sem marcador (sem EXIF/XMP/IPTC/ICC)",
+    "cameraExif": false,
+    "usedIn": [
+      "src/components/site/PiscinaNasce.astro"
+    ],
+    "category": "Muse RS-02 (sequência de câmera fixa)",
+    "sha256": "819f6632e635575b2a3d2ab2360771d19008304f27dbcb178d73049461b34f1e",
+    "source": {
+      "zip": "royal-scroll-transformacao-imagens.zip (sha256 36ec3105d50615ca4d1f977f36ec1f5056345d8bcaba83e1fa05b4bbede2b71a)",
+      "file": "etapa-05-agua-ambiente-pronto.webp",
+      "sha256": "cf6ab6cc2d34ad57179cac9d27df5d7c7851772e8f7e109a86c9e0e492d1b985"
+    },
+    "note": "RS-02 \"Role. A piscina nasce.\": recorte controlado 1600×893 → 1599×879 (x 0–1598, y 6–884), sem reamostragem; WebP q86. Sem pessoas, texto ou selo. Nunca apresentar como obra executada, cliente ou prova.",
+    "authorizedProof": false
+  },
+  {
+    "file": "src/assets/home-hero-r3.mp4",
+    "kb": 2664,
+    "marker": "Veo (marca no contêiner)",
+    "cameraExif": false,
+    "usedIn": [
+      "src/pages/index.astro"
+    ],
+    "category": "Muse RS-02.4 (referência preview-royal-splash)",
+    "sha256": "f6729fb1cfe10576a01bddcb79621cd6e93d3744aa34c997ba1290b84db617b2",
+    "source": {
+      "file": "preview-royal-splash (1).html (dados embutidos)",
+      "sha256": "67f337c4cf0534ba388d26af28b352826d441fa6929a38fedcb4b0b3fb417049"
+    },
+    "note": "RS-02.4: hero da home: água e cascata ao entardecer, cena distinta das cinco etapas do Role. Tratamento: reencodado H.264 1280×720, 2,2 Mbps (2 passadas), sem áudio, faststart; SSIM 0,964 frente ao original. Gerada; nunca apresentar como obra executada, cliente ou prova.",
+    "authorizedProof": false
+  },
+  {
+    "file": "src/assets/home-hero-r3-poster.jpg",
+    "kb": 73,
+    "marker": "sem marcador",
+    "cameraExif": false,
+    "usedIn": [
+      "src/pages/index.astro"
+    ],
+    "category": "Muse RS-02.4 (referência preview-royal-splash)",
+    "sha256": "afb923ab3499362267b43893fcf4f1914f47fec7f47ce56b2ad9ada24e2a8a7a",
+    "source": {
+      "file": "preview-royal-splash (1).html (dados embutidos)",
+      "sha256": "67f337c4cf0534ba388d26af28b352826d441fa6929a38fedcb4b0b3fb417049"
+    },
+    "note": "RS-02.4: quadro do vídeo do hero (poster); servido em WebP 1280 q72. Tratamento: sem alteração. Gerada; nunca apresentar como obra executada, cliente ou prova.",
+    "authorizedProof": false
+  },
+  {
+    "file": "src/assets/home-hero-r3-poster-mobile.jpg",
+    "kb": 110,
+    "marker": "sem marcador",
+    "cameraExif": false,
+    "usedIn": [
+      "src/pages/index.astro"
+    ],
+    "category": "Quadro do vídeo já aprovado (RS-02.4)",
+    "sha256": "918d65ca5c880368105ec85a3713f43f17edf693b477311bfe6d9d797453c94b",
+    "source": {
+      "file": "src/assets/home-hero-r3.mp4",
+      "sha256": "f6729fb1cfe10576a01bddcb79621cd6e93d3744aa34c997ba1290b84db617b2"
+    },
+    "note": "RS-02.7: poster vertical do hero no celular. Quadro aos 9 s do mesmo clipe, recorte 560×720 (x 300), sem outra alteração; servido em WebP q74. Nenhuma imagem nova foi gerada. Clipe gerado; nunca apresentar como obra executada, cliente ou prova.",
+    "authorizedProof": false
+  },
+  {
+    "file": "src/assets/home/residencial-manha.webp",
+    "kb": 177,
+    "marker": "sem marcador",
+    "cameraExif": false,
+    "usedIn": [
+      "src/components/site/HomeResidencial.astro"
+    ],
+    "category": "Muse RS-02.4 (referência preview-royal-splash)",
+    "sha256": "e820ec9ee1f8526d0fd11d70c8995bb2d543c9a439b51c4a5e9d810739ac12f9",
+    "source": {
+      "file": "preview-royal-splash (1).html (dados embutidos)",
+      "sha256": "67f337c4cf0534ba388d26af28b352826d441fa6929a38fedcb4b0b3fb417049"
+    },
+    "note": "RS-02.4: Residencial — manhã. Tratamento: sem alteração. Gerada; nunca apresentar como obra executada, cliente ou prova.",
+    "authorizedProof": false
+  },
+  {
+    "file": "src/assets/home/residencial-tarde.jpg",
+    "kb": 133,
+    "marker": "sem marcador",
+    "cameraExif": false,
+    "usedIn": [
+      "src/components/site/HomeResidencial.astro"
+    ],
+    "category": "Muse RS-02.4 (referência preview-royal-splash)",
+    "sha256": "bb8d0ae9bf563b8ef79d01c09e6b8498ca5582df59f650e16867c0c5e3adb66f",
+    "source": {
+      "file": "preview-royal-splash (1).html (dados embutidos)",
+      "sha256": "67f337c4cf0534ba388d26af28b352826d441fa6929a38fedcb4b0b3fb417049"
+    },
+    "note": "RS-02.4: Residencial — tarde. Tratamento: sem alteração. Gerada; nunca apresentar como obra executada, cliente ou prova.",
+    "authorizedProof": false
+  },
+  {
+    "file": "src/assets/home/residencial-noite.jpg",
+    "kb": 78,
+    "marker": "sem marcador",
+    "cameraExif": false,
+    "usedIn": [
+      "src/components/site/HomeResidencial.astro"
+    ],
+    "category": "Muse RS-02.4 (referência preview-royal-splash)",
+    "sha256": "92b3c740ed946c9fc5d4d44fa10e62136467b75530b015cb4e9a57f6206827ae",
+    "source": {
+      "file": "preview-royal-splash (1).html (dados embutidos)",
+      "sha256": "67f337c4cf0534ba388d26af28b352826d441fa6929a38fedcb4b0b3fb417049"
+    },
+    "note": "RS-02.4: Residencial — noite. Tratamento: sem alteração. Gerada; nunca apresentar como obra executada, cliente ou prova.",
+    "authorizedProof": false
+  },
+  {
+    "file": "src/assets/home/ponte-escala.jpg",
+    "kb": 124,
+    "marker": "XMP com referência Veo",
+    "cameraExif": false,
+    "usedIn": [
+      "src/components/site/HomeCorporativo.astro"
+    ],
+    "category": "Muse RS-02.4 (referência preview-royal-splash)",
+    "sha256": "45abe15b690a0ef3dca08bcb0bbd89919e13ea756f740380e8ce8a8a66c7b38b",
+    "source": {
+      "file": "preview-royal-splash (1).html (dados embutidos)",
+      "sha256": "67f337c4cf0534ba388d26af28b352826d441fa6929a38fedcb4b0b3fb417049"
+    },
+    "note": "RS-02.4: ponte Capacidades → Corporativo (decorativa, alt vazio), altura contida. Tratamento: sem alteração. Gerada; nunca apresentar como obra executada, cliente ou prova.",
+    "authorizedProof": false
+  },
+  {
+    "file": "src/assets/home/corporativo-uso-coletivo.webp",
+    "kb": 161,
+    "marker": "sem marcador",
+    "cameraExif": false,
+    "usedIn": [
+      "src/components/site/HomeCorporativo.astro"
+    ],
+    "category": "Muse RS-02.4 (referência preview-royal-splash)",
+    "sha256": "399c44263ed94e14dae8bdd0ede1f8312f58c5cacfb73585f3489c5c70c2f940",
+    "source": {
+      "file": "preview-royal-splash (1).html (dados embutidos)",
+      "sha256": "67f337c4cf0534ba388d26af28b352826d441fa6929a38fedcb4b0b3fb417049"
+    },
+    "note": "RS-02.4: Corporativo / Institucional — piscina coberta de uso coletivo. Tratamento: sem alteração. Gerada; nunca apresentar como obra executada, cliente ou prova.",
+    "authorizedProof": false
+  },
+  {
+    "file": "src/assets/home/quem-projeta.webp",
+    "kb": 368,
+    "marker": "IPTC trainedAlgorithmicMedia (Meta)",
+    "cameraExif": false,
+    "usedIn": [
+      "src/components/site/HomeQuemProjeta.astro"
+    ],
+    "category": "RS-02.14-C1 (foto aceita por Marco em 2026-12-23)",
+    "sha256": "2a673bdbe192252e90e9c9f6c2da60257d1ee1c61cb59ae5806b3ca46a37191c",
+    "source": {
+      "file": "media-generation-edit-the-first-image-with-two-0-3749a2bd-a408-4d35-b0a2-031746258704.webp",
+      "sha256": "a5ce259fdf155d917a5b056a37dce096520567d04aab63288d8178614c9f80c9"
+    },
+    "note": "RS-02.14-C1: A Royal (Quem projeta) — conferência da impermeabilização, capacetes azul e branco, polos com o logo Royal Splash. Exceção aceita: nome parcialmente encoberto na polo de quem está ajoelhado. Substitui a foto do RS-02.4 (SHA-256 946e2419ea40b7fd91b6294cec201987fa3b147cecd3a4b9c07d6a52a1c05534). Tratamento: recorte central 1600×1280 e WebP q88. Imagem ilustrativa, gerada por IA, utilizando a identidade visual e os uniformes da marca Royal Splash; não retrata funcionários, obras ou clientes reais. Nunca apresentar como prova.",
+    "authorizedProof": false,
+    "history": [
+      {
+        "sha256": "946e2419ea40b7fd91b6294cec201987fa3b147cecd3a4b9c07d6a52a1c05534",
+        "reason": "troca da foto por decisão de Marco (RS-02.14-C1)",
+        "commit": "038eeb1"
+      },
+      {
+        "sha256": "8b390cab726a7ca5801e7f24b4ee485ca26166298b6ebb6ba3bbdbd61e934c62",
+        "kb": 368,
+        "reason": "limpeza de metadados RS-02.14-C4, sem alteração de pixels",
+        "commit": "c32654d"
+      }
+    ]
+  },
+  {
+    "file": "src/assets/home/passagem-entardecer.jpg",
+    "kb": 120,
+    "marker": "sem marcador (Google no contêiner)",
+    "cameraExif": false,
+    "usedIn": [],
+    "category": "retirada",
+    "sha256": "a2996cbf28d9b0de0049e87e34281bda8ae89ef276fd5353840bc34b5bb9e7ba",
+    "source": {
+      "file": "preview-royal-splash (1).html (dados embutidos)",
+      "sha256": "67f337c4cf0534ba388d26af28b352826d441fa6929a38fedcb4b0b3fb417049"
+    },
+    "note": "RS-02.4: passagem Quem projeta → Inicie, faixa baixa. RS-02.5: retirada (repetia a cena da etapa 05 do Role); a passagem ficou só tipográfica. Tratamento: sem alteração. Gerada; nunca apresentar como obra executada, cliente ou prova.",
+    "authorizedProof": false
+  },
+  {
+    "file": "src/assets/metodo-process-integracao.webp",
+    "kb": 893,
+    "marker": "IPTC trainedAlgorithmicMedia (Meta)",
+    "cameraExif": false,
+    "usedIn": [
+      "src/components/site/SegmentContextPage.astro",
+      "src/pages/metodo-royal.astro"
+    ],
+    "category": "RS-02.14-C3 (foto aceita por Marco em 2026-12-23)",
+    "sha256": "6e0e8888d71d5852f977af737b1a308b1682fe5f77d5995bdd5e4a6d0c88a8ad",
+    "source": {
+      "file": "metodo-03-integrar (1).webp",
+      "sha256": "ceb762b82b87be1fbd13c00bf40dcfd1753a1917bccbacb916d4a0e2c660bb11"
+    },
+    "note": "Método Royal, etapa 03 (Integrar): instalação da bomba e da tubulação em casa de máquinas. Imagem ilustrativa, gerada por IA, utilizando a identidade visual e os uniformes da marca Royal Splash; não retrata funcionários, obras ou clientes reais. Nunca apresentar como prova.",
+    "authorizedProof": false,
+    "history": [
+      {
+        "sha256": "5ae7a7d5f69ca38b6b18cb03a00e380976b12374e040cfc4f20d14b996ac5f48",
+        "kb": 915,
+        "source": {
+          "file": "metodo-03-integrar.webp",
+          "sha256": "5ae7a7d5f69ca38b6b18cb03a00e380976b12374e040cfc4f20d14b996ac5f48"
+        },
+        "reason": "troca do arquivo pela versão com o logo corrigido, por decisão de Marco (RS-02.14-C4); nesta troca os pixels mudaram",
+        "commit": "c32654d"
+      },
+      {
+        "sha256": "ceb762b82b87be1fbd13c00bf40dcfd1753a1917bccbacb916d4a0e2c660bb11",
+        "kb": 996,
+        "reason": "limpeza de metadados RS-02.14-C4, sem alteração de pixels (arquivo-fonte recebido, nunca publicado com metadados)",
+        "commit": "c32654d"
+      }
+    ]
+  },
+  {
+    "file": "src/assets/metodo-process-conducao.webp",
+    "kb": 683,
+    "marker": "IPTC trainedAlgorithmicMedia (Meta)",
+    "cameraExif": false,
+    "usedIn": [
+      "src/components/site/SegmentContextPage.astro",
+      "src/pages/metodo-royal.astro"
+    ],
+    "category": "RS-02.14-C3 (foto aceita por Marco em 2026-12-23)",
+    "sha256": "1307cd5ef6e1e6910f4ebae63406feccab92f5024d9fc132098aafb78df0c469",
+    "source": {
+      "file": "metodo-04-conduzir.webp",
+      "sha256": "547308e9271f2917e7bfe6cd75401bb703455f94012f5c4060c1d14c09226287"
+    },
+    "note": "Método Royal, etapa 04 (Conduzir): conferência do projeto junto à piscina em construção. Imagem ilustrativa, gerada por IA, utilizando a identidade visual e os uniformes da marca Royal Splash; não retrata funcionários, obras ou clientes reais. Nunca apresentar como prova.",
+    "authorizedProof": false,
+    "history": [
+      {
+        "sha256": "547308e9271f2917e7bfe6cd75401bb703455f94012f5c4060c1d14c09226287",
+        "kb": 764,
+        "reason": "limpeza de metadados RS-02.14-C4, sem alteração de pixels",
+        "commit": "c32654d"
+      }
+    ]
+  }
+]

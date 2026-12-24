@@ -14,7 +14,7 @@
     <p id="measurement-consent-description">
       Usamos tecnologias opcionais para medir desempenho e resultados de campanhas.
       Você pode aceitar tudo, recusar tecnologias opcionais ou escolher as categorias.
-      O envio de uma solicitação funciona independentemente desta escolha.
+      <span class="measurement-consent__extra">O envio de uma solicitação funciona independentemente desta escolha.</span>
     </p>
 
     <div class="measurement-consent__actions" data-consent-primary-actions>
@@ -73,8 +73,7 @@
     </div>
 
     <p class="measurement-consent__policy">
-      Saiba mais na
-      <a href="/politica-de-privacidade">Política de Privacidade</a>.
+      Saiba mais na{" "}<a href="/politica-de-privacidade">Política de Privacidade</a>.
     </p>
   </div>
 </section>
@@ -83,12 +82,32 @@
   type="button"
   class="measurement-consent-manage"
   data-consent-manage
+  aria-label="Preferências de privacidade"
   hidden
 >
-  Preferências de privacidade
+  <span class="measurement-consent-manage__full">Preferências de privacidade</span>
+  <span class="measurement-consent-manage__short" aria-hidden="true">Privacidade</span>
 </button>
 
 <script>
+  // P0: publish the banner's real height so fixed UI (WhatsApp FAB) and page
+  // content are offset instead of being covered while the banner is open.
+  {
+    const consentBanner = document.querySelector<HTMLElement>("[data-measurement-consent-banner]");
+    if (consentBanner) {
+      const root = document.documentElement;
+      const sync = () => {
+        const offset = consentBanner.hidden ? 0 : Math.ceil(consentBanner.getBoundingClientRect().height) + 16;
+        root.style.setProperty("--royal-consent-offset", `${offset}px`);
+        root.toggleAttribute("data-consent-banner-open", !consentBanner.hidden);
+      };
+      new MutationObserver(sync).observe(consentBanner, { attributes: true, attributeFilter: ["hidden"], subtree: true });
+      if ("ResizeObserver" in window) new ResizeObserver(sync).observe(consentBanner);
+      window.addEventListener("resize", sync, { passive: true });
+      sync();
+    }
+  }
+
   import {
     createMeasurementConsentChoice,
   } from "../../privacy/measurement-consent.ts";
@@ -396,15 +415,84 @@
     font-size: 0.8rem;
   }
 
+  :global(html[data-consent-banner-open] body) {
+    padding-block-end: var(--royal-consent-offset, 0px);
+  }
+
+  .measurement-consent-manage__short {
+    display: none;
+  }
+
+  /* P0 mobile: compact sheet (<~35% of a 390×844 viewport), primary choices
+     side by side, details scroll inside the sheet instead of the page. */
   @media (max-width: 40rem) {
     .measurement-consent {
-      inset-inline: 0.65rem;
-      inset-block-end: 0.65rem;
+      inset-inline: 0;
+      inset-block-end: 0;
+      max-height: 70svh;
+      overflow-y: auto;
+      border-inline: 0;
+      border-block-end: 0;
     }
 
-    .measurement-consent__actions > button,
+    .measurement-consent__content {
+      padding: 0.9rem 1rem 1rem;
+    }
+
+    .measurement-consent__eyebrow,
+    .measurement-consent__extra {
+      display: none;
+    }
+
+    .measurement-consent h2 {
+      font-size: 1rem;
+    }
+
+    .measurement-consent p {
+      margin-block-start: 0.3rem;
+      font-size: 0.85rem;
+      line-height: 1.4;
+    }
+
+    .measurement-consent__actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.5rem;
+      margin-block-start: 0.75rem;
+    }
+
+    .measurement-consent__actions > button {
+      min-height: 2.75rem;
+      padding: 0.45rem 0.5rem;
+      font-size: 0.85rem;
+      line-height: 1.15;
+      white-space: nowrap;
+    }
+
+    .measurement-consent__actions > .measurement-consent__secondary[data-consent-customize] {
+      grid-column: 1 / -1;
+      min-height: 2.25rem;
+      border-color: transparent;
+      text-decoration: underline;
+      text-underline-offset: 0.2em;
+    }
+
     .measurement-consent__custom-actions > button {
       width: 100%;
+    }
+
+    .measurement-consent-manage {
+      inset-inline-start: 0.65rem;
+      inset-block-end: 0.65rem;
+      padding-inline: 0.8rem;
+    }
+
+    .measurement-consent-manage__full {
+      display: none;
+    }
+
+    .measurement-consent-manage__short {
+      display: inline;
     }
   }
 </style>

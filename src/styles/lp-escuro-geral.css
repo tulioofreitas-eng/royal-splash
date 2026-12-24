@@ -1,0 +1,65 @@
+/*
+ * ROYAL SPLASH — TEMA ESCURO, TOPO DAS LPs GERAIS (RS-02.12)
+ *
+ * SITE_SPECIFIC: usa o tema aprovado e o complemento das LPs RJ sem alterá-los e
+ * acrescenta só os três topos do Muse que eles não têm: foto ao lado, foto maior ao
+ * lado e foto em faixa. Medidas da referência (HTML do Muse, SHA-256 dcfda5a0…9723fc6).
+ *
+ * Nenhum seletor age fora de `.lp-escuro`.
+ */
+@import "./lp-escuro-rj.css";
+
+/* A foto tem área própria: sem véu e sem texto por cima. */
+.lp-escuro .lpe-hero--foto .lpe-hero__foto { position: relative; inset: auto; z-index: 0; overflow: hidden; }
+.lp-escuro .lpe-hero--foto .lpe-hero__foto::after { content: none; }
+.lp-escuro .lpe-hero--foto .lpe-hero__foto img { position: absolute; inset: 0; }
+.lp-escuro .lpe-hero--foto h1 { text-shadow: none; }
+/* Aqui o destaque do título corre junto com a frase, como na referência. */
+.lp-escuro .lpe-hero--foto h1 em { display: inline; white-space: normal; }
+
+/* Na referência a aproximação da foto não para nunca. Movimento automático de mais de
+   5 s precisa de botão de pausa (WCAG 2.2.2): aqui ela acontece uma vez, em 5 s. */
+@media (prefers-reduced-motion: no-preference) {
+  .lp-escuro .lpe-hero--foto .lpe-hero__foto img { animation: lpe-aproxima 5s ease-in-out both; }
+}
+@keyframes lpe-aproxima { from { transform: scale(1); } to { transform: scale(1.07); } }
+
+@media (min-width: 821px) {
+  .lp-escuro .lpe-hero--lado { display: grid; grid-template-columns: 1.05fr 1fr; }
+  .lp-escuro .lpe-hero--lado-maior { grid-template-columns: 1fr 1.1fr; }
+  .lp-escuro .lpe-hero--lado .lpe-hero__foto { order: 2; }
+  .lp-escuro .lpe-hero--lado .lpe-hero__texto { gap: 16px; max-width: none; padding: 44px 42px; }
+
+  .lp-escuro .lpe-hero--faixa .lpe-hero__foto { height: 340px; }
+  .lp-escuro .lpe-hero--faixa .lpe-hero__texto { max-width: 820px; min-height: 0; padding: 34px 42px 40px; }
+}
+
+/* Celular: foto em cima, como na referência, com a altura que sobra para os botões
+   ficarem acima do aviso de medição. O apoio vem depois deles. */
+@media (max-width: 820px) {
+  .lp-escuro .lpe-hero--foto .lpe-hero__foto { height: clamp(72px, calc(100svh - 572px), 230px); }
+  .lp-escuro .lpe-hero--foto .lpe-hero__texto { padding: 18px 20px 24px; }
+  .lp-escuro .lpe-hero--foto .lpe-hero__botoes { flex-wrap: wrap; }
+  .lp-escuro .lpe-hero--foto .lpe-hero__botoes .lpe-botao { flex: 0 1 auto; padding: 12px 18px; font-size: 0.88rem; }
+  .lp-escuro .lpe-hero--foto .lpe-hero__apoio { order: 1; }
+}
+
+/* Tela muito baixa: não sobra altura para a foto em cima. Ela vai para trás do texto, com
+   o véu do tema, que é a forma do Muse nas páginas principais no celular. */
+@media (max-width: 820px) and (max-height: 620px) {
+  .lp-escuro .lpe-hero--foto .lpe-hero__foto { position: absolute; inset: 0; z-index: -1; height: auto; }
+  .lp-escuro .lpe-hero--foto .lpe-hero__foto::after { content: ""; }
+  .lp-escuro .lpe-hero--foto .lpe-hero__texto { padding: 14px 14px 18px; }
+}
+
+/* Os dois botões não cabem lado a lado nestas larguras. Empilhar por regra, e não por
+   quebra automática, evita que a página salte quando a fonte do site carrega. */
+@media (max-width: 422px), (min-width: 821px) and (max-width: 1036px) {
+  .lp-escuro .lpe-hero--lado .lpe-hero__botoes { flex-direction: column; align-items: flex-start; }
+}
+@media (min-width: 821px) and (max-width: 1106px) {
+  .lp-escuro .lpe-hero--lado-maior .lpe-hero__botoes { flex-direction: column; align-items: flex-start; }
+}
+@media (max-width: 343px) {
+  .lp-escuro .lpe-hero--faixa .lpe-hero__botoes { flex-direction: column; align-items: flex-start; }
+}

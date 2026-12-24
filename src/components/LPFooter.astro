@@ -1,10 +1,14 @@
 ---
+import LPFooterEscuro from "./lp/LPFooterEscuro.astro";
+
 interface Props {
-  visualMode?: "functional" | "brand";
+  /** "escuro" (RS-02.8-C): duas colunas, para LPs com src/styles/lp-escuro.css. */
+  visualMode?: "functional" | "brand" | "escuro";
 }
 
 const { visualMode = "functional" } = Astro.props;
 ---
+{visualMode === "escuro" ? <LPFooterEscuro /> : (
 <footer class="py-8 px-6 text-center border-t border-white/10 mt-16" data-lp-footer-visual={visualMode}>
   <p class="text-sm text-slate-500 mt-3">© 2026 Royal Splash. Todos os direitos reservados.</p>
   <p class="text-sm text-slate-500 mt-1 flex flex-wrap items-center justify-center gap-x-3 gap-y-1">
@@ -15,6 +19,7 @@ const { visualMode = "functional" } = Astro.props;
   <a href="/politica-de-privacidade" class="hover:text-piscina transition-colors">Política de Privacidade</a>
 </p>
 </footer>
+)}
 
 <style>
   [data-lp-footer-visual="brand"] {

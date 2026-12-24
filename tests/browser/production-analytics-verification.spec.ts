@@ -44,7 +44,7 @@ test.describe("Production Analytics Verification", () => {
     // Fill form with test data
     const testTimestamp = new Date().toISOString();
     await page.fill("input[name='nome']", "TESTE ANALYTICS — NÃO CONTATAR");
-    await page.fill("input[name='telefone']", "(21) 7777-7777");
+    await page.fill("input[name='telefone']", "(21) 97654-3210");
     await page.fill("input[name='cidade']", "Rio de Janeiro");
     await page.fill(
       "textarea[name='necessidade']",

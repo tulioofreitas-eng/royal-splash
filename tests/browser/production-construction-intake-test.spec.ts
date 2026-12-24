@@ -56,7 +56,7 @@ test.describe("GROWTH-ROYAL-CONSTRUCTION-INTAKE-03 — Production Synthetic Inta
       "input[name='nome']",
       "TESTE PRODUÇÃO CONSTRUÇÃO ROYAL — NÃO CONTATAR"
     );
-    await page.fill("input[name='telefone']", "(21) 9999-9999");
+    await page.fill("input[name='telefone']", "(21) 98765-4321");
     await page.fill("input[name='cidade']", "Rio de Janeiro");
     await page.fill(
       "textarea[name='necessidade']",

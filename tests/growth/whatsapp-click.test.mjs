@@ -60,3 +60,11 @@ test("mock exits before persistence; malformed input and database failure remain
     assert.equal((await failing({ request: new Request("https://local/api/whatsapp-click", { method: "POST", body: "{}" }) })).status, 200);
   } finally { console.error = originalError; delete globalThis.__royalG4ETestClient; }
 });
+
+test("RJ paid LPs are accepted by the WhatsApp click page allowlist (P0-04)", async () => {
+  const { normalizeWhatsAppClickPage } = await import("../../src/growth/whatsapp-click.ts");
+  for (const lp of ["piscinas-rj", "reforma-rj", "fibra-rj", "vazamento-rj"]) {
+    assert.equal(normalizeWhatsAppClickPage(`/lp/${lp}`), `/lp/${lp}`);
+  }
+  assert.equal(normalizeWhatsAppClickPage("/projetos"), null);
+});

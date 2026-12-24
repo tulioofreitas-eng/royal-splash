@@ -1,0 +1,24 @@
+---
+/**
+ * RS-02.14-C4 — regra de Marco: as fotos do site não oferecem download.
+ * Sem menu de contexto (botão direito ou toque longo) nem arraste sobre imagens e
+ * vídeos. É dissuasão: captura de tela e ferramentas do navegador continuam possíveis.
+ * Links, campos e textos fora de imagens mantêm o menu normal.
+ */
+---
+<style is:inline>img,picture,video{-webkit-touch-callout:none;-webkit-user-drag:none}</style>
+<script is:inline>
+  (() => {
+    const midia = "img,picture,video";
+    const sobreMidia = (event) => {
+      const alvo = event.target;
+      if (!(alvo instanceof Element)) return false;
+      if (alvo.closest(midia)) return true;
+      if (alvo.closest("a,input,textarea,select,[contenteditable]")) return false;
+      return document.elementsFromPoint(event.clientX, event.clientY).some((el) => el.matches(midia));
+    };
+    for (const tipo of ["contextmenu", "dragstart"]) {
+      document.addEventListener(tipo, (event) => { if (sobreMidia(event)) event.preventDefault(); }, true);
+    }
+  })();
+</script>

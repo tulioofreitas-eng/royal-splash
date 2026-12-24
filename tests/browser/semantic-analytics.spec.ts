@@ -213,9 +213,12 @@ test.describe(
     });
 
     async function fillValidProjectStartForm(page: import("@playwright/test").Page): Promise<void> {
+      // RS-02.5: guided briefing — one click per question, then contact.
+      await page.locator(".pb-choice", { hasText: "Construir piscina" }).click();
+      await page.locator(".pb-choice", { hasText: "Nos próximos meses" }).click();
       await page.locator("#project-name").fill("Pessoa Analytics");
-      await page.locator("#project-type").selectOption("residencial");
       await page.locator("#project-city").fill("Cidade Analytics");
+      await page.locator(".pb-more summary").click();
       await page.locator("#project-question").fill(
         "Conteúdo sensível de teste que não pode entrar em analytics.",
       );
@@ -357,7 +360,9 @@ test.describe(
         "/inicie-seu-projeto",
       );
 
-      // Submit with every required field left empty.
+      // RS-02.5: answer the two briefing questions, then submit with every contact field left empty.
+      await page.locator(".pb-choice", { hasText: "Construir piscina" }).click();
+      await page.locator(".pb-choice", { hasText: "Nos próximos meses" }).click();
       await page.getByRole(
         "button",
         {

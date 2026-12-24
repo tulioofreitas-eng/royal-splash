@@ -18,7 +18,7 @@ test("SC-R16 public experiences protect substantive semantic structure", async (
   assert.doesNotMatch(acervo, /fibraAntes|fibraAplicacao|fibraDetalhe/);
   assert.match(segment, /Como a água entra no projeto residencial/);
   assert.match(segment, /O que muda em espaços coletivos/);
-  assert.match(method, /Entendimento → Escopo → Obra → Entrega/);
+  assert.match(method, /Entender → Conceber → Integrar → Conduzir → Executar → Entregar/);
   assert.match(method, /<ol class="method-depth">/);
   assert.match(about, /Prática e identidade/);
   assert.match(contact, /Ir para Inicie seu Projeto/);
@@ -50,8 +50,9 @@ test("SC-R16 analytics metadata excludes personal and free-text values", async (
 
 test("SC-R16 page-body copy excludes deprecated claims and governance language", async () => {
   const paths = ["src/pages/index.astro","src/pages/projetos.astro","src/pages/sobre.astro","src/pages/metodo-royal.astro","src/pages/contato.astro","src/pages/inicie-seu-projeto.astro","src/components/site/SegmentContextPage.astro"];
-  const source = (await Promise.all(paths.map(read))).join("\n");
+  // RS-02.7: the exact institutional signature is allowed once (A Royal); nothing else names the group.
+  const source = (await Promise.all(paths.map(read))).join("\n").replace("Royal Splash — integrante da MTM Group.", "");
   for (const banned of [/20\+ anos/i,/500\+ projetos/i,/RJ.?SC/i,/100% próprios/i,/fotografias verificadas/i,/sem nomes, locais ou escopos inventados/i,/síntese editorial progressiva/i,/sem inventar etapas canônicas/i,/evidence supports/i,/MTM Group/i]) assert.doesNotMatch(source, banned);
   const footer = await read("src/components/site/SiteFooter.astro");
-  assert.match(footer, /Royal Splash • parte do MTM Group/);
+  assert.match(footer, /Royal Splash — integrante da MTM Group\./);
 });

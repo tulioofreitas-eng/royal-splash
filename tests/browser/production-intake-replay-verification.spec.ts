@@ -66,7 +66,7 @@ test.describe("Production Intake Replay Verification", () => {
     // Fill with distinguishable test data
     const testName = "TESTE REPLAY VERIFICAÇÃO — NÃO CONTATAR";
     await page.fill("input[name='nome']", testName);
-    await page.fill("input[name='telefone']", "(21) 8888-8888");
+    await page.fill("input[name='telefone']", "(21) 98888-1234");
     await page.fill("input[name='cidade']", "Rio de Janeiro");
     await page.fill(
       "textarea[name='necessidade']",

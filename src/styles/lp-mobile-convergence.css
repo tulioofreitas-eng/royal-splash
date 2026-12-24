@@ -122,3 +122,20 @@
     justify-content: space-between;
   }
 }
+
+/* P0: keep the last CTA and footer clear of the fixed WhatsApp button on phones. */
+@media (max-width: 47.99rem) {
+  body[data-template-family="landing"] > footer:last-of-type,
+  body[data-template-family="landing"] [data-lp-footer-visual] {
+    padding-block-end: 6rem;
+  }
+}
+
+/* --- RS-02.7: defeitos comprovados na auditoria das 12 LPs (todas as larguras) --- */
+/* Título colado no parágrafo (0 px): formulário das 12 LPs e primeira seção de seis delas. */
+body[data-template-family="landing"] [class*="-form__heading"] > h2 { margin-block-end: var(--site-space-3); }
+body[data-template-family="landing"] :is(.piscinas-narrative, .piscinas-rj-narrative, .reforma-narrative, .lazer-narrative, .sauna-introduction) h2 { margin-block-end: var(--site-space-5); }
+/* Galeria com três fotos (fibra, fibra-rj): a última ocupa a linha inteira, sem buraco. */
+body[data-template-family="landing"] :is(.fibra-gallery, .fibra-rj-gallery) .galeria-zoom-item:nth-child(3):last-child { grid-column: 1 / -1; aspect-ratio: 2 / 1; }
+/* Texto do CTA escuro do Corporativo: contraste 3,49 → acima de 4,5. */
+body[data-template-family="landing"][data-site-visual="brand"] .corporativo-cta .site-primitive-supporting { color: rgba(255, 255, 255, 0.8); }

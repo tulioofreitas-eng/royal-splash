@@ -1,7 +1,10 @@
 import {
+  GROWTH_CLICK_ID_KINDS,
   GROWTH_MEDIUM_ALLOW,
   GROWTH_SOURCE_ALLOW,
   type GrowthAttribution,
+  type GrowthClickId,
+  type GrowthClickIdKind,
   type GrowthFirstTouch,
   type GrowthMedium,
   type GrowthSource,
@@ -17,6 +20,10 @@ export const GROWTH_FIRST_TOUCH_RETENTION_MS =
 const CAMPAIGN_REF_PATTERN = /^[A-Za-z0-9_.:-]+$/;
 const REFERRER_HOST_PATTERN =
   /^[A-Za-z0-9]([A-Za-z0-9-]{0,61}[A-Za-z0-9])?(\.[A-Za-z0-9]([A-Za-z0-9-]{0,61}[A-Za-z0-9])?)+$/;
+/** Google click identifiers are URL-safe base64-like tokens. */
+const CLICK_ID_PATTERN = /^[A-Za-z0-9_-]+$/;
+const CLICK_ID_MIN = 8;
+const CLICK_ID_MAX = 256;
 const CAMPAIGN_REF_MAX = 200;
 const PAGE_REF_MAX = 200;
 const REFERRER_HOST_MAX = 253;
@@ -29,6 +36,22 @@ interface GrowthFirstTouchStorageRecord {
 export interface GrowthStorage {
   getItem(key: string): string | null;
   setItem(key: string, value: string): void;
+  removeItem?(key: string): void;
+}
+
+/**
+ * RS-01 — remove persisted advertising attribution (consent withdrawn,
+ * absent, expired or invalid). Blocked storage is ignored: the consent
+ * guards still fail closed.
+ */
+export function clearPersistedFirstTouch(
+  storage: GrowthStorage | undefined,
+): void {
+  try {
+    storage?.removeItem?.(GROWTH_FIRST_TOUCH_STORAGE_KEY);
+  } catch {
+    // Storage can be unavailable (private mode, blocked cookies).
+  }
 }
 
 export interface FirstTouchObservation {
@@ -143,6 +166,27 @@ function normalizeSource(value: unknown): GrowthSource | undefined {
   return value as GrowthSource;
 }
 
+function normalizeClickId(value: unknown): GrowthClickId | undefined {
+  if (value === undefined) {
+    return undefined;
+  }
+
+  if (
+    !isRecord(value) ||
+    !hasOnlyKeys(value, ["kind", "id"]) ||
+    typeof value.kind !== "string" ||
+    !GROWTH_CLICK_ID_KINDS.includes(value.kind as GrowthClickIdKind) ||
+    typeof value.id !== "string" ||
+    value.id.length < CLICK_ID_MIN ||
+    value.id.length > CLICK_ID_MAX ||
+    !CLICK_ID_PATTERN.test(value.id)
+  ) {
+    throw new InvalidGrowthAttributionError();
+  }
+
+  return { kind: value.kind as GrowthClickIdKind, id: value.id };
+}
+
 function normalizeCapturedAt(
   value: unknown,
   now: Date,
@@ -179,6 +223,7 @@ function normalizeFirstTouch(
       "source",
       "landingPageRef",
       "referrerHost",
+      "click",
       "capturedAt",
     ])
   ) {
@@ -195,6 +240,7 @@ function normalizeFirstTouch(
   const source = normalizeSource(value.source);
   const landingPageRef = normalizePathRef(value.landingPageRef);
   const referrerHost = normalizeReferrerHost(value.referrerHost);
+  const click = normalizeClickId(value.click);
 
   return {
     capturedAt,
@@ -203,6 +249,7 @@ function normalizeFirstTouch(
     ...(source ? { source } : {}),
     ...(landingPageRef ? { landingPageRef } : {}),
     ...(referrerHost ? { referrerHost } : {}),
+    ...(click ? { click } : {}),
   };
 }
 
@@ -216,6 +263,7 @@ function normalizeSubmissionTouch(
       "medium",
       "source",
       "pageRef",
+      "click",
     ])
   ) {
     throw new InvalidGrowthAttributionError();
@@ -225,8 +273,9 @@ function normalizeSubmissionTouch(
   const medium = normalizeMedium(value.medium);
   const source = normalizeSource(value.source);
   const pageRef = normalizePathRef(value.pageRef);
+  const click = normalizeClickId(value.click);
 
-  if (!campaignRef && !medium && !source && !pageRef) {
+  if (!campaignRef && !medium && !source && !pageRef && !click) {
     throw new InvalidGrowthAttributionError();
   }
 
@@ -235,6 +284,7 @@ function normalizeSubmissionTouch(
     ...(medium ? { medium } : {}),
     ...(source ? { source } : {}),
     ...(pageRef ? { pageRef } : {}),
+    ...(click ? { click } : {}),
   };
 }
 
@@ -272,6 +322,13 @@ export function normalizeGrowthAttribution(
 
 function normalizedUrlMedium(value: string | null): GrowthMedium | undefined {
   const normalized = value?.trim().toLowerCase();
+
+  // Paid links commonly carry utm_medium=cpc/ppc; the canonical contract
+  // calls this channel "paid_search". Normalize here, keep the enum.
+  if (normalized === "cpc" || normalized === "ppc") {
+    return "paid_search";
+  }
+
   return normalized &&
     GROWTH_MEDIUM_ALLOW.includes(normalized as GrowthMedium)
     ? normalized as GrowthMedium
@@ -286,9 +343,30 @@ function normalizedUrlSource(value: string | null): GrowthSource | undefined {
     : undefined;
 }
 
+/**
+ * P0 — Google Ads tracking template sends utm_campaign={campaignname}, e.g.
+ * "RS | Search | Construção de Piscinas RJ | 2026-09". The stored contract
+ * (and Atlas) only accepts [A-Za-z0-9_.:-], so such values used to be
+ * dropped entirely. Canonicalize at the URL boundary instead: strip accents,
+ * collapse every other run of characters into "_", trim, cap length.
+ * "RS | Search | Construção de Piscinas RJ | 2026-09"
+ *   -> "RS_Search_Construcao_de_Piscinas_RJ_2026-09"
+ */
+export function canonicalizeCampaignParam(value: string | null | undefined): string | undefined {
+  if (typeof value !== "string") return undefined;
+  const ascii = value.normalize("NFKD").replace(/[\u0300-\u036f]/g, "");
+  const canonical = ascii
+    .replace(/[^A-Za-z0-9_.:-]+/g, "_")
+    .replace(/_+/g, "_")
+    .replace(/^[_.:-]+|[_.:-]+$/g, "")
+    .slice(0, CAMPAIGN_REF_MAX)
+    .replace(/[_.:-]+$/g, "");
+  return canonical || undefined;
+}
+
 function normalizedUrlCampaign(value: string | null): string | undefined {
   try {
-    return normalizeCampaignRef(value ?? undefined);
+    return normalizeCampaignRef(canonicalizeCampaignParam(value));
   } catch {
     return undefined;
   }
@@ -300,6 +378,33 @@ function normalizedUrlPath(value: string): string | undefined {
   } catch {
     return undefined;
   }
+}
+
+/**
+ * RS-01 — first valid Google click identifier in the URL, in the order
+ * gclid > gbraid > wbraid. Repeated or malformed values are ignored rather
+ * than guessed.
+ */
+export function observeClickId(url: URL): GrowthClickId | undefined {
+  for (const kind of GROWTH_CLICK_ID_KINDS) {
+    const values = url.searchParams.getAll(kind);
+
+    if (values.length !== 1) {
+      continue;
+    }
+
+    try {
+      const click = normalizeClickId({ kind, id: values[0].trim() });
+
+      if (click) {
+        return click;
+      }
+    } catch {
+      // Malformed identifier: drop it.
+    }
+  }
+
+  return undefined;
 }
 
 function externalReferrerHost(
@@ -339,6 +444,7 @@ export function observeFirstTouch(
   );
   const landingPageRef = normalizedUrlPath(url.pathname);
   const referrerHost = externalReferrerHost(referrer, url);
+  const click = observeClickId(url);
 
   return {
     capturedAt: now.toISOString(),
@@ -347,6 +453,7 @@ export function observeFirstTouch(
     ...(source ? { source } : {}),
     ...(landingPageRef ? { landingPageRef } : {}),
     ...(referrerHost ? { referrerHost } : {}),
+    ...(click ? { click } : {}),
   };
 }
 
@@ -363,8 +470,9 @@ export function observeSubmissionTouch(
     url.searchParams.get("utm_source"),
   );
   const pageRef = normalizedUrlPath(url.pathname);
+  const click = observeClickId(url);
 
-  if (!campaignRef && !medium && !source && !pageRef) {
+  if (!campaignRef && !medium && !source && !pageRef && !click) {
     return undefined;
   }
 
@@ -373,6 +481,7 @@ export function observeSubmissionTouch(
     ...(medium ? { medium } : {}),
     ...(source ? { source } : {}),
     ...(pageRef ? { pageRef } : {}),
+    ...(click ? { click } : {}),
   };
 }
 
@@ -400,11 +509,13 @@ export function readPersistedFirstTouch(
       !hasOnlyKeys(record, ["version", "firstTouch"]) ||
       record.version !== GROWTH_FIRST_TOUCH_STORAGE_VERSION
     ) {
+      clearPersistedFirstTouch(storage);
       return undefined;
     }
 
     return normalizeFirstTouch(record.firstTouch, now, true);
   } catch {
+    clearPersistedFirstTouch(storage);
     return undefined;
   }
 }
@@ -461,12 +572,28 @@ export interface BrowserGrowthAttributionRuntime {
   getObservedFirstTouch(): GrowthFirstTouch | undefined;
   readPersisted(now?: Date): GrowthFirstTouch | undefined;
   persistAfterConsent(now?: Date): GrowthFirstTouch | undefined;
+  revokeMarketingConsent(): void;
 }
 
+/**
+ * RS-01 — every read and write of advertising attribution requires
+ * Marketing consent at the moment of use. Without it (absent runtime,
+ * denied, revoked or throwing) the persisted record is cleared and nothing
+ * is returned: fail closed.
+ */
 export function createBrowserGrowthAttributionRuntime(
   storage: GrowthStorage | undefined,
+  hasMarketingConsent: () => boolean = () => false,
 ): BrowserGrowthAttributionRuntime {
   let observedFirstTouch: GrowthFirstTouch | undefined;
+
+  function marketingAllowed(): boolean {
+    try {
+      return hasMarketingConsent() === true;
+    } catch {
+      return false;
+    }
+  }
 
   return {
     observe(observation) {
@@ -477,20 +604,54 @@ export function createBrowserGrowthAttributionRuntime(
       return observedFirstTouch;
     },
     readPersisted(now = new Date()) {
+      if (!marketingAllowed()) {
+        clearPersistedFirstTouch(storage);
+        return undefined;
+      }
+
       return readPersistedFirstTouch(storage, now);
     },
     persistAfterConsent(now = new Date()) {
+      if (!marketingAllowed()) {
+        clearPersistedFirstTouch(storage);
+        return undefined;
+      }
+
       return persistFirstTouchAfterConsent(
         storage,
         observedFirstTouch,
         now,
       );
     },
+    revokeMarketingConsent() {
+      observedFirstTouch = undefined;
+      clearPersistedFirstTouch(storage);
+    },
   };
+}
+
+interface MarketingConsentRuntime {
+  get?: () => { marketing?: boolean } | null;
 }
 
 interface GrowthRuntimeWindow extends Window {
   __royalGrowthAttribution?: BrowserGrowthAttributionRuntime;
+  __royalMeasurementConsent?: MarketingConsentRuntime;
+}
+
+/**
+ * Marketing consent as recorded by the production consent runtime. Preview,
+ * test and local builds do not install that runtime, so this is false there.
+ */
+export function hasBrowserMarketingConsent(browserWindow: Window): boolean {
+  try {
+    return (
+      (browserWindow as GrowthRuntimeWindow).__royalMeasurementConsent
+        ?.get?.()?.marketing === true
+    );
+  } catch {
+    return false;
+  }
 }
 
 export function getBrowserGrowthAttributionRuntime(
@@ -508,8 +669,76 @@ export function getBrowserGrowthAttributionRuntime(
     }
 
     runtimeWindow.__royalGrowthAttribution =
-      createBrowserGrowthAttributionRuntime(storage);
+      createBrowserGrowthAttributionRuntime(
+        storage,
+        () => hasBrowserMarketingConsent(browserWindow),
+      );
   }
 
   return runtimeWindow.__royalGrowthAttribution;
+}
+
+/**
+ * RS-01 — the single entry point the forms use to attach attribution to a
+ * lead. Returns undefined (and clears stored attribution) unless Marketing
+ * consent is granted now. With consent, it persists the observed first
+ * touch and adds the submission touch (UTM + click identifier) of the
+ * current URL.
+ */
+export function collectConsentedAttribution(
+  browserWindow: Window,
+  now: Date = new Date(),
+): GrowthAttribution | undefined {
+  // Attribution must never block a lead: any failure (blocked storage, a
+  // replaced or older runtime object) yields "no attribution".
+  try {
+    const runtime: Partial<BrowserGrowthAttributionRuntime> =
+      getBrowserGrowthAttributionRuntime(browserWindow);
+
+    if (!hasBrowserMarketingConsent(browserWindow)) {
+      runtime.revokeMarketingConsent?.();
+      return undefined;
+    }
+
+    const firstTouch =
+      runtime.persistAfterConsent?.(now) ?? runtime.readPersisted?.(now);
+    const submissionTouch = observeSubmissionTouch(
+      new URL(browserWindow.location.href),
+    );
+
+    return composeGrowthAttribution(
+      firstTouch ?? undefined,
+      submissionTouch,
+    );
+  } catch {
+    return undefined;
+  }
+}
+
+/**
+ * RS-01 — projection sent to the Atlas site-origin endpoint. The Atlas
+ * schema has no click-identifier field yet, so `click` is removed here and
+ * only here: everything up to the adapter keeps it.
+ */
+export function toAtlasSiteOriginAttribution(
+  attribution: GrowthAttribution | undefined,
+): GrowthAttribution | undefined {
+  if (!attribution) {
+    return undefined;
+  }
+
+  let firstTouch: GrowthFirstTouch | undefined;
+  let submissionTouch: GrowthSubmissionTouch | undefined;
+
+  if (attribution.firstTouch) {
+    const { click: _click, ...rest } = attribution.firstTouch;
+    firstTouch = rest;
+  }
+
+  if (attribution.submissionTouch) {
+    const { click: _click, ...rest } = attribution.submissionTouch;
+    submissionTouch = Object.keys(rest).length > 0 ? rest : undefined;
+  }
+
+  return composeGrowthAttribution(firstTouch, submissionTouch);
 }

@@ -81,12 +81,29 @@ export type GrowthMedium =
 export type GrowthSource =
   (typeof GROWTH_SOURCE_ALLOW)[number];
 
+/**
+ * RS-01 — Google Ads click identifiers. Collected only with Marketing
+ * consent and carried up to the Atlas adapter boundary. The current Atlas
+ * site-origin schema has no field for them, so the Atlas wire payload omits
+ * them (see toAtlasSiteOriginAttribution) until a versioned Atlas contract
+ * exists.
+ */
+export const GROWTH_CLICK_ID_KINDS = ["gclid", "gbraid", "wbraid"] as const;
+
+export type GrowthClickIdKind = (typeof GROWTH_CLICK_ID_KINDS)[number];
+
+export interface GrowthClickId {
+  kind: GrowthClickIdKind;
+  id: string;
+}
+
 export interface GrowthFirstTouch {
   campaignRef?: string;
   medium?: GrowthMedium;
   source?: GrowthSource;
   landingPageRef?: string;
   referrerHost?: string;
+  click?: GrowthClickId;
   capturedAt: string;
 }
 
@@ -95,6 +112,7 @@ export interface GrowthSubmissionTouch {
   medium?: GrowthMedium;
   source?: GrowthSource;
   pageRef?: string;
+  click?: GrowthClickId;
 }
 
 export interface GrowthAttribution {

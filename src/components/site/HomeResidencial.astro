@@ -1,0 +1,196 @@
+---
+/**
+ * RS-02.4 — Residencial: uma área de lazer em três luzes (manhã, tarde, noite),
+ * com três fotos distintas e um seletor. Compacto: texto e foto lado a lado no
+ * desktop; no celular, a foto vem depois do seletor, em 4:3.
+ *
+ * Seletor: três rádios nativos; a foto, a hora e a frase trocam por :has()
+ * (sem JS). A troca de foto é um cross-fade de opacidade (sem deslocamento de
+ * layout); com prefers-reduced-motion: reduce, a troca é imediata.
+ * Fotos: referência Muse (proveniência no registro interno docs/image-provenance-p0).
+ */
+import { Image } from "astro:assets";
+import manha from "../../assets/home/residencial-manha.webp";
+import tarde from "../../assets/home/residencial-tarde.jpg";
+import noite from "../../assets/home/residencial-noite.jpg";
+
+const luzes = [
+  {
+    id: "manha",
+    rotulo: "Manhã",
+    hora: "07h",
+    legenda: "Manhã · superfície espelho",
+    texto: "De manhã, a superfície é espelho: o primeiro café olhando a água parada.",
+    imagem: manha,
+    alt: "Área de lazer residencial com piscina, deck de madeira e casa integrada, pela manhã",
+  },
+  {
+    id: "tarde",
+    rotulo: "Tarde",
+    hora: "17h",
+    legenda: "Tarde · a borda acende",
+    texto: "No fim da tarde, a luz bate na borda e a água muda de cor.",
+    imagem: tarde,
+    alt: "Borda infinita com a água escorrendo, na luz dourada do fim da tarde",
+  },
+  {
+    id: "noite",
+    rotulo: "Noite",
+    hora: "20h",
+    legenda: "Noite · a luz desenha a água",
+    texto: "À noite, a iluminação desenha a água e a área de lazer vira palco.",
+    imagem: noite,
+    alt: "Piscina de borda infinita iluminada à noite, integrada à arquitetura",
+  },
+];
+const sizes = "(min-width: 64rem) 640px, (min-width: 48rem) 55vw, 100vw";
+---
+
+<section id="residencial" class="hn hn-res" aria-labelledby="res-title" data-motion-section>
+  <div class="hn-wrap hn-res__grid">
+    <div class="hn-res__text" data-motion-reveal>
+      <p class="hn-kicker">Residencial</p>
+      <h2 id="res-title" class="hn-title">O dia inteiro ao redor da <em>água.</em></h2>
+      <div class="hn-res__switch" role="radiogroup" aria-label="Hora do dia">
+        {luzes.map((l, i) => (
+          <>
+            <input class="hn-choice" type="radio" name="hn-res-luz" id={`hn-res-${l.id}`} value={l.id} checked={i === 0} />
+            <label for={`hn-res-${l.id}`}>{l.rotulo}</label>
+          </>
+        ))}
+      </div>
+      <div class="hn-res__panels" aria-live="polite">
+        {luzes.map((l) => (
+          <div class={`hn-res__panel hn-res__panel--${l.id}`}>
+            <p class="hn-res__clock" aria-hidden="true">{l.hora}</p>
+            <p class="hn-res__copy">{l.texto}</p>
+          </div>
+        ))}
+      </div>
+      <a class="hn-link" href="/servicos">Projetos residenciais</a>
+    </div>
+
+    <figure class="hn-res__fig">
+      {luzes.map((l) => (
+        <Image src={l.imagem} widths={[480, 720, 960, 1280]} sizes={sizes} alt={l.alt} loading="lazy" decoding="async" class={`hn-res__img hn-res__img--${l.id}`} />
+      ))}
+      <figcaption>
+        {luzes.map((l) => <span class={`hn-res__cap hn-res__cap--${l.id}`}>{l.legenda}</span>)}
+      </figcaption>
+    </figure>
+  </div>
+</section>
+
+<style>
+  .hn-res__grid {
+    display: grid;
+    gap: clamp(2rem, 5vw, 5rem);
+    align-items: center;
+  }
+
+  .hn-res__switch {
+    display: inline-flex;
+    margin-top: 1.75rem;
+    border: 1.5px solid var(--hn-line);
+  }
+
+  .hn-res__switch label {
+    min-width: 5.5rem;
+    padding: 0.8rem 1.2rem;
+    color: var(--hn-muted);
+    font: 700 0.875rem / 1.2 var(--site-font-ui);
+    text-align: center;
+    cursor: pointer;
+    transition: background-color 0.3s ease, color 0.3s ease;
+  }
+
+  .hn-res__switch input:checked + label {
+    background: var(--hn-gold);
+    color: var(--hn-ink);
+  }
+
+  .hn-res__panels { margin-top: 1.5rem; }
+
+  .hn-res__panel { display: none; }
+
+  .hn-res__clock {
+    margin: 0;
+    color: var(--hn-gold2);
+    font: 400 clamp(2.75rem, 5vw, 4.25rem) / 1 var(--site-font-display);
+  }
+
+  .hn-res__copy {
+    max-width: 28rem;
+    min-height: 3.2em;
+    margin: 0.6rem 0 0;
+    color: var(--hn-muted);
+    font-size: 1.03rem;
+  }
+
+  .hn-res__fig {
+    position: relative;
+    margin: 0;
+    overflow: hidden;
+    aspect-ratio: 4 / 3.1;
+    background: #1a2129;
+  }
+
+  .hn-res__fig :global(img) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0;
+    transition: opacity 0.9s ease;
+  }
+
+  .hn-res__fig::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(0deg, rgba(13, 17, 22, 0.5), transparent 36%);
+    pointer-events: none;
+  }
+
+  .hn-res__fig figcaption {
+    position: absolute;
+    z-index: 1;
+    left: 1.1rem;
+    bottom: 0.9rem;
+    color: #fff;
+    font: 700 0.7rem / 1.3 var(--site-font-ui);
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    text-shadow: 0 2px 12px rgba(0, 0, 0, 0.85);
+  }
+
+  .hn-res__cap { display: none; }
+
+  /* Estado: o rádio marcado escolhe foto, hora, frase e legenda. */
+  .hn-res:has(#hn-res-manha:checked) :is(.hn-res__panel--manha, .hn-res__cap--manha),
+  .hn-res:has(#hn-res-tarde:checked) :is(.hn-res__panel--tarde, .hn-res__cap--tarde),
+  .hn-res:has(#hn-res-noite:checked) :is(.hn-res__panel--noite, .hn-res__cap--noite) {
+    display: block;
+  }
+
+  .hn-res:has(#hn-res-manha:checked) :global(.hn-res__img--manha),
+  .hn-res:has(#hn-res-tarde:checked) :global(.hn-res__img--tarde),
+  .hn-res:has(#hn-res-noite:checked) :global(.hn-res__img--noite) {
+    opacity: 1;
+  }
+
+  @media (min-width: 48rem) {
+    .hn-res__grid { grid-template-columns: 0.9fr 1.1fr; }
+  }
+
+  @media (max-width: 47.99rem) {
+    .hn-res__switch { display: flex; width: 100%; }
+    .hn-res__switch label { flex: 1; min-width: 0; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hn-res__fig :global(img),
+    .hn-res__switch label { transition: none; }
+  }
+</style>

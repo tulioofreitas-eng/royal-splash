@@ -18,7 +18,8 @@ test("404 composes the accepted canonical Site shell in Brand mode", () => {
 test("404 exposes a bounded recovery state and canonical routes", () => {
   assert.match(page, /Página não encontrada/);
   assert.match(page, /href=["']\/["']/);
-  assert.match(page, /href=["']\/projetos["']/);
+  assert.match(page, /href=["']\/servicos["']/);
+  assert.doesNotMatch(page, /href=["']\/projetos["']/);
   assert.equal(page.match(/<h1\b/g)?.length, 1);
   assert.match(page, /robots=["']noindex, nofollow["']/);
 });

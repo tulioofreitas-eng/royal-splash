@@ -1,239 +1,159 @@
 ---
 import '../../styles/global.css';
+import '../../styles/lp-escuro-rj.css';
+import fonteItalica from '../../assets/fonts/CormorantGaramond-MediumItalic-latin.woff2?url';
 import LandingLayout from '../../layouts/LandingLayout.astro';
 import GTMHead from '../../components/GTMHead.astro';
 import GTMBody from '../../components/GTMBody.astro';
 import LPHeader from '../../components/LPHeader.astro';
+import TituloDourado from '../../components/lp/TituloDourado.astro';
+import LPMovimento from '../../components/lp/LPMovimento.astro';
 import LPFooter from '../../components/LPFooter.astro';
 import BotaoWhatsapp from '../../components/BotaoWhatsapp.astro';
-import ReformaRJStructuredIntakeForm from '../../components/lp/ReformaRJStructuredIntakeForm.astro';
-import Icon from '../../components/Icon.astro';
-import { Image } from 'astro:assets';
-import servicoReforma from '../../assets/servico-reforma.jpg';
+import BriefingGuiado from '../../components/lp/BriefingGuiado.astro';
 import GaleriaZoom from '../../components/GaleriaZoom.astro';
+import { Image } from 'astro:assets';
+import fotoHero from '../../assets/servico-reforma.jpg';
 import reformaAntes from '../../assets/reforma-antes.jpg';
 import reformaRemocao from '../../assets/reforma-remocao.jpg';
 import reformaAplicacao from '../../assets/reforma-aplicacao.jpg';
 import reformaDepois from '../../assets/reforma-depois.jpg';
 
+// RS-02.10 — visual do tema escuro aprovado em Vazamento RJ. Textos da própria LP;
+// cobertura estadual, garantia e briefing por cliques conforme Marco em 2026-12-22 (RS-02.10-R).
+const perguntas = [
+  { pergunta: 'Quais sinais indicam que uma piscina deve ser avaliada para reforma?', resposta: 'Revestimento desgastado, acabamento deteriorado e sistemas de iluminação, aquecimento ou automação desatualizados podem justificar uma avaliação.' },
+  { pergunta: 'É possível renovar o revestimento e o acabamento?', resposta: 'Sim. A renovação de revestimentos e acabamentos faz parte do escopo de reforma. A condição existente precisa ser avaliada para definir a abordagem adequada.' },
+  { pergunta: 'A reforma pode incluir iluminação, aquecimento e automação?', resposta: 'Esses recursos podem ser considerados na reforma conforme o contexto, a condição existente e as necessidades da piscina.' },
+  { pergunta: 'Como é definido o escopo da reforma?', resposta: 'A equipe avalia a piscina existente e as necessidades apresentadas para entender o contexto e definir os próximos passos.' },
+  { pergunta: 'Quais regiões vocês atendem?', resposta: 'Atendemos todo o Estado do Rio de Janeiro.' },
+  { pergunta: 'Como solicitar uma avaliação e orçamento?', resposta: 'Responda ao briefing desta página, uma pergunta por vez. No fim, com o seu aceite, registramos o seu contato.' },
+];
 ---
 
-<LandingLayout title="Reforma de Piscinas no Estado do Rio de Janeiro — Royal Splash" description="Reforma de piscinas em todo o estado do Rio de Janeiro. Revitalizamos com acabamento premium, novos revestimentos, iluminação, aquecimento e automação." robots="noindex, nofollow" visualMode="brand" bodyClass="site-brand-lp-reforma site-primitive-page">
+<LandingLayout title="Reforma de Piscinas em Todo o Estado do Rio de Janeiro — Royal Splash" description="Reforma de piscinas em todo o Estado do Rio de Janeiro. Novos revestimentos, iluminação, aquecimento e automação." robots="noindex, nofollow" visualMode="brand" bodyClass="site-brand-lp-reforma site-primitive-page lp-escuro">
   <GTMHead slot="head" />
   <link slot="head" rel="icon" type="image/x-icon" href="/favicon.ico" />
+  <link slot="head" rel="preload" href={fonteItalica} as="font" type="font/woff2" crossorigin />
   <GTMBody slot="body-start" />
   <LPHeader slot="header" visualMode="brand" />
 
-  <section class="reforma-hero site-primitive-surface--dark">
-    <Image src={servicoReforma} alt="Reforma de piscina de alto padrão" widths={[390, 640, 768, 1024, 1280, 1536, 1792, 2400]} sizes="100vw" priority class="reforma-hero__image" />
-    <div class="reforma-hero__veil"></div>
-    <div class="reforma-hero__content">
-      <h1 class="site-primitive-page-title">
-        <span class="reforma-hero__line">Reforma de piscinas</span>
-        <span class="reforma-hero__line">em todo o estado do</span>
-        <span class="reforma-hero__line reforma-hero__geo">Rio de Janeiro</span>
-      </h1>
-      <p class="site-primitive-body">Novos revestimentos, iluminação, aquecimento e automação para renovar piscinas existentes em todo o Rio de Janeiro.</p>
-      <div class="site-primitive-actions">
-        <a href="#avaliacao" class="site-primitive-action site-primitive-action--primary">Solicitar avaliação</a>
+  <section class="reforma-rj-hero lpe-hero lpe-area">
+    <div class="lpe-hero__foto">
+      <Image src={fotoHero} alt="Piscina residencial reformada" widths={[390, 640, 768, 1024, 1280, 1536, 1792, 2400]} sizes="(min-width: 1180px) 1140px, 100vw" priority class="reforma-rj-hero__image" />
+    </div>
+    <div class="lpe-hero__texto">
+      <p class="lpe-selo"><span aria-hidden="true">✓</span> Revestimentos e acabamentos</p>
+      <h1>Reforma de piscinas em todo o Estado do <em>Rio de Janeiro</em></h1>
+      <p class="lpe-hero__apoio">Novos revestimentos, iluminação, aquecimento e automação para renovar piscinas existentes.</p>
+      <div class="lpe-hero__botoes">
+        <a href="#avaliacao" class="lpe-botao lpe-botao--ouro">Solicitar avaliação</a>
+        <button type="button" class="lpe-botao lpe-botao--contorno abrir-whatsapp-modal" data-service-intent="MAJOR_RENOVATION">WhatsApp</button>
+      </div>
+      <p class="lpe-hero__nota">Atendemos todo o Estado do Rio de Janeiro.</p>
+    </div>
+  </section>
+
+  <section id="revestimentos" class="lpe-secao lpe-area">
+    <TituloDourado texto="Nossos Serviços" destaque="Serviços" />
+    <ol class="lpe-grade lpe-grade--auto" role="list">
+      <li class="lpe-item">
+        <span aria-hidden="true">01</span>
+        <h3>Revestimentos e acabamentos</h3>
+        <p>Renovação do revestimento e do acabamento da piscina existente.</p>
+      </li>
+      <li id="iluminacao-aquecimento" class="lpe-item">
+        <span aria-hidden="true">02</span>
+        <h3>Iluminação e aquecimento</h3>
+        <p>Atualização da iluminação e do aquecimento conforme o contexto da reforma.</p>
+      </li>
+      <li id="automacao" class="lpe-item">
+        <span aria-hidden="true">03</span>
+        <h3>Automação e modernização</h3>
+        <p>Integração de controle e modernização dos recursos da piscina.</p>
+      </li>
+    </ol>
+  </section>
+
+  <section class="lpe-secao lpe-area reforma-rj-motivos">
+    <TituloDourado texto="Por que a Royal Splash?" destaque="Royal Splash" />
+    <div class="lpe-cartoes lpe-cartoes--apos">
+      <div>
+        <h3>Atendimento Premium</h3>
+        <p>Consultoria exclusiva do primeiro contato à entrega. Atendemos todo o Estado do Rio de Janeiro.</p>
+      </div>
+      <div>
+        <h3>Tecnologia de Ponta</h3>
+        <p>Automação, aquecimento e tratamento de última geração.</p>
       </div>
     </div>
   </section>
 
+  <section class="lpe-secao lpe-area reforma-rj-galeria">
+    <TituloDourado texto="Renovação em cada detalhe" destaque="cada detalhe" />
+    <p class="lpe-apoio">Transformamos sua piscina atual em um espaço moderno e sofisticado. Novos revestimentos, atualização de iluminação e automação para trazer conforto e renovar o que já existe, com revestimento e acabamento definidos em contrato.</p>
+    <ul class="lpe-lista" role="list">
+      <li>Modernização de revestimentos e acabamentos</li>
+      <li>Atualização tecnológica de luz e calor</li>
+    </ul>
+    <GaleriaZoom colunas="lpe-galeria" sizes="(min-width: 1180px) 275px, (min-width: 900px) 23vw, (min-width: 520px) 45vw, calc(100vw - 42px)" imagens={[
+      { src: reformaAntes, alt: 'Etapa típica de reforma: piscina com revestimento desgastado', legenda: 'Etapa típica: revestimento desgastado' },
+      { src: reformaRemocao, alt: 'Etapa típica de reforma: remoção de revestimento', legenda: 'Etapa típica: remoção de revestimento' },
+      { src: reformaAplicacao, alt: 'Etapa típica de reforma: preparação para novo acabamento', legenda: 'Etapa típica: preparação para novo acabamento' },
+      { src: reformaDepois, alt: 'Etapa típica de reforma: piscina com revestimento renovado', legenda: 'Etapa típica: revestimento renovado' },
+    ]} />
+  </section>
 
-  <!-- Narrative -->
-  <section class="reforma-narrative site-primitive-surface--light site-primitive-datum-bottom">
-    <div class="site-primitive-section site-primitive-section--entry reforma-narrative__layout">
-      <div class="reforma-narrative__copy">
-        <h2 class="site-primitive-display">Renovação em cada detalhe</h2>
-        <div class="site-primitive-reading">
-          <p class="site-primitive-body site-primitive-supporting">Transformamos sua piscina atual em um espaço moderno e sofisticado. Novos revestimentos, atualização de iluminação e automação para trazer conforto e um visual premium ao que já existe. Atendemos todo o estado do Rio de Janeiro.</p>
-        </div>
-        <ul class="reforma-narrative__scope">
-          <li><Icon name="check" class="reforma-narrative__icon" /> Modernização de revestimentos e acabamentos</li>
-          <li><Icon name="check" class="reforma-narrative__icon" /> Atualização tecnológica de luz e calor</li>
-        </ul>
+  <section id="financiamento" class="lpe-secao lpe-area">
+    <TituloDourado texto="Condições de pagamento" destaque="pagamento" />
+    <div class="lpe-cartoes lpe-cartoes--apos">
+      <div>
+        <p>Financiamento em até 60x, sujeito à análise e aprovação de crédito e às condições efetivamente oferecidas na proposta.</p>
       </div>
-      <div class="reforma-gallery">
-        <GaleriaZoom imagens={[
-          { src: reformaAntes, alt: 'Piscina antes da reforma' },
-          { src: reformaRemocao, alt: 'Etapa de remoção de revestimento' },
-          { src: reformaAplicacao, alt: 'Aplicação do novo acabamento' },
-          { src: reformaDepois, alt: 'Piscina modernizada finalizada' },
-        ]} />
+      <div>
+        <p>As condições de pagamento, a entrada e a eventual forma de financiamento são apresentadas na proposta, conforme o projeto e a análise do seu perfil.</p>
       </div>
+    </div>
+    <p class="lpe-ressalva">*Sujeito à análise de crédito e à documentação necessária, quando houver financiamento.</p>
+  </section>
+
+  <section class="lpe-secao lpe-area reforma-rj-faq">
+    <TituloDourado texto="Perguntas frequentes" destaque="frequentes" />
+    {perguntas.map((item) => (
+      <details class="lpe-pergunta">
+        <summary>{item.pergunta}</summary>
+        <p>{item.resposta}</p>
+      </details>
+    ))}
+  </section>
+
+  <section class="lpe-secao lpe-area reforma-rj-cta">
+    <div class="lpe-chamada">
+      <h2 class="lpe-titulo">Pronto para renovar sua piscina no Rio de Janeiro?</h2>
+      <a href="#avaliacao" class="lpe-botao lpe-botao--ouro">Falar com um especialista</a>
     </div>
   </section>
 
-  <section id="revestimentos" class="reforma-services site-primitive-surface--muted site-primitive-datum-bottom">
-    <div class="site-primitive-section">
-      <h2 class="site-primitive-section-title">Nossos Serviços</h2>
-      <div class="reforma-services__list">
-        <article class="reforma-service">
-          <Icon name="refresh" class="reforma-service__icon" />
-          <div>
-            <h3 class="site-primitive-subtitle">Revestimentos e acabamentos</h3>
-            <p class="site-primitive-body site-primitive-supporting">Renovação do revestimento e do acabamento da piscina existente.</p>
-          </div>
-        </article>
-        <article id="iluminacao-aquecimento" class="reforma-service">
-          <Icon name="sun" class="reforma-service__icon" />
-          <div>
-            <h3 class="site-primitive-subtitle">Iluminação e aquecimento</h3>
-            <p class="site-primitive-body site-primitive-supporting">Atualização da iluminação e do aquecimento conforme o contexto da reforma.</p>
-          </div>
-        </article>
-        <article id="automacao" class="reforma-service">
-          <Icon name="cpu" class="reforma-service__icon" />
-          <div>
-            <h3 class="site-primitive-subtitle">Automação e modernização</h3>
-            <p class="site-primitive-body site-primitive-supporting">Integração de controle e modernização dos recursos da piscina.</p>
-          </div>
-        </article>
-      </div>
+  <section id="avaliacao" class="lpe-secao lpe-area">
+    <div class="lpe-formulario">
+      <p class="lpe-sobrelinha">Briefing guiado · Reforma de piscinas no RJ</p>
+      <h2 class="lpe-titulo">Uma pergunta por vez</h2>
+      <p class="lpe-formulario__apoio">Responda clicando nas opções. No fim, com o seu aceite, <strong>registramos o seu contato</strong>. Atendemos todo o Estado do Rio de Janeiro.</p>
+      <BriefingGuiado slug="reforma-rj" />
     </div>
   </section>
 
-  <section class="reforma-trust site-primitive-surface--light site-primitive-datum-bottom">
-    <div class="site-primitive-section">
-      <h2 class="site-primitive-section-title">Por que a Royal Splash?</h2>
-      <div class="reforma-trust__list">
-        <article class="reforma-trust__entry">
-          <Icon name="users" class="reforma-trust__icon" />
-          <div>
-            <h3 class="site-primitive-subtitle">Atendimento Premium</h3>
-            <p class="site-primitive-body site-primitive-supporting">Consultoria exclusiva do primeiro contato à entrega. Atendemos todo o estado do Rio de Janeiro com a mesma excelência.</p>
-          </div>
-        </article>
-        <article class="reforma-trust__entry">
-          <Icon name="cpu" class="reforma-trust__icon" />
-          <div>
-            <h3 class="site-primitive-subtitle">Tecnologia de Ponta</h3>
-            <p class="site-primitive-body site-primitive-supporting">Automação, aquecimento e tratamento de última geração.</p>
-          </div>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <section class="reforma-faq site-primitive-surface--soft site-primitive-datum-bottom">
-    <div class="site-primitive-section reforma-faq__layout">
-      <h2 class="site-primitive-display">Perguntas frequentes</h2>
-      <div class="reforma-faq__list">
-        {[
-          { pergunta: 'Quais sinais indicam que uma piscina deve ser avaliada para reforma?', resposta: 'Revestimento desgastado, acabamento deteriorado e sistemas de iluminação, aquecimento ou automação desatualizados podem justificar uma avaliação.' },
-          { pergunta: 'É possível renovar o revestimento e o acabamento?', resposta: 'Sim. A renovação de revestimentos e acabamentos faz parte do escopo de reforma. A condição existente precisa ser avaliada para definir a abordagem adequada.' },
-          { pergunta: 'A reforma pode incluir iluminação, aquecimento e automação?', resposta: 'Esses recursos podem ser considerados na reforma conforme o contexto, a condição existente e as necessidades da piscina.' },
-          { pergunta: 'Como é definido o escopo da reforma?', resposta: 'A equipe avalia a piscina existente e as necessidades apresentadas para entender o contexto e definir os próximos passos.' },
-          { pergunta: 'Atende todo o estado do Rio de Janeiro?', resposta: 'Sim. A Royal Splash atende reforma de piscinas em todo o estado do Rio de Janeiro. Entre em contato para saber mais sobre sua região.' },
-          { pergunta: 'Como solicitar uma avaliação e orçamento?', resposta: 'Preencha o formulário desta página com seu nome e, se desejar, um breve contexto para abrir a conversa com a Royal Splash pelo WhatsApp.' },
-        ].map((item) => (
-          <details class="reforma-faq__item">
-            <summary class="site-primitive-subtitle">
-              {item.pergunta}
-              <span aria-hidden="true">+</span>
-            </summary>
-            <p class="site-primitive-body site-primitive-supporting">{item.resposta}</p>
-          </details>
-        ))}
-      </div>
-    </div>
-  </section>
-
-  <section class="reforma-cta site-primitive-surface--dark">
-    <div class="site-primitive-section">
-      <h2 class="site-primitive-display">Pronto para renovar sua piscina no Rio de Janeiro?</h2>
-      <div class="site-primitive-actions">
-        <a href="#avaliacao" class="site-primitive-action site-primitive-action--primary">Falar com um especialista</a>
-      </div>
-    </div>
-  </section>
-
-  <section id="financiamento" class="reforma-financing site-primitive-surface--light site-primitive-datum-bottom">
-    <div class="site-primitive-section">
-      <h2 class="site-primitive-section-title">Financiamento em até 60x</h2>
-      <div class="reforma-financing__content">
-        <p class="site-primitive-body">A Royal Splash oferece opções de pagamento parcelado via boleto, em até 60 meses, conforme análise de crédito, perfil do cliente, valor e características da obra.</p>
-        <p class="site-primitive-body">A entrada, o valor financiável, o prazo e as condições financeiras são definidos caso a caso. As operações podem ser realizadas diretamente pela Royal Splash ou estruturadas com parceiros financeiros.</p>
-        <p class="site-primitive-body">Disponível para pessoas físicas e jurídicas, sujeito à análise e aprovação de crédito e à apresentação da documentação necessária.</p>
-        <p class="reforma-financing__disclaimer"><small>*Condições, entrada, limite financiável, prazo, encargos e eventual atualização monetária são definidos conforme a análise da operação e as condições vigentes no momento da contratação.</small></p>
-      </div>
-    </div>
-  </section>
-
-  <section id="avaliacao" class="site-primitive-section reforma-form">
-    <div class="site-primitive-reading reforma-form__heading">
-      <h2 class="site-primitive-section-title">Solicite seu Orçamento</h2>
-      <p class="site-primitive-body site-primitive-supporting">Compartilhe o contexto que já souber e abra uma conversa estruturada com a equipe Royal Splash pelo WhatsApp. Atendemos todo o estado do Rio de Janeiro.</p>
-    </div>
-    <ReformaRJStructuredIntakeForm />
-  </section>
-
-  <LPFooter slot="footer" visualMode="brand" />
-  <BotaoWhatsapp serviceIntent="MAJOR_RENOVATION" slot="body-end" />
+  <LPFooter slot="footer" visualMode="escuro" />
+  <BotaoWhatsapp serviceIntent="MAJOR_RENOVATION" rotulo="Falar no WhatsApp" slot="body-end" />
 </LandingLayout>
 
+<LPMovimento />
+
 <style>
+  /* Enquadramento da foto do hero desta LP. */
+  .reforma-rj-hero__image { object-position: center 62%; }
 
-  .reforma-narrative__layout { display: grid; grid-template-columns: minmax(18rem, 0.85fr) minmax(0, 1.15fr); gap: var(--site-space-8); align-items: center; }
-  .reforma-narrative h2, .reforma-narrative p { margin-block-start: 0; }
-  .reforma-narrative__scope { display: grid; gap: var(--site-space-3); margin: var(--site-space-6) 0 0; padding: var(--site-space-5) 0 0; border-block-start: 1px solid var(--site-color-divider); list-style: none; }
-  .reforma-narrative__scope li { display: flex; gap: var(--site-space-3); align-items: center; }
-  :global(.reforma-narrative__icon) { width: 1.25rem; height: 1.25rem; flex: none; color: var(--site-color-text-primary); }
-  .reforma-gallery { min-width: 0; }
-  .reforma-hero { position: relative; display: grid; min-height: max(40rem, 85svh); isolation: isolate; overflow: hidden; }
-  .reforma-hero__image, .reforma-hero__veil { position: absolute; inset: 0; width: 100%; height: 100%; }
-  .reforma-hero__image { z-index: -2; object-fit: cover; object-position: center 58%; }
-  .reforma-hero__veil { z-index: -1; background: color-mix(in srgb, var(--site-color-surface-dark) 72%, transparent); }
-  .reforma-hero__content { align-self: end; width: min(calc(100% - (2 * var(--site-layout-gutter))), var(--site-layout-content-max)); margin-inline: auto; padding-block: var(--site-space-8); }
-  .reforma-hero h1 { margin: 0; }
-  .reforma-hero__line { display: block; }
-  .reforma-hero__geo { white-space: nowrap; }
-  .reforma-hero p { max-width: 42rem; margin: var(--site-space-5) 0 0; color: var(--site-color-text-on-dark); }
-  .reforma-services h2, .reforma-services h3, .reforma-trust h2, .reforma-trust h3, .reforma-faq h2, .reforma-financing h2, .reforma-form h2 { margin-block-start: 0; }
-  :global(.reforma-service__icon), :global(.reforma-trust__icon) { width: 1.5rem; height: 1.5rem; flex: none; color: var(--site-color-text-primary); }
-  .reforma-services h2, .reforma-trust h2, .reforma-financing h2 { margin-block-end: var(--site-space-6); }
-  .reforma-services .site-primitive-supporting { color: var(--site-color-text-primary); }
-  .reforma-services__list { max-width: var(--site-layout-reading-max); border-block: 1px solid var(--site-color-divider); }
-  .reforma-service { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--site-space-4); padding-block: var(--site-space-6); }
-  .reforma-service + .reforma-service { border-block-start: 1px solid var(--site-color-divider); }
-  .reforma-service p, .reforma-trust p, .reforma-form p { margin-block-end: 0; }
-  .reforma-trust__list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 60rem; }
-  .reforma-trust__entry { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--site-space-4); padding-block: var(--site-space-5); border-block-start: 1px solid var(--site-color-divider); }
-  .reforma-trust__entry + .reforma-trust__entry { margin-inline-start: var(--site-space-7); }
-  .reforma-faq__layout { display: grid; grid-template-columns: minmax(14rem, 0.7fr) minmax(0, 1.3fr); align-items: center; gap: var(--site-space-8); }
-  .reforma-faq h2 { max-width: 12ch; margin-block-end: 0; }
-  .reforma-faq__list { border-block-start: 1px solid var(--site-color-divider); }
-  .reforma-faq__item { border-block-end: 1px solid var(--site-color-divider); }
-  .reforma-faq__item summary { display: flex; justify-content: space-between; gap: var(--site-space-4); padding-block: var(--site-space-5); cursor: pointer; list-style: none; }
-  .reforma-faq__item summary::-webkit-details-marker { display: none; }
-  .reforma-faq__item summary span { color: var(--site-color-text-primary); transition: transform 160ms ease; }
-  .reforma-faq__item[open] summary span { transform: rotate(45deg); }
-  .reforma-faq__item p { margin: 0; padding: 0 0 var(--site-space-5); }
-  .reforma-cta .site-primitive-section { display: block; }
-  .reforma-cta h2 { max-width: 28ch; margin: 0; }
-  .reforma-cta .site-primitive-actions { margin-block-start: var(--site-space-6); }
-  .reforma-form { padding-block-end: calc(var(--site-space-8) + 4.5rem); }
-  .reforma-form__heading { margin: 0 auto var(--site-space-7); text-align: center; }
-  .reforma-financing__content { max-width: var(--site-layout-reading-max); }
-  .reforma-financing p { margin-block-end: 0; }
-  .reforma-financing__disclaimer { display: block; margin-block-start: var(--site-space-4); color: var(--site-color-text-secondary); }
   @media (max-width: 52rem) {
-    .reforma-narrative__layout { grid-template-columns: 1fr; gap: var(--site-space-7); }
-    .reforma-gallery { width: min(100%, 38rem); margin-inline: auto; }
-    .reforma-hero__content { text-align: center; }
-    .reforma-hero h1, .reforma-hero p { margin-inline: auto; }
-    .reforma-hero .site-primitive-actions { justify-content: center; }
-    .reforma-services h2, .reforma-trust h2, .reforma-faq h2 { text-align: center; }
-    .reforma-trust__list, .reforma-faq__layout { grid-template-columns: 1fr; }
-    .reforma-trust__entry + .reforma-trust__entry { margin-inline-start: 0; }
-    .reforma-faq__layout { align-items: stretch; gap: var(--site-space-5); }
-    .reforma-faq h2 { max-width: none; }
-  }
-  @media (max-width: 30rem) {
-
-  .reforma-hero { min-height: calc(100svh + 2rem); }
-    .reforma-hero__content { align-self: center; padding-block: var(--site-space-7); }
-    .reforma-form { padding-block-end: calc(var(--site-space-7) + 5rem); }
+    .reforma-rj-hero__image { object-position: 40% 75%; }
   }
 </style>

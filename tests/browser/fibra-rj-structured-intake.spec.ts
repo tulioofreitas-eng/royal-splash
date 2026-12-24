@@ -1,4 +1,13 @@
-import { test, expect } from "@playwright/test";
+import { test, expect, type Page } from "@playwright/test";
+
+// RS-02.10-R: briefing por cliques. Escolher o tipo e o prazo leva aos contatos (passo 03).
+async function toContactStep(page: Page, tipo = "restauracao", prazo = "aberto") {
+  await expect(page.locator("[data-fibra-intake-form]")).toHaveAttribute("data-form-ready", "");
+  await page.locator(`.vz-choice:has(input[value="${tipo}"])`).click();
+  await expect(page.locator('[data-step="2"]')).toBeVisible();
+  await page.locator(`.vz-choice:has(input[value="${prazo}"])`).click();
+  await expect(page.locator('[data-step="3"]')).toBeVisible();
+}
 
 test.describe("Fibra RJ Structured Intake Form", () => {
   // No global unconditional mock — each test controls its own response behavior
@@ -11,6 +20,7 @@ test.describe("Fibra RJ Structured Intake Form", () => {
 
   test("required fields are present", async ({ page }) => {
     await page.goto("/lp/fibra-rj");
+    await toContactStep(page);
     await expect(page.locator('input[name="nome"]')).toBeVisible();
     await expect(page.locator('input[name="telefone"]')).toBeVisible();
     await expect(page.locator('input[name="cidade"]')).toBeVisible();
@@ -19,12 +29,14 @@ test.describe("Fibra RJ Structured Intake Form", () => {
 
   test("optional fields are present", async ({ page }) => {
     await page.goto("/lp/fibra-rj");
+    await toContactStep(page);
     await expect(page.locator('textarea[name="necessidade"]')).toBeVisible();
-    await expect(page.locator('select[name="prazo"]')).toBeVisible();
+    await expect(page.locator('input[name="anexos"]')).toBeVisible();
   });
 
   test("rejects empty required fields", async ({ page }) => {
     await page.goto("/lp/fibra-rj");
+    await toContactStep(page);
     const submitBtn = page.locator(
       'button[type="submit"]:has-text("Enviar solicitação")'
     );
@@ -37,6 +49,7 @@ test.describe("Fibra RJ Structured Intake Form", () => {
 
   test("rejects invalid phone format", async ({ page }) => {
     await page.goto("/lp/fibra-rj");
+    await toContactStep(page);
     await page.fill('input[name="nome"]', "João da Silva");
     await page.fill('input[name="telefone"]', "invalid");
     await page.fill('input[name="cidade"]', "Rio de Janeiro");
@@ -53,6 +66,7 @@ test.describe("Fibra RJ Structured Intake Form", () => {
 
   test("rejects submission without consent", async ({ page }) => {
     await page.goto("/lp/fibra-rj");
+    await toContactStep(page);
     await page.fill('input[name="nome"]', "João da Silva");
     await page.fill('input[name="telefone"]', "(21) 98765-4321");
     await page.fill('input[name="cidade"]', "Rio de Janeiro");
@@ -124,6 +138,7 @@ test.describe("Fibra RJ Structured Intake Form", () => {
     });
 
     await page.goto("/lp/fibra-rj");
+    await toContactStep(page);
     await page.fill('input[name="nome"]', "Test Name");
     await page.waitForTimeout(500);
 
@@ -169,6 +184,7 @@ test.describe("Fibra RJ — Fresh Visitor First Touch Attribution", () => {
 
     // Navigate with UTM parameters
     await page.goto("/lp/fibra-rj?utm_source=google&utm_medium=cpc&utm_campaign=fibra-test");
+    await toContactStep(page);
 
     // Verify page loaded with GrowthAttribution component (by checking runtime exists)
     const runtimeExists = await page.evaluate(() => {
@@ -227,6 +243,7 @@ test.describe("Fibra RJ — API Response Scenarios", () => {
     });
 
     await page.goto("/lp/fibra-rj");
+    await toContactStep(page);
     await page.fill('input[name="nome"]', "Maria Silva");
     await page.fill('input[name="telefone"]', "(21) 99876-5432");
     await page.fill('input[name="cidade"]', "Niterói");
@@ -277,6 +294,7 @@ test.describe("Fibra RJ — API Response Scenarios", () => {
     });
 
     await page.goto("/lp/fibra-rj");
+    await toContactStep(page);
     await page.fill('input[name="nome"]', "Maria Silva");
     await page.fill('input[name="telefone"]', "(21) 99876-5432");
     await page.fill('input[name="cidade"]', "Niterói");
@@ -314,6 +332,7 @@ test.describe("Fibra RJ — API Response Scenarios", () => {
     });
 
     await page.goto("/lp/fibra-rj");
+    await toContactStep(page);
     await page.fill('input[name="nome"]', "Maria Silva");
     await page.fill('input[name="telefone"]', "(21) 99876-5432");
     await page.fill('input[name="cidade"]', "Niterói");
@@ -340,6 +359,7 @@ test.describe("Fibra RJ — API Response Scenarios", () => {
     });
 
     await page.goto("/lp/fibra-rj");
+    await toContactStep(page);
     await page.fill('input[name="nome"]', "Maria Silva");
     await page.fill('input[name="telefone"]', "(21) 99876-5432");
     await page.fill('input[name="cidade"]', "Niterói");
@@ -366,6 +386,7 @@ test.describe("Fibra RJ — API Response Scenarios", () => {
     });
 
     await page.goto("/lp/fibra-rj");
+    await toContactStep(page);
     await page.fill('input[name="nome"]', "Maria Silva");
     await page.fill('input[name="telefone"]', "(21) 99876-5432");
     await page.fill('input[name="cidade"]', "Niterói");
@@ -388,6 +409,7 @@ test.describe("Fibra RJ — API Response Scenarios", () => {
     });
 
     await page.goto("/lp/fibra-rj");
+    await toContactStep(page);
     await page.fill('input[name="nome"]', "Maria Silva");
     await page.fill('input[name="telefone"]', "(21) 99876-5432");
     await page.fill('input[name="cidade"]', "Niterói");
@@ -434,6 +456,7 @@ test.describe("Fibra RJ — API Response Scenarios", () => {
     });
 
     await page.goto("/lp/fibra-rj");
+    await toContactStep(page);
     await page.fill('input[name="nome"]', "Maria Silva");
     await page.fill('input[name="telefone"]', "(21) 99876-5432");
     await page.fill('input[name="cidade"]', "Niterói");
@@ -481,6 +504,7 @@ test.describe("Fibra RJ — API Response Scenarios", () => {
     });
 
     await page.goto("/lp/fibra-rj");
+    await toContactStep(page);
 
     // First submission
     await page.fill('input[name="nome"]', "Maria Silva");
@@ -503,6 +527,7 @@ test.describe("Fibra RJ — API Response Scenarios", () => {
     await expect(form).toBeVisible();
 
     // Second submission (new business)
+    await toContactStep(page);
     await page.fill('input[name="nome"]', "João Silva");
     await page.fill('input[name="telefone"]', "(21) 98765-4321");
     await page.fill('input[name="cidade"]', "Rio de Janeiro");
@@ -640,6 +665,7 @@ test.describe("Fibra RJ — Analytics & PII Protection", () => {
     });
 
     await page.goto("/lp/fibra-rj");
+    await toContactStep(page);
     await page.fill('input[name="nome"]', "Maria Silva");
     await page.fill('input[name="telefone"]', "(21) 99876-5432");
     await page.fill('input[name="cidade"]', "Niterói");
@@ -698,11 +724,11 @@ test.describe("Fibra RJ — Analytics & PII Protection", () => {
     });
 
     await page.goto("/lp/fibra-rj");
+    await toContactStep(page, "restauracao", "urgente");
     await page.fill('input[name="nome"]', "PII-NAME-FIBRA-TEST");
     await page.fill('input[name="telefone"]', "(21) 98765-4321");
     await page.fill('input[name="cidade"]', "PII-CITY-FIBRA-TEST");
     await page.fill('textarea[name="necessidade"]', "PII-NEED-FIBRA-TEST");
-    await page.selectOption('select[name="prazo"]', "urgente");
     await page.check('input[name="consentimento"]');
 
     const submitBtn = page.locator('button[type="submit"]:has-text("Enviar solicitação")');
@@ -767,6 +793,7 @@ test.describe("Fibra RJ — Form Behavior", () => {
     });
 
     await page.goto("/lp/fibra-rj");
+    await toContactStep(page);
     // Fill only required fields
     await page.fill('input[name="nome"]', "Maria Silva");
     await page.fill('input[name="telefone"]', "(21) 99876-5432");
@@ -811,10 +838,10 @@ test.describe("Fibra RJ — Form Behavior", () => {
     });
 
     await page.goto("/lp/fibra-rj");
+    await toContactStep(page, "restauracao", "urgente");
     await page.fill('input[name="nome"]', "Maria Silva");
     await page.fill('input[name="telefone"]', "(21) 99876-5432");
     await page.fill('input[name="cidade"]', "Niterói");
-    await page.selectOption('select[name="prazo"]', "urgente");
     await page.check('input[name="consentimento"]');
 
     const submitBtn = page.locator('button[type="submit"]:has-text("Enviar solicitação")');
@@ -864,8 +891,11 @@ test.describe("Fibra RJ — Form Behavior", () => {
       });
     });
 
+    // RS-01: attribution requires Marketing consent; simulate the production runtime.
+    await page.addInitScript(() => { (window as any).__royalMeasurementConsent = { get: () => ({ analytics: false, marketing: true }) }; });
     // Navigate with UTM params
     await page.goto("/lp/fibra-rj?utm_source=google&utm_medium=cpc&utm_campaign=test-campaign");
+    await toContactStep(page);
     await page.fill('input[name="nome"]', "Maria Silva");
     await page.fill('input[name="telefone"]', "(21) 99876-5432");
     await page.fill('input[name="cidade"]', "Niterói");
@@ -917,23 +947,20 @@ test.describe("Fibra RJ — Form Behavior", () => {
     });
 
     await page.goto("/lp/fibra-rj");
+    await toContactStep(page);
     await page.fill('input[name="nome"]', "Maria Silva");
     await page.fill('input[name="telefone"]', "(21) 99876-5432");
     await page.fill('input[name="cidade"]', "Niterói");
     await page.check('input[name="consentimento"]');
 
-    const submitBtn = page.locator('button[type="submit"]:has-text("Enviar solicitação")');
-    // Use evaluate to trigger rapid clicks from JavaScript side while request is in flight
-    await Promise.all([
-      submitBtn.click(),
-      page.evaluate(() => {
-        const btn = document.querySelector('[data-submit-btn]') as HTMLButtonElement;
-        if (btn) {
-          setTimeout(() => btn.click(), 50);
-          setTimeout(() => btn.click(), 100);
-        }
-      })
-    ]);
+    // Três cliques seguidos com o envio em curso. Todos partem da página: um clique do
+    // Playwright pode chegar com o botão já desativado e esperar até o limite do teste.
+    await page.evaluate(() => {
+      const btn = document.querySelector('[data-submit-btn]') as HTMLButtonElement;
+      btn.click();
+      setTimeout(() => btn.click(), 50);
+      setTimeout(() => btn.click(), 100);
+    });
 
     const successState = page.locator("[data-success-state]");
     await expect(successState).toBeVisible({ timeout: 15000 });
@@ -1002,6 +1029,7 @@ test.describe("Fibra RJ — Form Behavior", () => {
     });
 
     await page.goto("/lp/fibra-rj");
+    await toContactStep(page);
     await page.fill('input[name="nome"]', "Maria Silva");
     await page.fill('input[name="telefone"]', "(21) 99876-5432");
     await page.fill('input[name="cidade"]', "Niterói");
@@ -1096,6 +1124,7 @@ test.describe("Fibra RJ — Form Behavior", () => {
     });
 
     await page.goto("/lp/fibra-rj");
+    await toContactStep(page);
     await page.fill('input[name="nome"]', "Maria Silva");
     await page.fill('input[name="telefone"]', "(21) 99876-5432");
     await page.fill('input[name="cidade"]', "Niterói");
@@ -1172,6 +1201,7 @@ test.describe("Fibra RJ — Form Behavior", () => {
     });
 
     await page.goto("/lp/fibra-rj");
+    await toContactStep(page);
     await page.fill('input[name="nome"]', "Maria Silva");
     await page.fill('input[name="telefone"]', "(21) 99876-5432");
     await page.fill('input[name="cidade"]', "Niterói");
@@ -1303,6 +1333,7 @@ test.describe("Fibra Regression — No Breaking Changes", () => {
     });
 
     await page.goto("/lp/fibra-rj");
+    await toContactStep(page);
     await page.fill('input[name="nome"]', "Maria Silva");
     await page.fill('input[name="telefone"]', "(21) 99876-5432");
     await page.fill('input[name="cidade"]', "Niterói");
@@ -1334,6 +1365,7 @@ test.describe("Fibra Regression — No Breaking Changes", () => {
     });
 
     await page.goto("/lp/fibra-rj");
+    await toContactStep(page);
     await page.fill('input[name="nome"]', "Maria Silva");
     await page.fill('input[name="telefone"]', "(21) 99876-5432");
     await page.fill('input[name="cidade"]', "Niterói");

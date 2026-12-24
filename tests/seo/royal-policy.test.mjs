@@ -5,10 +5,10 @@ import { ROYAL_ROUTE_ROBOTS, getRoyalCanonicalUrl, getRoyalRouteRobots,
   royalRobotsTxt, royalSitemapXml } from "../../src/seo/royal-policy.ts";
 import { resolveSeoRobots } from "../../src/seo/runtime.ts";
 
-const indexable = ["/", "/sobre", "/metodo-royal", "/servicos", "/corporativo", "/projetos"];
-const lps = ["corporativo", "fibra", "lazer", "piscinas", "reforma", "reparo-subaquatico", "sauna", "vazamento"];
+const indexable = ["/", "/sobre", "/metodo-royal", "/servicos", "/corporativo"];
+const lps = ["corporativo", "fibra", "fibra-rj", "lazer", "piscinas", "piscinas-rj", "reforma", "reforma-rj", "reparo-subaquatico", "sauna", "vazamento", "vazamento-rj"];
 
-test("only the six reviewed institutional surfaces are indexable", () => {
+test("only the five reviewed institutional surfaces are indexable; held /projetos is not advertised", () => {
   assert.deepEqual(Object.keys(ROYAL_ROUTE_ROBOTS).filter(path => getRoyalRouteRobots(path) === "index, follow"), indexable);
   for (const path of indexable) {
     assert.equal(resolveSeoRobots({ isProduction: true }, getRoyalRouteRobots(path)), "index, follow");
@@ -22,7 +22,7 @@ test("every current public page and LP has an explicit review; unknown pages fai
     assert.ok(Object.hasOwn(ROYAL_ROUTE_ROBOTS, route), `${route} needs individual review`);
   }
   assert.deepEqual((await readdir(new URL("../../src/pages/lp", import.meta.url))).filter(f => f.endsWith(".astro")).sort(), lps.map(x => `${x}.astro`).sort());
-  for (const path of ["/404", "/new-page", "/projetos/unreviewed"]) {
+  for (const path of ["/404", "/new-page", "/projetos", "/projetos/unreviewed"]) {
     assert.equal(getRoyalRouteRobots(path), "noindex, nofollow");
     assert.equal(getRoyalCanonicalUrl(path), undefined);
   }
@@ -58,4 +58,15 @@ test("production robots permits reading LP noindex and references sitemap; all p
   for (const path of Object.keys(ROYAL_ROUTE_ROBOTS)) {
     assert.equal(resolveSeoRobots({ isProduction: false }, getRoyalRouteRobots(path)), "noindex, nofollow");
   }
+});
+
+test("RJ paid LPs carry a canonical URL so WhatsApp clicks and canonical tags resolve", () => {
+  for (const lp of ["piscinas-rj", "reforma-rj", "fibra-rj", "vazamento-rj"]) {
+    assert.equal(getRoyalCanonicalUrl(`/lp/${lp}`), `https://www.royalsplash.com.br/lp/${lp}`);
+  }
+});
+
+test("/sitemap.xml is served by a route, so robots.txt does not advertise a 404", async () => {
+  const files = await readdir(new URL("../../src/pages", import.meta.url));
+  assert.ok(files.includes("sitemap.xml.ts"));
 });

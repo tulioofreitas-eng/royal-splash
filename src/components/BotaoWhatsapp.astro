@@ -7,9 +7,10 @@
 export interface Props {
   serviceIntent?: "MAJOR_RENOVATION" | "POOL_CONSTRUCTION" | "FIBERGLASS_POOL_RESTORATION" | "POOL_LEAK_DETECTION";
   ctaSurface?: "floating_button";
+  rotulo?: string;
 }
 
-const { serviceIntent, ctaSurface = "floating_button" } = Astro.props;
+const { serviceIntent, ctaSurface = "floating_button", rotulo = "WhatsApp" } = Astro.props;
 ---
 <button
   type="button"
@@ -17,35 +18,77 @@ const { serviceIntent, ctaSurface = "floating_button" } = Astro.props;
   aria-label="Falar no WhatsApp"
   data-service-intent={serviceIntent}
   data-cta-surface={ctaSurface}
-  style="position:fixed; bottom:24px; right:24px; z-index:9999; display:inline-flex; align-items:center; gap:8px; background:#22c55e; color:#fff; font-weight:600; padding:14px 22px; border-radius:9999px; box-shadow:0 4px 16px rgba(0,0,0,0.4); border:none; cursor:pointer;"
+  class="lp-whatsapp-fab"
 >
   <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" style="flex-shrink:0;"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.372-.025-.521-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.71.306 1.263.489 1.694.625.712.227 1.36.195 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05.088C5.495.088.088 5.495.085 12.05a11.86 11.86 0 001.588 5.945L.088 23.911l5.938-1.557a11.89 11.89 0 005.694 1.451h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.483-8.413z"/></svg>
-  <span>WhatsApp</span>
+  <span class="lp-whatsapp-fab__label">{rotulo}</span>
 </button>
 
-<div id="whatsapp-modal" style="display:none; position:fixed; inset:0; z-index:10000; background:rgba(0,0,0,0.7); align-items:center; justify-content:center; padding:16px;">
-  <div style="background:#0B1D2E; border:1px solid rgba(255,255,255,0.15); border-radius:16px; padding:24px; max-width:400px; width:100%;">
-    <h3 style="color:#fff; font-size:1.25rem; font-weight:600; margin-bottom:16px;">Antes de conversar...</h3>
-    <div style="margin-bottom:12px;">
-      <label for="wa-nome" style="display:block; font-size:0.85rem; color:#94a3b8; margin-bottom:4px;">Nome</label>
-      <input type="text" id="wa-nome" style="width:100%; background:#0B1D2E; border:1px solid rgba(255,255,255,0.15); border-radius:8px; padding:10px 14px; color:#fff;" placeholder="Seu nome" />
+<div id="whatsapp-modal" class="lp-whatsapp-modal" role="dialog" aria-modal="true" aria-labelledby="wa-modal-title" style="display:none;">
+  <div class="lp-whatsapp-modal__panel">
+    <h3 id="wa-modal-title">Antes de conversar</h3>
+    <div class="lp-whatsapp-modal__field">
+      <label for="wa-nome">Nome</label>
+      <input type="text" id="wa-nome" autocomplete="name" placeholder="Seu nome" />
     </div>
-    <div style="margin-bottom:12px;">
-      <label for="wa-telefone" style="display:block; font-size:0.85rem; color:#94a3b8; margin-bottom:4px;">Telefone</label>
-      <input type="tel" id="wa-telefone" style="width:100%; background:#0B1D2E; border:1px solid rgba(255,255,255,0.15); border-radius:8px; padding:10px 14px; color:#fff;" placeholder="(00) 00000-0000" />
+    <div class="lp-whatsapp-modal__field">
+      <label for="wa-telefone">Telefone com DDD</label>
+      <input type="tel" id="wa-telefone" inputmode="tel" autocomplete="tel-national" placeholder="(21) 90000-0000" />
     </div>
-    <div style="display:flex; align-items:flex-start; gap:10px; margin-bottom:16px;">
-  <input type="checkbox" id="wa-consentimento" required style="margin-top:4px; accent-color:#38BDF8; cursor:pointer; flex-shrink:0;" />
-  <label for="wa-consentimento" style="font-size:0.8rem; color:#94a3b8; line-height:1.4; cursor:pointer;">
-    Li e concordo com a <a href="/politica-de-privacidade" target="_blank" rel="noopener" style="color:#38BDF8;">Política de Privacidade</a> e autorizo o contato da Royal Splash.
-  </label>
-</div>
-    <div style="display:flex; gap:10px;">
-      <button type="button" id="wa-cancelar" style="flex:1; background:transparent; border:1px solid rgba(255,255,255,0.2); color:#94a3b8; padding:12px; border-radius:9999px; cursor:pointer;">Cancelar</button>
-      <button type="button" id="wa-enviar" style="flex:2; background:#22c55e; border:none; color:#fff; font-weight:600; padding:12px; border-radius:9999px; cursor:pointer;">Continuar no WhatsApp</button>
+    <div class="lp-whatsapp-modal__consent">
+      <input type="checkbox" id="wa-consentimento" required />
+      <label for="wa-consentimento">Li a <a href="/politica-de-privacidade" target="_blank" rel="noopener noreferrer">Política de Privacidade</a> e quero que a Royal Splash entre em contato sobre este pedido.</label>
+    </div>
+    <p class="lp-whatsapp-modal__error" id="wa-erro" role="alert" aria-live="assertive" hidden></p>
+    <div class="lp-whatsapp-modal__actions">
+      <button type="button" id="wa-cancelar">Cancelar</button>
+      <button type="button" id="wa-enviar">Continuar no WhatsApp</button>
     </div>
   </div>
 </div>
+
+<style>
+  .lp-whatsapp-fab {
+    position: fixed;
+    right: 1.25rem;
+    bottom: calc(1.25rem + var(--royal-consent-offset, 0px));
+    z-index: 9990;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 3.25rem;
+    padding: 0.75rem 1.2rem;
+    border: 1px solid rgba(18, 23, 28, 0.22);
+    border-radius: 999px;
+    background: #d9b746;
+    color: #12171c;
+    box-shadow: 0 12px 34px rgba(0, 0, 0, 0.2);
+    font: 600 0.8rem/1 var(--site-font-ui, system-ui, sans-serif);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    cursor: pointer;
+  }
+  .lp-whatsapp-fab:focus-visible { outline: 3px solid #fff; outline-offset: 4px; box-shadow: 0 0 0 7px #12171c; }
+  @media (max-width: 30rem) {
+    .lp-whatsapp-fab { right: 1rem; bottom: calc(1rem + var(--royal-consent-offset, 0px)); padding: 0.75rem; }
+    .lp-whatsapp-fab__label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  }
+  .lp-whatsapp-modal { position: fixed; inset: 0; z-index: 10001; align-items: center; justify-content: center; padding: 1rem; background: rgba(10, 14, 18, 0.72); }
+  .lp-whatsapp-modal__panel { width: 100%; max-width: 26rem; border: 1px solid #d9b746; padding: 1.5rem; background: #12171c; color: #fff; font-family: var(--site-font-ui, system-ui, sans-serif); }
+  .lp-whatsapp-modal h3 { margin: 0 0 1rem; font: 500 1.6rem/1.1 var(--site-font-display, serif); }
+  .lp-whatsapp-modal__field { margin-block-end: 0.85rem; }
+  .lp-whatsapp-modal__field label { display: block; margin-block-end: 0.3rem; color: #d7dde2; font-size: 0.85rem; }
+  .lp-whatsapp-modal__field input { width: 100%; min-height: 3rem; border: 1px solid rgba(255, 255, 255, 0.24); padding: 0.7rem 0.9rem; background: #0e1318; color: #fff; font: inherit; }
+  .lp-whatsapp-modal__consent { display: grid; grid-template-columns: 1.25rem 1fr; gap: 0.6rem; margin-block: 0.5rem 1rem; color: #d7dde2; font-size: 0.82rem; line-height: 1.45; }
+  .lp-whatsapp-modal__consent input { width: 1.15rem; height: 1.15rem; margin-top: 0.1rem; accent-color: #d9b746; }
+  .lp-whatsapp-modal__consent a { color: #fff; }
+  .lp-whatsapp-modal__error { margin: 0 0 0.9rem; border-inline-start: 3px solid #d9b746; padding: 0.5rem 0.75rem; background: rgba(217, 183, 70, 0.12); font-size: 0.85rem; }
+  .lp-whatsapp-modal__actions { display: flex; gap: 0.6rem; }
+  .lp-whatsapp-modal__actions button { min-height: 2.9rem; padding: 0.7rem 1rem; font: 600 0.85rem var(--site-font-ui, system-ui, sans-serif); cursor: pointer; }
+  #wa-cancelar { flex: 1; border: 1px solid rgba(255, 255, 255, 0.3); background: transparent; color: #fff; }
+  #wa-enviar { flex: 2; border: 1px solid #d9b746; background: #d9b746; color: #12171c; }
+  .lp-whatsapp-modal :is(input, button, a):focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+</style>
 
 <script>
   import {
@@ -58,9 +101,12 @@ const { serviceIntent, ctaSurface = "floating_button" } = Astro.props;
     type FibraProjectContext,
     type VazamentoProjectContext,
   } from "../utils/whatsapp-composer.ts";
-  import { observeSubmissionTouch } from "../growth/attribution.ts";
+  import { collectConsentedAttribution } from "../growth/attribution.ts";
+  import { normalizeBrPhone } from "../growth/br-phone.ts";
+  import { lpLeadIdentityKey } from "../growth/lp-lead-capture.ts";
   import { emitIntakeCreatedOnce } from "../growth/emitIntakeCreatedOnce.ts";
   import { getMeasurementRequestHeaders } from "../privacy/measurement-request.ts";
+  import { PRIVACY_POLICY } from "../privacy/policy.ts";
 
   const MODAL_ATIVO = true;
   const NUMERO_WHATSAPP = '5521982590643';
@@ -147,6 +193,33 @@ const { serviceIntent, ctaSurface = "floating_button" } = Astro.props;
     }
   }
 
+  // RS-02.8: teclado — Esc fecha, Tab circula na janela, o foco volta a quem abriu.
+  let modalOpener: HTMLElement | null = null;
+
+  function fecharModal() {
+    modal.style.display = 'none';
+    modalOpener?.focus({ preventScroll: true });
+    modalOpener = null;
+  }
+
+  document.addEventListener('keydown', (e) => {
+    if (modal.style.display === 'none') return;
+    if (e.key === 'Escape') {
+      fecharModal();
+      return;
+    }
+    if (e.key !== 'Tab') return;
+    const focusable = [...modal.querySelectorAll<HTMLElement>('input, a[href], button')];
+    const first = focusable[0];
+    const last = focusable[focusable.length - 1];
+    const current = document.activeElement;
+    const outside = !modal.contains(current);
+    if (e.shiftKey ? current === first || outside : current === last || outside) {
+      e.preventDefault();
+      (e.shiftKey ? last : first).focus();
+    }
+  });
+
   botoesAbrir.forEach((btn) => {
     btn.addEventListener('click', (e) => {
       e.preventDefault();
@@ -160,17 +233,16 @@ const { serviceIntent, ctaSurface = "floating_button" } = Astro.props;
         return;
       }
 
+      modalOpener = btn as HTMLElement;
       modal.style.display = 'flex';
       (document.getElementById('wa-nome') as HTMLInputElement | null)?.focus();
     });
   });
 
-  btnCancelar.addEventListener('click', () => {
-    modal.style.display = 'none';
-  });
+  btnCancelar.addEventListener('click', fecharModal);
 
   modal.addEventListener('click', (e) => {
-    if (e.target === modal) modal.style.display = 'none';
+    if (e.target === modal) fecharModal();
   });
 
   const intakeMetadataByIntent: Record<string, {
@@ -182,17 +254,25 @@ const { serviceIntent, ctaSurface = "floating_button" } = Astro.props;
     POOL_LEAK_DETECTION: { experiment_id: "HV-RJ-POOL-LEAK-DETECTION" },
   };
 
+  const whatsappIntakeRefs = new Map<string, string>();
+
   function submitMinimalWhatsAppIntake(
     nome: string,
     telefone: string,
     serviceIntent: string,
     pageRef: string,
   ): void {
-    const submissionRef = `RS-whatsapp-${crypto.randomUUID()}`;
-    const runtime = (window as any).__royalGrowthAttribution;
-    runtime?.persistAfterConsent?.();
-    const firstTouch = runtime?.readPersisted?.();
-    const submissionTouch = observeSubmissionTouch(new URL(window.location.href));
+    // RS-01: the same person re-sending the modal on this page reuses the
+    // submissionRef, so Atlas replays instead of creating a second lead and
+    // intake_created is not emitted twice. Kept in memory only (no PII stored).
+    const identity = `${serviceIntent}|${lpLeadIdentityKey(nome, telefone)}`;
+    let submissionRef = whatsappIntakeRefs.get(identity);
+    if (!submissionRef) {
+      submissionRef = `RS-whatsapp-${crypto.randomUUID()}`;
+      whatsappIntakeRefs.set(identity, submissionRef);
+    }
+    // RS-01: attribution (UTM + click id) only with Marketing consent.
+    const attribution = collectConsentedAttribution(window);
 
     const payload: any = {
       submissionRef,
@@ -201,14 +281,13 @@ const { serviceIntent, ctaSurface = "floating_button" } = Astro.props;
       name: nome,
       phone: telefone,
       consent: true,
+      policyRef: PRIVACY_POLICY.ref,
       source: "site",
       pageRef,
     };
 
-    if (firstTouch || submissionTouch) {
-      payload.attribution = {};
-      if (firstTouch) payload.attribution.firstTouch = firstTouch;
-      if (submissionTouch) payload.attribution.submissionTouch = submissionTouch;
+    if (attribution) {
+      payload.attribution = attribution;
     }
 
     fetch('/api/site-lead', {
@@ -241,19 +320,40 @@ const { serviceIntent, ctaSurface = "floating_button" } = Astro.props;
       });
   }
 
+  function limparErroTelefone() {
+    const campo = document.getElementById('wa-telefone');
+    campo?.removeAttribute('aria-invalid');
+    campo?.removeAttribute('aria-describedby');
+  }
+
   btnEnviar.addEventListener('click', () => {
     const nome = (document.getElementById('wa-nome') as HTMLInputElement).value.trim();
-    const telefone = (document.getElementById('wa-telefone') as HTMLInputElement).value.trim();
+    const campoTelefone = document.getElementById('wa-telefone') as HTMLInputElement;
+    // RS-02.14-M3: só segue com telefone válido, sempre no formato (DD) número.
+    const telefone = normalizeBrPhone(campoTelefone.value);
     const consentimento = (document.getElementById('wa-consentimento') as HTMLInputElement).checked;
 
+    const erro = document.getElementById('wa-erro');
+    const showError = (message: string) => {
+      if (erro) { erro.textContent = message; erro.hidden = false; }
+    };
+    limparErroTelefone();
+    if (!nome || !campoTelefone.value.trim()) {
+      showError('Preencha nome e telefone com DDD.');
+      return;
+    }
+    if (!telefone) {
+      showError('Confira o telefone com DDD. Exemplo: (21) 98765-4321.');
+      campoTelefone.setAttribute('aria-invalid', 'true');
+      campoTelefone.setAttribute('aria-describedby', 'wa-erro');
+      campoTelefone.focus();
+      return;
+    }
     if (!consentimento) {
-      alert('Por favor, confirme que leu a Política de Privacidade.');
+      showError('Confirme que leu a Política de Privacidade.');
       return;
     }
-    if (!nome || !telefone) {
-      alert('Por favor, preencha nome e telefone.');
-      return;
-    }
+    if (erro) erro.hidden = true;
 
     const btn = document.getElementById('btn-abrir-whatsapp');
     const serviceIntent = btn?.getAttribute('data-service-intent');
@@ -266,6 +366,6 @@ const { serviceIntent, ctaSurface = "floating_button" } = Astro.props;
     registrarClique();
     const url = buildContextualWhatsAppUrl(nome);
     window.open(url, '_blank');
-    modal.style.display = 'none';
+    fecharModal();
   });
 </script>

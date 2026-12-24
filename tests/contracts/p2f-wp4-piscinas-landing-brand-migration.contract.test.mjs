@@ -8,10 +8,13 @@ const ROOT = process.cwd();
 const read = (file) => readFile(path.join(ROOT, file), "utf8");
 const sha = (value) => createHash("sha256").update(value).digest("hex");
 const EXPECTED_FAQ = [
+  ["Qual o tamanho ideal de piscina para meu terreno?", "Depende das dimensões disponíveis, da circulação, da quantidade de usuários e do uso pretendido. Avaliamos essas condições para propor dimensões e configurações adequadas."],
+  ["Como tornar a piscina mais segura para crianças?", "O projeto considera profundidades, acessos, bordas e outras medidas de segurança aplicáveis. Recursos complementares podem ser avaliados conforme a necessidade, sem substituir a supervisão de adultos."],
+  ["Uma piscina exige muita manutenção?", "A frequência e o trabalho dependem do uso, do sistema de filtragem, do tratamento da água e das condições do ambiente. O dimensionamento adequado e soluções de automação podem facilitar a rotina."],
+  ["A Royal Splash também executa o entorno da piscina?", "Sim. Podemos integrar deck, paisagismo, circulação e área gourmet ao projeto, conforme o escopo contratado."],
   ["Como funciona o desenvolvimento de um projeto de piscina?", "O projeto parte do espaço, das necessidades de uso e dos recursos desejados, do conceito à planta executiva."],
   ["É possível reformar ou modernizar uma piscina existente?", "Sim. A piscina existente pode ser avaliada para integrar recursos como iluminação, aquecimento, automação e tratamento."],
   ["Quais recursos podem ser integrados ao projeto?", "Borda infinita, prainha, iluminação, aquecimento, automação e tratamento podem compor o projeto conforme o contexto."],
-  ["O projeto é desenvolvido de acordo com o espaço disponível?", "Sim. O desenho é desenvolvido sob medida para o terreno, o espaço disponível e a forma de uso desejada."],
   ["Como solicitar uma avaliação e orçamento?", "Preencha o formulário desta página para compartilhar seu contexto e receber o contato da equipe Royal Splash."],
 ];
 
@@ -22,7 +25,7 @@ function normalizedControlledRouteText(source) {
   const faq = template.match(/\{\[\s*\{ pergunta:([\s\S]*?)\]\.map\(\(item\) => \([\s\S]*?\)\)\}/);
   assert.ok(faq, "Piscinas FAQ must remain a route-local mapped disclosure");
   const pairs = [...faq[0].matchAll(/\{ pergunta: '([^']+)', resposta: '([^']+)' \}/g)];
-  assert.equal(pairs.length, 5, "Piscinas must expose exactly five Founder-approved FAQ entries");
+  assert.equal(pairs.length, EXPECTED_FAQ.length, "Piscinas must expose exactly the Founder-approved FAQ entries");
   template = template.replace(faq[0], pairs.flatMap((match) => [match[1], match[2]]).join(" "));
   const body = template
     .replace(/<LPFooter\b[^>]*\/>/g, " ")
@@ -53,9 +56,9 @@ test("Piscinas is the explicit WP4 Landing Brand consumer", async () => {
   for (const pattern of [
     /import LandingLayout from '\.\.\/\.\.\/layouts\/LandingLayout\.astro'/,
     /visualMode="brand"/,
-    /bodyClass="site-brand-lp-piscinas site-primitive-page"/,
+    /bodyClass="site-brand-lp-piscinas site-primitive-page lp-escuro"/,
     /<LPHeader slot="header" visualMode="brand"/,
-    /<LPFooter slot="footer" visualMode="brand"/,
+    /<LPFooter slot="footer" visualMode="escuro"/,
   ]) assert.match(source, pattern);
   assert.doesNotMatch(source, /<main\b|\b(?:text|bg|color)-(?:piscina|marca|marca-suave|ouro)\b|--color-|Poppins|#[0-9a-f]{3,8}\b|gradient|glow|metallic/i);
 });
@@ -66,17 +69,18 @@ test("Piscinas contains exactly the Founder-approved FAQ copy", async () => {
   assert.ok(faq);
   const pairs = [...faq[0].matchAll(/\{ pergunta: '([^']+)', resposta: '([^']+)' \}/g)].map((match) => [match[1], match[2]]);
   assert.deepEqual(pairs, EXPECTED_FAQ);
-  assert.doesNotMatch(source, /Falar no WhatsApp|abrir-whatsapp-modal|<a\b[^>]*wa\.me/i);
+  assert.doesNotMatch(source, /<a\b[^>]*(?:wa\.me|WhatsApp)/i);
 });
 
-test("Piscinas uses a first-party WhatsApp handoff without legacy lead egress", async () => {
+// RS-02.12: a página usa o briefing por cliques; o formulário antigo fica no código até a limpeza.
+test("Piscinas records through the guided briefing without legacy lead egress", async () => {
   const [source, form, composer] = await Promise.all([
     read("src/pages/lp/piscinas.astro"),
     read("src/components/lp/PiscinasWhatsAppForm.astro"),
     read("src/utils/whatsapp-composer.ts"),
   ]);
-  assert.match(source, /import PiscinasWhatsAppForm/);
-  assert.match(source, /<PiscinasWhatsAppForm \/>/);
+  assert.match(source, /<BriefingGuiado slug="piscinas" \/>/);
+  assert.doesNotMatch(source, /PiscinasWhatsAppForm/);
   assert.doesNotMatch(source, /FormularioGHL|StarterFunnels|starterfunnels|getCurrentEnvironmentContract/);
   assert.match(form, /data-piscinas-whatsapp-form/);
   assert.match(form, /name="nome"[^>]*required/);
@@ -101,18 +105,18 @@ test("Piscinas preserves metadata, conversion, integrations, and hero delivery",
     /<link slot="head" rel="icon" type="image\/x-icon" href="\/favicon\.ico"/,
     /<GTMHead slot="head"/,
     /<GTMBody slot="body-start"/,
-    /<PiscinasWhatsAppForm \/>/,
-    /<BotaoWhatsapp slot="body-end"/,
+    /<BriefingGuiado slug="piscinas" \/>/,
+    /<BotaoWhatsapp rotulo="Falar no WhatsApp" slot="body-end"/,
+    // RS-02.12: "WhatsApp" abre conversa; os links pedem solicitação e levam ao briefing.
+    /<button type="button" class="[^"]*\babrir-whatsapp-modal\b">WhatsApp<\/button>/,
     /<section id="orcamento"/,
     /href="#orcamento"[^>]*>Solicitar orçamento exclusivo<\/a>/,
     /href="#orcamento"[^>]*>Falar com um especialista<\/a>/,
-    /import obra2 from '\.\.\/\.\.\/assets\/obra-2\.jpg'/,
-    /src=\{obra2\} alt="Piscina iluminada em frente a uma residência contemporânea à noite" widths=\{\[390, 640, 768, 1024, 1280, 1536, 1792, 2400\]\} sizes="100vw" priority/,
+    // P0 visual curation: obra-2 retired; hero is an illustrative render.
+    /import obra2 from '\.\.\/\.\.\/assets\/obra-7\.jpg'/,
+    /src=\{obra2\} alt="Piscina com borda infinita em residência" widths=\{\[390, 640, 768, 1024, 1280, 1536, 1792, 2400\]\} sizes="\(min-width: 821px\) 900px, 120vw" priority/,
   ]) assert.match(source, pattern);
   assert.equal((source.match(/href="#orcamento"/g) ?? []).length, 2);
-  assert.match(source, /\.piscinas-cta \.site-primitive-section \{ display: block; \}/);
-  assert.match(source, /\.piscinas-cta \.site-primitive-actions \{ margin-block-start: var\(--site-space-6\); \}/);
-  assert.match(source, /\.piscinas-faq__layout \{[^}]*align-items: center;/);
 });
 
 test("WP4 changes no shared production capability", async () => {

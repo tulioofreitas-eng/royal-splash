@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import test from "node:test";
 
-test("Home hero CTA row entrance uses opacity-only animation, never visibility-hiding autoAlpha", async () => {
+test("Home hero CTA row entrance is transform-only: never hidden above the fold (P0 LCP)", async () => {
   const source = await readFile("src/components/motion/ExperienceMotion.astro", "utf8");
 
   const heroActionsLine = source
@@ -10,9 +10,11 @@ test("Home hero CTA row entrance uses opacity-only animation, never visibility-h
     .find((line) => line.includes("heroActions") && line.includes("heroTimeline.fromTo"));
 
   assert.ok(heroActionsLine, "heroActions entrance tween must exist");
-  assert.match(heroActionsLine, /\{ opacity: 0, y: 16 \}/);
-  assert.match(heroActionsLine, /\{ opacity: 1, y: 0, duration: 0\.6 \}/);
-  assert.doesNotMatch(heroActionsLine, /autoAlpha/);
+  assert.match(heroActionsLine, /\{ y: 10 \}, \{ y: 0, duration: 0\.5 \}/);
+  assert.doesNotMatch(heroActionsLine, /autoAlpha|opacity/);
+  const heroLines = source.split("\n").filter((line) => /hero(Media|Title|Copy|Kicker|Actions)\) heroTimeline/.test(line));
+  assert.ok(heroLines.length >= 4);
+  for (const line of heroLines) assert.doesNotMatch(line, /autoAlpha|opacity/, line);
 });
 
 test("ProjectStartForm dispatches site:lead-submitted only after confirmed Atlas success, without PII", async () => {

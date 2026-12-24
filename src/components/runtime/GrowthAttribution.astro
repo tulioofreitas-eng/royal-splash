@@ -14,4 +14,16 @@
 
   observeCurrentPage();
   document.addEventListener("astro:page-load", observeCurrentPage);
+
+  // RS-01: follow the visitor's Marketing choice. Granting persists the
+  // first touch observed on this page; withdrawing clears it immediately.
+  window.addEventListener("royal:measurement-consent-changed", (event) => {
+    const choice = (event as CustomEvent<{ marketing?: boolean } | null>).detail;
+
+    if (choice?.marketing === true) {
+      runtime.persistAfterConsent();
+    } else {
+      runtime.revokeMarketingConsent();
+    }
+  });
 </script>

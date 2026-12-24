@@ -1,277 +1,183 @@
 ---
 import '../../styles/global.css';
+import '../../styles/lp-escuro-rj.css';
+import fonteItalica from '../../assets/fonts/CormorantGaramond-MediumItalic-latin.woff2?url';
 import LandingLayout from '../../layouts/LandingLayout.astro';
 import GTMHead from '../../components/GTMHead.astro';
 import GTMBody from '../../components/GTMBody.astro';
 import LPHeader from '../../components/LPHeader.astro';
+import TituloDourado from '../../components/lp/TituloDourado.astro';
+import LPMovimento from '../../components/lp/LPMovimento.astro';
 import LPFooter from '../../components/LPFooter.astro';
 import BotaoWhatsapp from '../../components/BotaoWhatsapp.astro';
-import PiscinasRJStructuredIntakeForm from '../../components/lp/PiscinasRJStructuredIntakeForm.astro';
-import Icon from '../../components/Icon.astro';
-import { Image } from 'astro:assets';
-import servicoPiscinas from '../../assets/obra-2.jpg';
+import BriefingGuiado from '../../components/lp/BriefingGuiado.astro';
 import GaleriaZoom from '../../components/GaleriaZoom.astro';
-import obra1 from '../../assets/obra-1.jpg';
+import { Image } from 'astro:assets';
+// P0 curation: obra-1/2/4 retired (fantasy-gloss renders). Construction stages are illustrative.
+import fotoHero from '../../assets/obra-7.jpg';
+import obra1 from '../../assets/processo-estrutura.jpg';
 import obra3 from '../../assets/obra-3.jpg';
-import obra4 from '../../assets/obra-4.jpg';
+import obra4 from '../../assets/processo-impermeabilizacao.jpg';
 
+// RS-02.10 — visual do tema escuro aprovado em Vazamento RJ. Textos da própria LP;
+// cobertura estadual, garantia e briefing por cliques conforme Marco em 2026-12-22 (RS-02.10-R).
+const altoPadrao = [
+  'Estrutura em alvenaria armada, conforme projeto',
+  'Revestimento e acabamento definidos em contrato',
+  'Automação, iluminação e climatização, quando previstas no projeto',
+  'Expertise em borda infinita e piscinas de formato livre',
+];
+const perguntas = [
+  { pergunta: 'Como é desenvolvido um projeto de construção de piscina?', resposta: 'Avaliamos o espaço disponível, suas necessidades de uso e preferências de design. Depois desenvolvemos o projeto de forma personalizada, considerando alvenaria, acabamentos, iluminação, aquecimento e automação.' },
+  { pergunta: 'É possível construir piscina em qualquer espaço?', resposta: 'A maioria dos espaços permite construção. Avaliamos o terreno, legislação local e condições do solo para definir as melhores soluções técnicas para sua propriedade.' },
+  { pergunta: 'Qual o prazo para construir uma piscina?', resposta: 'O prazo varia conforme o tamanho, complexidade do projeto e características da construção. Após avaliar seu espaço, fornecemos um cronograma realista.' },
+  { pergunta: 'Vocês oferecem garantia nas construções?', resposta: 'Sim. Segue o contrato, o escopo contratado e a legislação aplicável, e é apresentada por escrito na proposta.' },
+  { pergunta: 'Quais regiões vocês atendem?', resposta: 'Atendemos todo o Estado do Rio de Janeiro.' },
+  { pergunta: 'Como solicitar uma avaliação?', resposta: 'Responda ao briefing desta página, uma pergunta por vez. No fim, com o seu aceite, registramos o seu contato.' },
+];
 ---
 
-<LandingLayout title="Construção de Piscinas no Rio de Janeiro — Royal Splash" description="Construção de piscinas sob medida em todo o estado do Rio de Janeiro. Projeto personalizado, borda infinita, iluminação, aquecimento e automação completa." robots="noindex, nofollow" visualMode="brand" bodyClass="site-brand-lp-piscinas-rj site-primitive-page">
+<LandingLayout title="Construção de Piscinas em Todo o Estado do Rio de Janeiro — Royal Splash" description="Construção de piscinas sob medida em todo o Estado do Rio de Janeiro. Borda infinita, iluminação, aquecimento e automação." robots="noindex, nofollow" visualMode="brand" bodyClass="site-brand-lp-piscinas-rj site-primitive-page lp-escuro">
   <GTMHead slot="head" />
   <link slot="head" rel="icon" type="image/x-icon" href="/favicon.ico" />
+  <link slot="head" rel="preload" href={fonteItalica} as="font" type="font/woff2" crossorigin />
   <GTMBody slot="body-start" />
   <LPHeader slot="header" visualMode="brand" />
 
-  <section class="piscinas-rj-hero site-primitive-surface--dark">
-    <Image src={servicoPiscinas} alt="Construção de piscina de alto padrão no Rio de Janeiro" widths={[390, 640, 768, 1024, 1280, 1536, 1792, 2400]} sizes="100vw" priority class="piscinas-rj-hero__image" />
-    <div class="piscinas-rj-hero__veil"></div>
-    <div class="piscinas-rj-hero__content">
-      <h1 class="site-primitive-page-title">
-        <span class="piscinas-rj-hero__line">Construção de piscinas</span>
-        <span class="piscinas-rj-hero__line">em todo o estado do</span>
-        <span class="piscinas-rj-hero__line piscinas-rj-hero__geo">Rio de Janeiro</span>
-      </h1>
-      <p class="site-primitive-body">Projetos personalizados, borda infinita, iluminação, aquecimento e automação para criar a piscina sob medida que sua casa merece.</p>
-      <div class="site-primitive-actions">
-        <a href="#avaliacao" class="site-primitive-action site-primitive-action--primary">Solicitar avaliação</a>
+  <section class="piscinas-rj-hero lpe-hero lpe-area">
+    <div class="lpe-hero__foto">
+      <Image src={fotoHero} alt="Piscina com borda infinita em residência" widths={[390, 640, 768, 1024, 1280, 1536, 1792, 2400]} sizes="(min-width: 1180px) 1140px, 100vw" priority class="piscinas-rj-hero__image" />
+    </div>
+    <div class="lpe-hero__texto">
+      <p class="lpe-selo"><span aria-hidden="true">✓</span> Projetos sob medida</p>
+      <h1>Construção de piscinas em todo o Estado do <em>Rio de Janeiro</em></h1>
+      <p class="lpe-hero__apoio">Projetos personalizados, borda infinita, iluminação, aquecimento e automação para criar a piscina sob medida que sua casa merece.</p>
+      <div class="lpe-hero__botoes">
+        <a href="#avaliacao" class="lpe-botao lpe-botao--ouro">Solicitar avaliação</a>
+        <button type="button" class="lpe-botao lpe-botao--contorno abrir-whatsapp-modal" data-service-intent="POOL_CONSTRUCTION">WhatsApp</button>
+      </div>
+      <p class="lpe-hero__nota">Atendemos todo o Estado do Rio de Janeiro.</p>
+    </div>
+  </section>
+
+  <section id="projeto" class="lpe-secao lpe-area">
+    <TituloDourado texto="Projetos Sob Medida" destaque="Sob Medida" />
+    <ol class="lpe-grade lpe-grade--auto" role="list">
+      <li class="lpe-item">
+        <span aria-hidden="true">01</span>
+        <h3>Projeto Personalizado</h3>
+        <p>Do conceito à planta executiva, desenho sob medida para o seu terreno, estilo de vida e preferências de design.</p>
+      </li>
+      <li class="lpe-item">
+        <span aria-hidden="true">02</span>
+        <h3>Execução Completa</h3>
+        <p>Construção da estrutura, acabamento, iluminação, aquecimento e automação com qualidade e cronograma definidos.</p>
+      </li>
+      <li class="lpe-item">
+        <span aria-hidden="true">03</span>
+        <h3>Recursos Integrados</h3>
+        <p>Borda infinita, prainha, iluminação LED, aquecimento, sistema de tratamento e automação de piscina.</p>
+      </li>
+    </ol>
+  </section>
+
+  <section id="alto-padrao" class="lpe-secao lpe-area">
+    <TituloDourado texto="Piscinas de Alto Padrão" destaque="Alto Padrão" />
+    <p class="lpe-apoio">A Royal Splash constrói piscinas de alvenaria armada. O revestimento e o acabamento são definidos em contrato, conforme o projeto e a escolha do cliente.</p>
+    <ul class="lpe-etapas" role="list">
+      {altoPadrao.map((item) => (
+        <li>
+          <b aria-hidden="true">✓</b>
+          <p class="lpe-etapas__item">{item}</p>
+        </li>
+      ))}
+    </ul>
+    <div class="lpe-cartoes lpe-cartoes--apos">
+      <div>
+        <p>Nossas construções refletem rigor técnico, atenção ao detalhe, e compromisso com a qualidade em cada etapa do processo — do projeto até a conclusão.</p>
       </div>
     </div>
   </section>
 
-
-  <!-- Narrative -->
-  <section class="piscinas-rj-narrative site-primitive-surface--light site-primitive-datum-bottom">
-    <div class="site-primitive-section site-primitive-section--entry piscinas-rj-narrative__layout">
-      <div class="piscinas-rj-narrative__copy">
-        <h2 class="site-primitive-display">Cada piscina é um projeto único</h2>
-        <div class="site-primitive-reading">
-          <p class="site-primitive-body site-primitive-supporting">Sabemos que cada residência é diferente. Por isso, todos os nossos projetos de piscina são desenvolvidos sob medida, considerando o espaço disponível, o estilo da propriedade e os objetivos de uso. Alvenaria armada, materiais premium, e acabamentos de excelência para criar um espaço que realmente eleva o padrão da sua casa em todo o estado do Rio de Janeiro.</p>
-        </div>
-        <ul class="piscinas-rj-narrative__scope">
-          <li><Icon name="check" class="piscinas-rj-narrative__icon" /> Projetos com borda infinita e prainha</li>
-          <li><Icon name="check" class="piscinas-rj-narrative__icon" /> Iluminação LED, aquecimento e automação</li>
-        </ul>
+  <section class="lpe-secao lpe-area piscinas-rj-motivos">
+    <TituloDourado texto="Por que a Royal Splash?" destaque="Royal Splash" />
+    <div class="lpe-cartoes lpe-cartoes--apos">
+      <div>
+        <h3>Atendimento Premium</h3>
+        <p>Consultoria exclusiva do primeiro contato à entrega. Atendemos todo o Estado do Rio de Janeiro.</p>
       </div>
-      <div class="piscinas-rj-gallery">
-        <GaleriaZoom imagens={[
-          { src: obra1, alt: 'Piscina de alto padrão construída' },
-          { src: servicoPiscinas, alt: 'Piscina com iluminação LED' },
-          { src: obra3, alt: 'Detalhe do acabamento' },
-          { src: obra4, alt: 'Área de lazer com piscina' },
-        ]} />
+      <div>
+        <h3>Tecnologia de Ponta</h3>
+        <p>Automação, aquecimento, tratamento e controle inteligente de última geração.</p>
       </div>
     </div>
   </section>
 
-  <!-- Serviços -->
-  <section id="projeto" class="piscinas-rj-services site-primitive-surface--muted site-primitive-datum-bottom">
-    <div class="site-primitive-section">
-      <h2 class="site-primitive-section-title">Projetos Sob Medida</h2>
-      <div class="piscinas-rj-services__list">
-        <article class="piscinas-rj-service">
-          <Icon name="box" class="piscinas-rj-service__icon" />
-          <div>
-            <h3 class="site-primitive-subtitle">Projeto Personalizado</h3>
-            <p class="site-primitive-body site-primitive-supporting">Do conceito à planta executiva, desenho sob medida para o seu terreno, estilo de vida e preferências de design.</p>
-          </div>
-        </article>
-        <article class="piscinas-rj-service">
-          <Icon name="target" class="piscinas-rj-service__icon" />
-          <div>
-            <h3 class="site-primitive-subtitle">Execução Completa</h3>
-            <p class="site-primitive-body site-primitive-supporting">Construção da estrutura, acabamento, iluminação, aquecimento e automação com qualidade e cronograma definidos.</p>
-          </div>
-        </article>
-        <article class="piscinas-rj-service">
-          <Icon name="cpu" class="piscinas-rj-service__icon" />
-          <div>
-            <h3 class="site-primitive-subtitle">Recursos Integrados</h3>
-            <p class="site-primitive-body site-primitive-supporting">Borda infinita, prainha, iluminação LED, aquecimento, sistema de tratamento e automação de piscina.</p>
-          </div>
-        </article>
+  <section class="lpe-secao lpe-area piscinas-rj-galeria">
+    <TituloDourado texto="Cada piscina é um projeto único" destaque="projeto único" />
+    <p class="lpe-apoio">Sabemos que cada residência é diferente. Por isso, todos os nossos projetos de piscina são desenvolvidos sob medida, considerando o espaço disponível, o estilo da propriedade e os objetivos de uso. Alvenaria armada, com materiais, revestimento e acabamento definidos em contrato, conforme o projeto, em todo o Estado do Rio de Janeiro.</p>
+    <ul class="lpe-lista" role="list">
+      <li>Projetos com borda infinita e prainha</li>
+      <li>Iluminação LED, aquecimento e automação</li>
+    </ul>
+    <GaleriaZoom colunas="lpe-galeria" sizes="(min-width: 1180px) 275px, (min-width: 900px) 23vw, (min-width: 520px) 45vw, calc(100vw - 42px)" imagens={[
+      { src: obra1, alt: 'Estrutura armada de piscina em execução', quality: 55, legenda: 'Estrutura armada' },
+      { src: fotoHero, alt: 'Piscina com borda infinita', legenda: 'Borda infinita' },
+      { src: obra3, alt: 'Piscina integrada a deck e área de lazer', legenda: 'Deck e área de lazer' },
+      { src: obra4, alt: 'Impermeabilização de piscina em execução', quality: 55, legenda: 'Impermeabilização' },
+    ]} />
+  </section>
+
+  <section id="financiamento" class="lpe-secao lpe-area">
+    <TituloDourado texto="Condições de pagamento" destaque="pagamento" />
+    <div class="lpe-cartoes lpe-cartoes--apos">
+      <div>
+        <p>Financiamento em até 60x, sujeito à análise e aprovação de crédito e às condições efetivamente oferecidas na proposta.</p>
+      </div>
+      <div>
+        <p>As condições de pagamento, a entrada e a eventual forma de financiamento são apresentadas na proposta, conforme o projeto e a análise do seu perfil.</p>
       </div>
     </div>
+    <p class="lpe-ressalva">*Sujeito à análise de crédito e à documentação necessária, quando houver financiamento.</p>
   </section>
 
-  <!-- Alto Padrão -->
-  <section id="alto-padrao" class="piscinas-rj-standard site-primitive-surface--light site-primitive-datum-bottom">
-    <div class="site-primitive-section">
-      <h2 class="site-primitive-section-title">Piscinas de Alto Padrão</h2>
-      <div class="piscinas-rj-standard__content">
-        <div class="piscinas-rj-standard__copy">
-          <p class="site-primitive-body">A Royal Splash especializa-se em construção de piscinas premium. Utilizamos alvenaria armada de alta qualidade, sistemas de automação de ponta, e acabamentos que transmitem exclusividade e durabilidade.</p>
-          <p class="site-primitive-body">Nossas construções refletem rigor técnico, atenção ao detalhe, e compromisso com a qualidade em cada etapa do processo — do projeto até a conclusão.</p>
-        </div>
-        <ul class="piscinas-rj-standard__list">
-          <li><Icon name="check" class="piscinas-rj-standard__icon" /> Alvenaria armada de máxima qualidade</li>
-          <li><Icon name="check" class="piscinas-rj-standard__icon" /> Acabamentos premium e revestimentos importados</li>
-          <li><Icon name="check" class="piscinas-rj-standard__icon" /> Sistemas de automação, iluminação e climatização</li>
-          <li><Icon name="check" class="piscinas-rj-standard__icon" /> Expertise em borda infinita e piscinas de formato livre</li>
-        </ul>
-      </div>
+  <section class="lpe-secao lpe-area piscinas-rj-faq">
+    <TituloDourado texto="Perguntas frequentes" destaque="frequentes" />
+    {perguntas.map((item) => (
+      <details class="lpe-pergunta">
+        <summary>{item.pergunta}</summary>
+        <p>{item.resposta}</p>
+      </details>
+    ))}
+  </section>
+
+  <section class="lpe-secao lpe-area piscinas-rj-cta">
+    <div class="lpe-chamada">
+      <h2 class="lpe-titulo">Pronto para construir a piscina dos seus sonhos no Rio de Janeiro?</h2>
+      <a href="#avaliacao" class="lpe-botao lpe-botao--ouro">Falar com um especialista</a>
     </div>
   </section>
 
-  <!-- Por que -->
-  <section class="piscinas-rj-trust site-primitive-surface--soft site-primitive-datum-bottom">
-    <div class="site-primitive-section">
-      <h2 class="site-primitive-section-title">Por que a Royal Splash?</h2>
-      <div class="piscinas-rj-trust__list">
-        <article class="piscinas-rj-trust__entry">
-          <Icon name="users" class="piscinas-rj-trust__icon" />
-          <div>
-            <h3 class="site-primitive-subtitle">Atendimento Premium</h3>
-            <p class="site-primitive-body site-primitive-supporting">Consultoria exclusiva do primeiro contato à entrega. Atendemos em todo o estado do Rio de Janeiro com a mesma excelência.</p>
-          </div>
-        </article>
-        <article class="piscinas-rj-trust__entry">
-          <Icon name="cpu" class="piscinas-rj-trust__icon" />
-          <div>
-            <h3 class="site-primitive-subtitle">Tecnologia de Ponta</h3>
-            <p class="site-primitive-body site-primitive-supporting">Automação, aquecimento, tratamento e controle inteligente de última geração.</p>
-          </div>
-        </article>
-      </div>
+  <section id="avaliacao" class="lpe-secao lpe-area">
+    <div class="lpe-formulario">
+      <p class="lpe-sobrelinha">Briefing guiado · Construção de piscinas no RJ</p>
+      <h2 class="lpe-titulo">Uma pergunta por vez</h2>
+      <p class="lpe-formulario__apoio">Responda clicando nas opções. No fim, com o seu aceite, <strong>registramos o seu contato</strong>. Atendemos todo o Estado do Rio de Janeiro.</p>
+      <BriefingGuiado slug="piscinas-rj" />
     </div>
   </section>
 
-  <!-- FAQ -->
-  <section class="piscinas-rj-faq site-primitive-surface--muted site-primitive-datum-bottom">
-    <div class="site-primitive-section piscinas-rj-faq__layout">
-      <h2 class="site-primitive-display">Perguntas frequentes</h2>
-      <div class="piscinas-rj-faq__list">
-        {[
-          { pergunta: 'Como é desenvolvido um projeto de construção de piscina?', resposta: 'Avaliamos o espaço disponível, suas necessidades de uso e preferências de design. Depois desenvolvemos o projeto de forma personalizada, considerando alvenaria, acabamentos, iluminação, aquecimento e automação.' },
-          { pergunta: 'É possível construir piscina em qualquer espaço?', resposta: 'A maioria dos espaços permite construção. Avaliamos o terreno, legislação local e condições do solo para definir as melhores soluções técnicas para sua propriedade.' },
-          { pergunta: 'Qual o prazo para construir uma piscina?', resposta: 'O prazo varia conforme o tamanho, complexidade do projeto e características da construção. Após avaliar seu espaço, fornecemos um cronograma realista.' },
-          { pergunta: 'Vocês oferecem garantia nas construções?', resposta: 'Sim. Nossas construções incluem garantia em estrutura, acabamentos e sistemas. Todas as garantias são formalizadas contratualmente.' },
-          { pergunta: 'Atende todo o estado do Rio de Janeiro?', resposta: 'Sim. A Royal Splash atende construção de piscinas em todo o estado do Rio de Janeiro, da capital ao interior, com a mesma qualidade e excelência.' },
-          { pergunta: 'Como solicitar uma avaliação?', resposta: 'Preencha o formulário desta página com seu nome e contexto para abrir uma conversa com a equipe Royal Splash pelo WhatsApp.' },
-        ].map((item) => (
-          <details class="piscinas-rj-faq__item">
-            <summary class="site-primitive-subtitle">
-              {item.pergunta}
-              <span aria-hidden="true">+</span>
-            </summary>
-            <p class="site-primitive-body site-primitive-supporting">{item.resposta}</p>
-          </details>
-        ))}
-      </div>
-    </div>
-  </section>
-
-  <!-- CTA banner -->
-  <section class="piscinas-rj-cta site-primitive-surface--dark">
-    <div class="site-primitive-section">
-      <h2 class="site-primitive-display">Pronto para construir a piscina dos seus sonhos no Rio de Janeiro?</h2>
-      <div class="site-primitive-actions">
-        <a href="#avaliacao" class="site-primitive-action site-primitive-action--primary">Falar com um especialista</a>
-      </div>
-    </div>
-  </section>
-
-  <!-- Financing -->
-  <section id="financiamento" class="piscinas-rj-financing site-primitive-surface--light site-primitive-datum-bottom">
-    <div class="site-primitive-section">
-      <h2 class="site-primitive-section-title">Financiamento em até 60x</h2>
-      <div class="piscinas-rj-financing__content">
-        <p class="site-primitive-body">A Royal Splash oferece opções de pagamento parcelado via boleto, em até 60 meses, conforme análise de crédito, perfil do cliente, valor e características da obra.</p>
-        <p class="site-primitive-body">A entrada, o valor financiável, o prazo e as condições financeiras são definidos caso a caso. As operações podem ser realizadas diretamente pela Royal Splash ou estruturadas com parceiros financeiros.</p>
-        <p class="site-primitive-body">Disponível para pessoas físicas e jurídicas, sujeito à análise e aprovação de crédito e à apresentação da documentação necessária.</p>
-        <p class="piscinas-rj-financing__disclaimer"><small>*Condições, entrada, limite financiável, prazo, encargos e eventual atualização monetária são definidos conforme a análise da operação e as condições vigentes no momento da contratação.</small></p>
-      </div>
-    </div>
-  </section>
-
-  <!-- Formulário -->
-  <section id="avaliacao" class="site-primitive-section piscinas-rj-form">
-    <div class="site-primitive-reading piscinas-rj-form__heading">
-      <h2 class="site-primitive-section-title">Solicite uma Avaliação</h2>
-      <p class="site-primitive-body site-primitive-supporting">Compartilhe o contexto que já souber e abra uma conversa estruturada com a equipe Royal Splash. Atendemos todo o estado do Rio de Janeiro.</p>
-    </div>
-    <PiscinasRJStructuredIntakeForm />
-  </section>
-
-  <LPFooter slot="footer" visualMode="brand" />
-  <BotaoWhatsapp serviceIntent="POOL_CONSTRUCTION" slot="body-end" />
+  <LPFooter slot="footer" visualMode="escuro" />
+  <BotaoWhatsapp serviceIntent="POOL_CONSTRUCTION" rotulo="Falar no WhatsApp" slot="body-end" />
 </LandingLayout>
 
+<LPMovimento />
+
 <style>
-
-  .piscinas-rj-narrative__layout { display: grid; grid-template-columns: minmax(18rem, 0.85fr) minmax(0, 1.15fr); gap: var(--site-space-8); align-items: center; }
-  .piscinas-rj-narrative h2, .piscinas-rj-narrative p { margin-block-start: 0; }
-  .piscinas-rj-narrative__scope { display: grid; gap: var(--site-space-3); margin: var(--site-space-6) 0 0; padding: var(--site-space-5) 0 0; border-block-start: 1px solid var(--site-color-divider); list-style: none; }
-  .piscinas-rj-narrative__scope li { display: flex; gap: var(--site-space-3); align-items: center; }
-  :global(.piscinas-rj-narrative__icon) { width: 1.25rem; height: 1.25rem; flex: none; color: var(--site-color-text-primary); }
-  .piscinas-rj-gallery { min-width: 0; }
-
-  .piscinas-rj-hero { position: relative; display: grid; min-height: max(40rem, 85svh); isolation: isolate; overflow: hidden; }
-  .piscinas-rj-hero__image, .piscinas-rj-hero__veil { position: absolute; inset: 0; width: 100%; height: 100%; }
-  .piscinas-rj-hero__image { z-index: -2; object-fit: cover; object-position: center 58%; }
-  .piscinas-rj-hero__veil { z-index: -1; background: color-mix(in srgb, var(--site-color-surface-dark) 72%, transparent); }
-  .piscinas-rj-hero__content { align-self: end; width: min(calc(100% - (2 * var(--site-layout-gutter))), var(--site-layout-content-max)); margin-inline: auto; padding-block: var(--site-space-8); }
-  .piscinas-rj-hero h1 { margin: 0; }
-  .piscinas-rj-hero__line { display: block; }
-  .piscinas-rj-hero__geo { white-space: nowrap; }
-  .piscinas-rj-hero p { max-width: 42rem; margin: var(--site-space-5) 0 0; color: var(--site-color-text-on-dark); }
-
-  .piscinas-rj-services h2, .piscinas-rj-services h3, .piscinas-rj-standard h2, .piscinas-rj-trust h2, .piscinas-rj-trust h3, .piscinas-rj-faq h2, .piscinas-rj-financing h2, .piscinas-rj-form h2 { margin-block-start: 0; }
-  :global(.piscinas-rj-service__icon), :global(.piscinas-rj-trust__icon) { width: 1.5rem; height: 1.5rem; flex: none; color: var(--site-color-text-primary); }
-  :global(.piscinas-rj-standard__icon) { width: 1.25rem; height: 1.25rem; flex: none; color: var(--site-color-text-primary); }
-  .piscinas-rj-services h2, .piscinas-rj-standard h2, .piscinas-rj-trust h2, .piscinas-rj-financing h2 { margin-block-end: var(--site-space-6); }
-  .piscinas-rj-services .site-primitive-supporting { color: var(--site-color-text-primary); }
-  .piscinas-rj-services__list { max-width: var(--site-layout-reading-max); border-block: 1px solid var(--site-color-divider); }
-  .piscinas-rj-service { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--site-space-4); padding-block: var(--site-space-6); }
-  .piscinas-rj-service + .piscinas-rj-service { border-block-start: 1px solid var(--site-color-divider); }
-  .piscinas-rj-service p, .piscinas-rj-trust p, .piscinas-rj-form p { margin-block-end: 0; }
-
-  .piscinas-rj-standard__content { max-width: var(--site-layout-reading-max); }
-  .piscinas-rj-standard p { margin-block-end: var(--site-space-4); }
-  .piscinas-rj-standard__list { display: grid; gap: var(--site-space-3); margin: 0; padding: 0; list-style: none; }
-  .piscinas-rj-standard__list li { display: flex; gap: var(--site-space-3); align-items: center; }
-
-  .piscinas-rj-trust__list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 60rem; }
-  .piscinas-rj-trust__entry { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--site-space-4); padding-block: var(--site-space-5); border-block-start: 1px solid var(--site-color-divider); }
-  .piscinas-rj-trust__entry + .piscinas-rj-trust__entry { margin-inline-start: var(--site-space-7); }
-
-  .piscinas-rj-faq__layout { display: grid; grid-template-columns: minmax(14rem, 0.7fr) minmax(0, 1.3fr); align-items: center; gap: var(--site-space-8); }
-  .piscinas-rj-faq h2 { max-width: 12ch; margin-block-end: 0; }
-  .piscinas-rj-faq__list { border-block-start: 1px solid var(--site-color-divider); }
-  .piscinas-rj-faq__item { border-block-end: 1px solid var(--site-color-divider); }
-  .piscinas-rj-faq__item summary { display: flex; justify-content: space-between; gap: var(--site-space-4); padding-block: var(--site-space-5); cursor: pointer; list-style: none; }
-  .piscinas-rj-faq__item summary::-webkit-details-marker { display: none; }
-  .piscinas-rj-faq__item summary span { color: var(--site-color-text-primary); transition: transform 160ms ease; }
-  .piscinas-rj-faq__item[open] summary span { transform: rotate(45deg); }
-  .piscinas-rj-faq__item p { margin: 0; padding: 0 0 var(--site-space-5); }
-
-  .piscinas-rj-cta .site-primitive-section { display: block; }
-  .piscinas-rj-cta h2 { max-width: 28ch; margin: 0; }
-  .piscinas-rj-cta .site-primitive-actions { margin-block-start: var(--site-space-6); }
-
-  .piscinas-rj-form { padding-block-end: calc(var(--site-space-8) + 4.5rem); }
-  .piscinas-rj-form__heading { margin: 0 auto var(--site-space-7); text-align: center; }
-
-  .piscinas-rj-financing__content { max-width: var(--site-layout-reading-max); }
-  .piscinas-rj-financing p { margin-block-end: 0; }
-  .piscinas-rj-financing__disclaimer { display: block; margin-block-start: var(--site-space-4); color: var(--site-color-text-secondary); }
+  /* Enquadramento da foto do hero desta LP. */
+  .piscinas-rj-hero__image { object-position: 60% 60%; }
 
   @media (max-width: 52rem) {
-    .piscinas-rj-narrative__layout { grid-template-columns: 1fr; gap: var(--site-space-7); }
-    .piscinas-rj-gallery { width: min(100%, 38rem); margin-inline: auto; }
-    .piscinas-rj-hero__content { text-align: center; }
-    .piscinas-rj-hero h1, .piscinas-rj-hero p { margin-inline: auto; }
-    .piscinas-rj-hero .site-primitive-actions { justify-content: center; }
-    .piscinas-rj-services h2, .piscinas-rj-standard h2, .piscinas-rj-trust h2, .piscinas-rj-faq h2 { text-align: center; }
-    .piscinas-rj-trust__list, .piscinas-rj-faq__layout { grid-template-columns: 1fr; }
-    .piscinas-rj-trust__entry + .piscinas-rj-trust__entry { margin-inline-start: 0; }
-    .piscinas-rj-faq__layout { align-items: stretch; gap: var(--site-space-5); }
-    .piscinas-rj-faq h2 { max-width: none; }
-  }
-
-  @media (max-width: 30rem) {
-    .piscinas-rj-hero { min-height: calc(100svh + 2rem); }
-    .piscinas-rj-hero__content { align-self: center; padding-block: var(--site-space-7); }
-    .piscinas-rj-form { padding-block-end: calc(var(--site-space-7) + 5rem); }
+    .piscinas-rj-hero__image { object-position: 62% 70%; }
   }
 </style>

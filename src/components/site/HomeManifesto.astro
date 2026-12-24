@@ -1,0 +1,46 @@
+---
+/**
+ * RS-02 — Manifesto (texto da referência Muse `preview-royal-splash.html`).
+ * RS-02.4 — leve e compacto: um parágrafo estático, sem o efeito de palavra
+ * por palavra, com um filete dourado e tipografia menor. Entra com o mesmo
+ * deslocamento curto das outras seções (GSAP, só transform); sem JS ou com
+ * prefers-reduced-motion: reduce, aparece parado.
+ */
+---
+
+<section class="home-manifesto" aria-label="Manifesto Royal" data-home-manifesto data-motion-section>
+  <p data-manifesto-text data-motion-reveal>A piscina certa não é colocada no terreno. Ela <b>nasce do projeto</b> — da luz, da circulação e do modo de viver — e é executada com a <b>engenharia que a água exige.</b></p>
+</section>
+
+<style>
+  .home-manifesto {
+    padding: clamp(3.25rem, 7vh, 4.75rem) max(var(--site-layout-gutter), calc((100% - var(--site-layout-content-max)) / 2)) clamp(2.75rem, 6vh, 4rem);
+    background: #12171c;
+    color: #fff;
+  }
+
+  .home-manifesto::before {
+    content: "";
+    display: block;
+    width: 3.5rem;
+    height: 1.5px;
+    margin-bottom: 1.6rem;
+    background: #d9b746;
+  }
+
+  .home-manifesto p {
+    max-width: 34ch;
+    margin: 0;
+    font: 400 clamp(1.55rem, 3.3vw, 2.45rem) / 1.28 var(--site-font-display);
+    text-wrap: pretty;
+  }
+
+  .home-manifesto b {
+    font-weight: 500;
+    color: #f0d47c;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .home-manifesto p { transform: none; }
+  }
+</style>

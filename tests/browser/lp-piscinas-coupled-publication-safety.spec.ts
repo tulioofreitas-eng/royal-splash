@@ -34,7 +34,8 @@ test("/lp/piscinas suppresses coupled unverified proof and technical surfaces", 
   }
 
   const alts = await page
-    .locator("img")
+    // Fotos do conteúdo; o logotipo do rodapé se chama Royal Splash.
+    .locator("main img")
     .evaluateAll(
       (images) =>
         images.map(
@@ -60,7 +61,9 @@ test("/lp/piscinas suppresses coupled unverified proof and technical surfaces", 
   // Ensure the gallery renders correctly (no huge icons or collapsed grids)
   const icons = page.locator(".piscinas-narrative__icon");
   const iconCount = await icons.count();
-  expect(iconCount).toBeGreaterThan(0);
+  // RS-02.12: no tema escuro a lista é numerada, sem ícones.
+  if (await page.locator("body.lp-escuro").count()) expect(await page.locator(".lpe-item").count()).toBeGreaterThan(0);
+  else expect(iconCount).toBeGreaterThan(0);
   for (let i = 0; i < iconCount; i++) {
     const box = await icons.nth(i).boundingBox();
     expect(box).not.toBeNull();

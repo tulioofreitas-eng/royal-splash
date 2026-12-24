@@ -1,126 +1,197 @@
 ---
+// RS-02.14-M4 — texto da Política, versão royal-privacy-r2. Código e data vêm de src/privacy/policy.ts.
+// O que ainda não pode ser afirmado (CNPJ, encarregado, prazos etc.) fica fora do texto: ver docs/politica/REGISTRO.md.
 import SiteHeader from "../components/site/SiteHeader.astro";
 import SiteLayout from "../layouts/SiteLayout.astro";
+import { PRIVACY_POLICY } from "../privacy/policy.ts";
 import "../styles/complete-experience.css";
+
+const { ref, updatedAt, updatedLabel } = PRIVACY_POLICY;
 ---
 
-<SiteLayout title="Política de Privacidade — Royal Splash" description="Conheça como a Royal Splash trata informações no site e em seus fluxos de projeto e campanha." robots="noindex, nofollow" bodyClass="site-primitive-page experience-page privacy-page" visualMode="brand">
+<SiteLayout title="Política de Privacidade — Royal Splash" description="Como a Royal Splash trata suas informações no site, nos formulários e nas páginas de campanha." robots="noindex, nofollow" bodyClass="site-primitive-page experience-page privacy-page" visualMode="brand">
   <SiteHeader slot="header" visualMode="brand" />
 
   <section class="experience-entry" aria-labelledby="privacy-title">
     <p class="experience-kicker">Privacidade</p>
     <h1 id="privacy-title">Política de Privacidade</h1>
-    <p class="experience-lead">Esta política explica, de forma clara, como a Royal Splash trata informações no site, no fluxo “Inicie seu Projeto” e nas superfícies de campanha.</p>
-    <p class="privacy-page__updated">Última atualização: 25 de setembro de 2026</p>
+    <p class="experience-lead">Esta política explica como a Royal Splash trata suas informações no site, nos formulários e nas páginas de campanha.</p>
+    <p class="privacy-page__updated">Última atualização: <time datetime={updatedAt}>{updatedLabel}</time> · Versão: <span data-policy-ref>{ref}</span></p>
   </section>
 
   <div class="privacy-page__content" aria-label="Conteúdo da política de privacidade">
     <section aria-labelledby="privacy-scope">
-      <p class="experience-kicker">01 / Escopo</p>
-      <h2 id="privacy-scope">Dois fluxos, práticas diferentes.</h2>
-      <p>Esta política se aplica ao site da Royal Splash, incluindo o fluxo principal “Inicie seu Projeto” e as páginas públicas de campanha. Os fluxos são descritos separadamente porque não funcionam da mesma maneira.</p>
+      <p class="experience-kicker">01</p>
+      <h2 id="privacy-scope">Escopo</h2>
+      <p>Esta política se aplica ao site da Royal Splash, ao formulário “Inicie seu Projeto”, às páginas de campanha (endereços que começam com <code>/lp/</code>) e aos botões de WhatsApp do site.</p>
     </section>
 
-    <section aria-labelledby="privacy-main-flow">
-      <p class="experience-kicker">02 / Fluxo principal</p>
-      <h2 id="privacy-main-flow">O que acontece quando você envia o formulário.</h2>
-      <p>Ao preencher o formulário “Inicie seu Projeto”, você informa nome, tipo de projeto, cidade e pelo menos um contato (e-mail ou telefone). Escala aproximada, prazo e uma questão específica são opcionais.</p>
-      <p>Ao marcar a concordância com esta política e confirmar o envio, essas informações são encaminhadas aos sistemas internos e corporativos da Royal Splash, usados para registrar, organizar e dar andamento à sua solicitação — com a finalidade de analisar o pedido e entrar em contato com você sobre o projeto.</p>
-      <p>Também podemos usar informações limitadas sobre a origem da sua visita — como campanha, meio, origem, página de entrada e o domínio de um site externo que trouxe você até aqui — para entender como o contato chegou até a Royal. Não coletamos a URL completa de referência, identificadores de dispositivo ou qualquer rastreamento comportamental geral.</p>
-      <p>Antes de você marcar a concordância e confirmar o envio, essas informações de origem podem existir apenas de forma temporária, durante a navegação atual, na memória do navegador. Elas não são gravadas em cookies ou no armazenamento local (localStorage) antes desse consentimento.</p>
-      <p>Ao confirmar o envio com a concordância marcada, a Royal Splash pode guardar essas informações de origem (chamadas de “Primeiro Contato”) por até 30 dias, quando disponíveis: campanha, meio, origem, página de entrada e domínio de referência externo. Sem a confirmação do envio com consentimento, nenhum registro permanente de origem é formado.</p>
+    <section aria-labelledby="privacy-data">
+      <p class="experience-kicker">02</p>
+      <h2 id="privacy-data">O que você informa</h2>
+      <p><strong>No “Inicie seu Projeto”:</strong> o que você procura, se o projeto é residencial ou corporativo, para quando, nome, cidade e pelo menos um contato (e-mail ou telefone). Um detalhe do projeto é opcional. Se você escolher “Outros serviços relacionados”, também perguntamos qual é o serviço.</p>
+      <p><strong>Nas páginas de campanha:</strong> o que você procura, para quando, nome, telefone e cidade. Detalhes e arquivos são opcionais. Na página de reparo subaquático, também perguntamos se a piscina fica em residência particular ou em clube, hotel, condomínio ou empresa. Esses formulários não pedem e-mail.</p>
+      <p><strong>Arquivos (opcional, nas páginas de campanha):</strong> PDF, JPG, PNG ou WEBP. Eles só são enviados depois que a solicitação é registrada. Recebemos o arquivo, o nome, o tipo e o tamanho dele. Envie só imagens do local. Evite fotos com pessoas, principalmente crianças, e documentos que não sejam necessários.</p>
+      <p><strong>No botão flutuante de WhatsApp de quatro páginas</strong> (<code>/lp/piscinas-rj</code>, <code>/lp/reforma-rj</code>, <code>/lp/fibra-rj</code> e <code>/lp/vazamento-rj</code>): nome e telefone, antes de abrir a conversa. Veja a seção 04.</p>
+      <p>O site e os formulários se destinam a maiores de 18 anos.</p>
+    </section>
+
+    <section aria-labelledby="privacy-flow">
+      <p class="experience-kicker">03</p>
+      <h2 id="privacy-flow">O que acontece quando você envia</h2>
       <ol>
-        <li>Você preenche o formulário e marca a concordância com esta Política de Privacidade.</li>
-        <li>Ao confirmar o envio, as informações são enviadas aos sistemas internos da Royal Splash para registro e análise da solicitação.</li>
-        <li>Você recebe a confirmação de que a solicitação foi registrada.</li>
-        <li>Se desejar, você pode continuar a conversa pelo WhatsApp com o contexto do projeto. Essa etapa é opcional. Você pode revisar, alterar ou não enviar a mensagem antes de confirmá-la dentro do próprio WhatsApp.</li>
+        <li>Você confirma que leu esta política e quer que a Royal Splash entre em contato, e envia o pedido.</li>
+        <li>As informações seguem para o sistema interno de solicitações, onde são usadas para analisar o pedido e entrar em contato com você.</li>
+        <li>Junto com a solicitação registramos a página usada, a data e a hora, um código de identificação, a sua confirmação e a versão desta política.</li>
+        <li>Você recebe a confirmação na tela. Se quiser, pode continuar pelo WhatsApp.</li>
       </ol>
+      <p>Se a solicitação avançar, seus dados de contato podem ser registrados também no cadastro comercial da Royal Splash.</p>
     </section>
 
     <section aria-labelledby="privacy-whatsapp">
-      <p class="experience-kicker">03 / WhatsApp</p>
-      <h2 id="privacy-whatsapp">Um canal de continuação, não o mesmo registro.</h2>
-      <p>O WhatsApp pode ser usado como canal de continuação após o registro da sua solicitação de projeto. O registro da sua solicitação nos sistemas internos da Royal Splash e a conversa no WhatsApp são registros distintos.</p>
-      <p>Se você enviar a mensagem, o conteúdo passa a integrar a conversa no WhatsApp. A partir desse momento, aplicam-se também os <a href="https://www.whatsapp.com/legal/terms-of-service" target="_blank" rel="noopener noreferrer">Termos de Serviço do WhatsApp</a> e a <a href="https://www.whatsapp.com/privacy" target="_blank" rel="noopener noreferrer">Política de Privacidade do WhatsApp</a>. A Royal Splash não controla as práticas do WhatsApp ou da Meta após o envio.</p>
+      <p class="experience-kicker">04</p>
+      <h2 id="privacy-whatsapp">WhatsApp</h2>
+      <p>A conversa no WhatsApp é um registro separado da sua solicitação. O site prepara a mensagem, e você pode revisar, alterar ou não enviar.</p>
+      <p>O que a mensagem preparada contém:</p>
+      <ul>
+        <li>depois de um formulário de campanha: o assunto e, quando houver, o número do protocolo;</li>
+        <li>depois do “Inicie seu Projeto”: nome, tipo de projeto, objetivo, serviço, prazo e detalhe, conforme preenchidos;</li>
+        <li>no botão flutuante das quatro páginas citadas na seção 02: nome e assunto. O telefone não vai na mensagem;</li>
+        <li>nos demais botões: um texto padrão, sem dados seus.</li>
+      </ul>
+      <p>No botão flutuante das quatro páginas, ao confirmar e continuar, nome e telefone são enviados ao sistema interno de solicitações para que possamos retornar o contato, mesmo que você não envie a mensagem no WhatsApp.</p>
+      <p><strong>Contagem de cliques:</strong> quando alguém aciona um link de WhatsApp ou o botão flutuante em qualquer página do site, registramos a página, a data e a hora do clique. Esse registro não contém nome, telefone nem o conteúdo do formulário e não depende das preferências de medição. A finalidade é saber quantas pessoas procuram o WhatsApp em cada página. Os botões de WhatsApp que aparecem depois do envio de um formulário não entram nessa contagem.</p>
+      <p>Depois de enviada, a mensagem segue também os <a href="https://www.whatsapp.com/legal/terms-of-service" target="_blank" rel="noopener noreferrer">Termos de Serviço</a> e a <a href="https://www.whatsapp.com/privacy" target="_blank" rel="noopener noreferrer">Política de Privacidade</a> do WhatsApp. A Royal Splash não controla as práticas do WhatsApp ou da Meta.</p>
     </section>
 
-    <section aria-labelledby="privacy-campaigns">
-      <p class="experience-kicker">04 / Campanhas e legado</p>
-      <h2 id="privacy-campaigns">As páginas de campanha podem seguir outro caminho.</h2>
-      <p>As superfícies públicas <code>/lp/corporativo</code>, <code>/lp/fibra</code>, <code>/lp/lazer</code>, <code>/lp/piscinas</code>, <code>/lp/reforma</code>, <code>/lp/sauna</code>, <code>/lp/vazamento</code> e <code>/obrigado</code> são páginas de campanha ou legadas. Elas podem usar formulários incorporados do StarterFunnels e enviar dados de lead para serviços externos. A exceção é <code>/lp/vazamento-rj</code>, que segue o padrão estruturado.</p>
-      <p>Esses formulários podem solicitar nome, e-mail, telefone, cidade, descrição do projeto e tipo de serviço. Conforme o fluxo utilizado, informações de lead podem ser encaminhadas ao StarterFunnels e também armazenadas pela Royal Splash no Supabase para comunicação e análise de campanha.</p>
-      <p>As rotas de campanha também podem utilizar <code>/api/lead</code> para recebimento de leads e <code>/api/whatsapp-click</code> para registrar a página de origem de um clique de WhatsApp. O registro de clique verificado contém a página de origem, sem os campos do formulário.</p>
-      <p><strong>Páginas com fluxo estruturado:</strong> As páginas <code>/lp/reforma-rj</code>, <code>/lp/piscinas-rj</code>, <code>/lp/fibra-rj</code> e <code>/lp/vazamento-rj</code> utilizam formulários estruturados que coletam nome, telefone, cidade, contexto (opcional), prazo (opcional) e consentimento. Ao confirmar o envio, essas informações são encaminhadas aos sistemas internos de registro de solicitação da Royal Splash, de forma similar ao fluxo "Inicie seu Projeto" descrito na seção 02. Neste caso, os dados são transmitidos para registro e análise da solicitação.</p>
+    <section aria-labelledby="privacy-origin">
+      <p class="experience-kicker">05</p>
+      <h2 id="privacy-origin">Origem da visita</h2>
+      <p>A página em que você enviou o pedido sempre acompanha a solicitação.</p>
+      <p>Nas páginas de campanha, outras informações de origem só são guardadas ou enviadas se você permitir “Publicidade e conversões”. São elas, quando existirem:</p>
+      <ul>
+        <li>campanha, meio e origem do anúncio ou link;</li>
+        <li>página de entrada, com data e hora;</li>
+        <li>domínio do site que trouxe você até aqui, sem o endereço completo;</li>
+        <li>identificador do clique em anúncio do Google (gclid, gbraid ou wbraid).</li>
+      </ul>
+      <p>A partir dessa permissão, elas podem ser gravadas no seu navegador, mesmo que você ainda não tenha enviado um formulário. Se você enviar uma solicitação pela página de campanha, seguem com ela. O identificador do clique chega ao servidor do site, mas não é repassado ao sistema interno de solicitações.</p>
+      <p>Passados 30 dias, deixam de ser usadas e são apagadas do navegador na próxima vez que o site as consultar. Se você retirar a permissão, são apagadas do navegador na hora. O que já tiver seguido com uma solicitação permanece com ela.</p>
+      <p>Sem essa permissão, essas informações ficam apenas na memória da página aberta e não são gravadas nem enviadas. O “Inicie seu Projeto” não envia essas informações.</p>
     </section>
 
     <section aria-labelledby="privacy-cookies">
-      <p class="experience-kicker">05 / Cookies e armazenamento local</p>
-      <h2 id="privacy-cookies">Preferências e armazenamento são tratados separadamente.</h2>
-      <p>O fluxo principal “Inicie seu Projeto” pode utilizar o armazenamento local do navegador (localStorage) para guardar as informações limitadas de origem descritas na seção 02, somente depois que você concorda com esta política e confirma o envio do formulário, pelo prazo de até 30 dias. Antes desse momento, nenhuma informação de origem é gravada em cookies ou localStorage.</p>
-      <p>Nas superfícies com medição, a Royal Splash também pode guardar no localStorage uma preferência técnica de privacidade contendo apenas a versão da preferência e as escolhas de Análise de uso e Publicidade e conversões. Esse registro não contém nome, telefone, e-mail ou conteúdo do formulário e serve para lembrar sua escolha nas próximas visitas.</p>
-      <p>Determinadas páginas de campanha podem utilizar, separadamente, um cookie de curta duração, com expiração aproximada de 300 segundos, relacionado ao fluxo da campanha. Tecnologias opcionais de medição obedecem às preferências descritas na seção 06.</p>
+      <p class="experience-kicker">06</p>
+      <h2 id="privacy-cookies">Cookies e armazenamento no navegador</h2>
+      <table role="table" aria-label="Cookies e armazenamento no navegador">
+        <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">O que é</th><th scope="col" role="columnheader">Para que serve</th><th scope="col" role="columnheader">Quando aparece</th><th scope="col" role="columnheader">Duração</th></tr></thead>
+        <tbody role="rowgroup">
+            <tr role="row"><th scope="row" role="rowheader" data-label="O que é">Preferências de medição (localStorage)</th><td role="cell" data-label="Para que serve">Lembrar a sua escolha</td><td role="cell" data-label="Quando aparece">Quando você escolhe</td><td role="cell" data-label="Duração">Até você apagar os dados do navegador</td></tr>
+            <tr role="row"><th scope="row" role="rowheader" data-label="O que é">Origem da visita (localStorage)</th><td role="cell" data-label="Para que serve">Seção 05</td><td role="cell" data-label="Quando aparece">Só com “Publicidade e conversões”</td><td role="cell" data-label="Duração">Uso por até 30 dias</td></tr>
+            <tr role="row"><th scope="row" role="rowheader" data-label="O que é">Código da solicitação (sessionStorage)</th><td role="cell" data-label="Para que serve">Evitar contar o mesmo envio duas vezes</td><td role="cell" data-label="Quando aparece">Depois do envio em página de campanha</td><td role="cell" data-label="Duração">Até fechar a aba</td></tr>
+            <tr role="row"><th scope="row" role="rowheader" data-label="O que é">Google Tag Manager, Google Analytics 4 e Google Ads</th><td role="cell" data-label="Para que serve">Seção 07</td><td role="cell" data-label="Quando aparece">Só com a sua permissão</td><td role="cell" data-label="Duração">Definida pelo Google</td></tr>
+            <tr role="row"><th scope="row" role="rowheader" data-label="O que é">OpenAI (ChatGPT Ads)</th><td role="cell" data-label="Para que serve">Seção 07</td><td role="cell" data-label="Quando aparece">Só com “Publicidade e conversões”</td><td role="cell" data-label="Duração">Definida pela OpenAI</td></tr>
+        </tbody>
+      </table>
     </section>
 
     <section aria-labelledby="privacy-measurement">
-      <p class="experience-kicker">06 / Medição e preferências</p>
-      <h2 id="privacy-measurement">Análise e publicidade podem ser escolhidas separadamente.</h2>
-      <p>A Royal Splash utiliza Google Tag Manager e Google Ads nas superfícies de campanha em que o contêiner <code>GTM-TFW2WDRG</code> está habilitado. Nessas superfícies, o site estabelece um estado padrão de consentimento antes que o contêiner de medição possa executar.</p>
-      <p>Por padrão, as categorias opcionais começam recusadas. O contêiner de medição não é carregado até que você conceda pelo menos uma categoria. A opção “Análise de uso” controla <code>analytics_storage</code>. A opção “Publicidade e conversões” controla <code>ad_storage</code>, <code>ad_user_data</code> e <code>ad_personalization</code>. As escolhas são independentes e podem ser alteradas posteriormente em “Preferências de privacidade”.</p>
-      <p>Recusar as tecnologias opcionais não impede o envio de uma solicitação. Nos formulários estruturados de campanha, o evento de medição <code>intake_created</code> só pode ser entregue ao Google Tag Manager depois que a solicitação foi registrada com sucesso nos sistemas internos e, em produção, somente quando a categoria “Publicidade e conversões” estiver concedida. O evento de medição não inclui nome, telefone, e-mail ou conteúdo livre do formulário.</p>
-      <p>O consentimento para medição é separado da autorização necessária para a Royal Splash processar os dados enviados no formulário. Aceitar ou recusar medição não substitui, concede nem retira a autorização do formulário.</p>
+      <p class="experience-kicker">07</p>
+      <h2 id="privacy-measurement">Medição e publicidade</h2>
+      <p>As ferramentas opcionais existem somente nas páginas de campanha. Elas começam recusadas e nenhuma é carregada antes de você permitir pelo menos uma categoria:</p>
+      <ul>
+        <li><strong>Análise de uso:</strong> o Google Analytics 4 mede a navegação nessas páginas.</li>
+        <li><strong>Publicidade e conversões:</strong> o Google Ads e a OpenAI (ChatGPT Ads) medem o resultado dos anúncios.</li>
+      </ul>
+      <p>O Google Tag Manager é usado para acionar as ferramentas do Google.</p>
+      <p><strong>Eventos de contato.</strong> Com “Publicidade e conversões” permitida:</p>
+      <ul>
+        <li>ao registrar uma solicitação, informamos ao Google que houve um contato, o tipo de serviço, a página, a região de atendimento, um código interno da campanha e se havia arquivos;</li>
+        <li>informamos o mesmo contato à OpenAI, pelo navegador e pelo nosso servidor, com um código da solicitação, a página, a data e a hora e os identificadores que a própria OpenAI gravou no seu navegador;</li>
+        <li>o clique para abrir o WhatsApp também pode gerar um evento de medição.</li>
+      </ul>
+      <p>Nesses eventos, o site não inclui nome, telefone, e-mail, cidade ou o que você escreveu. Ao serem carregadas, as ferramentas do Google e da OpenAI também podem receber dados técnicos da conexão e do navegador.</p>
+      <p>Você pode mudar a escolha em “Preferências de privacidade”, nas páginas de campanha. Ao retirar a permissão, o site avisa as ferramentas para interromper o uso. Cookies que elas já tenham gravado podem continuar no navegador até expirarem ou até você apagá-los.</p>
+      <p>Recusar não impede o envio de uma solicitação. Essa escolha é separada da confirmação do formulário: uma não substitui, concede nem retira a outra.</p>
     </section>
 
     <section aria-labelledby="privacy-purposes">
-      <p class="experience-kicker">07 / Finalidades</p>
-      <h2 id="privacy-purposes">Para que as informações podem ser usadas.</h2>
+      <p class="experience-kicker">08</p>
+      <h2 id="privacy-purposes">Finalidades e bases legais</h2>
+      <table role="table" aria-label="Finalidades e bases legais">
+        <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Para quê</th><th scope="col" role="columnheader">Base legal (LGPD)</th></tr></thead>
+        <tbody role="rowgroup">
+            <tr role="row"><th scope="row" role="rowheader" data-label="Para quê">Analisar sua solicitação, entrar em contato e preparar uma proposta</th><td role="cell" data-label="Base legal (LGPD)">Providências anteriores a um contrato, a seu pedido (art. 7º, V)</td></tr>
+            <tr role="row"><th scope="row" role="rowheader" data-label="Para quê">Saber como o contato chegou até nós e medir campanhas</th><td role="cell" data-label="Base legal (LGPD)">Seu consentimento, em “Publicidade e conversões” (art. 7º, I)</td></tr>
+            <tr role="row"><th scope="row" role="rowheader" data-label="Para quê">Medir a navegação nas páginas de campanha</th><td role="cell" data-label="Base legal (LGPD)">Seu consentimento, em “Análise de uso” (art. 7º, I)</td></tr>
+            <tr role="row"><th scope="row" role="rowheader" data-label="Para quê">Contar cliques nos botões de WhatsApp</th><td role="cell" data-label="Base legal (LGPD)">Legítimo interesse em saber quais páginas geram contato (art. 7º, IX)</td></tr>
+            <tr role="row"><th scope="row" role="rowheader" data-label="Para quê">Cumprir a lei e exercer direitos</th><td role="cell" data-label="Base legal (LGPD)">Obrigação legal e exercício regular de direitos (art. 7º, II e VI)</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section aria-labelledby="privacy-sharing">
+      <p class="experience-kicker">09</p>
+      <h2 id="privacy-sharing">Com quem os dados são compartilhados</h2>
       <ul>
-        <li>Analisar sua solicitação de projeto e entrar em contato com você sobre ela.</li>
-        <li>Entender, de forma limitada, como o contato chegou até a Royal (origem/atribuição).</li>
-        <li>Realizar análise agregada de campanha, como volume e origem.</li>
-        <li>Medir navegação e comportamento nas superfícies que utilizam medição.</li>
-        <li>Cumprir obrigações legais e exercer direitos.</li>
+        <li><strong>Vercel:</strong> hospedagem do site e recebimento dos formulários.</li>
+        <li><strong>Cloudflare:</strong> proteção e entrega do site e encaminhamento dos e-mails do nosso domínio.</li>
+        <li><strong>Supabase:</strong> banco de dados e arquivos do sistema interno.</li>
+        <li><strong>Empresas do nosso grupo:</strong> o sistema interno de solicitações atende mais de uma empresa do grupo. Alguns administradores têm acesso geral.</li>
+        <li><strong>Google e OpenAI:</strong> somente conforme a seção 07.</li>
+        <li><strong>WhatsApp/Meta:</strong> quando você abre ou envia uma conversa.</li>
+        <li><strong>Autoridades:</strong> quando houver obrigação legal.</li>
       </ul>
-      <p>Não há, na formação factual utilizada para esta política, indicação de venda de dados a terceiros ou de decisão exclusivamente automatizada sobre visitantes.</p>
+      <p><strong>Transferência internacional.</strong> O servidor que recebe os formulários do site é executado nos Estados Unidos. Outros fornecedores acima também podem tratar dados fora do Brasil.</p>
     </section>
 
     <section aria-labelledby="privacy-retention">
-      <p class="experience-kicker">08 / Retenção</p>
-      <h2 id="privacy-retention">O prazo depende do contexto.</h2>
-      <p>As informações da sua solicitação de projeto (como nome, cidade, contato e o contexto informado) são mantidas pela Royal Splash enquanto forem necessárias para o atendimento, a análise da solicitação e o cumprimento de obrigações legais. Esta política não informa um prazo fixo para essa categoria de dado.</p>
-      <p>As informações limitadas de origem (“Primeiro Contato”), quando existentes, são mantidas por até 30 dias a partir do consentimento, conforme descrito na seção 02.</p>
-      <p>Para leads de campanha, a Royal Splash mantém as informações enquanto forem necessárias para comunicação, análise de campanha e cumprimento de obrigações legais. Esta política não informa um prazo fixo de retenção ou exclusão para essa categoria.</p>
-      <p>As informações enviadas ao WhatsApp ficam sujeitas às práticas de retenção do WhatsApp e da Meta.</p>
+      <p class="experience-kicker">10</p>
+      <h2 id="privacy-retention">Por quanto tempo guardamos</h2>
+      <p>Guardamos os dados do pedido, os contatos, os arquivos, a contagem de cliques e o registro da sua confirmação enquanto forem necessários para o atendimento, a análise da solicitação e o cumprimento de obrigações legais. Esta política ainda não informa um prazo fixo para esses dados.</p>
+      <p>A origem da visita gravada no navegador segue a seção 05. A que seguiu com o pedido permanece com ele.</p>
+      <p>As conversas no WhatsApp seguem também as regras do WhatsApp e da Meta.</p>
+      <p><strong>Contatos antigos:</strong> versões anteriores do site podiam enviar nome, e-mail, telefone, cidade, descrição do projeto e tipo de serviço ao StarterFunnels, ao Formspree e a um banco de dados da Royal Splash. O site atual não usa mais esses formulários.</p>
     </section>
 
     <section aria-labelledby="privacy-security">
-      <p class="experience-kicker">09 / Segurança</p>
-      <h2 id="privacy-security">Medidas proporcionais ao tratamento.</h2>
-      <p>O acesso aos bancos de dados de produção ocorre por credenciais de ambiente e as credenciais de produção são separadas de ambientes não produtivos. Nenhum sistema oferece segurança absoluta. Se você suspeitar de um incidente, entre em contato pelo <a href="mailto:privacidade@royalsplash.com.br">canal de privacidade</a>.</p>
+      <p class="experience-kicker">11</p>
+      <h2 id="privacy-security">Segurança</h2>
+      <p>Os arquivos enviados ficam em área não pública. Nenhum sistema oferece segurança absoluta. Se você suspeitar de um incidente, escreva para <a href="mailto:privacidade@royalsplash.com.br">privacidade@royalsplash.com.br</a>.</p>
     </section>
 
     <section aria-labelledby="privacy-rights">
-      <p class="experience-kicker">10 / Seus direitos</p>
-      <h2 id="privacy-rights">Você pode fazer uma solicitação.</h2>
-      <p>Nos termos da legislação aplicável, incluindo a LGPD, você pode solicitar, conforme o caso, acesso aos seus dados pessoais, correção de dados imprecisos, exclusão em determinadas circunstâncias e informações sobre o tratamento realizado.</p>
-      <p>Para exercer seus direitos, envie um e-mail para <a href="mailto:privacidade@royalsplash.com.br">privacidade@royalsplash.com.br</a> com detalhes da solicitação. Alguns dados podem ser mantidos por obrigação legal ou para concluir operações já iniciadas.</p>
+      <p class="experience-kicker">12</p>
+      <h2 id="privacy-rights">Seus direitos</h2>
+      <p>Conforme o art. 18 da LGPD, você pode pedir, sem custo:</p>
+      <ul>
+        <li>confirmação de que tratamos seus dados e acesso a eles;</li>
+        <li>correção de dados incompletos, inexatos ou desatualizados;</li>
+        <li>anonimização, bloqueio ou eliminação de dados desnecessários, excessivos ou tratados em desacordo com a lei;</li>
+        <li>portabilidade, conforme a regulamentação;</li>
+        <li>informação sobre com quem compartilhamos seus dados;</li>
+        <li>informação sobre a possibilidade de recusar o consentimento e o que acontece nesse caso;</li>
+        <li>retirada do consentimento e eliminação dos dados tratados com base nele, salvo quando a lei permitir guardar.</li>
+      </ul>
+      <p>Você também pode se opor a um tratamento feito sem consentimento, se ele descumprir a lei, como a contagem de cliques, e reclamar à Autoridade Nacional de Proteção de Dados (ANPD) ou aos órgãos de defesa do consumidor.</p>
+      <p><strong>Como pedir:</strong> escreva para <a href="mailto:privacidade@royalsplash.com.br">privacidade@royalsplash.com.br</a>. Alguns dados podem ser mantidos por obrigação legal ou para concluir operações já iniciadas.</p>
     </section>
 
     <section aria-labelledby="privacy-identity">
-      <p class="experience-kicker">11 / Identificação e contato</p>
-      <h2 id="privacy-identity">Fale com a Royal Splash.</h2>
+      <p class="experience-kicker">13</p>
+      <h2 id="privacy-identity">Quem é responsável</h2>
       <dl>
         <div><dt>Razão social</dt><dd>ROYAL SPLASH PROJETOS E AMBIENTES LTDA.</dd></div>
         <div><dt>Nome fantasia</dt><dd>ROYAL SPLASH</dd></div>
         <div><dt>Contato de privacidade</dt><dd><a href="mailto:privacidade@royalsplash.com.br">privacidade@royalsplash.com.br</a></dd></div>
       </dl>
-      <p>Para alterações ou dúvidas sobre esta política, utilize exclusivamente o e-mail de privacidade. A identificação cadastral complementar poderá ser atualizada nesta página quando estiver disponível.</p>
     </section>
 
     <section aria-labelledby="privacy-changes">
-      <p class="experience-kicker">12 / Atualizações</p>
-      <h2 id="privacy-changes">Esta política pode mudar.</h2>
-      <p>Esta política pode ser atualizada periodicamente para refletir mudanças no site, nos fluxos ou nas obrigações aplicáveis. Alterações relevantes poderão ser comunicadas por aviso no site ou por contato direto.</p>
-      <p>Versão atual: 2026-09-25.</p>
+      <p class="experience-kicker">14</p>
+      <h2 id="privacy-changes">Atualizações</h2>
+      <p>Cada mudança neste texto recebe um novo código de versão, e guardamos as versões anteriores. Mudanças relevantes poderão ser comunicadas por aviso no site ou por contato direto.</p>
+      <p>Versão: <span data-policy-ref>{ref}</span> · <time datetime={updatedAt}>{updatedLabel}</time></p>
       <a class="site-primitive-action site-primitive-action--primary" href="/inicie-seu-projeto">Voltar para Inicie seu Projeto</a>
     </section>
   </div>
@@ -128,6 +199,7 @@ import "../styles/complete-experience.css";
 
 <style>
   .privacy-page__updated { margin: 1.25rem 0 0; color: var(--site-color-text-secondary); font: 600 .75rem/1.4 var(--site-font-ui); letter-spacing: .08em; text-transform: uppercase; }
+  .privacy-page__updated [data-policy-ref] { text-transform: none; }
   .privacy-page__content { width: min(100% - 2 * var(--site-layout-gutter), 52rem); margin-inline: auto; padding-bottom: clamp(5rem, 10vw, 9rem); }
   .privacy-page__content section { padding-block: clamp(2.5rem, 6vw, 4.5rem); border-top: 1px solid var(--site-color-divider); }
   .privacy-page__content h2 { max-width: 19ch; margin: 0 0 1.25rem; font: 500 clamp(2rem, 4.5vw, 3.6rem)/1 var(--site-font-display); }
@@ -142,5 +214,16 @@ import "../styles/complete-experience.css";
   .privacy-page__content dt { color: var(--site-color-text-secondary); font: 600 .72rem/1.3 var(--site-font-ui); letter-spacing: .1em; text-transform: uppercase; }
   .privacy-page__content dd { margin: .35rem 0 0; font: 500 clamp(1.35rem, 2.5vw, 2rem)/1.15 var(--site-font-display); }
   .privacy-page__content .site-primitive-action { margin-top: 1rem; }
+  .privacy-page__content table { width: 100%; border-collapse: collapse; margin: 1.5rem 0; font-size: .95rem; }
+  .privacy-page__content :is(th, td) { padding: .85rem 1rem .85rem 0; border-top: 1px solid var(--site-color-divider); color: var(--site-color-text-secondary); font-weight: 400; text-align: left; vertical-align: top; }
+  .privacy-page__content thead th { border-top: 0; font: 600 .72rem/1.3 var(--site-font-ui); letter-spacing: .1em; text-transform: uppercase; }
+  .privacy-page__content tbody th { color: var(--site-color-text-primary); font-weight: 600; }
+  @media (max-width: 48rem) {
+    .privacy-page__content table, .privacy-page__content tbody, .privacy-page__content tr, .privacy-page__content :is(tbody th, td) { display: block; }
+    .privacy-page__content thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    .privacy-page__content tr { padding-block: 1rem; border-top: 1px solid var(--site-color-divider); }
+    .privacy-page__content :is(tbody th, td) { padding: .2rem 0; border: 0; }
+    .privacy-page__content td::before { content: attr(data-label) ": "; color: var(--site-color-text-primary); }
+  }
   @media (max-width: 35rem) { .privacy-page__content h2 { max-width: none; } .privacy-page__content dd { font-size: 1.45rem; } }
 </style>

@@ -94,7 +94,9 @@ for (const segment of segments) {
   test(`${segment.navLinkName} routes its secondary action to the structured project-start form`, async ({
     page,
   }) => {
-    await page.goto("/");
+    // RS-02.4 (home narrativa híbrida): on the home the header menu anchors to the home's own
+    // sections; on every internal page it still routes to the segment page. Start from /sobre.
+    await page.goto("/sobre");
 
     await page.getByRole("navigation", { name: "Navegação principal" }).getByRole("link", {
       name: segment.navLinkName,

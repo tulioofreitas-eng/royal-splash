@@ -1,0 +1,249 @@
+/*
+ * ROYAL SPLASH — TEMA ESCURO DAS LPs (RS-02.8-C)
+ *
+ * SITE_SPECIFIC: reproduz o visual aprovado por Marco em 2026-12-22 (HTML do
+ * Muse, SHA-256 dcfda5a0…9723fc6). Medidas, cores e raios vêm da referência.
+ *
+ * Opcional por página: a LP importa este arquivo e põe `lp-escuro` no body.
+ * Nenhum seletor age fora de `body.lp-escuro`.
+ */
+
+@font-face {
+  font-family: "Cormorant Garamond";
+  src: url("../assets/fonts/CormorantGaramond-MediumItalic-latin.woff2") format("woff2");
+  font-style: italic;
+  font-weight: 500;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+body.lp-escuro.site-primitive-page[data-template-family="landing"][data-site-visual="brand"] {
+  --lpe-ink: #0d1216;
+  --lpe-ink2: #121a20;
+  --lpe-ink3: #18222a;
+  --lpe-ouro: #d9b746;
+  --lpe-papel: #f2eee3;
+  --lpe-suave: #a9b0b4;
+  /* Referência: #7e888e, 4,46:1 sobre --lpe-ink3. Clareado para passar de 4,5:1. */
+  --lpe-suave2: #869096;
+  --lpe-linha: rgba(242, 238, 227, 0.13);
+  --lpe-linha-ouro: rgba(217, 183, 70, 0.35);
+  --lpe-raio: 14px;
+
+  --site-color-page-background: var(--lpe-ink);
+  --site-color-surface: var(--lpe-ink);
+  --site-color-surface-muted: var(--lpe-ink);
+  --site-color-surface-dark: var(--lpe-ink);
+  --site-color-text-primary: var(--lpe-papel);
+  --site-color-text-secondary: var(--lpe-suave);
+  --site-color-text-on-dark: var(--lpe-papel);
+  --site-color-accent-on-dark: var(--lpe-ouro);
+  --site-color-divider: var(--lpe-linha);
+  --site-color-required-boundary: var(--lpe-ouro);
+
+  font-size: 16.5px;
+  line-height: 1.55;
+}
+
+/* Topo fixo de 61 px: âncora e foco de teclado param abaixo dele. */
+html:has(body.lp-escuro) { scroll-padding-top: 84px; background: #0d1216; }
+/* Rolagem suave só ao clicar num link da própria página (classe posta pelo script
+   da LP). Ligada sempre, ela animaria também o foco no resultado do envio, e o
+   botão se moveria embaixo do clique. */
+@media (prefers-reduced-motion: no-preference) {
+  html.lpe-rolagem:has(body.lp-escuro) { scroll-behavior: smooth; }
+}
+
+body.lp-escuro [data-lp-header-visual="brand"] {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  height: 61px;
+  border-block-end: 1px solid var(--lpe-linha);
+  padding: 0 max(20px, calc((100% - 1180px) / 2));
+  background: rgba(13, 18, 22, 0.92);
+  backdrop-filter: blur(10px);
+  text-align: left;
+}
+body.lp-escuro [data-lp-header-visual="brand"] a { min-height: 60px; }
+body.lp-escuro .lp-brand-signature { width: 9.25rem; }
+
+.lp-escuro .lpe-area { width: min(100% - 40px, 1140px); margin-inline: auto; }
+
+.lp-escuro .lpe-titulo { margin: 0 0 8px; color: var(--lpe-papel); font: 500 clamp(1.7rem, 3.4vw, 2.4rem)/1.08 var(--site-font-display); }
+.lp-escuro :is(.lpe-titulo, h1) em { color: var(--lpe-ouro); font-style: italic; }
+
+.lp-escuro .lpe-botao {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-height: 3rem;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  padding: 13px 22px;
+  font: 700 0.95rem/1.55 var(--site-font-ui);
+  text-align: center;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.lp-escuro .lpe-botao--ouro { background: var(--lpe-ouro); color: #14100a; }
+.lp-escuro .lpe-botao--ouro:hover { background: #e8ca60; }
+.lp-escuro .lpe-botao--contorno { border-color: var(--lpe-linha); background: transparent; color: var(--lpe-papel); }
+.lp-escuro .lpe-botao--contorno:hover { border-color: var(--lpe-ouro); color: var(--lpe-ouro); }
+.lp-escuro .lpe-botao:disabled { opacity: 0.55; cursor: not-allowed; }
+.lp-escuro :is(.lpe-botao, summary, .lpe-rodape a):focus-visible { outline: 3px solid #f0d47c; outline-offset: 3px; }
+
+/* Hero: cartão com moldura, foto ao fundo e véu em degradê. */
+.lp-escuro .lpe-hero { position: relative; isolation: isolate; margin-block-start: 16px; border: 1px solid var(--lpe-linha); border-radius: 18px; background: var(--lpe-ink2); overflow: hidden; }
+.lp-escuro .lpe-hero__foto { position: absolute; inset: 0; z-index: -1; }
+.lp-escuro .lpe-hero__foto img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.lp-escuro .lpe-hero__foto::after { content: ""; position: absolute; inset: 0; background: linear-gradient(100deg, rgba(10, 14, 17, 0.95) 26%, rgba(10, 14, 17, 0.82) 62%, rgba(10, 14, 17, 0.66)); }
+.lp-escuro .lpe-hero__texto { display: flex; flex-direction: column; justify-content: center; gap: 15px; max-width: 700px; min-height: 440px; padding: 46px 44px; }
+.lp-escuro .lpe-hero :is(h1, p) { margin: 0; }
+.lp-escuro .lpe-hero h1 { font: 500 clamp(2.1rem, 4.6vw, 3.4rem)/1.08 var(--site-font-display); text-shadow: 0 1px 10px rgba(0, 0, 0, 0.35); }
+.lp-escuro .lpe-selo { align-self: flex-start; border: 1px solid var(--lpe-linha-ouro); border-radius: 999px; padding: 6px 13px; color: var(--lpe-ouro); font-size: 0.78rem; letter-spacing: 0.06em; }
+.lp-escuro .lpe-hero__apoio { color: var(--lpe-suave); font-size: 1.03rem; }
+.lp-escuro .lpe-hero__botoes { display: flex; flex-wrap: wrap; gap: 12px; margin-block-start: 6px; }
+.lp-escuro .lpe-hero .lpe-hero__nota { margin-block-start: -2px; color: var(--lpe-suave); font-size: 0.82rem; }
+
+/* Seções */
+.lp-escuro .lpe-secao { padding-block: 44px 6px; }
+.lp-escuro .lpe-secao :is(h3, p) { margin: 0; }
+.lp-escuro .lpe-secao h3 { font-family: var(--site-font-display); font-weight: 500; line-height: 1.08; }
+.lp-escuro .lpe-secao .lpe-apoio { max-width: 64ch; margin-block-end: 22px; color: var(--lpe-suave); }
+
+/* Diagnóstico e testes: 2×2 numerado, linha dourada. */
+.lp-escuro .lpe-grade { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 0; padding: 0; list-style: none; }
+.lp-escuro .lpe-grade li { border-block-start: 1px solid var(--lpe-linha-ouro); padding: 16px 4px 4px; }
+.lp-escuro .lpe-grade span { color: var(--lpe-ouro); font-size: 0.75rem; letter-spacing: 0.16em; }
+.lp-escuro .lpe-grade h3 { margin-block: 6px; font-size: 1.3rem; }
+.lp-escuro .lpe-grade p { color: var(--lpe-suave); font-size: 0.93rem; }
+.lp-escuro .lpe-item { transition: opacity 0.6s ease, transform 0.6s ease; }
+.lp-escuro .lpe-item.lpe-espera { opacity: 0; transform: translateY(14px); }
+
+/* Reparo: quadro único de etapas. */
+.lp-escuro .lpe-etapas { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); margin: 0; border: 1px solid var(--lpe-linha); border-radius: var(--lpe-raio); padding: 0; list-style: none; overflow: hidden; }
+.lp-escuro .lpe-etapas li { border-inline-end: 1px solid var(--lpe-linha); padding: 20px; background: var(--lpe-ink2); }
+.lp-escuro .lpe-etapas li:last-child { border-inline-end: 0; }
+.lp-escuro .lpe-etapas b { display: block; color: var(--lpe-ouro); font: 500 2rem/1 var(--site-font-display); }
+.lp-escuro .lpe-etapas h3 { margin-block: 8px 5px; font-size: 1.22rem; }
+.lp-escuro .lpe-etapas p { color: var(--lpe-suave); font-size: 0.9rem; }
+
+/* Garantias e pagamento */
+.lp-escuro .lpe-cartoes { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+.lp-escuro .lpe-cartoes--apos { margin-block-start: 16px; }
+.lp-escuro .lpe-cartoes > div { border: 1px solid var(--lpe-linha); border-radius: var(--lpe-raio); padding: 20px; background: var(--lpe-ink2); }
+.lp-escuro .lpe-cartoes h3 { margin-block-end: 6px; color: var(--lpe-ouro); font-size: 1.25rem; }
+.lp-escuro .lpe-cartoes p { color: var(--lpe-suave); font-size: 0.92rem; }
+
+/* Galeria com legenda e foto ampliada */
+.lp-escuro .lpe-galeria { grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; }
+.lp-escuro .galeria-zoom-figura { margin: 0; border: 1px solid var(--lpe-linha); border-radius: 12px; background: var(--lpe-ink2); overflow: hidden; }
+.lp-escuro .galeria-zoom-figura button { display: block; width: 100%; border: 0; padding: 0; background: none; cursor: zoom-in; }
+.lp-escuro .galeria-zoom-figura button:focus-visible { outline: 3px solid #f0d47c; outline-offset: -3px; }
+.lp-escuro .galeria-zoom-figura img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+.lp-escuro .galeria-zoom-figura figcaption { padding: 10px 14px; color: var(--lpe-suave); font-size: 0.88rem; }
+body.lp-escuro #lightbox { flex-direction: column; gap: 12px; padding: 20px; background: rgba(6, 9, 11, 0.93); }
+body.lp-escuro #lightbox-img { max-width: min(920px, 94vw); max-height: 76vh; border-radius: 12px; }
+body.lp-escuro #lightbox-legenda { margin: 0; color: var(--lpe-suave); font-size: 0.92rem; text-align: center; }
+body.lp-escuro .galeria-zoom-fechar { position: absolute; top: 14px; right: 16px; min-height: 2.75rem; border: 0; border-radius: 999px; padding: 10px 18px; background: var(--lpe-ouro); color: #14100a; font: 700 0.9rem/1 var(--site-font-ui); cursor: pointer; }
+body.lp-escuro .galeria-zoom-fechar:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+
+/* Perguntas */
+.lp-escuro .lpe-pergunta { border-block-end: 1px solid var(--lpe-linha); padding-block: 4px; }
+.lp-escuro .lpe-pergunta summary { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 2px; font: 400 1.3rem/1.55 var(--site-font-display); list-style: none; cursor: pointer; }
+.lp-escuro .lpe-pergunta summary::-webkit-details-marker { display: none; }
+.lp-escuro .lpe-pergunta summary::after { content: "+" / ""; color: var(--lpe-ouro); font: 400 1.3rem/1.55 var(--site-font-ui); }
+.lp-escuro .lpe-pergunta[open] summary::after { content: "–" / ""; }
+.lp-escuro .lpe-pergunta p { max-width: 68ch; margin-block-end: 14px; color: var(--lpe-suave); }
+
+/* Chamada final */
+.lp-escuro .lpe-chamada { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px; border: 1px solid var(--lpe-linha-ouro); border-radius: 18px; padding: 30px 32px; background: linear-gradient(120deg, var(--lpe-ink3), var(--lpe-ink2)); }
+.lp-escuro .lpe-chamada h2 { max-width: 22ch; margin: 0; font-size: clamp(1.6rem, 3vw, 2.2rem); }
+.lp-escuro .lpe-chamada p { max-width: 56ch; margin-block-start: 6px; color: var(--lpe-suave); }
+
+/* Moldura do briefing */
+.lp-escuro .lpe-formulario { margin-block-start: 8px; border: 1px solid var(--lpe-linha-ouro); border-radius: 18px; padding: 30px; background: linear-gradient(180deg, var(--lpe-ink3), var(--lpe-ink2)); }
+.lp-escuro .lpe-formulario h2 { margin: 0; font-size: 1.9rem; }
+.lp-escuro .lpe-formulario .lpe-sobrelinha { margin-block-end: 14px; color: var(--lpe-ouro); font-size: 0.72rem; font-weight: 600; letter-spacing: 0.26em; text-transform: uppercase; }
+.lp-escuro .lpe-formulario .lpe-formulario__apoio { max-width: 66ch; margin-block-start: 8px; color: var(--lpe-suave); font-size: 0.96rem; }
+.lp-escuro .lpe-formulario__apoio strong { color: var(--lpe-papel); }
+
+/* Botão flutuante e janela do WhatsApp: só a aparência. */
+body.lp-escuro .lp-whatsapp-fab {
+  right: 16px;
+  bottom: calc(16px + var(--royal-consent-offset, 0px));
+  min-height: 2.75rem;
+  border: 0;
+  padding: 14px 20px;
+  color: #14100a;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+  font: 700 0.92rem/1.55 var(--site-font-ui);
+  letter-spacing: normal;
+  text-transform: none;
+}
+body.lp-escuro .lp-whatsapp-fab svg { display: none; }
+body.lp-escuro .lp-whatsapp-fab .lp-whatsapp-fab__label { position: static; width: auto; height: auto; overflow: visible; clip: auto; }
+body.lp-escuro .lp-whatsapp-modal__panel { border-color: var(--lpe-linha-ouro); border-radius: 18px; background: linear-gradient(180deg, var(--lpe-ink3), var(--lpe-ink2)); }
+body.lp-escuro .lp-whatsapp-modal__field input { border-color: rgba(242, 238, 227, 0.42); border-radius: 10px; background: var(--lpe-ink); }
+body.lp-escuro .lp-whatsapp-modal__actions button { border-radius: 999px; }
+/* Com o aviso de medição aberto, o flutuante cobriria o título ou o CTA. */
+html[data-consent-banner-open] body.lp-escuro .lp-whatsapp-fab { display: none; }
+
+body.lp-escuro .lpe-rodape { margin-block-start: 56px; border-block-start: 1px solid var(--lpe-linha); background: var(--lpe-ink2); }
+.lp-escuro :is(.lpe-rodape__colunas, .lpe-rodape__legal) { width: min(100% - 40px, 1140px); margin-inline: auto; }
+.lp-escuro .lpe-rodape__colunas { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 26px; padding-block: 36px 10px; }
+.lp-escuro .lpe-rodape__marca { display: block; width: 9.25rem; height: auto; margin-block-end: 14px; }
+.lp-escuro .lpe-rodape h2 { margin: 0 0 10px; color: var(--lpe-ouro); font: 500 1.3rem/1.08 var(--site-font-display); }
+.lp-escuro .lpe-rodape__colunas :is(p, a) { color: var(--lpe-suave); font-size: 0.93rem; }
+.lp-escuro .lpe-rodape__colunas p { margin: 0 0 1em; }
+.lp-escuro .lpe-rodape__colunas a { display: flex; align-items: center; min-height: 2.75rem; text-decoration: none; }
+.lp-escuro .lpe-rodape__legal { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 22px; border-block-start: 1px solid var(--lpe-linha); padding-block: 16px 26px; color: var(--lpe-suave2); font-size: 0.84rem; }
+.lp-escuro .lpe-rodape__legal a { display: inline-flex; align-items: center; min-height: 2.75rem; color: var(--lpe-suave); }
+.lp-escuro .lpe-rodape a:hover { color: var(--lpe-ouro); }
+
+/* Entre 821 e 1535 px a pílula não cabe na margem lateral e cobria o conteúdo:
+   ali o flutuante mostra só o ícone, dentro da margem (o nome acessível não muda). */
+@media (min-width: 821px) and (max-width: 1535px) {
+  body.lp-escuro [data-lp-header-visual="brand"] { padding-inline: max(44px, calc((100% - 1180px) / 2)); }
+  .lp-escuro :is(.lpe-area, .lpe-rodape__colunas, .lpe-rodape__legal) { width: min(100% - 128px, 1140px); }
+  body.lp-escuro .lp-whatsapp-fab { right: 12px; justify-content: center; width: 44px; min-height: 44px; padding: 0; }
+  body.lp-escuro .lp-whatsapp-fab svg { display: block; }
+  body.lp-escuro .lp-whatsapp-fab .lp-whatsapp-fab__label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+}
+
+@media (max-width: 820px) {
+  body.lp-escuro .lp-whatsapp-fab { padding: 11px 16px; font-size: 0.85rem; }
+
+  /* Véu um pouco mais fechado que o da referência (0.82 → 0.66): aqui o texto
+     cruza a foto inteira e precisa de 4,5:1. */
+  .lp-escuro .lpe-hero__foto::after { background: linear-gradient(100deg, rgba(10, 14, 17, 0.95) 26%, rgba(10, 14, 17, 0.86) 62%, rgba(10, 14, 17, 0.78)); }
+  .lp-escuro .lpe-hero__texto { min-height: 0; gap: 10px; padding: 22px 20px 24px; }
+  .lp-escuro .lpe-hero h1 { font-size: 1.78rem; line-height: 1.12; }
+  .lp-escuro .lpe-selo { padding: 5px 10px; font-size: 0.7rem; }
+  .lp-escuro .lpe-hero__apoio { font-size: 0.94rem; }
+  .lp-escuro .lpe-hero__botoes { flex-wrap: nowrap; gap: 8px; }
+  .lp-escuro .lpe-hero__botoes .lpe-botao { padding: 12px 10px; font-size: 0.8rem; }
+  .lp-escuro .lpe-hero__botoes .lpe-botao--ouro { flex: 1 1 auto; }
+  .lp-escuro .lpe-hero .lpe-hero__nota { display: none; }
+  .lp-escuro .lpe-etapas li { border-inline-end: 0; border-block-end: 1px solid var(--lpe-linha); }
+  .lp-escuro .lpe-etapas li:last-child { border-block-end: 0; }
+  .lp-escuro .lpe-chamada { padding: 24px 20px; }
+  .lp-escuro .lpe-formulario { padding: 22px 18px; }
+}
+
+@media (max-width: 640px) {
+  .lp-escuro .lpe-grade { grid-template-columns: 1fr; }
+}
+
+/* Telas até 380 px: o texto desce para depois dos botões, e o CTA fica acima do
+   aviso de medição (293 px em 320×568). */
+@media (max-width: 380px) {
+  .lp-escuro .lpe-hero { width: calc(100% - 24px); margin-block-start: 8px; }
+  .lp-escuro .lpe-hero__texto { gap: 8px; padding: 14px 14px 18px; }
+  .lp-escuro .lpe-hero h1 { font-size: 1.6rem; }
+  .lp-escuro .lpe-hero__botoes { margin-block-start: 2px; }
+  .lp-escuro .lpe-hero__apoio { order: 1; }
+}
