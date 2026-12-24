@@ -1,8 +1,9 @@
 /**
  * RS-02.14-M3 — telefone brasileiro com DDD, em um só formato.
  *
- * Usado pela janela de WhatsApp e pelo briefing das LPs. O formato único evita
- * que o mesmo número, com e sem +55, vire duas solicitações.
+ * Usado pela janela de WhatsApp, pelo briefing das LPs, pelo "Inicie seu Projeto"
+ * e pelo servidor (/api/site-lead). O formato único evita que o mesmo número, com
+ * e sem +55, vire duas solicitações.
  */
 const AREA_CODES = new Set(
   ("11 12 13 14 15 16 17 18 19 21 22 24 27 28 31 32 33 34 35 37 38 41 42 43 44 45 46 47 48 49 " +

@@ -14,6 +14,7 @@ import {
   InvalidGrowthAttributionError,
   normalizeGrowthAttribution,
 } from "../../growth/attribution.ts";
+import { normalizeBrPhone } from "../../growth/br-phone.ts";
 
 export interface SiteLeadRequestPayload {
   submissionRef?: unknown;
@@ -39,6 +40,24 @@ export class InvalidSiteLeadSubmissionError extends Error {
     super("Invalid site lead submission.");
     this.name = "InvalidSiteLeadSubmissionError";
   }
+}
+
+/** RS-02.14-M3.1 — telefone informado, mas fora da regra de `br-phone.ts`. */
+export class InvalidSiteLeadPhoneError extends InvalidSiteLeadSubmissionError {
+  constructor() {
+    super();
+    this.name = "InvalidSiteLeadPhoneError";
+  }
+}
+
+/** Ausente ou em branco → undefined; qualquer outro valor precisa ser um telefone válido. */
+function normalizedPhone(value: unknown): string | undefined {
+  if (value === undefined || value === null) return undefined;
+  if (typeof value === "string" && !value.trim()) return undefined;
+
+  const phone = typeof value === "string" ? normalizeBrPhone(value) : null;
+  if (!phone) throw new InvalidSiteLeadPhoneError();
+  return phone;
 }
 
 function normalizedText(value: unknown): string | undefined {
@@ -95,7 +114,6 @@ export function normalizeSiteLeadRequest(
   const city = normalizedText(body.city);
   const name = normalizedText(body.name);
   const email = normalizedText(body.email);
-  const phone = normalizedText(body.phone);
   const message = normalizedText(body.message);
   const context = projectContext
     ? contextLabel(projectContext)
@@ -106,12 +124,14 @@ export function normalizeSiteLeadRequest(
     !consentCapturedAt ||
     !context ||
     !name ||
-    (!email && !phone) ||
+    (!email && !normalizedText(body.phone)) ||
     (email && !isClearlyValidEmail(email)) ||
     body.consent !== true
   ) {
     throw new InvalidSiteLeadSubmissionError();
   }
+
+  const phone = normalizedPhone(body.phone);
 
   const conversionOrigin = normalizeConversionOrigin({
     source: body.source,

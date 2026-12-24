@@ -162,6 +162,7 @@ const prazos = [
     collectConsentedAttribution,
     getBrowserGrowthAttributionRuntime,
   } from "../../growth/attribution.ts";
+  import { normalizeBrPhone } from "../../growth/br-phone.ts";
   import { getMeasurementRequestHeaders } from "../../privacy/measurement-request.ts";
   import { buildProjectWhatsAppUrl, composeProjectMessage, type ProjectContext } from "../../utils/whatsapp-composer.ts";
 
@@ -290,6 +291,7 @@ const prazos = [
       if (target) target.textContent = message;
       field?.setAttribute("aria-invalid", message ? "true" : "false");
     };
+    const PHONE_ERROR = "Confira o telefone com DDD. Exemplo: (21) 98765-4321. Se preferir, deixe em branco e informe o e-mail.";
     const stepOf = (name: string) => (name === "tipo_projeto" || name === "servico" ? 1 : name === "prazo" ? 2 : 3);
     const validate = () => {
       Object.keys(fields).forEach((name) => setError(name));
@@ -314,9 +316,10 @@ const prazos = [
       if (!email && !telefone) {
         errors.push({ name: "telefone", message: "Informe telefone ou e-mail", type: "required" });
         errors.push({ name: "email", message: "Informe telefone ou e-mail", type: "required" });
-      } else if (email && (!email.includes("@") || !email.includes("."))) {
-        errors.push({ name: "email", message: "E-mail inválido", type: "format" });
       }
+      // RS-02.14-M3.1: mesma regra das LPs e do servidor.
+      if (telefone && !normalizeBrPhone(telefone)) errors.push({ name: "telefone", message: PHONE_ERROR, type: "format" });
+      if (email && (!email.includes("@") || !email.includes("."))) errors.push({ name: "email", message: "E-mail inválido", type: "format" });
 
       if (!fields.consentimento.checked) errors.push({ name: "consentimento", message: "Você deve aceitar antes de continuar", type: "required" });
 
@@ -389,7 +392,7 @@ const prazos = [
         city: fields.cidade.value,
         name: fields.nome.value,
         email: fields.email.value || undefined,
-        phone: fields.telefone.value || undefined,
+        phone: normalizeBrPhone(fields.telefone.value) ?? undefined,
         consent: fields.consentimento.checked,
         pageRef: currentUrl.pathname,
         ...(attribution ? { attribution } : {}),
@@ -437,6 +440,17 @@ const prazos = [
           "replay" in receipt
             ? receipt.replay
             : undefined;
+
+        if (response.status === 400 && receipt?.error === "invalid_phone") {
+          setError("telefone", PHONE_ERROR);
+          track("form_validation_error", { field: "telefone", errorType: "format" });
+          if (summary) {
+            summary.hidden = false;
+            summary.textContent = "Revise o campo indicado.";
+          }
+          fields.telefone.focus();
+          return;
+        }
 
         if (
           !response.ok ||

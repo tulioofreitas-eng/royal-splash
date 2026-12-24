@@ -16,6 +16,7 @@ import { InMemoryLeadIngressAdapter } from "../../integrations/leads/in-memory.t
 import { sendOpenAILeadCreated } from "../../integrations/ads/openai-conversions.ts";
 import {
   applyMarketingConsentToLead,
+  InvalidSiteLeadPhoneError,
   InvalidSiteLeadSubmissionError,
   normalizeSiteLeadRequest,
   type SiteLeadRequestPayload,
@@ -114,6 +115,10 @@ export const POST: APIRoute = async ({ request }) => {
       receipt.replay ? 200 : 201,
     );
   } catch (error) {
+    if (error instanceof InvalidSiteLeadPhoneError) {
+      return jsonResponse({ error: "invalid_phone" }, 400);
+    }
+
     if (error instanceof InvalidSiteLeadSubmissionError) {
       return jsonResponse({ error: "invalid_submission" }, 400);
     }

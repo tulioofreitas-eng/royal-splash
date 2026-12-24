@@ -13,7 +13,7 @@ const validServerPayload = {
   city: "Cidade obrigatória",
   name: "Pessoa de Teste",
   email: "teste@example.com",
-  phone: "11999999999",
+  phone: "11987654321",
   consent: true,
 };
 
@@ -72,7 +72,7 @@ test.describe("Preview intake endpoint current contract", () => {
     ["missing contact", { email: "", phone: "" }],
     ["consent false", { consent: false }],
     ["consent absent", { consent: undefined }],
-    ["malformed supplied email", { email: "invalid", phone: "11999999999" }],
+    ["malformed supplied email", { email: "invalid", phone: "11987654321" }],
     ["empty email local side", { email: "@example.com" }],
     ["empty email domain side", { email: "teste@" }],
     ["email whitespace", { email: "tes te@example.com" }],
@@ -288,8 +288,8 @@ test.describe("structured project intake", () => {
 
   for (const [label, email, phone] of [
     ["email-only", "contact@example.com", ""],
-    ["phone-only", "", "11999999999"],
-    ["email and phone", "contact@example.com", "11999999999"],
+    ["phone-only", "", "11987654321"],
+    ["email and phone", "contact@example.com", "11987654321"],
   ] as const) {
     test(`submits with ${label}`, async ({ page }) => {
       await reachContactStep(page);
@@ -334,7 +334,7 @@ test.describe("structured project intake", () => {
     await reachContactStep(page);
     const email = page.getByLabel("E-mail");
     await email.fill("invalid");
-    await page.getByLabel("Telefone").fill("11999999999");
+    await page.getByLabel("Telefone").fill("11987654321");
     await page.getByLabel(
       /Concordo com o envio destas informações/,
     ).check();
@@ -351,7 +351,7 @@ test.describe("structured project intake", () => {
 
   test("rejects missing consent accessibly", async ({ page }) => {
     await reachContactStep(page);
-    await page.getByLabel("Telefone").fill("11999999999");
+    await page.getByLabel("Telefone").fill("11987654321");
     await page.getByRole("button", {
       name: "Enviar contexto do projeto",
     }).click();
@@ -369,7 +369,7 @@ test.describe("structured project intake", () => {
   test("preserves contact values across current navigation", async ({ page }) => {
     await reachContactStep(page);
     await page.getByLabel("E-mail").fill("preserved@example.com");
-    await page.getByLabel("Telefone").fill("11999999999");
+    await page.getByLabel("Telefone").fill("11987654321");
     await page.getByRole("button", { name: "Voltar" }).click();
     await expect(page.getByLabel(
       "Descreva brevemente o que você precisa",
@@ -381,7 +381,7 @@ test.describe("structured project intake", () => {
       "preserved@example.com",
     );
     await expect(page.getByLabel("Telefone")).toHaveValue(
-      "11999999999",
+      "11987654321",
     );
   });
 
