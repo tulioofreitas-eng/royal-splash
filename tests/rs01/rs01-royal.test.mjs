@@ -402,7 +402,12 @@ test("Gel Coat/PU are presented as alternatives defined by technical evaluation"
   assert.match(read("src/pages/lp/fibra-rj.astro"), /id="pu-gelcoat"/);
 });
 
-test("no 60x, 12x or fixed installment promise in any public page or component", () => {
+// RS-02.14-M6: só as quatro LPs RJ citam 60x/12x, com a condição na mesma frase; fora delas, a proibição continua.
+test("no 60x, 12x or fixed installment promise outside the conditioned sentences of the RJ LPs", () => {
+  const conditioned = [
+    "Financiamento em até 60x, sujeito à análise e aprovação de crédito e às condições efetivamente oferecidas na proposta.",
+    "Pagamento no cartão em até 12x, conforme as condições da operadora e da proposta.",
+  ];
   const fixed = /\b(60|48|36|24|18|12|10)\s?(x|vezes)\b|em até \d+\s?(x|vezes|parcelas)|sem juros|parcelamento fixo/i;
   const files = [
     ...LPS.map((lp) => `src/pages/lp/${lp}.astro`),
@@ -410,7 +415,10 @@ test("no 60x, 12x or fixed installment promise in any public page or component",
     "src/pages/corporativo.astro", "src/pages/inicie-seu-projeto.astro", "src/pages/metodo-royal.astro",
     "src/components/BotaoWhatsapp.astro", "src/components/LPFooter.astro",
   ];
-  for (const file of files) assert.doesNotMatch(read(file), fixed, file);
+  for (const file of files) {
+    const text = /-rj\.astro$/.test(file) ? conditioned.reduce((source, sentence) => source.replace(sentence, ""), read(file)) : read(file);
+    assert.doesNotMatch(text, fixed, file);
+  }
   for (const lp of ["piscinas-rj", "reforma-rj", "fibra-rj", "vazamento-rj"]) {
     assert.match(read(`src/pages/lp/${lp}.astro`), /apresentadas na proposta/, lp);
   }

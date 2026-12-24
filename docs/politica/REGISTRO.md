@@ -4,18 +4,17 @@ Código, data e versões aceitas ficam em `src/privacy/policy.ts`. Cada página 
 
 - Texto publicado mudou: novo código, nunca reutilizado, e nova linha aqui.
 - `tests/rs02/rs02-14-m4-m5.test.mjs` reprova se o texto mudar sem atualizar a impressão digital.
-- Enquanto a `r2` não for publicada, o texto e a data ainda podem ser ajustados sob o mesmo código.
+- A partir da publicação, o texto da `r2` não muda mais. Qualquer ajuste é uma `r3`.
 - Para ler uma versão antiga: `git show <commit>:src/pages/politica-de-privacidade.astro`.
 
 ## `royal-privacy-r2`
-- **Situação:** somente em Preview. Não publicada.
-- **Data do texto:** 24/12/2026. Trocar pela data da publicação, em um só lugar, quando ela for autorizada.
+- **Situação:** publicação autorizada por Marco em 24/12/2026, na ordem de fechamento da RS-02.14, com os itens abaixo ainda pendentes e fora do texto.
+- **Data do texto e da publicação:** 24/12/2026.
 - **Impressão digital do texto (SHA-256):** `5cb70073cdaa8bc17a76ab4793359c2e0eff605b188de1b5c71e951aadce5e6e`
 
 ### Fora do texto até haver dado ou responsável
 | Nº | O que falta |
 |---|---|
-| C1 | Data da publicação |
 | C2 | CNPJ e endereço |
 | C3 | Encarregado e ato de indicação |
 | C4 | País, finalidade, duração e mecanismo de transferência de cada fornecedor; confirmação do Resend em produção |

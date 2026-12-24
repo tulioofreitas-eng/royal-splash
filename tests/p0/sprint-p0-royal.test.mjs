@@ -124,8 +124,9 @@ test("P0.1: phone is mandatory only in the 4 structured RJ diagnostic forms", as
   assert.match(runtime, /hasPhone && !isValidLpPhone/);
 });
 
-test("P0.1: no instalment/financing promise is published (only conditions in the proposal)", async () => {
-  for (const page of ["piscinas-rj", "reforma-rj", "fibra-rj", "vazamento-rj", "fibra", "piscinas", "reforma", "vazamento"]) {
+// RS-02.14-M6: as quatro LPs RJ voltam a citar 60x/12x, sempre com a condição (regra em tests/rs02/rs02-14-m6.test.mjs).
+test("P0.1: no instalment/financing promise in the general LPs (only conditions in the proposal)", async () => {
+  for (const page of ["fibra", "piscinas", "reforma", "vazamento"]) {
     const src = await readFile(`src/pages/lp/${page}.astro`, "utf8");
     assert.doesNotMatch(src, /até\s+(12|60)\s*x|em\s+(12|60)x|60\s+meses|Financiamento em até|Pagamento no cartão/i, page);
   }

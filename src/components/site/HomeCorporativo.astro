@@ -387,6 +387,11 @@ const comparacao = [
     .hn-tl span { font-size: 0.86rem; }
   }
 
+  /* Celular estreito: em duas colunas as palavras longas empurravam a página para o lado. */
+  @media (max-width: 23.4rem) {
+    .hn-tl { grid-template-columns: minmax(0, 1fr); }
+  }
+
   @media (min-width: 48rem) {
     .hn-ponte__row { grid-template-columns: 0.9fr 1.1fr; }
     .hn-ponte__line { text-align: right; }
