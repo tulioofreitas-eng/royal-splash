@@ -41,7 +41,7 @@ for (const [value, label] of [["residencial", "Residência particular"], ["corpo
     expect(posts).toHaveLength(1);
     expect(posts[0].projectContext).toBe(value);
     expect(posts[0].pageRef).toBe(PATH);
-    expect(Object.keys(posts[0]).sort()).toEqual(["city", "consent", "consentCapturedAt", "name", "pageRef", "phone", "projectContext", "projectNeed", "source", "submissionRef", "timeline"]);
+    expect(Object.keys(posts[0]).sort()).toEqual(["city", "consent", "consentCapturedAt", "name", "pageRef", "phone", "policyRef", "projectContext", "projectNeed", "source", "submissionRef", "timeline"]);
   });
 }
 

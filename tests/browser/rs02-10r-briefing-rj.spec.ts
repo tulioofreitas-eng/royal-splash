@@ -101,7 +101,7 @@ for (const lp of LPS) {
       expect(Number.isNaN(Date.parse(consentCapturedAt))).toBe(false);
       expect(rest).toEqual({
         projectContext: lp.context ?? "residencial", projectNeed: `${lp.need}: ${lp.options[1][1]}. Detalhe do teste`, city: "Petrópolis", name: "Teste Teclado",
-        phone: "(21) 98765-4321", consent: true, source: "site", pageRef: lp.path, timeline: "urgente", ...(lp.message ? { message: lp.message } : {}),
+        phone: "(21) 98765-4321", consent: true, policyRef: "royal-privacy-r2", source: "site", pageRef: lp.path, timeline: "urgente", ...(lp.message ? { message: lp.message } : {}),
       });
       expect((await events(page)).slice(before.length)).toEqual(["intake_created"]);
       const event = await page.evaluate(() => (window as any).dataLayer.find((e: any) => e.event === "intake_created"));
