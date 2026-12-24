@@ -143,7 +143,7 @@ test.describe(
         await page.getByLabel("E-mail", { exact: true }).fill("origem@example.com");
         await page
           .getByLabel(
-            /Li e concordo com a Política de Privacidade/,
+            /^Li a Política de Privacidade e quero que a Royal Splash entre em contato/,
           )
           .check();
 

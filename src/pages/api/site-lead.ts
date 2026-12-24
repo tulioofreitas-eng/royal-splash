@@ -17,6 +17,7 @@ import { sendOpenAILeadCreated } from "../../integrations/ads/openai-conversions
 import {
   applyMarketingConsentToLead,
   InvalidSiteLeadPhoneError,
+  InvalidSiteLeadPolicyError,
   InvalidSiteLeadSubmissionError,
   normalizeSiteLeadRequest,
   type SiteLeadRequestPayload,
@@ -117,6 +118,10 @@ export const POST: APIRoute = async ({ request }) => {
   } catch (error) {
     if (error instanceof InvalidSiteLeadPhoneError) {
       return jsonResponse({ error: "invalid_phone" }, 400);
+    }
+
+    if (error instanceof InvalidSiteLeadPolicyError) {
+      return jsonResponse({ error: "invalid_policy" }, 400);
     }
 
     if (error instanceof InvalidSiteLeadSubmissionError) {

@@ -129,7 +129,7 @@ const prazos = [
       </details>
       <div class="project-start__consent">
         <input id="project-consent" name="consentimento" type="checkbox" aria-describedby="project-consent-error" required />
-        <label for="project-consent">Li e concordo com a <a href="/politica-de-privacidade" target="_blank" rel="noopener noreferrer">Política de Privacidade</a> e autorizo o uso dos meus dados para análise e atendimento da minha solicitação.</label>
+        <label for="project-consent">Li a <a href="/politica-de-privacidade" target="_blank" rel="noopener noreferrer">Política de Privacidade</a> e quero que a Royal Splash entre em contato sobre este pedido.</label>
         <p id="project-consent-error" class="project-start__error" data-error-for="consentimento"></p>
       </div>
       <div class="pb-nav" data-wa-avoid="mobile">
@@ -164,6 +164,7 @@ const prazos = [
   } from "../../growth/attribution.ts";
   import { normalizeBrPhone } from "../../growth/br-phone.ts";
   import { getMeasurementRequestHeaders } from "../../privacy/measurement-request.ts";
+  import { POLICY_CHANGED_MESSAGE, PRIVACY_POLICY } from "../../privacy/policy.ts";
   import { buildProjectWhatsAppUrl, composeProjectMessage, type ProjectContext } from "../../utils/whatsapp-composer.ts";
 
   interface FormAnalyticsWindow extends Window { __projectFormAnalyticsEvents?: Array<Record<string, unknown>> }
@@ -394,6 +395,7 @@ const prazos = [
         email: fields.email.value || undefined,
         phone: normalizeBrPhone(fields.telefone.value) ?? undefined,
         consent: fields.consentimento.checked,
+        policyRef: PRIVACY_POLICY.ref,
         pageRef: currentUrl.pathname,
         ...(attribution ? { attribution } : {}),
       };
@@ -449,6 +451,13 @@ const prazos = [
             summary.textContent = "Revise o campo indicado.";
           }
           fields.telefone.focus();
+          return;
+        }
+        if (response.status === 400 && receipt?.error === "invalid_policy") {
+          if (summary) {
+            summary.hidden = false;
+            summary.textContent = POLICY_CHANGED_MESSAGE;
+          }
           return;
         }
 

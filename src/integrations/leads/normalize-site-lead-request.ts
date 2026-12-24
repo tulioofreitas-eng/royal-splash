@@ -15,6 +15,7 @@ import {
   normalizeGrowthAttribution,
 } from "../../growth/attribution.ts";
 import { normalizeBrPhone } from "../../growth/br-phone.ts";
+import { ACCEPTED_POLICY_REFS } from "../../privacy/policy.ts";
 
 export interface SiteLeadRequestPayload {
   submissionRef?: unknown;
@@ -27,6 +28,7 @@ export interface SiteLeadRequestPayload {
   email?: unknown;
   phone?: unknown;
   consent?: unknown;
+  policyRef?: unknown;
   source?: unknown;
   pageRef?: unknown;
   message?: unknown;
@@ -48,6 +50,23 @@ export class InvalidSiteLeadPhoneError extends InvalidSiteLeadSubmissionError {
     super();
     this.name = "InvalidSiteLeadPhoneError";
   }
+}
+
+/** RS-02.14-M4 — versão da Política que não está na lista aceita. */
+export class InvalidSiteLeadPolicyError extends InvalidSiteLeadSubmissionError {
+  constructor() {
+    super();
+    this.name = "InvalidSiteLeadPolicyError";
+  }
+}
+
+/** Sem versão: página aberta antes da r2, que mostrava a r1. */
+function normalizedPolicyRef(value: unknown): string {
+  if (value === undefined) return ROYAL_PRIVACY_R1;
+  if (typeof value !== "string" || !ACCEPTED_POLICY_REFS.includes(value)) {
+    throw new InvalidSiteLeadPolicyError();
+  }
+  return value;
 }
 
 /** Ausente ou em branco → undefined; qualquer outro valor precisa ser um telefone válido. */
@@ -132,6 +151,7 @@ export function normalizeSiteLeadRequest(
   }
 
   const phone = normalizedPhone(body.phone);
+  const policyRef = normalizedPolicyRef(body.policyRef);
 
   const conversionOrigin = normalizeConversionOrigin({
     source: body.source,
@@ -210,7 +230,7 @@ export function normalizeSiteLeadRequest(
     ...(attribution ? { attribution } : {}),
     consent: {
       state: "granted",
-      policyRef: ROYAL_PRIVACY_R1,
+      policyRef,
       capturedAt: consentCapturedAt,
     },
   };

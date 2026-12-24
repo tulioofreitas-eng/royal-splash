@@ -132,7 +132,7 @@ const prazos = [
         </div>
         <div class="lpe-campo vz-wide">
           <label for={`${id}-anexos`}>Fotos ou arquivos <small>Opcional</small></label>
-          <p id={`${id}-anexos-help`}>PDF, JPG, PNG ou WEBP. Até 10 arquivos, 50 MB cada, 200 MB no total.</p>
+          <p id={`${id}-anexos-help`}>PDF, JPG, PNG ou WEBP. Até 10 arquivos, 50 MB cada, 200 MB no total. Envie só imagens do local. Evite fotos com pessoas, principalmente crianças.</p>
           <input
             id={`${id}-anexos`}
             name="anexos"
@@ -150,7 +150,7 @@ const prazos = [
       <div class="lpe-aceite">
         <input id={`${id}-consentimento`} name="consentimento" type="checkbox" aria-describedby={`${id}-consentimento-error`} required />
         <label for={`${id}-consentimento`}>
-          Autorizo o envio destas informações para a Royal Splash processar minha solicitação. Li a <a href="/politica-de-privacidade" target="_blank" rel="noopener noreferrer">Política de Privacidade</a>.
+          Li a <a href="/politica-de-privacidade" target="_blank" rel="noopener noreferrer">Política de Privacidade</a> e quero que a Royal Splash entre em contato sobre este pedido.
         </label>
         <p id={`${id}-consentimento-error`} class="lpe-erro" data-error-for="consentimento"></p>
       </div>
@@ -193,6 +193,7 @@ const prazos = [
 <script>
   import { collectConsentedAttribution } from "../../growth/attribution.ts";
   import { normalizeBrPhone } from "../../growth/br-phone.ts";
+  import { POLICY_CHANGED_MESSAGE, PRIVACY_POLICY } from "../../privacy/policy.ts";
   import { setupIntakeAttachmentField } from "../../growth/intake-attachments.ts";
   import { emitIntakeCreatedOnce } from "../../growth/emitIntakeCreatedOnce.ts";
   import { getMeasurementRequestHeaders } from "../../privacy/measurement-request.ts";
@@ -425,6 +426,7 @@ const prazos = [
           name: fields.nome.value.trim(),
           phone: normalizeBrPhone(fields.telefone.value),
           consent: true,
+          policyRef: PRIVACY_POLICY.ref,
           source: "site",
           pageRef,
           // P0: the selected timeline was silently dropped before reaching Atlas.
@@ -455,6 +457,7 @@ const prazos = [
         if (!response.ok) {
           if (response.status === 400) {
             showError("Dados inválidos. Revise o formulário.", true);
+            if (receipt?.error === "invalid_policy" && errorMessage) errorMessage.textContent = POLICY_CHANGED_MESSAGE;
           } else if (response.status === 503) {
             showError("Serviço temporariamente indisponível. Tente novamente mais tarde.");
           } else {
