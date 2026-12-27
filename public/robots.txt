@@ -27,6 +27,7 @@
 
 
 User-agent: *
+Content-Signal: search=yes,use=reference
 Allow: /
 
 # Training crawlers
