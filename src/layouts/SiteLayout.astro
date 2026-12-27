@@ -10,6 +10,7 @@ import SiteFooter from "../components/site/SiteFooter.astro";
 import PersistentWhatsApp from "../components/site/PersistentWhatsApp.astro";
 import { getCurrentSeoRobots } from "../seo/runtime.ts";
 import { getRoyalCanonicalUrl, getRoyalRouteRobots } from "../seo/royal-policy.ts";
+import { royalSchemaJson } from "../seo/royal-schema.ts";
 import "../styles/site-system.css";
 import "../styles/brand-font-fallback.css";
 
@@ -35,6 +36,7 @@ const {
 // The reviewed RC01 route policy supersedes historical per-page robots props.
 const effectiveRobots = getCurrentSeoRobots(getRoyalRouteRobots(Astro.url.pathname));
 const canonicalUrl = getRoyalCanonicalUrl(Astro.url.pathname);
+const schema = royalSchemaJson(Astro.url.pathname);
 ---
 
 <!doctype html>
@@ -47,6 +49,7 @@ const canonicalUrl = getRoyalCanonicalUrl(Astro.url.pathname);
     {effectiveRobots && <meta name="robots" content={effectiveRobots} />}
     {canonicalUrl && <link rel="canonical" href={canonicalUrl} />}
     <ProtecaoImagens />
+    <script is:inline type="application/ld+json" set:html={schema} />
     <slot name="head" />
   </head>
   <body

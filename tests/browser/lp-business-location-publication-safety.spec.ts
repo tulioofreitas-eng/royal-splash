@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { ROYAL_EMPRESA } from "../../src/seo/royal-schema.ts";
 
 const routes = [
   "/lp/corporativo",
@@ -11,7 +12,7 @@ const routes = [
 ];
 
 for (const route of routes) {
-  test(`${route} does not publish unsupported LocalBusiness location data`, async ({
+  test(`${route} publishes only the authorized business address`, async ({
     page,
   }) => {
     const response = await page.goto(route);
@@ -26,21 +27,14 @@ for (const route of routes) {
     for (const raw of structuredData) {
       const parsed = JSON.parse(raw);
 
-      expect(parsed["@type"]).not.toBe(
-        "LocalBusiness",
-      );
+      // SEO-FIX-01: o único endereço publicável é o do Perfil do Google da Royal.
+      for (const node of parsed["@graph"] ?? [parsed]) {
+        if (node.address === undefined) continue;
+        expect(node.address).toEqual(ROYAL_EMPRESA.address);
+      }
 
-      expect(parsed).not.toHaveProperty(
-        "address",
-      );
-
-      expect(parsed).not.toHaveProperty(
-        "addressRegion",
-      );
-
-      expect(parsed).not.toHaveProperty(
-        "addressCountry",
-      );
+      expect(parsed).not.toHaveProperty("addressRegion");
+      expect(parsed).not.toHaveProperty("addressCountry");
     }
   });
 }

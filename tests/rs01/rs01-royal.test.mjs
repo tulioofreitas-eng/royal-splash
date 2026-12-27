@@ -380,7 +380,8 @@ test("RS-01.2: zero AI / illustration references in public source and public fil
   // Vale só para esta frase, neste arquivo.
   const approved = { "src/pages/lp/troca-subaquatica.astro": "Detalhe ilustrativo da aplicação subaquática" };
   for (const f of files) {
-    const text = strip(read(f)).replace(approved[f] ?? "\u0000", "");
+    // `Astro.slots.render` é o nome da função do Astro, não um "render" de imagem.
+    const text = strip(read(f)).replace(approved[f] ?? "\u0000", "").replace("Astro.slots.render(", "");
     assert.doesNotMatch(text, words, f);
     assert.doesNotMatch(text, acronyms, f);
   }
