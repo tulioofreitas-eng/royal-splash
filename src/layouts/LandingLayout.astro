@@ -1,4 +1,5 @@
 ---
+import FaqSchema from "../components/runtime/FaqSchema.astro";
 import GrowthAttribution from "../components/runtime/GrowthAttribution.astro";
 import MainContent from "../components/runtime/MainContent.astro";
 import OpenAIAdsPixel from "../components/runtime/OpenAIAdsPixel.astro";
@@ -7,6 +8,7 @@ import SkipLink from "../components/runtime/SkipLink.astro";
 import WhatsAppClickAnalytics from "../components/runtime/WhatsAppClickAnalytics.astro";
 import { getCurrentSeoRobots } from "../seo/runtime.ts";
 import { getRoyalCanonicalUrl, getRoyalRouteRobots } from "../seo/royal-policy.ts";
+import { royalSchemaJson } from "../seo/royal-schema.ts";
 import "../styles/site-system.css";
 import "../styles/lp-mobile-convergence.css";
 import "../styles/brand-font-fallback.css";
@@ -33,6 +35,7 @@ const {
 // The reviewed RC01 route policy supersedes historical per-page robots props.
 const effectiveRobots = getCurrentSeoRobots(getRoyalRouteRobots(Astro.url.pathname));
 const canonicalUrl = getRoyalCanonicalUrl(Astro.url.pathname);
+const schema = royalSchemaJson(Astro.url.pathname);
 ---
 
 <!doctype html>
@@ -46,6 +49,7 @@ const canonicalUrl = getRoyalCanonicalUrl(Astro.url.pathname);
     {canonicalUrl && <link rel="canonical" href={canonicalUrl} />}
     <OpenAIAdsPixel />
     <ProtecaoImagens />
+    <script is:inline type="application/ld+json" set:html={schema} />
     <slot name="head" />
   </head>
   <body
@@ -57,7 +61,7 @@ const canonicalUrl = getRoyalCanonicalUrl(Astro.url.pathname);
     <SkipLink />
     <slot name="header" />
     <MainContent>
-      <slot />
+      <FaqSchema><slot /></FaqSchema>
     </MainContent>
     <slot name="footer" />
     <GrowthAttribution />

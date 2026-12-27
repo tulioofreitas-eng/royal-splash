@@ -1,0 +1,14 @@
+---
+/**
+ * SEO-FIX-01 — envolve o conteúdo da página e publica o FAQPage das perguntas
+ * que estão visíveis nele. O conteúdo é montado uma única vez: montar duas
+ * faria o Astro deixar de fora os scripts da segunda.
+ */
+import { royalFaqJson } from "../../seo/royal-schema.ts";
+
+const conteudo = await Astro.slots.render("default");
+const faq = royalFaqJson(Astro.url.pathname, conteudo);
+---
+
+<Fragment set:html={conteudo} />
+{faq && <script is:inline type="application/ld+json" set:html={faq} />}
