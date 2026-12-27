@@ -1,0 +1,167 @@
+---
+import '../../styles/global.css';
+import '../../styles/lp-escuro-geral.css';
+import fonteItalica from '../../assets/fonts/CormorantGaramond-MediumItalic-latin.woff2?url';
+import LandingLayout from '../../layouts/LandingLayout.astro';
+import GTMHead from '../../components/GTMHead.astro';
+import GTMBody from '../../components/GTMBody.astro';
+import LPHeader from '../../components/LPHeader.astro';
+import TituloDourado from '../../components/lp/TituloDourado.astro';
+import LPMovimento from '../../components/lp/LPMovimento.astro';
+import LPFooter from '../../components/LPFooter.astro';
+import BotaoWhatsapp from '../../components/BotaoWhatsapp.astro';
+import BriefingGuiado from '../../components/lp/BriefingGuiado.astro';
+import { Image } from 'astro:assets';
+import hero from '../../assets/troca-subaquatica-hero.webp';
+import detalhe from '../../assets/troca-subaquatica-detalhe.webp';
+
+// ROYAL-LP-01 — textos, imagens e ordem dos blocos do Preview aprovado pelo Marco em
+// 26/12/2026. O briefing registra o pedido no Atlas; o WhatsApp do fim leva código e resumo.
+
+const incluido = [
+  ['Troca com a piscina cheia', 'Mergulhadores removem as peças comprometidas e assentam os azulejos novos peça a peça — na demonstração desta página, o azulejo branco 15×15 da Eliane, o caso mais comum em clubes e academias — com massa bicomponente da Tubolit própria para aplicação subaquática, em camada lisa, e não a argamassa comum de obra seca — sem esvaziar, sem desperdiçar água tratada e aquecida.'],
+  ['Sem parar a operação', 'Aulas de natação, treinos e uso dos sócios continuam. O trabalho é isolado por trecho e planejado nos horários de menor movimento da piscina.'],
+  ['Foco em clubes e academias', 'Grandes superfícies, uso intenso e calendário que não aceita interdição longa: é onde a troca subaquática mais economiza — em água, em tempo fechado e em receita perdida.'],
+  ['Reparo localizado ou por trechos', 'Do ponto onde a pastilha soltou ao trecho inteiro comprometido: o escopo é definido pela avaliação subaquática, sem trocar o que está íntegro.'],
+];
+
+const etapas = [
+  ['Avaliação subaquática', 'Mergulho de inspeção para mapear peças soltas, trincas e falhas de rejunte — com registro do que precisa trocar e do que pode ficar.'],
+  ['Plano por trechos e horários', 'Sequência de trabalho combinada com a gestão: trechos isolados, horários de menor uso e comunicação aos usuários, quando necessária.'],
+  ["Troca embaixo d'água", 'Remoção, preparação da base e assentamento peça a peça por mergulhadores: a massa bicomponente é aplicada em camada lisa sobre a base e cada azulejo é assentado individualmente — sem a cama penteada da desempenadeira dentada — trecho a trecho, com a piscina em operação.'],
+  ['Conferência e liberação', 'Inspeção final subaquática do trecho trocado, limpeza da área e liberação completa — sem reenchimento nem reequilíbrio de uma piscina inteira.'],
+];
+
+const porqueRoyal = [
+  ['Quem projeta, executa', 'O mesmo responsável do estudo à entrega. Nada de projeto vendido por um e obra tocada por outro.'],
+  ['Escopo antes de preço', 'Você recebe o que está incluído, o que depende de diagnóstico e o investimento — antes de decidir.'],
+  ['Sem promessa vazia', 'Não anunciamos prazos, garantias absolutas ou parcelamentos que não estejam validados para o seu caso concreto.'],
+];
+
+const porqueClubes = [
+  ['Zero dia fechado', 'O trecho em trabalho é isolado; o restante da piscina segue em uso, com mergulhos planejados nos horários de menor movimento.'],
+  ['Água que fica', 'Nada de descartar, reencher, tratar e reaquecer o volume inteiro por causa de pastilhas em um trecho.'],
+  ['Porta para o recorrente', 'Resolvido o trecho urgente, a mesma avaliação mapeia os próximos pontos — base para um plano de manutenção subaquática programada.'],
+];
+
+const perguntas = [
+  ['É sério que não precisa esvaziar nada?', "Não precisa. A troca é feita por mergulhadores com a piscina cheia, usando a massa bicomponente da Tubolit e rejunte formulados para curar embaixo d'água. A aplicação também é outra: camada lisa, peça a peça — diferente da cama de argamassa comum riscada com desempenadeira dentada. É exatamente essa a diferença do serviço."],
+  ['A piscina pode continuar sendo usada durante o serviço?', 'Sim, com o trecho em trabalho isolado. Em clubes e academias, planejamos os mergulhos nos horários de menor movimento para interferir o mínimo nas aulas e nos treinos.'],
+  ['Serve para pastilha, azulejo e rejunte?', 'Sim — troca e reparo de azulejos e pastilhas e recomposição de rejunte em áreas localizadas ou por trechos. A demonstração desta página usa o caso mais comum em clubes e academias: azulejo branco 15×15 (referência Eliane), assentado peça a peça. Na avaliação subaquática confirmamos o material compatível com o revestimento atual.'],
+  ['Quando a troca subaquática NÃO é indicada?', 'Quando o problema é estrutural, de impermeabilização generalizada ou o revestimento inteiro chegou ao fim da vida útil. Nesses casos a avaliação aponta — e a indicação honesta passa a ser a reforma com a piscina vazia.'],
+  ['Quanto se economiza em relação a esvaziar?', 'Você evita o descarte e o reenchimento de todo o volume, o tratamento e o reaquecimento da água nova e, principalmente, os dias de piscina fechada. Para um clube ou academia, são esses dias parados que costumam pesar mais.'],
+  ['Vocês atendem quais tipos de piscina?', 'Clubes, academias, hotéis, condomínios e residências de grande porte no Rio de Janeiro e Região Metropolitana; demais localidades sob avaliação, conforme o tamanho do serviço.'],
+];
+---
+
+<LandingLayout title="Troca Subaquática de Revestimento — Royal Splash" description="Pastilha soltando, azulejo trincado ou rejunte falhando: troca de revestimento com mergulhadores, com a piscina cheia e em uso, para clubes, academias, hotéis e condomínios." robots="noindex, nofollow" visualMode="brand" bodyClass="site-brand-lp-troca-subaquatica site-primitive-page lp-escuro">
+  <GTMHead slot="head" />
+  <link slot="head" rel="icon" type="image/x-icon" href="/favicon.ico" />
+  <link slot="head" rel="preload" href={fonteItalica} as="font" type="font/woff2" crossorigin />
+  <GTMBody slot="body-start" />
+  <LPHeader slot="header" visualMode="brand" />
+
+  <section class="lpe-hero lpe-hero--foto lpe-hero--lado lpe-area">
+    <div class="lpe-hero__foto">
+      <Image src={hero} alt="Mergulhador com cilindro trocando azulejos brancos de 15×15 debaixo d'água na parede de piscina de clube, assentando uma peça na grade do revestimento enquanto nadadores treinam nas raias ao fundo, com a piscina cheia e em uso" widths={[390, 640, 768, 1024, 1280, 1536, 1792, 2146]} sizes="(min-width: 821px) 900px, 120vw" priority class="troca-hero__image" />
+    </div>
+    <div class="lpe-hero__texto">
+      <p class="lpe-selo"><span aria-hidden="true">✓</span> Você pesquisou troca de revestimento sem esvaziar — esta página é só sobre isso.</p>
+      <h1>Azulejo trocado <em>peça a peça embaixo d'água — sem parar a piscina</em></h1>
+      <p class="lpe-hero__apoio">Pastilha soltando, azulejo trincado ou rejunte falhando não precisa virar piscina vazia, obra longa e operação parada. A Royal troca o revestimento com mergulhadores, com a piscina cheia e em uso — o serviço pensado para quem não pode fechar: grandes clubes, academias, hotéis e condomínios com piscina coletiva.</p>
+      <div class="lpe-hero__botoes">
+        <button type="button" class="lpe-botao lpe-botao--ouro abrir-whatsapp-modal">Conversar no WhatsApp</button>
+        <a href="#briefing" class="lpe-botao lpe-botao--contorno">Responder o briefing guiado</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="lpe-secao lpe-area">
+    <TituloDourado texto="O que está incluído" destaque="incluído" />
+    <p class="lpe-apoio">Escopo claro desde a primeira conversa: você sabe o que a Royal faz, o que avalia no local e o que só é definido depois do diagnóstico — sem letra miúda comercial.</p>
+    <ol class="lpe-grade" role="list">
+      {incluido.map(([titulo, texto], i) => (
+        <li class="lpe-item">
+          <span aria-hidden="true">0{i + 1}</span>
+          <h3>{titulo}</h3>
+          <p>{texto}</p>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <section class="lpe-secao lpe-area">
+    <TituloDourado texto="Como acontece" destaque="acontece" />
+    <p class="lpe-apoio">Um recorte do Método Royal — Entender, Conceber, Integrar, Conduzir, Executar, Entregar — aplicado a este serviço.</p>
+    <ol class="lpe-etapas" role="list">
+      {etapas.map(([titulo, texto], i) => (
+        <li>
+          <b aria-hidden="true">0{i + 1}</b>
+          <h3>{titulo}</h3>
+          <p>{texto}</p>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <section class="lpe-secao lpe-area">
+    <TituloDourado texto="Por que a Royal neste serviço" destaque="neste serviço" />
+    <div class="lpe-cartoes lpe-cartoes--apos">
+      {porqueRoyal.map(([titulo, texto]) => (
+        <div>
+          <h3>{titulo}</h3>
+          <p>{texto}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="lpe-secao lpe-area">
+    <TituloDourado texto="Por que clubes e academias ganham mais com este serviço" destaque="ganham mais" />
+    <p class="lpe-apoio">Esvaziar uma piscina coletiva não é só trocar água: é cancelar grade de aulas, perder diária de sócio, reaquecer milhares de litros e explicar o fechamento. A troca subaquática elimina as três perdas de uma vez.</p>
+    <div class="lpe-cartoes lpe-cartoes--apos">
+      {porqueClubes.map(([titulo, texto]) => (
+        <div>
+          <h3>{titulo}</h3>
+          <p>{texto}</p>
+        </div>
+      ))}
+    </div>
+    <figure class="troca-detalhe">
+      <Image src={detalhe} alt="Close das mãos enluvadas de mergulhador debaixo d'água: a mão direita segura um único azulejo branco de 15×15, do tamanho exato de uma célula da grade, diante da célula vazia com a camada cinza lisa de adesivo bicomponente, enquanto a mão esquerda, com relógio de mergulho, está espalmada no azulejo vizinho" widths={[390, 640, 768, 1024, 1280, 1536, 2048]} sizes="(min-width: 1180px) 1060px, calc(100vw - 40px)" />
+      <figcaption>Detalhe ilustrativo da aplicação subaquática: a peça branca de 15×15, do tamanho exato da célula vazia, é apresentada sobre a camada cinza lisa do adesivo bicomponente — sem a cama penteada de desempenadeira dentada, que é a aplicação de obra seca — com a outra mão espalmada no azulejo vizinho.</figcaption>
+    </figure>
+  </section>
+
+  <section class="lpe-secao lpe-area">
+    <TituloDourado texto="Perguntas frequentes" destaque="frequentes" />
+    {perguntas.map(([pergunta, resposta]) => (
+      <details class="lpe-pergunta">
+        <summary>{pergunta}</summary>
+        <p>{resposta}</p>
+      </details>
+    ))}
+  </section>
+
+  <section id="briefing" class="lpe-secao lpe-area">
+    <div class="lpe-formulario">
+      <p class="lpe-sobrelinha">Briefing guiado · Troca Subaquática de Revestimento</p>
+      <h2 class="lpe-titulo">Uma pergunta por vez</h2>
+      <BriefingGuiado slug="troca-subaquatica" />
+    </div>
+  </section>
+
+  <LPFooter slot="footer" visualMode="escuro" />
+  <BotaoWhatsapp rotulo="Falar no WhatsApp" mensagem="Olá! Vim pela página de Troca Subaquática de Revestimento da Royal Splash e quero conversar sobre meu projeto." slot="body-end" />
+</LandingLayout>
+
+<LPMovimento />
+
+<style>
+  /* Enquadramento da foto do topo, como no Preview. */
+  .troca-hero__image { object-position: 68% 50%; }
+
+  .troca-detalhe { margin: 18px 0 0; border: 1px solid var(--lpe-linha); border-radius: var(--lpe-raio); background: var(--lpe-ink2); overflow: hidden; }
+  .troca-detalhe img { display: block; width: 100%; height: auto; }
+  .troca-detalhe figcaption { padding: 12px 16px; color: var(--lpe-suave); font-size: 0.9rem; }
+</style>

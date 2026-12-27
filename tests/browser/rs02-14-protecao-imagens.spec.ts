@@ -1,7 +1,7 @@
 import { expect, test } from "@playwright/test";
 
 // RS-02.14-C4: sobre foto, o menu de contexto e o arraste são cancelados; fora dela, seguem normais.
-const PAGES = ["/", "/sobre", "/metodo-royal", "/servicos", "/corporativo", "/obrigado", ...["corporativo", "fibra", "fibra-rj", "lazer", "piscinas", "piscinas-rj", "reforma", "reforma-rj", "reparo-subaquatico", "sauna", "vazamento", "vazamento-rj"].map((lp) => `/lp/${lp}`)];
+const PAGES = ["/", "/sobre", "/metodo-royal", "/servicos", "/corporativo", "/obrigado", ...["corporativo", "fibra", "fibra-rj", "lazer", "piscinas", "piscinas-rj", "reforma", "reforma-rj", "reparo-subaquatico", "sauna", "troca-subaquatica", "vazamento", "vazamento-rj"].map((lp) => `/lp/${lp}`)];
 
 for (const path of PAGES) {
   test(`${path}: menu de contexto e arraste cancelados sobre todas as imagens, normais nos links`, async ({ page }) => {

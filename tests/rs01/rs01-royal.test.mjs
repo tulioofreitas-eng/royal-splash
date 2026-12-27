@@ -299,7 +299,7 @@ test("dedup: the RJ WhatsApp modal reuses its submissionRef per person and inten
 
 const LPS = [
   "corporativo", "fibra", "fibra-rj", "lazer", "piscinas", "piscinas-rj",
-  "reforma", "reforma-rj", "reparo-subaquatico", "sauna", "vazamento", "vazamento-rj",
+  "reforma", "reforma-rj", "reparo-subaquatico", "sauna", "troca-subaquatica", "vazamento", "vazamento-rj",
 ];
 
 // Anchors used by the Google Ads sitelinks (read-only snapshot
@@ -376,8 +376,11 @@ test("RS-01.2: zero AI / illustration references in public source and public fil
   const strip = (t) => t.replace(/<!--[\s\S]*?-->/g, "").replace(/\/\*[\s\S]*?\*\//g, "").replace(/(^|\s)\/\/.*$/gm, "");
   const files = ["src/pages", "src/components", "src/layouts"].flatMap(walk).filter((f) => /\.astro$/.test(f));
   assert.ok(files.length > 30, `scanned ${files.length}`);
+  // ROYAL-LP-01: Marco aprovou em 2026-12-26 a legenda da foto de detalhe tal como no Preview.
+  // Vale só para esta frase, neste arquivo.
+  const approved = { "src/pages/lp/troca-subaquatica.astro": "Detalhe ilustrativo da aplicação subaquática" };
   for (const f of files) {
-    const text = strip(read(f));
+    const text = strip(read(f)).replace(approved[f] ?? "\u0000", "");
     assert.doesNotMatch(text, words, f);
     assert.doesNotMatch(text, acronyms, f);
   }

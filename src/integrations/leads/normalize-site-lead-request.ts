@@ -193,6 +193,8 @@ export function normalizeSiteLeadRequest(
     // Sem código próprio no Atlas: "Áreas externas, saunas e spas" é a descrição deste.
     "/lp/sauna": "lazer_completo",
     "/lp/reparo-subaquatico": "reparo_subaquatico",
+    // Mesmo serviço operacional; a página de origem separa a troca nos relatórios.
+    "/lp/troca-subaquatica": "reparo_subaquatico",
   };
 
   const serviceRef = serviceRefByPage[body.pageRef as string];

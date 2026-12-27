@@ -264,3 +264,10 @@ Conteúdo não alterado na C4 nem na C5; o SHA passa a constar aqui para confer�
 | `src/assets/home/ponte-escala.jpg` | `45abe15b690a0ef3dca08bcb0bbd89919e13ea756f740380e8ce8a8a66c7b38b` |
 | `src/assets/home/corporativo-uso-coletivo.webp` | `399c44263ed94e14dae8bdd0ede1f8312f58c5cacfb73585f3489c5c70c2f940` |
 | `src/assets/home/passagem-entardecer.jpg` | `a2996cbf28d9b0de0049e87e34281bda8ae89ef276fd5353840bc34b5bb9e7ba` |
+
+## ROYAL-LP-01 — LP Troca Subaquática de Revestimento (2026-12-26)
+
+| Arquivo | sha256 | Metadado de origem | Uso | Procedência |
+|---|---|---|---|---|
+| `src/assets/troca-subaquatica-hero.webp` | `f2e487d9a38dc2450f97c826fb94d9b64cdf87e3da79a44f4f913a3ebfe4b7ad` | nenhum | /lp/troca-subaquatica | imagem ilustrativa, gerada por IA; não retrata funcionários, obras ou clientes reais |
+| `src/assets/troca-subaquatica-detalhe.webp` | `0a82ad638e42845f40c7838d76960c4bc4baa9549408a5ea3f43988ba5e6cbc0` | nenhum | /lp/troca-subaquatica | imagem ilustrativa, gerada por IA; não retrata funcionários, obras ou clientes reais |

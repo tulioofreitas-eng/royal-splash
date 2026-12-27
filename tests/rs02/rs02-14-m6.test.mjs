@@ -9,7 +9,7 @@ const WHERE = { "piscinas-rj": D60, "reforma-rj": D60, "fibra-rj": D12, "vazamen
 const LPS = readdirSync(new URL("../../src/pages/lp/", import.meta.url)).map((f) => f.replace(".astro", ""));
 
 test("RS-02.14-M6: o número de parcelas só aparece nas LPs RJ, uma vez, com a condição na mesma frase", () => {
-  assert.equal(LPS.length, 12);
+  assert.equal(LPS.length, 13);
   for (const lp of LPS) {
     const source = read(`src/pages/lp/${lp}.astro`);
     const numbers = source.match(/\b\d+\s?(?:x|vezes|parcelas|meses)\b(?=[\s,.;])/gi) ?? [];

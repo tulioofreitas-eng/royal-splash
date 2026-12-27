@@ -24,13 +24,17 @@ const envio = {
   experimentId: servico.experimentId,
   assunto: servico.assunto,
   prazoNaMensagem: servico.prazoNaMensagem,
+  prazoPorExtenso: servico.prazos ? true : undefined,
+  resumo: servico.resumoWhatsApp
+    ? { lp: servico.resumoWhatsApp, perguntas: [servico.pergunta, servico.perguntaPrazo, servico.local?.pergunta] }
+    : undefined,
   contexto: servico.contexto,
 };
-const prazos = [
+const prazos: readonly { value: string; label: string; hint?: string }[] = servico.prazos ?? [
   { value: "urgente", label: "Urgente", hint: "Próximas semanas" },
   { value: "proximos_meses", label: "Próximos meses", hint: "Sem pressa imediata" },
   { value: "aberto", label: "Aberto", hint: "Sem prazo definido" },
-] as const;
+];
 ---
 
 <form class="lpe-form" {...{ [`data-${id}-intake-form`]: "" }} data-briefing={JSON.stringify(envio)} method="post" action="/api/site-lead" novalidate>
@@ -74,13 +78,13 @@ const prazos = [
     </fieldset>
 
     <fieldset class="vz-step" data-step="2">
-      <legend tabindex="-1"><span class="vz-sr">02 / 03</span> Para quando?</legend>
+      <legend tabindex="-1"><span class="vz-sr">02 / 03</span> {servico.perguntaPrazo ?? "Para quando?"}</legend>
       <div class="vz-choices">
         {prazos.map((prazo) => (
           <label class="vz-choice">
             <input type="radio" name="prazo" value={prazo.value} data-label={prazo.label} aria-describedby={`${id}-prazo-error`} />
             <span class="vz-choice__label">{prazo.label}</span>{" "}
-            <span class="vz-choice__hint">{prazo.hint}</span>
+            {prazo.hint && <span class="vz-choice__hint">{prazo.hint}</span>}
           </label>
         ))}
       </div>
@@ -92,7 +96,7 @@ const prazos = [
     </fieldset>
 
     <fieldset class="vz-step" data-step="3">
-      <legend tabindex="-1"><span class="vz-sr">03 / 03</span> Como a Royal fala com você?</legend>
+      <legend tabindex="-1"><span class="vz-sr">03 / 03</span> {servico.perguntaContato ?? "Como a Royal fala com você?"}</legend>
       <div class="vz-fields">
         <div class="lpe-campo">
           <label for={`${id}-nome`}>Nome <small>Obrigatório</small></label>
@@ -402,6 +406,7 @@ const prazos = [
         const prazo = fields.prazo.value;
         const projectNeed = [
           `${servico.rotulo}: ${chosen(servico.campo)?.dataset.label ?? ""}`,
+          servico.prazoPorExtenso ? `Prazo: ${chosen("prazo")?.dataset.label ?? ""}` : "",
           fields.necessidade.value.trim(),
         ].filter(Boolean).join(". ");
         const prazoParts = [];
@@ -582,7 +587,23 @@ const prazos = [
       if (!lastReceipt) return;
 
       const WHATSAPP_NUMBER = "5521982590643";
-      const message = [
+      // ROYAL-LP-01: código de atendimento + o que a pessoa acabou de responder.
+      const resumo = servico.resumo && [
+        `Olá! Vim pela página de ${servico.resumo.lp} da Royal Splash e acabei de registrar meu briefing.`,
+        lastReceipt.protocol ? `Código de atendimento: ${lastReceipt.protocol}` : null,
+        "",
+        `Briefing — ${servico.resumo.lp}`,
+        `${servico.resumo.perguntas[0]} ${chosen(servico.campo)?.dataset.label ?? ""}`,
+        `${servico.resumo.perguntas[1]} ${chosen("prazo")?.dataset.label ?? ""}`,
+        `${servico.resumo.perguntas[2]} ${chosen("local")?.dataset.label ?? ""}`,
+        fields.necessidade.value.trim() ? `Detalhe: ${fields.necessidade.value.trim()}` : null,
+        "",
+        `Nome: ${fields.nome.value.trim()}`,
+        `Telefone: ${fields.telefone.value.trim()}`,
+        `Cidade: ${fields.cidade.value.trim()}`,
+      ].filter((linha) => linha !== null).join("\n");
+
+      const message = resumo || [
         "Olá, Royal Splash.",
         "",
         `Acabei de enviar uma solicitação de ${servico.assunto} pelo site.`,
