@@ -6,7 +6,7 @@ import { ROYAL_ROUTE_ROBOTS, getRoyalCanonicalUrl, getRoyalRouteRobots,
 import { resolveSeoRobots } from "../../src/seo/runtime.ts";
 
 const indexable = ["/", "/sobre", "/metodo-royal", "/servicos", "/corporativo"];
-const lps = ["corporativo", "fibra", "fibra-rj", "lazer", "piscinas", "piscinas-rj", "reforma", "reforma-rj", "reparo-subaquatico", "sauna", "vazamento", "vazamento-rj"];
+const lps = ["corporativo", "fibra", "fibra-rj", "lazer", "piscinas", "piscinas-rj", "reforma", "reforma-rj", "reparo-subaquatico", "sauna", "troca-subaquatica", "vazamento", "vazamento-rj"];
 
 test("only the five reviewed institutional surfaces are indexable; held /projetos is not advertised", () => {
   assert.deepEqual(Object.keys(ROYAL_ROUTE_ROBOTS).filter(path => getRoyalRouteRobots(path) === "index, follow"), indexable);

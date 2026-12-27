@@ -28,6 +28,13 @@ export interface BriefingServico {
   prazoNaMensagem: boolean;
   /** Contexto do pedido no Atlas. Sem ele, residencial. */
   contexto?: "corporativo_institucional";
+  /** ROYAL-LP-01: só quando a LP tem perguntas e prazos próprios. O valor do prazo é o do
+      Atlas; o rótulo escolhido vai por extenso no texto da necessidade. */
+  prazos?: readonly { value: "urgente" | "proximos_meses" | "aberto"; label: string }[];
+  perguntaPrazo?: string;
+  perguntaContato?: string;
+  /** ROYAL-LP-01: nome da LP quando o WhatsApp do fim abre com código + resumo do briefing. */
+  resumoWhatsApp?: string;
 }
 
 /** A chave é o slug da LP: dá o pageRef (/lp/<slug>) e a referência (RS-<slug>-…). */
@@ -284,6 +291,41 @@ export const BRIEFINGS = {
     experimentId: "LP-GERAL-UNDERWATER-REPAIR",
     assunto: "avaliação para reparo subaquático",
     prazoNaMensagem: false,
+  },
+  "troca-subaquatica": {
+    id: "troca-subaquatica",
+    campo: "objetivo",
+    rotulo: "Troca subaquática de revestimento",
+    pergunta: "Qual é o seu objetivo?",
+    opcoes: [
+      { value: "clube_academia", label: "Clube ou academia — não podemos parar" },
+      { value: "condominio_hotel", label: "Condomínio ou hotel — piscina coletiva" },
+      { value: "pastilhas_soltando", label: "Pastilhas soltando em trechos" },
+      { value: "avaliar", label: "Quero avaliar sem compromisso" },
+    ],
+    perguntaPrazo: "Para quando você pensa nisso?",
+    prazos: [
+      { value: "urgente", label: "O quanto antes" },
+      { value: "proximos_meses", label: "Em até 3 meses" },
+      { value: "proximos_meses", label: "Em 3 a 6 meses" },
+      { value: "aberto", label: "Ainda planejando" },
+    ],
+    perguntaContato: "Como podemos te chamar — e te responder?",
+    local: {
+      pergunta: "Onde fica a piscina?",
+      opcoes: [
+        { value: "residencial", label: "Residência particular" },
+        { value: "corporativo_institucional", label: "Clube, hotel, condomínio ou empresa" },
+      ],
+    },
+    cidadeAjuda: "Município onde fica a piscina.",
+    detalheAjuda: "Por exemplo: o tamanho do trecho.",
+    detalheMax: 200,
+    serviceIntent: "UNDERWATER_REPAIR",
+    experimentId: "LP-TROCA-SUBAQUATICA",
+    assunto: "avaliação para troca subaquática de revestimento",
+    prazoNaMensagem: false,
+    resumoWhatsApp: "Troca Subaquática de Revestimento",
   },
 } as const satisfies Record<string, BriefingServico>;
 

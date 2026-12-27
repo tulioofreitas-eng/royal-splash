@@ -1458,5 +1458,31 @@
         "commit": "c32654d"
       }
     ]
+  },
+  {
+    "file": "src/assets/troca-subaquatica-hero.webp",
+    "kb": 374,
+    "marker": "sem metadados no arquivo",
+    "cameraExif": false,
+    "usedIn": [
+      "src/pages/lp/troca-subaquatica.astro"
+    ],
+    "category": "ROYAL-LP-01 (Preview aprovado por Marco em 2026-12-26)",
+    "note": "Imagem ilustrativa, gerada por IA; não retrata funcionários, obras ou clientes reais. Topo da LP; extraída sem recompressão do HTML aprovado.",
+    "authorizedProof": false,
+    "sha256": "f2e487d9a38dc2450f97c826fb94d9b64cdf87e3da79a44f4f913a3ebfe4b7ad"
+  },
+  {
+    "file": "src/assets/troca-subaquatica-detalhe.webp",
+    "kb": 379,
+    "marker": "sem metadados no arquivo",
+    "cameraExif": false,
+    "usedIn": [
+      "src/pages/lp/troca-subaquatica.astro"
+    ],
+    "category": "ROYAL-LP-01 (Preview aprovado por Marco em 2026-12-26)",
+    "note": "Imagem ilustrativa, gerada por IA; não retrata funcionários, obras ou clientes reais. Foto de detalhe; extraída sem recompressão do HTML aprovado.",
+    "authorizedProof": false,
+    "sha256": "0a82ad638e42845f40c7838d76960c4bc4baa9549408a5ea3f43988ba5e6cbc0"
   }
 ]

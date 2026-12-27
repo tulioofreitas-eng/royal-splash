@@ -26,6 +26,7 @@ export const ROYAL_ROUTE_ROBOTS = {
   "/lp/reforma-rj": "noindex, follow",
   "/lp/reparo-subaquatico": "noindex, follow",
   "/lp/sauna": "noindex, follow",
+  "/lp/troca-subaquatica": "noindex, follow",
   "/lp/vazamento": "noindex, follow",
   "/lp/vazamento-rj": "noindex, follow",
 } as const;
