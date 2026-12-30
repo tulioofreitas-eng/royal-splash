@@ -220,6 +220,17 @@
   }
 }
 
+/* ROYAL-VISUAL-01 — só celular. Hero com foto: o bloco sobe e sobra respiro embaixo, com o véu
+   mais fechado no alto para o texto continuar legível. Índice da página em 2 + 2. */
+@media (max-width: 47.99rem) {
+  .ip-hero--cover { align-items: center; }
+  .ip-hero--cover .ip-hero__inner { padding-block: 1.5rem calc(4.5rem + env(safe-area-inset-bottom, 0px)); }
+  .ip-hero--cover .ip-hero__media::after {
+    background: linear-gradient(180deg, rgba(12, 16, 20, 0.66) 0%, rgba(12, 16, 20, 0.76) 16%, rgba(12, 16, 20, 0.73) 68%, rgba(12, 16, 20, 0.92) 100%);
+  }
+  .ip-toc { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 1rem; }
+}
+
 /* Régua: hero sem foto, com as seis etapas como índice (Método Royal). */
 .ip-rule {
   position: relative;

@@ -529,7 +529,7 @@ const pad = (n: number) => String(n).padStart(2, "0");
   @media (max-width: 47.99rem) and (orientation: portrait) {
     .nasce.is-scrolly {
       --nasce-top: 5.5rem; /* site header + breathing room */
-      --nasce-photo: clamp(68vw, calc(100svh - var(--nasce-top) - var(--nasce-head-h, 9rem) - 11.5rem), 118vw);
+      --nasce-bottom: max(0.75rem, env(safe-area-inset-bottom, 0px));
       display: grid;
       padding-block: 2.5rem;
     }
@@ -558,13 +558,21 @@ const pad = (n: number) => String(n).padStart(2, "0");
     .nasce.is-scrolly .nasce-sticky {
       top: calc(var(--nasce-top) + var(--nasce-head-h, 9rem) + 0.75rem);
       width: 100%;
+      /* ROYAL-VISUAL-01: the block takes only the height left on screen; the photo gets what
+         the caption and the progress do not use, so none of the three is ever cut. */
+      display: flex;
+      flex-direction: column;
+      height: min(calc(118vw + 11rem), calc(100svh - var(--nasce-top) - var(--nasce-head-h, 9rem) - 0.75rem - var(--nasce-bottom)));
     }
 
-    .nasce.is-scrolly .nasce-frame { padding: 0; border-inline: 0; }
+    .nasce.is-scrolly .nasce-frame { display: flex; flex: 1 1 0; flex-direction: column; min-height: 0; padding: 0; border-inline: 0; }
     .nasce.is-scrolly .nasce-corners { display: none; }
-    .nasce.is-scrolly .nasce-steps { position: relative; }
+    .nasce.is-scrolly .nasce-steps { position: relative; flex: 1 1 0; grid-template-rows: minmax(0, 1fr) auto; min-height: 0; }
+    /* Shared rows: every stage gets the same photo height, whatever its caption length. */
+    .nasce.is-scrolly .nasce-step,
+    .nasce.is-scrolly .nasce-figure { display: grid; grid-row: 1 / span 2; grid-template-rows: minmax(0, 1fr) auto; grid-template-rows: subgrid; min-height: 0; }
     .nasce.is-scrolly .nasce-figure { position: relative; }
-    .nasce.is-scrolly .nasce-media { height: var(--nasce-photo); aspect-ratio: auto; }
+    .nasce.is-scrolly .nasce-media { min-height: 0; aspect-ratio: auto; }
 
     /* Photo and water ripple share the same box (whole 1599×879 frame), centred on the pool. */
     .nasce.is-scrolly .nasce-media :global(.nasce-image),
@@ -572,6 +580,7 @@ const pad = (n: number) => String(n).padStart(2, "0");
       position: absolute;
       inset: 0 auto 0 50%;
       width: auto;
+      min-width: 120%; /* a short photo still fills the screen */
       max-width: none;
       height: 100%;
       aspect-ratio: 1599 / 879;
@@ -603,10 +612,19 @@ const pad = (n: number) => String(n).padStart(2, "0");
     .nasce.is-scrolly .nasce-lead { font-size: 0.87rem; }
   }
 
+  /* ROYAL-VISUAL-01 — short visible area (in-app browsers, large system font): the title scrolls
+     away with the page and only photo, stage and progress stay pinned. */
+  @media (max-width: 47.99rem) and (orientation: portrait) and (max-height: 39.99rem) {
+    .nasce.is-scrolly .nasce-head { position: static; margin-bottom: 0.75rem; }
+    .nasce.is-scrolly .nasce-track { grid-area: 2 / 1; padding-top: 0; }
+    .nasce.is-scrolly .nasce-sticky {
+      top: var(--nasce-top);
+      height: min(calc(118vw + 11rem), calc(100svh - var(--nasce-top) - var(--nasce-bottom)));
+    }
+  }
+
   /* Very narrow phones (320 px): the caption goes over the photo so the progress still fits. */
   @media (max-width: 22.49rem) and (orientation: portrait) {
-    .nasce.is-scrolly { --nasce-photo: clamp(68vw, calc(100svh - var(--nasce-top) - var(--nasce-head-h, 9rem) - 5.5rem), 118vw); }
-
     .nasce.is-scrolly .nasce-steps::after {
       content: "";
       position: absolute;
