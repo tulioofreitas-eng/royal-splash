@@ -7,7 +7,7 @@ const grafo = (path) => JSON.parse(royalSchemaJson(path))["@graph"];
 test("SEO-FIX-01: a empresa leva os dados do Perfil do Google e os quatro perfis oficiais", () => {
   const [empresa] = grafo("/sobre");
   assert.deepEqual(empresa["@type"], ["Organization", "GeneralContractor"]);
-  assert.equal(empresa.telephone, "+55 21 98259-0643");
+  assert.equal(empresa.telephone, "+55 21 99232-2157");
   assert.match(empresa.address.streetAddress, /Visconde de Pirajá, 414, sala 718, Ipanema/);
   assert.equal(empresa.sameAs.length, 4);
   assert.equal(grafo("/sobre").length, 1);

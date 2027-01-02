@@ -54,7 +54,7 @@ test.describe("minimal WhatsApp Intake handoff", () => {
 
     await expect.poll(async () => {
       return page.evaluate(() => (window as any).__openedWhatsAppUrl);
-    }).toContain("wa.me/5521982590643");
+    }).toContain("wa.me/5521992322157");
 
     await expect.poll(async () => {
       return page.evaluate(() =>
@@ -83,7 +83,7 @@ test.describe("minimal WhatsApp Intake handoff", () => {
 
     await expect.poll(async () => {
       return page.evaluate(() => (window as any).__openedWhatsAppUrl);
-    }).toContain("wa.me/5521982590643");
+    }).toContain("wa.me/5521992322157");
 
     const intakeCreatedCount = await page.evaluate(() =>
       ((window as any).dataLayer || []).filter(

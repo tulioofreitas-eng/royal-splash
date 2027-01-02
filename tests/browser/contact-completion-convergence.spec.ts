@@ -14,11 +14,11 @@ test.describe("auxiliary Contact convergence", () => {
     await expect(page.getByText(/formulário estruturado/i)).toHaveCount(0);
     const channels = page.getByRole("region", { name: "Canais diretos" });
     await expect(channels.getByRole("link", { name: "WhatsApp" }))
-      .toHaveAttribute("href", "https://wa.me/5521982590643");
+      .toHaveAttribute("href", "https://wa.me/5521992322157");
     await expect(channels.getByRole("link", { name: "Instagram" }))
       .toHaveAttribute("href", "https://instagram.com/royalsplash.br");
-    await expect(page.getByRole("link", { name: "(21) 98259-0643" }))
-      .toHaveAttribute("href", "tel:+5521982590643");
+    await expect(page.getByRole("link", { name: "(21) 99232-2157" }))
+      .toHaveAttribute("href", "tel:+5521992322157");
     await expect(page.getByRole("link", { name: "contato@royalsplash.com.br" }))
       .toHaveAttribute("href", "mailto:contato@royalsplash.com.br");
 
@@ -34,7 +34,7 @@ test.describe("auxiliary Contact convergence", () => {
     const whatsapp = channels.getByRole("link", { name: "WhatsApp" });
     await whatsapp.focus();
     await expect(whatsapp).toBeFocused();
-    await expect(whatsapp).toHaveAttribute("href", "https://wa.me/5521982590643");
+    await expect(whatsapp).toHaveAttribute("href", "https://wa.me/5521992322157");
     await expect(page.locator('main a[href^="/inicie-seu-projeto"]')).toHaveCount(1);
   });
 

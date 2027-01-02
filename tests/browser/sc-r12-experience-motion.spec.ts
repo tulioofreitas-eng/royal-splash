@@ -35,5 +35,5 @@ test("SC-R12 preserves route and auxiliary-channel integrity", async ({ page }) 
   await expect(page.getByRole("link", { name: "Inicie seu projeto", exact: true }).first()).toHaveAttribute("href", "/contato");
   await page.goto("/contato");
   await expect(page.locator("main form, main [data-structured-intake]")).toHaveCount(0);
-  await expect(page.getByRole("link", { name: /WhatsApp/ })).toHaveAttribute("href", "https://wa.me/5521982590643");
+  await expect(page.getByRole("link", { name: /WhatsApp/ })).toHaveAttribute("href", "https://wa.me/5521992322157");
 });

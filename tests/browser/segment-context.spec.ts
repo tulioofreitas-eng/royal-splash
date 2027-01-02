@@ -80,7 +80,7 @@ for (const segment of segments) {
       name: segment.conversionHeading,
     });
     await expect(conversion.getByRole("link", { name: segment.whatsappName })).toHaveAttribute(
-      "href", "https://wa.me/5521982590643",
+      "href", "https://wa.me/5521992322157",
     );
     await expect(
       conversion.getByRole("link", { name: "Prepare a conversa", exact: true }),

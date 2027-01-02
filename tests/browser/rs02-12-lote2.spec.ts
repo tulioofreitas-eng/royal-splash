@@ -41,7 +41,7 @@ for (const lp of LPS) {
       await hero.getByRole("button", { name: "WhatsApp", exact: true }).click();
       const urls = await opened(page);
       expect(urls).toHaveLength(1);
-      expect(urls[0]).toMatch(/^https:\/\/wa\.me\/5521982590643\?text=/);
+      expect(urls[0]).toMatch(/^https:\/\/wa\.me\/5521992322157\?text=/);
       await expect.poll(() => seen.clicks).toBe(1);
       expect(seen.leads).toEqual([]);
       expect(await count(page, "whatsapp_click")).toBe(1);

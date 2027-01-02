@@ -9,7 +9,7 @@ test("Contato removes the dormant qualification modal and keeps direct channels 
   await expect(page.locator("#whatsapp-modal")).toHaveCount(0);
   const channels = page.getByRole("region", { name: "Canais diretos" });
   await expect(channels.getByRole("link", { name: "WhatsApp" }))
-    .toHaveAttribute("href", "https://wa.me/5521982590643");
+    .toHaveAttribute("href", "https://wa.me/5521992322157");
   await expect(page.locator("main form")).toHaveCount(0);
 
   const accessibility = await new AxeBuilder({ page })

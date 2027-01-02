@@ -118,7 +118,7 @@ test("visible form validates partial input and hands completed context to WhatsA
   await page.getByLabel(/Autorizo compartilhar/).check();
   await page.getByRole("button", { name: "Abrir WhatsApp com contexto" }).click();
   const captured = await page.evaluate(() => (window as Window & { __capturedWhatsApp?: string }).__capturedWhatsApp ?? "");
-  expect(captured).toMatch(/^https:\/\/wa\.me\/5521982590643\?text=/);
+  expect(captured).toMatch(/^https:\/\/wa\.me\/5521992322157\?text=/);
   const message = new URL(captured).searchParams.get("text") ?? "";
   expect(message).toContain("Nome: Ana Costa");
   expect(message).toContain("Tipo: Residencial");

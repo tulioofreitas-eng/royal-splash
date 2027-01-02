@@ -26,9 +26,9 @@ const conversions = (page: Page) => page.evaluate(() =>
 async function expectUnavailable(page: Page) {
   const notice = page.locator("[data-form-unavailable]");
   await expect(notice).toBeVisible({ timeout: 12_000 });
-  await expect(notice).toHaveText("O formulário precisa de JavaScript. Fale pelo telefone (21) 98259-0643, WhatsApp ou contato@royalsplash.com.br.");
-  await expect(notice.locator('a[href="tel:+5521982590643"]')).toBeVisible();
-  await expect(notice.locator('a[href="https://wa.me/5521982590643"]')).toBeVisible();
+  await expect(notice).toHaveText("O formulário precisa de JavaScript. Fale pelo telefone (21) 99232-2157, WhatsApp ou contato@royalsplash.com.br.");
+  await expect(notice.locator('a[href="tel:+5521992322157"]')).toBeVisible();
+  await expect(notice.locator('a[href="https://wa.me/5521992322157"]')).toBeVisible();
   await expect(notice.locator('a[href="mailto:contato@royalsplash.com.br"]')).toBeVisible();
   // Nenhum controle do formulário pode ser usado ou enviado.
   const enabled = await page.locator(`${FORM} :is(input, select, textarea, button):not(:disabled)`).count();

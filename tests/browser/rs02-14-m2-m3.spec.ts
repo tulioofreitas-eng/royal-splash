@@ -55,7 +55,7 @@ for (const slug of RJ) {
     await expect.poll(() => seen.leads().length).toBe(1);
     expect(seen.leads()[0]).toMatchObject({ name: "Teste Local", phone: MOBILE, consent: true, source: "site", pageRef: `/lp/${slug}` });
     expect(seen.leads()[0].attribution).toBeUndefined();
-    expect((await seen.opened())[0]).toContain("wa.me/5521982590643");
+    expect((await seen.opened())[0]).toContain("wa.me/5521992322157");
     await expect(page.locator("#whatsapp-modal")).toBeHidden();
     await expect(phone).not.toHaveAttribute("aria-invalid", /.*/);
   });

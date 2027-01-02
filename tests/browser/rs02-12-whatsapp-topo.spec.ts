@@ -57,7 +57,7 @@ for (const lp of LPS) {
         await expect.poll(() => leads.length).toBe(1);
         const urls = await opened(page);
         expect(urls).toHaveLength(1);
-        expect(urls[0]).toMatch(/^https:\/\/wa\.me\/5521982590643\?text=/);
+        expect(urls[0]).toMatch(/^https:\/\/wa\.me\/5521992322157\?text=/);
         expect(leads[0]).toMatchObject({ pageRef: lp.path, name: "Teste Local", consent: true, source: "site" });
         expect(Boolean(leads[0].attribution)).toBe(marketing);
         await expect.poll(async () => (await events(page, "intake_created")).length).toBe(marketing ? 1 : 0);
@@ -72,7 +72,7 @@ for (const lp of LPS) {
       const targets = await page.locator('main a[href="#avaliacao"]').allTextContents();
       expect(targets[0]).toBe(lp.cta);
       for (const text of targets) expect(text).not.toMatch(/whatsapp/i);
-      for (const link of await page.getByRole("link", { name: /whatsapp/i }).all()) expect(await link.getAttribute("href")).toMatch(/^https:\/\/wa\.me\/5521982590643/);
+      for (const link of await page.getByRole("link", { name: /whatsapp/i }).all()) expect(await link.getAttribute("href")).toMatch(/^https:\/\/wa\.me\/5521992322157/);
     });
   });
 }
