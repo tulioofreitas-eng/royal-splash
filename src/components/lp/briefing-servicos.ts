@@ -22,7 +22,7 @@ export interface BriefingServico {
   detalheMax: number;
   serviceIntent: string;
   experimentId: string;
-  /** "Acabei de enviar uma solicitação de <assunto> pelo site." */
+  /** O pedido por extenso ("avaliação para …"). */
   assunto: string;
   /** Vazamento e Fibra também mandam o prazo por extenso em `message`. */
   prazoNaMensagem: boolean;
@@ -33,14 +33,15 @@ export interface BriefingServico {
   prazos?: readonly { value: "urgente" | "proximos_meses" | "aberto"; label: string }[];
   perguntaPrazo?: string;
   perguntaContato?: string;
-  /** ROYAL-LP-01: nome da LP quando o WhatsApp do fim abre com código + resumo do briefing. */
-  resumoWhatsApp?: string;
+  /** Nome da LP nas mensagens do WhatsApp: "Vim pela página de <pagina> da Royal Splash". */
+  pagina: string;
 }
 
 /** A chave é o slug da LP: dá o pageRef (/lp/<slug>) e a referência (RS-<slug>-…). */
 export const BRIEFINGS = {
   "corporativo": {
     id: "corporativo",
+    pagina: "Piscinas para Condomínios e Empresas",
     campo: "tipo",
     rotulo: "Necessidade da empresa",
     pergunta: "O que a sua empresa precisa?",
@@ -65,6 +66,7 @@ export const BRIEFINGS = {
   },
   "vazamento-rj": {
     id: "vazamento",
+    pagina: "Vazamento em Piscinas no RJ",
     campo: "sinal",
     rotulo: "Sinal observado",
     pergunta: "O que está acontecendo?",
@@ -85,6 +87,7 @@ export const BRIEFINGS = {
   },
   "vazamento": {
     id: "vazamento",
+    pagina: "Vazamento em Piscinas",
     campo: "sinal",
     rotulo: "Sinal observado",
     pergunta: "O que está acontecendo?",
@@ -105,6 +108,7 @@ export const BRIEFINGS = {
   },
   "piscinas-rj": {
     id: "piscinas-rj",
+    pagina: "Construção de Piscinas no RJ",
     campo: "tipo",
     rotulo: "Tipo de projeto",
     pergunta: "O que você quer construir?",
@@ -124,6 +128,7 @@ export const BRIEFINGS = {
   },
   "piscinas": {
     id: "piscinas",
+    pagina: "Construção de Piscinas",
     campo: "tipo",
     rotulo: "Tipo de projeto",
     pergunta: "O que você quer construir?",
@@ -143,6 +148,7 @@ export const BRIEFINGS = {
   },
   "reforma-rj": {
     id: "reforma",
+    pagina: "Reforma de Piscinas no RJ",
     campo: "tipo",
     rotulo: "Reforma desejada",
     pergunta: "O que você quer reformar?",
@@ -163,6 +169,7 @@ export const BRIEFINGS = {
   },
   "reforma": {
     id: "reforma",
+    pagina: "Reforma de Piscinas",
     campo: "tipo",
     rotulo: "Reforma desejada",
     pergunta: "O que você quer reformar?",
@@ -185,6 +192,7 @@ export const BRIEFINGS = {
   },
   "lazer": {
     id: "lazer",
+    pagina: "Área de Lazer e Gourmet com Piscina",
     campo: "tipo",
     rotulo: "Área de lazer",
     pergunta: "O que entra no projeto?",
@@ -207,6 +215,7 @@ export const BRIEFINGS = {
   },
   "fibra-rj": {
     id: "fibra",
+    pagina: "Restauração de Piscina de Fibra no RJ",
     campo: "tipo",
     rotulo: "Tipo de serviço",
     pergunta: "Qual serviço na piscina de fibra?",
@@ -226,6 +235,7 @@ export const BRIEFINGS = {
   },
   "fibra": {
     id: "fibra",
+    pagina: "Restauração de Piscina de Fibra",
     campo: "tipo",
     rotulo: "Tipo de serviço",
     pergunta: "Qual serviço na piscina de fibra?",
@@ -247,6 +257,7 @@ export const BRIEFINGS = {
   // o rótulo abaixo, no começo da necessidade, e a página de origem.
   "sauna": {
     id: "sauna",
+    pagina: "Sauna e Spa",
     campo: "tipo",
     rotulo: "Sauna ou spa",
     pergunta: "O que você procura?",
@@ -267,6 +278,7 @@ export const BRIEFINGS = {
   },
   "reparo-subaquatico": {
     id: "reparo-subaquatico",
+    pagina: "Reparo Subaquático de Piscinas",
     campo: "tipo",
     rotulo: "Reparo subaquático",
     pergunta: "O que precisa de reparo?",
@@ -294,6 +306,7 @@ export const BRIEFINGS = {
   },
   "troca-subaquatica": {
     id: "troca-subaquatica",
+    pagina: "Troca Subaquática de Revestimento",
     campo: "objetivo",
     rotulo: "Troca subaquática de revestimento",
     pergunta: "Qual é o seu objetivo?",
@@ -325,8 +338,16 @@ export const BRIEFINGS = {
     experimentId: "LP-TROCA-SUBAQUATICA",
     assunto: "avaliação para troca subaquática de revestimento",
     prazoNaMensagem: false,
-    resumoWhatsApp: "Troca Subaquática de Revestimento",
   },
 } as const satisfies Record<string, BriefingServico>;
 
 export type BriefingSlug = keyof typeof BRIEFINGS;
+
+const LPS: Record<string, BriefingServico> = BRIEFINGS;
+
+/** Botão flutuante: a conversa abre dizendo de que página a pessoa veio. Fora das LPs, nada. */
+export function mensagemDaPagina(caminho: string): string | undefined {
+  const slug = /^\/lp\/([^/]+)\/?$/.exec(caminho)?.[1];
+  const pagina = slug ? LPS[slug]?.pagina : undefined;
+  return pagina && `Olá! Vim pela página de ${pagina} da Royal Splash e quero conversar sobre meu projeto.`;
+}

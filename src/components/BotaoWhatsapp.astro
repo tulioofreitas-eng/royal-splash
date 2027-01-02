@@ -4,15 +4,17 @@
 // Usa whatsapp-composer.ts para mensagens contextualizadas
 // Emite whatsapp_click com service_intent
 
+import { mensagemDaPagina } from "./lp/briefing-servicos.ts";
+
 export interface Props {
   serviceIntent?: "MAJOR_RENOVATION" | "POOL_CONSTRUCTION" | "FIBERGLASS_POOL_RESTORATION" | "POOL_LEAK_DETECTION";
   ctaSurface?: "floating_button";
   rotulo?: string;
-  /** ROYAL-LP-01: frase com a origem, para a LP que abre a conversa direto. */
-  mensagem?: string;
 }
 
-const { serviceIntent, ctaSurface = "floating_button", rotulo = "WhatsApp", mensagem } = Astro.props;
+const { serviceIntent, ctaSurface = "floating_button", rotulo = "WhatsApp" } = Astro.props;
+// Nas LPs, a frase com a página de origem.
+const mensagem = mensagemDaPagina(Astro.url.pathname);
 ---
 <button
   type="button"
@@ -94,16 +96,6 @@ const { serviceIntent, ctaSurface = "floating_button", rotulo = "WhatsApp", mens
 </style>
 
 <script>
-  import {
-    buildReformaWhatsAppUrl,
-    buildPiscinasRJWhatsAppUrl,
-    buildFibraWhatsAppUrl,
-    buildVazamentoWhatsAppUrl,
-    type ReformaProjectContext,
-    type PiscinasRJProjectContext,
-    type FibraProjectContext,
-    type VazamentoProjectContext,
-  } from "../utils/whatsapp-composer.ts";
   import { collectConsentedAttribution } from "../growth/attribution.ts";
   import { normalizeBrPhone } from "../growth/br-phone.ts";
   import { lpLeadIdentityKey } from "../growth/lp-lead-capture.ts";
@@ -170,30 +162,11 @@ const { serviceIntent, ctaSurface = "floating_button", rotulo = "WhatsApp", mens
     }).catch(() => {});
   }
 
-  function buildContextualWhatsAppUrl(userName = "Visitante"): string {
+  function buildContextualWhatsAppUrl(userName?: string): string {
     const btn = document.getElementById('btn-abrir-whatsapp');
-    const serviceIntent = btn?.getAttribute('data-service-intent');
-
-    switch (serviceIntent) {
-      case 'MAJOR_RENOVATION': {
-        const context: ReformaProjectContext = { nome: userName };
-        return buildReformaWhatsAppUrl(context);
-      }
-      case 'POOL_CONSTRUCTION': {
-        const context: PiscinasRJProjectContext = { nome: userName };
-        return buildPiscinasRJWhatsAppUrl(context);
-      }
-      case 'FIBERGLASS_POOL_RESTORATION': {
-        const context: FibraProjectContext = { nome: userName };
-        return buildFibraWhatsAppUrl(context);
-      }
-      case 'POOL_LEAK_DETECTION': {
-        const context: VazamentoProjectContext = { nome: userName };
-        return buildVazamentoWhatsAppUrl(context);
-      }
-      default:
-        return `https://wa.me/${NUMERO_WHATSAPP}?text=${encodeURIComponent(btn?.dataset.mensagem ?? 'Olá! Tenho interesse em um orçamento.')}`;
-    }
+    const texto = btn?.dataset.mensagem ?? 'Olá! Tenho interesse em um orçamento.';
+    // O nome só existe quando a pessoa passou pela janela das LPs do RJ.
+    return `https://wa.me/${NUMERO_WHATSAPP}?text=${encodeURIComponent(userName ? `${texto}\n\nNome: ${userName}` : texto)}`;
   }
 
   // RS-02.8: teclado — Esc fecha, Tab circula na janela, o foco volta a quem abriu.

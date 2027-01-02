@@ -65,7 +65,15 @@ for (const lp of LPS) {
         await page.locator("[data-whatsapp-continue]").click();
         const urls = await opened(page);
         expect(urls).toHaveLength(1);
-        expect(decodeURIComponent(urls[0])).toContain(BRIEFINGS[lp.slug as keyof typeof BRIEFINGS].assunto);
+        // SITES-UNIFORMIZA-01: origem, código e o que a pessoa respondeu.
+        const texto = decodeURIComponent(urls[0]);
+        const servico = BRIEFINGS[lp.slug as keyof typeof BRIEFINGS];
+        expect(texto).toContain(`Olá! Vim pela página de ${servico.pagina} da Royal Splash e acabei de registrar meu briefing.`);
+        expect(texto).toContain("Código de atendimento: ");
+        expect(texto).toContain(`${servico.pergunta} ${servico.opcoes[0].label}`);
+        expect(texto).toContain("Para quando? Aberto");
+        expect(texto).toContain("Cidade: Petrópolis");
+        expect(texto).not.toMatch(/null|undefined/);
         expect(seen.leads).toHaveLength(1);
         expect(await count(page, "intake_created")).toBe(marketing ? 1 : 0);
       });
