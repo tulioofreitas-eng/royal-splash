@@ -43,7 +43,7 @@ test("canonical convergence preserves conversion destinations and Projects galle
     await page.goto(route);
     await expect(
       page.getByRole("main").locator('.site-primitive-action--primary[data-analytics-cta]').first(),
-    ).toHaveAttribute("href", "https://wa.me/5521982590643");
+    ).toHaveAttribute("href", "https://wa.me/5521992322157");
   }
 
   await page.goto("/projetos");
@@ -55,10 +55,10 @@ test("normal primary conversion surfaces have no lingering /contato default rout
   const expectedChannels: Record<string, { href: string; channel: string } | null> = {
     "/": { href: "/inicie-seu-projeto", channel: "site_form" },
     "/metodo-royal": null,
-    "/projetos": { href: "https://wa.me/5521982590643", channel: "whatsapp" },
+    "/projetos": { href: "https://wa.me/5521992322157", channel: "whatsapp" },
     "/sobre": null,
-    "/servicos": { href: "https://wa.me/5521982590643", channel: "whatsapp" },
-    "/corporativo": { href: "https://wa.me/5521982590643", channel: "whatsapp" },
+    "/servicos": { href: "https://wa.me/5521992322157", channel: "whatsapp" },
+    "/corporativo": { href: "https://wa.me/5521992322157", channel: "whatsapp" },
   };
 
   for (const [route, expected] of Object.entries(expectedChannels)) {

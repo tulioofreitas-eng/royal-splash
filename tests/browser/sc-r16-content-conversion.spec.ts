@@ -70,7 +70,7 @@ test("project form validates and composes deterministic encoded WhatsApp message
   await page.getByRole("button", { name: "Abrir WhatsApp com contexto" }).click();
 
   const captured = await page.evaluate(() => (window as Window & { __capturedWhatsApp?: string }).__capturedWhatsApp ?? "");
-  expect(captured).toMatch(/^https:\/\/wa\.me\/5521982590643\?text=/);
+  expect(captured).toMatch(/^https:\/\/wa\.me\/5521992322157\?text=/);
   const message = decodeURIComponent(new URL(captured).searchParams.get("text") ?? "");
   expect(message).toBe("Olá Royal,\n\nGostaria de compartilhar contexto sobre um projeto.\n\nNome: Ana Costa\nTipo: Corporativo / Institucional\nEscala: Piscina 20x30m + sauna integrada\nPrazo: Próximos meses\nQuestão crítica: Vazamento estrutural em piscina existente\n\nFico à disposição para conversar sobre próximos passos.");
   const analytics = await page.evaluate(() => (window as Window & { __projectFormAnalyticsEvents?: unknown[] }).__projectFormAnalyticsEvents ?? []);

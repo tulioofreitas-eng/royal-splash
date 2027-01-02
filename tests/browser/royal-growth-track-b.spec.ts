@@ -138,7 +138,7 @@ test("Atlas failure preserves composed WhatsApp and unchanged retry reference", 
   const whatsappHref = await page
     .locator("[data-persistent-whatsapp]")
     .getAttribute("href");
-  expect(whatsappHref).toContain("https://wa.me/5521982590643?text=");
+  expect(whatsappHref).toContain("https://wa.me/5521992322157?text=");
   expect(decodeURIComponent(whatsappHref ?? "")).toContain("Pessoa Growth");
   expect(decodeURIComponent(whatsappHref ?? "")).toContain("Piscina e deck");
 

@@ -29,8 +29,8 @@ test("P0-08 LP timelines map to Atlas values, including legacy sauna values", ()
 });
 
 test("LP phone validation requires a Brazilian number with area code", () => {
-  for (const ok of ["(21) 98259-0643", "21982590643", "+55 21 98259-0643", "2133334444"]) assert.ok(isValidLpPhone(ok), ok);
-  for (const bad of ["", "98259-0643", "123", "abc"]) assert.ok(!isValidLpPhone(bad), bad);
+  for (const ok of ["(21) 99232-2157", "21992322157", "+55 21 99232-2157", "2133334444"]) assert.ok(isValidLpPhone(ok), ok);
+  for (const bad of ["", "99232-2157", "123", "abc"]) assert.ok(!isValidLpPhone(bad), bad);
 });
 
 test("8 general LPs: payload is accepted by the real /api/site-lead normalizer", () => {
@@ -38,19 +38,19 @@ test("8 general LPs: payload is accepted by the real /api/site-lead normalizer",
     "/lp/reforma": "residencial", "/lp/reparo-subaquatico": "residencial", "/lp/sauna": "residencial", "/lp/vazamento": "residencial" };
   for (const [pageRef, projectContext] of Object.entries(pages)) {
     const payload = buildLpLeadPayload({ submissionRef: `RS-lp-${"a".repeat(32)}`, capturedAt: new Date().toISOString(), name: " Maria Teste ",
-      phone: "(21) 98259-0643", pageRef, projectContext, timeline: "imediato", need: "Piscina 8x4" });
+      phone: "(21) 99232-2157", pageRef, projectContext, timeline: "imediato", need: "Piscina 8x4" });
     const lead = normalizeSiteLeadRequest(payload);
     assert.equal(lead.acquisition.pageRef, pageRef);
-    assert.equal(lead.contact.phone, "(21) 98259-0643");
+    assert.equal(lead.contact.phone, "(21) 99232-2157");
     assert.equal(lead.interest.timeline, "urgente");
     assert.match(lead.interest.description, /Necessidade: Piscina 8x4/);
   }
   assert.equal(normalizeSiteLeadRequest(buildLpLeadPayload({ submissionRef: `RS-lp-${"b".repeat(32)}`, capturedAt: new Date().toISOString(),
-    name: "Ana", phone: "21982590643", pageRef: "/lp/piscinas", projectContext: "residencial" })).interest.serviceRef, "construcao");
+    name: "Ana", phone: "21992322157", pageRef: "/lp/piscinas", projectContext: "residencial" })).interest.serviceRef, "construcao");
 });
 
 test("same person re-submitting reuses the identity key (idempotent replay in Atlas)", () => {
-  assert.equal(lpLeadIdentityKey(" Ana ", "(21) 98259-0643"), lpLeadIdentityKey("ana", "21982590643"));
+  assert.equal(lpLeadIdentityKey(" Ana ", "(21) 99232-2157"), lpLeadIdentityKey("ana", "21992322157"));
 });
 
 test("8 general LP forms opt into lead capture; phone is optional (P0.1) and consent is short", async () => {

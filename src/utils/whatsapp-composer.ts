@@ -1,4 +1,4 @@
-export const ROYAL_WHATSAPP_NUMBER = "5521982590643";
+export const ROYAL_WHATSAPP_NUMBER = "5521992322157";
 
 export interface ProjectContext {
   nome: string;

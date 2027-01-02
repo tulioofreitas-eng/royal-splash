@@ -131,7 +131,7 @@ for (const viewport of viewports) {
         pageUrl: window.location.href,
       };
     });
-    expect(handoff.url).toContain("https://wa.me/5521982590643?text=");
+    expect(handoff.url).toContain("https://wa.me/5521992322157?text=");
     const message = decodeURIComponent(new URL(handoff.url!).searchParams.get("text") ?? "");
     expect(message).toContain("Nome: Cliente Teste");
     expect(message).toContain("Interesse: Piscinas");

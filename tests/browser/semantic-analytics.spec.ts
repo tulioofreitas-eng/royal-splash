@@ -350,7 +350,7 @@ test.describe(
         () => (window as Window & { __openedUrl?: string }).__openedUrl,
       );
 
-      expect(openedUrl).toContain("https://wa.me/5521982590643?text=");
+      expect(openedUrl).toContain("https://wa.me/5521992322157?text=");
     });
 
     test("does not dispatch lead_submitted on client-side validation failure", async ({

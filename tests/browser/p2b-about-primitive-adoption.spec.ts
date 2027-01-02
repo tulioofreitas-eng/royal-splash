@@ -37,7 +37,7 @@ test("desktop adopts shared primitives without changing the approved About surfa
   await expect(conversion).toHaveClass(/experience-conversion/);
   await expect(conversion).toHaveCSS("background-color", "rgb(18, 23, 28)");
   const primary = conversion.getByRole("link", { name: "Conversar no WhatsApp" });
-  await expect(primary).toHaveAttribute("href", "https://wa.me/5521982590643");
+  await expect(primary).toHaveAttribute("href", "https://wa.me/5521992322157");
   await expect(primary).toHaveClass(/site-primitive-action--primary/);
   await expect(primary).toHaveCSS("font-family", /Hanken Grotesk/);
   await expect(primary).toHaveCSS("border-top-width", "2px");

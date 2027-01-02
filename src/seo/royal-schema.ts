@@ -16,7 +16,7 @@ export const ROYAL_EMPRESA = {
   url: `${ROYAL_CANONICAL_ORIGIN}/`,
   logo: `${ROYAL_CANONICAL_ORIGIN}/logo.png`,
   image: `${ROYAL_CANONICAL_ORIGIN}/logo.png`,
-  telephone: "+55 21 98259-0643",
+  telephone: "+55 21 99232-2157",
   address: {
     "@type": "PostalAddress",
     streetAddress: "Rua Visconde de Pirajá, 414, sala 718, Ipanema",

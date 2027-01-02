@@ -169,7 +169,7 @@ test.describe(
         primaryAction,
       ).toHaveAttribute(
         "href",
-        "https://wa.me/5521982590643",
+        "https://wa.me/5521992322157",
       );
 
       await expect(

@@ -25,7 +25,7 @@ test.describe(
 
         await expect(
           conversion.getByRole("link", { name: "WhatsApp sobre um projeto" }),
-        ).toHaveAttribute("href", "https://wa.me/5521982590643");
+        ).toHaveAttribute("href", "https://wa.me/5521992322157");
       },
     );
 
@@ -48,7 +48,7 @@ test.describe(
 
         await expect(
           conversion.getByRole("link", { name: "WhatsApp para projeto Residencial" }),
-        ).toHaveAttribute("href", "https://wa.me/5521982590643");
+        ).toHaveAttribute("href", "https://wa.me/5521992322157");
 
         await conversion
           .getByRole("link", { name: "Prepare a conversa", exact: true })
