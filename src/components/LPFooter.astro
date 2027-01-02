@@ -10,7 +10,7 @@ const { visualMode = "functional" } = Astro.props;
 ---
 {visualMode === "escuro" ? <LPFooterEscuro /> : (
 <footer class="py-8 px-6 text-center border-t border-white/10 mt-16" data-lp-footer-visual={visualMode}>
-  <p class="text-sm text-slate-500 mt-3">© 2026 Royal Splash. Todos os direitos reservados.</p>
+  <p class="text-sm text-slate-500 mt-3">© {new Date().getFullYear()} Royal Splash. Todos os direitos reservados.</p>
   <p class="text-sm text-slate-500 mt-1 flex flex-wrap items-center justify-center gap-x-3 gap-y-1">
   <a href="https://wa.me/5521992322157" class="hover:text-piscina transition-colors">WhatsApp</a>
   <span class="text-slate-700">·</span>

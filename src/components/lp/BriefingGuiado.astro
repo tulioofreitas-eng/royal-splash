@@ -22,12 +22,9 @@ const envio = {
   rotulo: servico.rotulo,
   serviceIntent: servico.serviceIntent,
   experimentId: servico.experimentId,
-  assunto: servico.assunto,
   prazoNaMensagem: servico.prazoNaMensagem,
   prazoPorExtenso: servico.prazos ? true : undefined,
-  resumo: servico.resumoWhatsApp
-    ? { lp: servico.resumoWhatsApp, perguntas: [servico.pergunta, servico.perguntaPrazo, servico.local?.pergunta] }
-    : undefined,
+  resumo: { lp: servico.pagina, perguntas: [servico.pergunta, servico.perguntaPrazo ?? "Para quando?", servico.local?.pergunta] },
   contexto: servico.contexto,
 };
 const prazos: readonly { value: string; label: string; hint?: string }[] = servico.prazos ?? [
@@ -587,15 +584,16 @@ const prazos: readonly { value: string; label: string; hint?: string }[] = servi
       if (!lastReceipt) return;
 
       const WHATSAPP_NUMBER = "5521992322157";
-      // ROYAL-LP-01: código de atendimento + o que a pessoa acabou de responder.
-      const resumo = servico.resumo && [
+      // Código de atendimento + o que a pessoa acabou de responder. Vai só na conversa, nunca na página.
+      const message = [
         `Olá! Vim pela página de ${servico.resumo.lp} da Royal Splash e acabei de registrar meu briefing.`,
         lastReceipt.protocol ? `Código de atendimento: ${lastReceipt.protocol}` : null,
         "",
         `Briefing — ${servico.resumo.lp}`,
         `${servico.resumo.perguntas[0]} ${chosen(servico.campo)?.dataset.label ?? ""}`,
         `${servico.resumo.perguntas[1]} ${chosen("prazo")?.dataset.label ?? ""}`,
-        `${servico.resumo.perguntas[2]} ${chosen("local")?.dataset.label ?? ""}`,
+        // A pergunta do local só existe nas LPs que atendem casa e empresa.
+        servico.resumo.perguntas[2] ? `${servico.resumo.perguntas[2]} ${chosen("local")?.dataset.label ?? ""}` : null,
         fields.necessidade.value.trim() ? `Detalhe: ${fields.necessidade.value.trim()}` : null,
         "",
         `Nome: ${fields.nome.value.trim()}`,
@@ -603,17 +601,10 @@ const prazos: readonly { value: string; label: string; hint?: string }[] = servi
         `Cidade: ${fields.cidade.value.trim()}`,
       ].filter((linha) => linha !== null).join("\n");
 
-      const message = resumo || [
-        "Olá, Royal Splash.",
-        "",
-        `Acabei de enviar uma solicitação de ${servico.assunto} pelo site.`,
-        lastReceipt.protocol ? `Protocolo: ${lastReceipt.protocol}` : "",
-        "",
-        "Gostaria de continuar o atendimento pelo WhatsApp."
-      ].filter(Boolean).join("\n");
-
       const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
       window.open(url, "_blank");
+      // Mesma medição dos outros botões de WhatsApp (WhatsAppClickAnalytics).
+      window.dispatchEvent(new CustomEvent("site:whatsapp-handoff-initiated"));
     });
 
     closeSuccessBtn?.addEventListener("click", () => {
